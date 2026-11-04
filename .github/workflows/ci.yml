@@ -9,6 +9,26 @@ on:
 jobs:
   backend:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: coretriage
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: coretriage_db
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U coretriage -d coretriage_db"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=5
+    env:
+      CORETRIAGE_DB_HOST: localhost
+      CORETRIAGE_DB_PORT: '5432'
+      CORETRIAGE_DB_NAME: coretriage_db
+      CORETRIAGE_DB_USER: coretriage
+      CORETRIAGE_DB_PASSWORD: postgres
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -31,7 +51,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '24'
           cache: 'npm'
           cache-dependency-path: frontend/package-lock.json
       - name: Install deps
