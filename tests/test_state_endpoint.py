@@ -9,9 +9,12 @@ from fastapi.testclient import TestClient
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
-from database import _connect, init_db, log_training  # noqa: E402
+from database import (  # noqa: E402
+    _connect,
+    init_db,
+    log_training,
+)
 from main import app  # noqa: E402
-
 
 # Strong enough to satisfy the register endpoint: 8+ chars, digit, symbol.
 _TEST_PASSWORD = "MeState!Test1pw"

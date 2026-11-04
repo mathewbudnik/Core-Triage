@@ -10,11 +10,12 @@ from fastapi.testclient import TestClient
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
 from database import (  # noqa: E402
-    _connect, init_db,
+    _connect,
+    check_rehab_exercise,
     create_or_reuse_rehab_plan,
     get_active_rehab_plan,
     get_rehab_checkoff_dates,
-    check_rehab_exercise,
+    init_db,
 )
 from main import app  # noqa: E402
 

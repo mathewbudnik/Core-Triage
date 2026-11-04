@@ -163,6 +163,17 @@ function BodyDiagram({ selected, onSelect }) {
       ...(clip ? { clipPath: clip } : {}),
     },
     ...on(zoneId, instanceId),
+    ...(zoneId ? {
+      role: 'button',
+      tabIndex: 0,
+      'aria-label': `Select ${zoneId}`,
+      onKeyDown: (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault()
+          openSheet(zoneId, instanceId)
+        }
+      },
+    } : { 'aria-hidden': true }),
   })
 
   // Shorthand for SVG elements rendered multiple times (clipped zone slices)

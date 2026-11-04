@@ -140,14 +140,10 @@ export default defineConfig({
         // `vision_wasm_module*` and `vision_wasm_nosimd*` variants live
         // on disk for fallback but aren't eagerly cached — that would
         // triple the PWA cache size to ~40 MB for no real benefit.
-        globPatterns: [
-          '**/*.{js,css,html,svg,png,ico,woff,woff2,task}',
-          'mp-wasm/vision_wasm_internal.{js,wasm}',
-        ],
-        // Bump precache cap so the MediaPipe assets fit — the .task model
-        // is ~6 MB and the SIMD WASM binary is ~11 MB. 16 MiB gives some
-        // headroom if we swap to the Full pose model later.
-        maximumFileSizeToCacheInBytes: 16 * 1024 * 1024,
+        // Pose models and MediaPipe WASM are loaded on demand by the analyzer;
+        // do not make every landing-page visitor download and precache them.
+        globPatterns: ['**/*.{js,css,html,svg,png,ico,woff,woff2}'],
+        maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
         // Don't precache the API responses — they're dynamic. Only static.
         navigateFallbackDenylist: [/^\/api\//],
         // Bump cleanup limits so the service worker doesn't fight cached fonts/icons

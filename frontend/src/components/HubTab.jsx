@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
+import { Link } from 'react-router-dom'
 import { getMeState, getPentagonSnapshots, getPrescription, checkPrescriptionDrill } from '../api'
 import { useIsDesktop } from '../hooks/useIsDesktop'
 import { useRewardEngine } from '../lib/rewardEngine'
@@ -34,7 +35,7 @@ import CelebrationOverlay from './ui/CelebrationOverlay'
 
 const SEG_TRANSITION = { duration: 0.16, ease: [0.2, 0.7, 0.2, 1] } // snappy
 
-export default function HubTab({ user }) {
+export default function HubTab({ user, onLoginClick }) {
   const [state, setState] = useState(null)
   const [snapshots, setSnapshots] = useState([])
   const [seg, setSeg] = useState('today')
@@ -51,6 +52,7 @@ export default function HubTab({ user }) {
   })()
 
   useEffect(() => {
+    if (!user) return
     let cancelled = false
     Promise.all([getMeState(), getPentagonSnapshots(6), getPrescription(today)])
       .then(([s, ss, r]) => {
@@ -63,7 +65,28 @@ export default function HubTab({ user }) {
       })
       .catch((err) => console.error('[HubTab] state fetch failed', err))
     return () => { cancelled = true }
-  }, [])
+  }, [user, today])
+
+  if (!user) {
+    return (
+      <div className="p-4 md:p-6 max-w-xl mx-auto text-ink">
+        <section className="ct-surface p-6 md:p-8 text-center">
+          <p className="ct-eyebrow">Your climbing hub</p>
+          <h1 className="text-2xl font-bold text-ct-cream mt-2">Start with what you need today</h1>
+          <p className="text-sm text-ink-soft mt-3 max-w-md mx-auto">
+            Explore recovery guidance without an account. Sign in after logging activity to see your progress, quests, and climbing profile here.
+          </p>
+          <div className="flex flex-col sm:flex-row justify-center gap-3 mt-6">
+            <Link to="/triage" className="btn-primary">Check an injury</Link>
+            <Link to="/recover" className="btn-secondary">Explore recovery</Link>
+          </div>
+          <button type="button" onClick={onLoginClick} className="mt-5 text-sm text-ink-soft underline underline-offset-4">
+            Sign in to view your hub
+          </button>
+        </section>
+      </div>
+    )
+  }
 
   const { level, xpInLevel, xpForNext } = levelFromTotalXP(engine.totalXP)
   const xpPct = xpForNext > 0 ? Math.min(100, Math.round((xpInLevel / xpForNext) * 100)) : 0

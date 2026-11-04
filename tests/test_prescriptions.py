@@ -11,12 +11,12 @@ import unittest
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
 from src.prescriptions import (  # noqa: E402
-    SKILL_AXES,
     AXIS_TO_DRILLS,
+    SKILL_AXES,
     canon_axis,
     compute_gap_axis,
-    select_block,
     drills_for_keys,
+    select_block,
 )
 
 

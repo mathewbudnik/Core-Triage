@@ -101,7 +101,7 @@ function computeRings(logs, todayIso, workingTierId) {
   }
 }
 
-function pickCurrentProject(logs, workingTierId) {
+function pickCurrentProject(logs) {
   // Heuristic: hardest project (any climb with p>0) above the working tier
   // within the last 14 days. Returns null if none.
   const cutoff = new Date(); cutoff.setDate(cutoff.getDate() - 14)
@@ -211,7 +211,7 @@ export function useHubData(user) {
       const isFirstLogOfWeek = !lastLog || lastLog < ws
       const rings = computeRings(logs, today, workingTierId)
       const feedItems = buildFeedItems(logs)
-      const currentProject = pickCurrentProject(logs, workingTierId)
+      const currentProject = pickCurrentProject(logs)
       const primary = pyramid?.boulder?.grades?.length ? pyramid.boulder.grades : (pyramid?.route?.grades || [])
       const pyramidPreview = [...primary].reverse().slice(0,3)
       const isPlanRestDay = !!(activePlan && !todaySession)

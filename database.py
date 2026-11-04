@@ -201,20 +201,6 @@ def init_db() -> None:
             _add_column_if_missing(cur, "users", "openai_tokens_reset_date",
                 "DATE NULL")
 
-            # Foreign key indexes for query performance
-            cur.execute(
-                "CREATE INDEX IF NOT EXISTS sessions_user_id_idx ON sessions (user_id);"
-            )
-            cur.execute(
-                "CREATE INDEX IF NOT EXISTS training_logs_user_id_idx ON training_logs (user_id);"
-            )
-            cur.execute(
-                "CREATE INDEX IF NOT EXISTS training_plans_user_id_idx ON training_plans (user_id);"
-            )
-            cur.execute(
-                "CREATE INDEX IF NOT EXISTS security_log_created_at_idx ON security_log (created_at DESC);"
-            )
-
             # ── Security log ───────────────────────────────────────────────
             cur.execute(
                 """
@@ -292,30 +278,20 @@ def init_db() -> None:
                 """
             )
 
-            # Idempotency support for the seed-climbers daily tick — needed
-            # so `INSERT ... ON CONFLICT (user_id, date) DO NOTHING` works.
-            #
-            # Wrapped in try/except: if real users somehow have legitimate
-            # multi-session-per-day rows, the unique index can't be created.
-            # In that case we log and continue — the tick will fail with a
-            # clear UniqueViolation at runtime, signalling the operator to
-            # clean up duplicates manually. Don't crash app startup.
-            try:
-                cur.execute(
-                    "CREATE UNIQUE INDEX IF NOT EXISTS training_logs_user_date_idx "
-                    "ON training_logs (user_id, date);"
-                )
-            except Exception as e:
-                # Common cause: pre-existing (user_id, date) duplicates.
-                # Run the SELECT in the comment below to inspect them.
-                # SELECT user_id, date, COUNT(*) FROM training_logs
-                #   GROUP BY user_id, date HAVING COUNT(*) > 1;
-                import logging
-                logging.warning(
-                    "Could not create training_logs_user_date_idx: %s. "
-                    "Seed-climber tick script will fail until duplicates are cleaned.",
-                    e,
-                )
+            # Create indexes only after their tables exist so a genuinely empty
+            # database can initialize successfully.
+            cur.execute("CREATE INDEX IF NOT EXISTS sessions_user_id_idx ON sessions (user_id);")
+            cur.execute("CREATE INDEX IF NOT EXISTS training_logs_user_id_idx ON training_logs (user_id);")
+            cur.execute("CREATE INDEX IF NOT EXISTS training_plans_user_id_idx ON training_plans (user_id);")
+            cur.execute("CREATE INDEX IF NOT EXISTS security_log_created_at_idx ON security_log (created_at DESC);")
+
+            # Required for idempotent seed-climber ticks. If legacy duplicates
+            # prevent this index, fail startup clearly instead of leaving the
+            # transaction aborted and continuing with misleading state.
+            cur.execute(
+                "CREATE UNIQUE INDEX IF NOT EXISTS training_logs_user_date_idx "
+                "ON training_logs (user_id, date);"
+            )
 
             # Climb-log feature: structured sends/flashes/projects per grade,
             # stored as JSONB keyed by discipline → grade → counters.

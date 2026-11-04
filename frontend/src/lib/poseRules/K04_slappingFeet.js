@@ -14,9 +14,7 @@ import { allVisible, bodyScale, LM } from '../posePrimitives'
  *   downward (toward a placement) one frame and is essentially
  *   STATIONARY the next — high impact velocity into a sudden stop.
  *
- *     • prev-frame ankle velocity downward exceeds HIGH_VELOCITY
- *     • current-frame velocity below STILL_VELOCITY
- *     • the velocity DROP itself exceeds DROP_RATIO of torso/sec
+ *     • ankle velocity downward exceeds HIGH_VELOCITY
  *
  *   When all three hit for the same foot, the current frame is a
  *   slap match. minDurationMs is short — slaps are events, not
@@ -28,8 +26,6 @@ import { allVisible, bodyScale, LM } from '../posePrimitives'
  */
 
 const HIGH_VELOCITY_RATIO = 1.2   // foot moved ≥ 1.2 × torso per second pre-contact
-const STILL_VELOCITY_RATIO = 0.2   // post-contact velocity ≤ 0.2 × torso/sec
-const MIN_DROP_RATIO       = 1.0   // velocity reduction ≥ 1.0 × torso/sec = real impact
 const MIN_DURATION_MS = 400         // sustained kicked-foot moments
 const MAX_GAP_MS = 800              // wider gap — slap events can be sparse within a clip
 

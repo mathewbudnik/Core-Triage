@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { SKILLS, SKILL_KEYS, skillColor, skillLabel } from './skills'
+import { SKILL_KEYS, skillColor, skillLabel } from './skills'
 describe('skills', () => {
   it('has the 5 canonical skills in order', () => {
     expect(SKILL_KEYS).toEqual(['power','crimp','dynamic','technique','mobility'])

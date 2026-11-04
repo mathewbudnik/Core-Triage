@@ -8,7 +8,7 @@ from datetime import date
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
-from src.rehab import rehab_phase, rehab_streak, rehab_last7  # noqa: E402
+from src.rehab import rehab_last7, rehab_phase, rehab_streak  # noqa: E402
 
 
 class RehabPhaseTests(unittest.TestCase):

@@ -21,17 +21,13 @@ import TierPromotionTakeover from './components/TierPromotionTakeover'
 import { TierThemeProvider } from './components/ui/TierThemeProvider'
 import TextureDefs from './components/ui/TextureDefs'
 
-// Routing strategy — split into "primary" (eager-loaded, in the main bundle)
-// and "secondary" (still lazy). The 5 primary tabs are what users navigate
-// between constantly; eager-loading means switching from Train → Progress →
-// Hub is instant with no Suspense flash. Secondary surfaces stay lazy so
-// they only download when actually visited.
-import HubTab      from './components/HubTab'
-import RecoverTab  from './components/RecoverTab'
-import TrainTab    from './components/TrainTab'
-import ProgressTab from './components/ProgressTab'
-import CoachTab    from './components/CoachTab'
-
+// Load each workflow on demand so landing and triage visitors do not pay for
+// unrelated training, coaching, and progress code up front.
+const HubTab               = lazy(() => import('./components/HubTab'))
+const RecoverTab           = lazy(() => import('./components/RecoverTab'))
+const TrainTab             = lazy(() => import('./components/TrainTab'))
+const ProgressTab          = lazy(() => import('./components/ProgressTab'))
+const CoachTab             = lazy(() => import('./components/CoachTab'))
 const TriageTab            = lazy(() => import('./components/TriageTab'))
 const RehabRegionRedirect  = lazy(() => import('./components/RehabRegionRedirect'))
 const AwardsPage           = lazy(() => import('./components/AwardsPage'))
@@ -621,7 +617,7 @@ export default function App() {
               >
                 <TierThemeProvider tier={userTier}>
                 <Routes location={location}>
-                  <Route path="/home/*"        element={<HubTab user={user} />} />
+                  <Route path="/home/*"        element={<HubTab user={user} onLoginClick={() => setShowAuth(true)} />} />
                   {/* Back-compat: old /hub links redirect to /home. */}
                   <Route path="/hub/*"         element={<Navigate to="/home" replace />} />
                   <Route path="/recover/*"     element={<RecoverTab user={user} onLoginClick={() => setShowAuth(true)} />} />

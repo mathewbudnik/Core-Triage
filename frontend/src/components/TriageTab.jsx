@@ -256,16 +256,6 @@ export default function TriageTab({ k, user }) {
     })
   }, [result, form.region, form.severity, form.onset, navigate])
 
-  // Auto-handoff: once a non-severe diagnosis has revealed inline, advance to the
-  // Recover plan after a short readable beat. Severe diagnoses stay on the
-  // clinical-referral screen and are never auto-routed into a self-managed plan.
-  useEffect(() => {
-    if (!result) return
-    if (result?.severity?.level === 'severe') return
-    const t = setTimeout(openRehabPlan, 1200)
-    return () => clearTimeout(t)
-  }, [result, openRehabPlan])
-
   return (
     <div className="p-4 md:p-8 max-w-2xl mx-auto">
       {/* Step 0: body diagram */}
@@ -274,7 +264,7 @@ export default function TriageTab({ k, user }) {
           <div className="mb-8 space-y-3">
             <div className="text-center">
               <div className="flex items-center justify-center gap-2">
-                <h2 className="text-xl font-bold text-ct-cream">Where does it hurt?</h2>
+                <h1 className="text-xl font-bold text-ct-cream">Where does it hurt?</h1>
                 <TourReplayButton onReplay={tour.replay} />
               </div>
               <p className="text-sm text-ink-soft mt-1">Tap the area that is bothering you</p>

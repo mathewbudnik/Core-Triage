@@ -114,7 +114,6 @@ export function generateDailyQuest({
   lastTrainingType,
   lastTrainingDaysAgo,
   hasOutdoorIn30d,
-  averageSendGrade,
   recentSendsAtGrade,
   seed = Date.now(),
 } = {}) {

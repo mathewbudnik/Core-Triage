@@ -43,7 +43,7 @@ from fastapi.responses import JSONResponse
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from jose import JWTError, jwt
 from openai import OpenAI
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from slowapi import Limiter, _rate_limit_exceeded_handler
 from slowapi.errors import RateLimitExceeded
 from slowapi.util import get_remote_address
@@ -400,18 +400,18 @@ app.add_middleware(_RequestSizeLimit)
 
 
 class IntakeRequest(BaseModel):
-    region: str
-    onset: str
-    pain_type: str
-    severity: int
-    swelling: str
-    bruising: str
-    numbness: str
-    weakness: str
-    instability: str
-    mechanism: str
-    free_text: str = ""
-    k: int = 4
+    region: str = Field(min_length=1, max_length=50)
+    onset: str = Field(min_length=1, max_length=50)
+    pain_type: str = Field(min_length=1, max_length=100)
+    severity: int = Field(ge=0, le=10)
+    swelling: str = Field(min_length=1, max_length=50)
+    bruising: str = Field(min_length=1, max_length=50)
+    numbness: str = Field(min_length=1, max_length=50)
+    weakness: str = Field(min_length=1, max_length=50)
+    instability: str = Field(min_length=1, max_length=50)
+    mechanism: str = Field(min_length=1, max_length=100)
+    free_text: str = Field(default="", max_length=2000)
+    k: int = Field(default=4, ge=1, le=8)
     # Finger-specific drill-down (Phase 6). Optional with safe defaults so
     # pre-Phase-6 clients continue to work.
     which_finger: Literal["", "Index", "Middle", "Ring", "Pinky", "Thumb", "Multiple", "Not sure"] = ""
@@ -420,17 +420,17 @@ class IntakeRequest(BaseModel):
 
 
 class ChatMessage(BaseModel):
-    role: str
-    content: str
+    role: Literal["user", "assistant"]
+    content: str = Field(min_length=1, max_length=4000)
 
 
 class ChatRequest(BaseModel):
-    message: str
-    history: list[ChatMessage] = []
+    message: str = Field(min_length=1, max_length=4000)
+    history: list[ChatMessage] = Field(default_factory=list, max_length=20)
     # `mode` is deprecated — every chat is now AI-synthesized with KB context
     # injected silently. Kept here so older clients that still send it don't 422.
     mode: str | None = None
-    k: int = 4
+    k: int = Field(default=4, ge=1, le=8)
 
 
 class SaveSessionRequest(BaseModel):
@@ -1126,7 +1126,7 @@ def _backfill_pentagon_snapshots(user_id: int) -> int:
     Returns the number of snapshots actually written.
     """
     import datetime as dt
-    now = dt.datetime.now(tz=dt.timezone.utc).replace(
+    now = dt.datetime.now(tz=dt.UTC).replace(
         day=1, hour=0, minute=0, second=0, microsecond=0
     )
     written = 0
@@ -1287,19 +1287,15 @@ def health(request: Request):
     """Liveness + DB probe. db_ready=False means something to alert on:
     Railway healthchecks, uptime monitors, etc. should treat that as DOWN."""
     db_ok = False
-    db_err = db_error
     try:
         from database import _connect  # local import to avoid cycle on cold start
         with _connect() as conn, conn.cursor() as cur:
             cur.execute("SELECT 1;")
             cur.fetchone()
         db_ok = True
-        db_err = None
     except Exception as exc:
-        db_ok = False
-        db_err = f"{type(exc).__name__}: {exc}"
-        logger.warning("Health check DB probe failed: %s", db_err)
-    return {"ok": True, "db_ready": db_ok, "db_error": db_err}
+        logger.warning("Health check DB probe failed: %s: %s", type(exc).__name__, exc)
+    return {"ok": True, "db_ready": db_ok}
 
 
 @app.post("/api/triage")
@@ -1330,14 +1326,16 @@ def triage(request: Request, req: IntakeRequest):
         training_mods = get_training_modifications(intake)
         return_protocol = get_return_to_climbing_protocol(intake)
     except Exception as exc:
-        raise HTTPException(status_code=500, detail=f"Triage processing error: {exc}") from exc
+        logger.exception("Triage processing failed")
+        raise HTTPException(status_code=500, detail="Unable to process triage guidance right now.") from exc
 
     try:
         q = build_query(intake)
         retrieved = _retriever.query(q, k=req.k)
         citations = format_citations(retrieved)
     except Exception as exc:
-        raise HTTPException(status_code=500, detail=f"Retrieval error: {exc}") from exc
+        logger.exception("Triage retrieval failed")
+        raise HTTPException(status_code=500, detail="Unable to retrieve supporting guidance right now.") from exc
 
     return {
         "intake": asdict(intake),
@@ -1433,14 +1431,12 @@ def chat(request: Request, req: ChatRequest):
             timeout=25,
         )
         text = response.choices[0].message.content
-    except Exception as e:
-        msg = str(e)
-        if "insufficient_quota" in msg or "exceeded your current quota" in msg:
-            text = "OpenAI quota issue: add credits in the OpenAI Platform Billing settings."
-        elif "401" in msg or "invalid_api_key" in msg:
-            text = "OpenAI auth error: the API key is invalid."
-        else:
-            text = f"OpenAI error: {msg}"
+    except Exception as exc:
+        logger.exception("AI coach request failed")
+        raise HTTPException(
+            status_code=503,
+            detail="The AI coach is temporarily unavailable. Please try again later.",
+        ) from exc
 
     if citations:
         text = text.strip() + "\n\nSources used: " + ", ".join([c.split(" (")[0] for c in citations[:5]])

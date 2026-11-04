@@ -14,13 +14,15 @@ from fastapi.testclient import TestClient
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
-from database import _connect, init_db, log_training  # noqa: E402
 from database import (  # noqa: E402
-    get_active_prescription,
-    create_prescription,
-    complete_prescription,
+    _connect,
     check_prescription_drill,
+    complete_prescription,
+    create_prescription,
+    get_active_prescription,
     get_prescription_checkoffs,
+    init_db,
+    log_training,
 )
 from main import app  # noqa: E402
 

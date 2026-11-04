@@ -22,5 +22,5 @@ export function useTierTheme(hardest) {
         glow: `${t.c}38`,  // ~22% alpha (38 hex = 56/255 ≈ 22%)
       },
     }
-  }, [hardest?.boulder, hardest?.route])
+  }, [hardest])
 }

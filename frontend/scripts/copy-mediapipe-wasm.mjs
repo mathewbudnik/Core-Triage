@@ -9,7 +9,8 @@
  * Idempotent — safe to re-run.
  */
 import { cpSync, existsSync, mkdirSync, readdirSync } from 'node:fs'
-import { dirname, fileURLToPath, join } from 'node:path'
+import { dirname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
 
 const here = dirname(fileURLToPath(import.meta.url))
 const SRC = join(here, '..', 'node_modules', '@mediapipe', 'tasks-vision', 'wasm')

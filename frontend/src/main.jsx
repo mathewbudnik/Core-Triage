@@ -44,16 +44,6 @@ if (typeof window !== 'undefined'
   }).catch(() => {})
 }
 
-// iOS Safari ignores `user-scalable=no` in the viewport meta tag for
-// accessibility reasons, so pinch-zoom still fires on iPhone/iPad. These
-// listeners block the proprietary `gesture*` events Safari dispatches for
-// multi-touch zoom; double-tap zoom is killed separately via the CSS
-// `touch-action: manipulation` rule on html/body. Android relies on the
-// viewport meta alone (Chrome/Firefox honor user-scalable=no).
-;['gesturestart', 'gesturechange', 'gestureend'].forEach((evt) => {
-  document.addEventListener(evt, (e) => e.preventDefault(), { passive: false })
-})
-
 // ── Sentry init ─────────────────────────────────────────────────────────────
 // Catches uncaught render errors AND async/event-handler errors AND unhandled
 // promise rejections. The feedback widget below is what users tap to file a

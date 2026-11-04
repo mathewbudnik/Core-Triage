@@ -72,7 +72,8 @@ export function unmarkFindingWrong(record, ruleId, instanceTsMs) {
   if (!entry) return next
   const key = String(instanceTsMs)
   if (entry.wrongInstances?.[key]) {
-    const { [key]: _, ...rest } = entry.wrongInstances
+    const rest = { ...entry.wrongInstances }
+    delete rest[key]
     entry.wrongInstances = rest
     entry.totalWrong = Math.max(0, (entry.totalWrong ?? 0) - 1)
   }

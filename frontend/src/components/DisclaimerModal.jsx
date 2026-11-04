@@ -12,9 +12,8 @@ const POINTS = [
 ]
 
 const PRIVACY_POINTS = [
-  'Your injury history and session data are stored securely and are never shared or sold.',
+  'Your data is never sold. It is shared only with service providers as described in the Privacy Policy.',
   'You can request deletion of your data at any time by contacting support.',
-  'Data is stored in compliance with applicable privacy laws.',
 ]
 
 export default function DisclaimerModal({ onAccept, onExit, readOnly = false }) {

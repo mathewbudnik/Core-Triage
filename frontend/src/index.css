@@ -13,13 +13,8 @@
     box-sizing: border-box;
   }
 
-  /* Mobile chrome lockdown — keeps the app feeling anchored instead of like
-     a zoomable webpage. `touch-action: manipulation` disables iOS double-tap
-     zoom (the viewport `maximum-scale=1` already covers Android pinch, but
-     iOS ignores it for accessibility, so the listener in main.jsx handles
-     iOS pinch separately). `overscroll-behavior: none` kills the rubber-band
-     bounce at page edges. `-webkit-text-size-adjust: 100%` stops iOS from
-     auto-resizing text on orientation changes. */
+  /* Keep taps responsive without disabling pinch zoom. Overscroll containment
+     prevents page-edge rubber-banding; text size remains user-adjustable. */
   html, body {
     touch-action: manipulation;
     overscroll-behavior: none;
