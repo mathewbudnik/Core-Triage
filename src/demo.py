@@ -67,13 +67,15 @@ def create_demo_user() -> tuple[int, str]:
                 cur.execute(
                     """
                     INSERT INTO training_logs
-                        (user_id, date, session_type, duration_min, intensity, grades_sent, notes, climbs)
-                    VALUES (%s, %s, %s, %s, %s, %s, %s, %s::jsonb)
+                        (user_id, date, session_type, duration_min, intensity, grades_sent, notes, climbs, created_at)
+                    VALUES (%s, %s, %s, %s, %s, %s, %s, %s::jsonb, %s)
                     ON CONFLICT (user_id, date) DO NOTHING;
                     """,
+                    # created_at = the session's date, since the stats windows
+                    # ("this week", "this month") filter on created_at.
                     (user_id, row["date"], row["session_type"], row["duration_min"],
                      row["intensity"], row["grades_sent"], row["notes"],
-                     json.dumps(row.get("climbs") or {})),
+                     json.dumps(row.get("climbs") or {}), row["date"]),
                 )
         conn.commit()
     return user_id, email
