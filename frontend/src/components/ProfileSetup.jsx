@@ -1,73 +1,23 @@
 import { useMemo, useState, useEffect } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ChevronLeft, ChevronRight, Check, Loader2, ArrowRight, Sparkles } from 'lucide-react'
+import { Check } from 'lucide-react'
 import { saveProfile, getTrainingLogs } from '../api'
 import { deriveStyleProfile } from '../lib/styleProfile'
 import { getStyleLabel } from '../lib/styleColors'
 import { UnitToggle, MeasurementField, defaultUnit } from './Measurements'
+import { tokenForGrade } from '../lib/tier'
+import { EXPERIENCE_LEVELS, DISCIPLINES, EQUIPMENT, WEAKNESSES, GOALS, WEEKDAYS } from '../data/profileOptions'
 
 // ── Static option data ─────────────────────────────────────────────────────
-const EXPERIENCE_LEVELS = [
-  { value: 'beginner',     label: 'Beginner',     sub: 'Less than 2 years',  years: 1  },
-  { value: 'intermediate', label: 'Intermediate', sub: '2 to 5 years',       years: 3  },
-  { value: 'advanced',     label: 'Advanced',     sub: '5 to 10 years',      years: 7  },
-  { value: 'elite',        label: 'Elite',        sub: '10+ years',          years: 12 },
-]
-
-const DISCIPLINES = [
-  { value: 'bouldering',  label: 'Bouldering',  sub: 'Power & problem solving' },
-  { value: 'sport',       label: 'Sport',       sub: 'Endurance & redpointing' },
-  { value: 'trad',        label: 'Trad',        sub: 'Adventure & gear placement' },
-  { value: 'competition', label: 'Competition', sub: 'Structured performance' },
-]
-
 const BOULDER_GRADES = ['V0','V1','V2','V3','V4','V5','V6','V7','V8','V9','V10','V11','V12','V13','V14','V15','V16','V17']
 const ROUTE_GRADES   = ['5.9','5.10a','5.10b','5.10c','5.10d','5.11a','5.11b','5.11c','5.11d','5.12a','5.12b','5.12c','5.12d','5.13a','5.13b','5.13c','5.13d','5.14a','5.14b','5.14c','5.14d','5.15a']
-
-const EQUIPMENT = [
-  { value: 'hangboard',      label: 'Hangboard' },
-  { value: 'home_wall',      label: 'Home wall' },
-  { value: 'gym_membership', label: 'Gym' },
-  { value: 'outdoor_crag',   label: 'Outdoor crag' },
-  { value: 'campus_board',   label: 'Campus board' },
-  { value: 'system_wall',    label: 'System wall' },
-]
-
-const WEAKNESSES = [
-  { value: 'fingers',     label: 'Finger strength' },
-  { value: 'power',       label: 'Power / contact' },
-  { value: 'endurance',   label: 'Endurance / pump' },
-  { value: 'footwork',    label: 'Footwork' },
-  { value: 'mental',      label: 'Mental game' },
-  { value: 'core',        label: 'Core tension' },
-  { value: 'flexibility', label: 'Flexibility' },
-  { value: 'technique',   label: 'Technique' },
-]
-
-const GOALS = [
-  { value: 'grade_progression', label: 'Grade Progression', sub: 'Send a target grade' },
-  { value: 'route_endurance',   label: 'Route Endurance',   sub: 'Link more, pump less' },
-  { value: 'competition',       label: 'Competition',       sub: 'Peak for an event' },
-  { value: 'injury_prevention', label: 'Injury Prevention', sub: 'Train smart, stay healthy' },
-  { value: 'general',           label: 'General Fitness',   sub: 'Well-rounded improvement' },
-]
-
-const WEEKDAYS = [
-  { value: 'monday',    short: 'M', long: 'Mon' },
-  { value: 'tuesday',   short: 'T', long: 'Tue' },
-  { value: 'wednesday', short: 'W', long: 'Wed' },
-  { value: 'thursday',  short: 'T', long: 'Thu' },
-  { value: 'friday',    short: 'F', long: 'Fri' },
-  { value: 'saturday',  short: 'S', long: 'Sat' },
-  { value: 'sunday',    short: 'S', long: 'Sun' },
-]
 
 // ── Reusable inline atoms ──────────────────────────────────────────────────
 function ProgressBar({ pct }) {
   return (
-    <div className="h-[4px] bg-ink/[0.10] rounded-full overflow-hidden">
+    <div className="h-1 bg-ink/[0.10] rounded-full overflow-hidden">
       <motion.div
-        className="h-full rounded-full bg-gradient-to-r from-accent to-accent-deep"
+        className="h-full bg-accent"
         initial={false}
         animate={{ width: `${Math.max(0, Math.min(100, pct))}%` }}
         transition={{ duration: 0.16, ease: [0.2, 0.7, 0.2, 1] }}
@@ -79,14 +29,14 @@ function ProgressBar({ pct }) {
 function StepHeader({ stepIndex, totalSteps, title, subtitle }) {
   return (
     <div className="mb-5">
-      <p className="ct-eyebrow">
+      <p className="ct-meta ct-tnum">
         Step {stepIndex + 1} of {totalSteps}
       </p>
-      <h2 className="font-serif mt-1.5 text-[26px] sm:text-[28px] font-semibold -tracking-[0.025em] leading-[1.1] text-ink">
+      <h2 className="font-serif mt-1.5 text-[26px] sm:text-[30px] font-semibold tracking-[-0.02em] leading-[1.1] text-ink">
         {title}
       </h2>
       {subtitle && (
-        <p className="mt-1.5 text-[13px] font-semibold text-ink-soft leading-snug">
+        <p className="mt-2 ct-body-soft">
           {subtitle}
         </p>
       )}
@@ -94,7 +44,7 @@ function StepHeader({ stepIndex, totalSteps, title, subtitle }) {
   )
 }
 
-// One row in a single-select list. Plain rows separated by hairlines.
+// One row in a single-select list. Ruled rows with a square mark on the right.
 function SelectRow({ label, sub, selected, onClick }) {
   return (
     <button
@@ -102,28 +52,23 @@ function SelectRow({ label, sub, selected, onClick }) {
       onClick={onClick}
       aria-pressed={selected}
       className="w-full flex items-center justify-between gap-3 py-4 px-1
-                 text-left border-b-[0.5px] border-ink/[0.10] last:border-b-0
-                 hover:bg-ink/[0.03] transition-colors"
+                 text-left border-b border-line hover:bg-ink/[0.03] transition-colors"
     >
       <div className="min-w-0">
-        <p className={`text-[15px] font-extrabold leading-tight ${selected ? '' : 'text-ink'}`}
-           style={selected ? { color: '#1b347f' } : {}}>
+        <p className="text-[15px] font-semibold leading-tight text-ink">
           {label}
         </p>
         {sub && (
-          <p className="text-[12px] font-semibold text-ink-muted leading-snug mt-1">
+          <p className="text-[14px] text-ink-muted leading-snug mt-0.5">
             {sub}
           </p>
         )}
       </div>
       <span
         aria-hidden="true"
-        className="w-6 h-6 rounded-full inline-flex items-center justify-center shrink-0
-                   border-[1.5px]"
-        style={selected
-          ? { background: '#2747a8', borderColor: '#2747a8', color: '#fbf8f1' }
-          : { borderColor: 'rgba(28,26,22,0.22)' }
-        }
+        className={`w-5 h-5 rounded-[3px] inline-flex items-center justify-center shrink-0 border-[1.5px] ${
+          selected ? 'bg-ink border-ink text-paper' : 'border-line-strong'
+        }`}
       >
         {selected && <Check size={13} strokeWidth={3} />}
       </span>
@@ -131,39 +76,33 @@ function SelectRow({ label, sub, selected, onClick }) {
   )
 }
 
-// Multi-select pill that lays out in a wrap grid.
+// Multi-select chip that lays out in a wrap grid. Solid ink when picked.
 function MultiPill({ label, selected, onClick }) {
   return (
     <button
       type="button"
       onClick={onClick}
       aria-pressed={selected}
-      className="px-3.5 py-2 rounded-full border-[0.5px] text-[12px] font-bold transition-colors"
-      style={selected
-        ? {
-            background: 'rgba(39,71,168,0.16)',
-            borderColor: 'rgba(39,71,168,0.55)',
-            color: '#1b347f',
-          }
-        : { background: 'rgba(28,26,22,0.04)', borderColor: 'rgba(28,26,22,0.14)', color: '#1c1a16' }
-      }
+      className={`px-3.5 py-2 rounded-[3px] border text-[14px] transition-colors ${
+        selected ? 'bg-ink border-ink text-paper font-medium' : 'border-line-strong text-ink hover:border-ink'
+      }`}
     >
       {label}
     </button>
   )
 }
 
-// Grade slider — big tabular value above a tier-colored range input.
+// Grade slider: the grade in serif, in its colour on the grade ramp.
 function GradeSlider({ value, options, onChange }) {
   const idx = Math.max(0, options.indexOf(value))
+  const color = tokenForGrade(value).c
   return (
     <div className="px-1">
       <div className="flex items-baseline justify-between mb-4">
-        <p className="text-[28px] font-extrabold tabular-nums -tracking-[0.025em]"
-           style={{ color: '#1b347f' }}>
+        <p className="font-serif text-[44px] font-semibold leading-none ct-tnum" style={{ color }}>
           {value}
         </p>
-        <p className="text-[13px] font-bold text-ink-muted">
+        <p className="ct-meta ct-tnum">
           {idx + 1} of {options.length}
         </p>
       </div>
@@ -174,9 +113,9 @@ function GradeSlider({ value, options, onChange }) {
         value={idx}
         onChange={(e) => onChange(options[+e.target.value])}
         className="w-full"
-        style={{ accentColor: '#2747a8' }}
+        style={{ accentColor: '#1c1a16' }}
       />
-      <div className="flex justify-between mt-2 text-[13px] font-bold text-ink-muted tabular-nums">
+      <div className="flex justify-between mt-2 ct-meta ct-tnum">
         <span>{options[0]}</span>
         <span>{options[Math.floor(options.length / 2)]}</span>
         <span>{options[options.length - 1]}</span>
@@ -185,7 +124,7 @@ function GradeSlider({ value, options, onChange }) {
   )
 }
 
-// 7-day weekday picker (mirrors the TrainWeekStrip aesthetic).
+// 7-day weekday picker. Picked days turn solid ink.
 function WeekdayPicker({ value, onToggle }) {
   return (
     <div className="grid grid-cols-7 gap-1.5">
@@ -197,24 +136,12 @@ function WeekdayPicker({ value, onToggle }) {
             type="button"
             onClick={() => onToggle(d.value)}
             aria-pressed={selected}
-            className="flex flex-col items-center justify-center py-3 rounded-2xl
-                       border-[0.5px] min-h-[60px] transition-colors"
-            style={selected
-              ? {
-                  background: 'linear-gradient(180deg, rgba(39,71,168,0.20), rgba(39,71,168,0.05))',
-                  borderColor: 'rgba(39,71,168,0.50)',
-                }
-              : { borderColor: 'transparent', background: 'transparent' }
-            }
+            aria-label={d.value.charAt(0).toUpperCase() + d.value.slice(1)}
+            className={`flex items-center justify-center py-3 rounded-[3px] border min-h-[52px] text-[14px] transition-colors ${
+              selected ? 'bg-ink border-ink text-paper font-semibold' : 'border-line-strong text-ink-soft hover:border-ink'
+            }`}
           >
-            <span className="text-[12px] font-semibold"
-                  style={{ color: selected ? '#1b347f' : 'rgba(28,26,22,0.40)' }}>
-              {d.short}
-            </span>
-            <span className="text-[13px] font-bold mt-1"
-                  style={{ color: selected ? '#1b347f' : 'rgba(28,26,22,0.75)' }}>
-              {d.long}
-            </span>
+            {d.label}
           </button>
         )
       })}
@@ -227,9 +154,8 @@ function NumberSlider({ value, min, max, step = 5, unit, onChange, hint }) {
   return (
     <div className="px-1">
       <div className="flex items-baseline justify-between mb-4">
-        <p className="text-[28px] font-extrabold tabular-nums -tracking-[0.025em]"
-           style={{ color: '#1b347f' }}>
-          {value} <span className="text-[14px] font-bold text-ink-soft">{unit}</span>
+        <p className="font-serif text-[44px] font-semibold leading-none text-ink ct-tnum">
+          {value} <span className="font-sans text-[15px] font-medium text-ink-soft">{unit}</span>
         </p>
       </div>
       <input
@@ -240,14 +166,14 @@ function NumberSlider({ value, min, max, step = 5, unit, onChange, hint }) {
         value={value}
         onChange={(e) => onChange(+e.target.value)}
         className="w-full"
-        style={{ accentColor: '#2747a8' }}
+        style={{ accentColor: '#1c1a16' }}
       />
-      <div className="flex justify-between mt-2 text-[13px] font-bold text-ink-muted tabular-nums">
+      <div className="flex justify-between mt-2 ct-meta ct-tnum">
         <span>{min} {unit}</span>
         <span>{Math.round((min + max) / 2)} {unit}</span>
         <span>{max} {unit}</span>
       </div>
-      {hint && <p className="text-[13px] font-semibold text-ink-muted mt-3 leading-snug">{hint}</p>}
+      {hint && <p className="ct-meta mt-3">{hint}</p>}
     </div>
   )
 }
@@ -365,7 +291,7 @@ export default function ProfileSetup({ onComplete }) {
         <>
           <StepHeader stepIndex={step} totalSteps={TOTAL_STEPS}
                       title="How long have you been climbing?"
-                      subtitle="We'll calibrate sessions and intensity to your level." />
+                      subtitle="Sessions and intensity are set to your level." />
           <div>
             {EXPERIENCE_LEVELS.map((o) => (
               <SelectRow key={o.value} label={o.label} sub={o.sub}
@@ -379,7 +305,7 @@ export default function ProfileSetup({ onComplete }) {
         <>
           <StepHeader stepIndex={step} totalSteps={TOTAL_STEPS}
                       title="A bit about your body"
-                      subtitle="Used so the Movement Analyzer measures your technique relative to YOUR proportions and so training reccs can normalize grade ranges to your reach. Optional." />
+                      subtitle="Optional. The clip analyzer uses these to read your movement against your own proportions." />
           <div className="flex items-center justify-end mb-3">
             <UnitToggle
               unit={form.unit_preference || 'cm'}
@@ -396,7 +322,7 @@ export default function ProfileSetup({ onComplete }) {
             />
             <MeasurementField
               label={`Ape index (${form.unit_preference || 'cm'})`}
-              hint="Arm span − height. Most climbers know this."
+              hint="Arm span minus height."
               unit={form.unit_preference || 'cm'}
               valueCm={form.ape_index_cm}
               placeholder="0"
@@ -405,15 +331,15 @@ export default function ProfileSetup({ onComplete }) {
             />
           </div>
           <p className="text-[13px] text-ink-muted mt-3 leading-snug">
-            Skip this if you don't have the numbers handy. You can add them later from your profile.
+            Don't have the numbers handy? Skip it and add them later in Settings.
           </p>
         </>
       )
       case 2: return (
         <>
           <StepHeader stepIndex={step} totalSteps={TOTAL_STEPS}
-                      title="What's your primary discipline?"
-                      subtitle="Plans emphasise the skills your discipline rewards." />
+                      title="What do you climb most?"
+                      subtitle="Your plan leans on the skills it rewards." />
           <div>
             {DISCIPLINES.map((o) => (
               <SelectRow key={o.value} label={o.label} sub={o.sub}
@@ -436,7 +362,7 @@ export default function ProfileSetup({ onComplete }) {
         <>
           <StepHeader stepIndex={step} totalSteps={TOTAL_STEPS}
                       title="What's your hardest route send?"
-                      subtitle="Slide to skip if you don't sport climb." />
+                      subtitle="If you don't climb routes, leave it where it is." />
           <GradeSlider value={form.max_grade_route} options={ROUTE_GRADES}
                        onChange={(v) => setField('max_grade_route', v)} />
         </>
@@ -444,13 +370,12 @@ export default function ProfileSetup({ onComplete }) {
       case 5: return (
         <>
           <StepHeader stepIndex={step} totalSteps={TOTAL_STEPS}
-                      title="Which days can you train?"
-                      subtitle="Skip days you have work, family, or rest commitments. Your plan won't schedule anything on those days." />
+                      title="Which days can you climb?"
+                      subtitle="Your plan won't put anything on the days you leave off." />
           <WeekdayPicker value={form.training_days}
                          onToggle={(v) => toggleList('training_days', v)} />
-          <p className="text-[12px] font-bold mt-4"
-             style={{ color: '#1b347f' }}>
-            {form.training_days.length} day{form.training_days.length === 1 ? '' : 's'} / week
+          <p className="ct-meta ct-tnum mt-4">
+            {form.training_days.length} day{form.training_days.length === 1 ? '' : 's'} a week
           </p>
         </>
       )
@@ -458,7 +383,7 @@ export default function ProfileSetup({ onComplete }) {
         <>
           <StepHeader stepIndex={step} totalSteps={TOTAL_STEPS}
                       title="How long is a typical session?"
-                      subtitle="We'll size each workout to fit." />
+                      subtitle="Each workout is sized to fit." />
           <NumberSlider value={form.session_length_min} min={30} max={180} step={15} unit="min"
                         onChange={(v) => setField('session_length_min', v)}
                         hint="Includes warm-up and cool-down." />
@@ -467,8 +392,8 @@ export default function ProfileSetup({ onComplete }) {
       case 7: return (
         <>
           <StepHeader stepIndex={step} totalSteps={TOTAL_STEPS}
-                      title="What gear do you have access to?"
-                      subtitle="Optional. Leave it blank for body-weight exercises only." />
+                      title="What gear can you use?"
+                      subtitle="Optional. Leave it blank for bodyweight exercises only." />
           <div className="flex flex-wrap gap-2">
             {EQUIPMENT.map((e) => (
               <MultiPill key={e.value} label={e.label}
@@ -486,28 +411,24 @@ export default function ProfileSetup({ onComplete }) {
           <>
             <StepHeader stepIndex={step} totalSteps={TOTAL_STEPS}
                         title="What do you want to improve?"
-                        subtitle="Optional. Sessions will lean into these areas." />
+                        subtitle="Optional. Sessions lean into these." />
 
             {conf === 'medium' && weakLabel && (
-              <div className="mb-4 px-3.5 py-3 rounded-2xl
-                              bg-[rgba(39,71,168,0.10)]
-                              border-[0.5px] border-[rgba(39,71,168,0.28)]">
-                <p className="text-[13px] font-semibold text-ink-soft leading-snug">
-                  Based on <b className="tabular-nums">{styleProfile.total}</b> tagged climbs, your
-                  weakest style looks like <b style={{ color: '#1b347f' }}>{weakLabel}</b>.
-                  We've picked one for you. Change it if it's wrong.
+              <div className="mb-5 pl-3 border-l-4 border-accent">
+                <p className="ct-body-soft">
+                  From <b className="ct-tnum font-semibold text-ink">{styleProfile.total}</b> tagged climbs, your
+                  weakest style looks like <b className="font-semibold text-ink">{weakLabel}</b>.
+                  It&apos;s picked below. Change it if it&apos;s wrong.
                 </p>
               </div>
             )}
 
             {conf === 'high' && weakLabel && domLabel && (
-              <div className="mb-4 px-3.5 py-3 rounded-2xl
-                              bg-[rgba(39,71,168,0.10)]
-                              border-[0.5px] border-[rgba(39,71,168,0.28)]">
-                <p className="text-[13px] font-semibold text-ink-soft leading-snug mb-2">
-                  From <b className="tabular-nums">{styleProfile.total}</b> tagged climbs:
-                  <b style={{ color: '#1b347f' }}> {domLabel}</b>-heavy,
-                  <b style={{ color: '#1b347f' }}> {weakLabel}</b> is your gap.
+              <div className="mb-5 pl-3 border-l-4 border-accent">
+                <p className="ct-body-soft">
+                  From <b className="ct-tnum font-semibold text-ink">{styleProfile.total}</b> tagged climbs, you
+                  lean <b className="font-semibold text-ink">{domLabel}</b> and{' '}
+                  <b className="font-semibold text-ink">{weakLabel}</b> is your gap.
                 </p>
               </div>
             )}
@@ -525,8 +446,8 @@ export default function ProfileSetup({ onComplete }) {
       case 9: return (
         <>
           <StepHeader stepIndex={step} totalSteps={TOTAL_STEPS}
-                      title="What's your primary goal?"
-                      subtitle="Pick the outcome you're aiming for over the next 4 weeks." />
+                      title="What are you working toward?"
+                      subtitle="Pick one for the next four weeks." />
           <div>
             {GOALS.map((g) => (
               <SelectRow key={g.value} label={g.label} sub={g.sub}
@@ -536,17 +457,14 @@ export default function ProfileSetup({ onComplete }) {
           </div>
           {form.primary_goal === 'grade_progression' && (
             <div className="mt-5">
-              <p className="text-[13px] font-bold text-ink-muted mb-2">
-                Target grade
-              </p>
+              <label htmlFor="goal-grade" className="label">Target grade</label>
               <input
+                id="goal-grade"
                 type="text"
-                placeholder="V6, 5.12b, etc."
+                placeholder="V6 or 5.12b"
                 value={form.goal_grade}
                 onChange={(e) => setField('goal_grade', e.target.value)}
-                className="w-full bg-transparent border-b-[0.5px] border-ink/[0.18]
-                           text-base sm:text-[15px] font-bold py-2 outline-none transition-colors
-                           focus:border-[#2747a8]"
+                className="input-base"
               />
             </div>
           )}
@@ -557,24 +475,10 @@ export default function ProfileSetup({ onComplete }) {
   }, [step, form, styleProfile])
 
   return (
-    <div className="relative max-w-lg mx-auto px-4 py-6 md:py-10 min-h-[calc(100vh-4rem)] flex flex-col">
+    <div className="relative max-w-lg mx-auto px-4 py-6 md:py-10 min-h-[calc(100dvh-8rem-env(safe-area-inset-bottom))] md:min-h-[calc(100vh-4rem)] flex flex-col">
       {/* Top progress + Train title */}
       <div className="mb-6">
-        <div className="flex items-center justify-between mb-3 px-1">
-          <p className="text-[20px] font-extrabold -tracking-[0.025em] text-ink">
-            Train.
-          </p>
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full
-                           text-[12px] font-semibold"
-                style={{
-                  background: 'rgba(39,71,168,0.14)',
-                  border: '0.5px solid rgba(39,71,168,0.42)',
-                  color: '#1b347f',
-                }}>
-            <Sparkles size={11} strokeWidth={2.6} />
-            Build my plan
-          </span>
-        </div>
+        <p className="text-[15px] font-semibold text-ink mb-3 px-1">Set up your training plan</p>
         <ProgressBar pct={pct} />
       </div>
 
@@ -593,53 +497,28 @@ export default function ProfileSetup({ onComplete }) {
         </AnimatePresence>
 
         {error && (
-          <p className="mt-5 text-[12px] font-bold text-accent-deep">{error}</p>
+          <p role="alert" className="mt-5 text-[14px] text-danger">{error}</p>
         )}
       </div>
 
-      {/* Bottom action bar — sits on the page (no opaque backdrop) */}
-      <div className="sticky bottom-0 pt-4
-                      pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
-        {(() => {
-          const ready = canAdvance() && !saving
-          return (
-            <motion.button
-              type="button"
-              onClick={next}
-              disabled={!ready}
-              whileTap={ready ? { scale: 0.97 } : undefined}
-              className="w-full inline-flex items-center justify-center gap-2
-                         px-5 py-3.5 rounded-2xl font-extrabold text-[13.5px] -tracking-[0.01em]
-                         transition-colors"
-              style={ready
-                ? { background: '#2747a8', color: '#fbf8f1' }
-                : {
-                    background: 'rgba(39,71,168,0.16)',
-                    border: '0.5px solid rgba(39,71,168,0.38)',
-                    color: 'rgba(27,52,127,0.55)',
-                    cursor: 'not-allowed',
-                  }
-              }
-            >
-              {saving
-                ? <><Loader2 size={14} className="animate-spin" /> Saving…</>
-                : isLast
-                  ? <>Build my plan <ArrowRight size={14} strokeWidth={2.6} /></>
-                  : <>Continue <ChevronRight size={14} strokeWidth={2.6} /></>
-              }
-            </motion.button>
-          )
-        })()}
+      {/* Bottom action bar: above the fixed mobile BottomNav, flush on desktop. */}
+      <div className="sticky bottom-[calc(4rem+env(safe-area-inset-bottom))] md:bottom-0 z-10 bg-paper border-t border-line mt-6 py-3
+                      flex items-center gap-3">
         <button
           type="button"
           onClick={back}
           disabled={step === 0 || saving}
-          className="mt-3 w-full inline-flex items-center justify-center gap-1
-                     text-[13px] font-semibold
-                     text-ink-soft hover:text-ink transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
+          className="btn-secondary py-3 disabled:opacity-40 disabled:cursor-not-allowed"
         >
-          <ChevronLeft size={12} strokeWidth={2.6} />
           Back
+        </button>
+        <button
+          type="button"
+          onClick={next}
+          disabled={!canAdvance() || saving}
+          className="btn-primary flex-1 py-3 text-[15px]"
+        >
+          {saving ? 'Building your plan' : isLast ? 'Build my plan' : 'Continue'}
         </button>
       </div>
     </div>

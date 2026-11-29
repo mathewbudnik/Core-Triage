@@ -180,7 +180,7 @@ export default function SessionDetailSheet({ open, session, onClose, onLog }) {
         <>
           <motion.div
             key="backdrop"
-            className="fixed inset-0 z-40 bg-ink/35 backdrop-blur-sm"
+            className="fixed inset-0 z-40 bg-ink/40"
             initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
             transition={{ duration: REDUCE_MOTION ? 0 : 0.16 }}
             onClick={onClose}

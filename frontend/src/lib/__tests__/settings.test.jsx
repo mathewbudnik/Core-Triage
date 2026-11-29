@@ -29,7 +29,7 @@ describe('SettingsPage', () => {
     )
     // h1 page title
     expect(screen.getByRole('heading', { name: 'Settings' })).toBeInTheDocument()
-    // h3 section titles (inside SettingsSection) — use heading role to avoid
+    // h2 section titles (inside SettingsSection) — use heading role to avoid
     // matching sidebar nav links that share the same text
     expect(screen.getByRole('heading', { name: 'Climbing profile' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Plan' })).toBeInTheDocument()
@@ -37,6 +37,6 @@ describe('SettingsPage', () => {
     expect(screen.getByRole('heading', { name: 'Visibility' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Your data' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'About' })).toBeInTheDocument()
-    expect(screen.getByRole('heading', { name: 'Danger zone' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Delete account' })).toBeInTheDocument()
   })
 })

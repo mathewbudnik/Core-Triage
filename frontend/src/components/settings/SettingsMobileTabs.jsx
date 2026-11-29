@@ -1,48 +1,25 @@
 import { useEffect, useRef } from 'react'
-import { User, Mountain, CreditCard, Lock, Eye, Database, Info, AlertTriangle } from 'lucide-react'
-
-const ITEMS = [
-  { id: 'profile',      label: 'Profile',     icon: User },
-  { id: 'climbing',     label: 'Climbing',    icon: Mountain },
-  { id: 'subscription', label: 'Plan',        icon: CreditCard },
-  { id: 'security',     label: 'Security',    icon: Lock },
-  { id: 'privacy',      label: 'Visibility',  icon: Eye },
-  { id: 'data',         label: 'Data',        icon: Database },
-  { id: 'about',        label: 'About',       icon: Info },
-  { id: 'danger',       label: 'Danger zone', icon: AlertTriangle, danger: true },
-]
+import { SETTINGS_NAV } from './SettingsSidebar'
 
 /**
- * Mobile-only horizontal scrollable pill strip below the page header.
- * Sticks to the top of the viewport so the active section is always one tap
- * away as the user scrolls. Auto-scrolls the active pill into view when the
- * scroll-spy advances.
+ * Mobile-only horizontal scrolling tab strip below the page header. Sticks to
+ * the top so the active section is one tap away, and scrolls the active tab
+ * into view as the scroll-spy advances.
  */
 export default function SettingsMobileTabs({ active, onNavigate }) {
   const activeBtnRef = useRef(null)
 
   useEffect(() => {
-    // scrollIntoView isn't implemented in jsdom — guard so the unit test
-    // suite doesn't crash on render. Browsers always have it.
+    // scrollIntoView isn't implemented in jsdom; guard so tests don't crash.
     if (activeBtnRef.current && typeof activeBtnRef.current.scrollIntoView === 'function') {
-      activeBtnRef.current.scrollIntoView({
-        behavior: 'smooth',
-        block: 'nearest',
-        inline: 'center',
-      })
+      activeBtnRef.current.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' })
     }
   }, [active])
 
   return (
-    <div className="lg:hidden sticky top-0 z-20 -mx-5 mb-5 bg-paper/95 backdrop-blur-sm border-b border-line">
-      <div
-        className="flex gap-1.5 overflow-x-auto px-5 py-3"
-        style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
-      >
-        <style>{`
-          .settings-mobile-tabs::-webkit-scrollbar { display: none; }
-        `}</style>
-        {ITEMS.map(({ id, label, icon: Icon, danger }) => {
+    <div className="lg:hidden sticky top-16 z-10 -mx-5 mb-6 bg-paper border-b border-line-strong">
+      <div className="flex gap-5 overflow-x-auto px-5" style={{ scrollbarWidth: 'none' }}>
+        {SETTINGS_NAV.map(({ id, label, danger }) => {
           const isActive = active === id
           return (
             <button
@@ -50,21 +27,14 @@ export default function SettingsMobileTabs({ active, onNavigate }) {
               ref={isActive ? activeBtnRef : null}
               type="button"
               onClick={() => onNavigate?.(id)}
+              aria-current={isActive ? 'true' : undefined}
               className={
-                'flex-shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold transition-colors border ' +
+                'flex-shrink-0 py-3 -mb-px border-b-2 text-[14px] whitespace-nowrap transition-colors ' +
                 (isActive
-                  ? ''
-                  : danger
-                    ? 'text-red-400/55 border-transparent hover:text-red-400'
-                    : 'text-ink-soft border-transparent hover:text-ink')
+                  ? `font-semibold ${danger ? 'border-danger text-danger' : 'border-ink text-ink'}`
+                  : `border-transparent ${danger ? 'text-danger/70' : 'text-ink-muted hover:text-ink'}`)
               }
-              style={isActive ? {
-                background: 'rgba(39,71,168,0.14)',
-                color: '#1b347f',
-                borderColor: 'rgba(39,71,168,0.40)',
-              } : undefined}
             >
-              <Icon size={13} strokeWidth={isActive ? 2.25 : 2} className="flex-shrink-0" />
               {label}
             </button>
           )

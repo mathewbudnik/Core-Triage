@@ -1,9 +1,15 @@
 import { useState } from 'react'
-import { CreditCard, Check, Sparkles } from 'lucide-react'
 import SettingsSection from '../SettingsSection'
 import { openBillingPortal } from '../../../api'
 
 const TRIAL_DAYS = 14
+
+const INCLUDED = [
+  'Unlimited answers from the assistant',
+  'Training plans built around your profile',
+  'Rehab phases 2 and 3',
+  'The clip analyzer',
+]
 
 export default function SubscriptionSection({ user, onUpgradeClick, onToast }) {
   const [billingBusy, setBillingBusy] = useState(false)
@@ -16,9 +22,17 @@ export default function SubscriptionSection({ user, onUpgradeClick, onToast }) {
   const isPaid = state === 'active' || state === 'coaching'
   const planName = state === 'active' ? 'Pro'
                   : state === 'coaching' ? 'Coaching'
-                  : state === 'trial' ? 'Free Trial'
+                  : state === 'trial' ? 'Free trial'
                   : state === 'expired' ? 'Trial ended'
                   : 'Free'
+
+  const planLine = state === 'trial' && daysRemaining != null
+    ? `${daysRemaining} day${daysRemaining === 1 ? '' : 's'} left in your trial.`
+    : state === 'expired'
+      ? 'Your trial has ended. Phase 1 rehab and the injury check stay free.'
+      : isPaid
+        ? (sub.product_name || 'Subscribed.')
+        : 'The injury check and phase 1 rehab are free.'
 
   async function manage() {
     if (billingBusy) return
@@ -33,75 +47,40 @@ export default function SubscriptionSection({ user, onUpgradeClick, onToast }) {
   }
 
   return (
-    <SettingsSection id="subscription" icon={CreditCard} title="Plan" sub="Your subscription and billing.">
-      <div
-        className="relative overflow-hidden p-5 rounded-2xl border"
-        style={{
-          backgroundImage: 'linear-gradient(135deg, rgba(39,71,168,0.20), rgba(39,71,168,0.05))',
-          borderColor: 'rgba(39,71,168,0.40)',
-        }}
-      >
-        <div
-          aria-hidden
-          className="absolute -right-10 -top-10 w-[200px] h-[200px] rounded-full pointer-events-none"
-        />
-        <div className="relative flex items-start justify-between gap-3 flex-wrap">
-          <div>
-            <div className="text-[18px] font-extrabold text-ink tracking-tight inline-flex items-center gap-2.5">
-              {planName}
-              {state === 'trial' && (
-                <span className="text-[12px] font-bold px-2 py-0.5 rounded-full border border-accent/40 text-accent-deep" style={{ background: 'rgba(39,71,168,0.12)' }}>
-                  Trial
-                </span>
-              )}
-            </div>
-            {state === 'trial' && daysRemaining != null && (
-              <div className="text-ink-muted text-xs mt-1">{daysRemaining} day{daysRemaining === 1 ? '' : 's'} remaining</div>
-            )}
-            {isPaid && (
-              <div className="text-ink-muted text-xs mt-1">{sub.product_name || 'Subscribed'}</div>
-            )}
-          </div>
-
-          {isPaid ? (
-            <button onClick={manage} disabled={billingBusy} className="px-4 py-2.5 rounded-xl bg-card border border-line-strong text-ink text-sm font-bold hover:border-accent/40 disabled:opacity-50">
-              {billingBusy ? 'Opening…' : 'Manage subscription'}
-            </button>
-          ) : (
-            <button onClick={onUpgradeClick} className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-cream text-sm font-bold transition-transform hover:-translate-y-px" style={{ backgroundImage: 'linear-gradient(135deg, #1b347f, #2747a8)', boxShadow: '0 8px 24px -6px rgba(27,52,127,0.5)' }}>
-              <Sparkles size={13} />
-              Upgrade to Pro
-            </button>
-          )}
+    <SettingsSection id="subscription" title="Plan" sub="Your subscription and billing.">
+      <div className="flex items-start justify-between gap-4 flex-wrap">
+        <div>
+          <p className="font-serif text-[24px] font-semibold leading-tight text-ink">{planName}</p>
+          <p className="ct-body-soft mt-1">{planLine}</p>
         </div>
-
-        {state === 'trial' && daysRemaining != null && (
-          <div className="relative mt-4">
-            <div className="h-1.5 rounded-full overflow-hidden bg-ink/[0.12]">
-              <div className="h-full rounded-full transition-[width]" style={{ width: `${fillPct}%`, backgroundImage: 'linear-gradient(90deg, #3c7a4e, #2747a8)' }} />
-            </div>
-            <div className="flex justify-between text-[13px] text-ink-muted mt-2">
-              <span><strong className="text-ink font-bold">{daysUsed}</strong> of {TRIAL_DAYS} days used</span>
-              <span><strong className="text-ink font-bold">{daysRemaining}</strong> days remaining</span>
-            </div>
-          </div>
+        {isPaid ? (
+          <button type="button" onClick={manage} disabled={billingBusy} className="btn-secondary disabled:opacity-50">
+            {billingBusy ? 'Opening billing' : 'Manage subscription'}
+          </button>
+        ) : (
+          <button type="button" onClick={onUpgradeClick} className="btn-primary">
+            Upgrade to Pro
+          </button>
         )}
+      </div>
 
-        <div className="relative flex flex-wrap gap-3 mt-4">
-          <Bullet>Unlimited AI chat</Bullet>
-          <Bullet>Personalized training plans</Bullet>
-          <Bullet>Movement Analyzer</Bullet>
+      {state === 'trial' && daysRemaining != null && (
+        <div className="mt-5 max-w-md">
+          <div className="h-1.5 rounded-full overflow-hidden bg-ink/[0.12]">
+            <div className="h-full bg-accent transition-[width]" style={{ width: `${fillPct}%` }} />
+          </div>
+          <p className="ct-meta mt-2 ct-tnum">{daysUsed} of {TRIAL_DAYS} days used</p>
         </div>
+      )}
+
+      <div className="mt-6">
+        <p className="text-[14px] font-semibold text-ink">{isPaid || state === 'trial' ? 'Included' : 'Pro includes'}</p>
+        <ul className="mt-1 border-t border-line">
+          {INCLUDED.map((line) => (
+            <li key={line} className="py-2 border-b border-line text-[14px] text-ink-soft">{line}</li>
+          ))}
+        </ul>
       </div>
     </SettingsSection>
-  )
-}
-
-function Bullet({ children }) {
-  return (
-    <span className="inline-flex items-center gap-1.5 text-xs text-ink-soft">
-      <Check size={12} strokeWidth={3} className="text-accent" />
-      {children}
-    </span>
   )
 }

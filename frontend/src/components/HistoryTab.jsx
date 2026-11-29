@@ -341,7 +341,7 @@ export default function HistoryTab({ dbReady, user, onLoginClick }) {
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0 }}
-                  className="card space-y-4 sticky top-4"
+                  className="card space-y-4 sticky top-20"
                 >
                   <div className="flex items-center justify-between">
                     <span className="text-sm font-semibold text-text">Session #{selected.id}</span>
@@ -495,7 +495,7 @@ export default function HistoryTab({ dbReady, user, onLoginClick }) {
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0 }}
-                  className="card space-y-4 sticky top-4"
+                  className="card space-y-4 sticky top-20"
                 >
                   <div className="flex items-center justify-between">
                     <span className="text-sm font-semibold text-text">Log #{selectedTraining.id}</span>

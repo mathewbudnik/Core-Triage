@@ -1,13 +1,8 @@
 import { useState } from 'react'
-import { X } from 'lucide-react'
 import { saveProfile } from '../../../api'
+import Modal from '../../ui/Modal'
+import { EXPERIENCE_LEVELS, DISCIPLINES, EQUIPMENT, WEAKNESSES, GOALS, WEEKDAYS } from '../../../data/profileOptions'
 
-const EXPERIENCE_OPTS = ['Beginner', 'Intermediate', 'Advanced', 'Elite']
-const DISCIPLINE_OPTS = ['Bouldering', 'Sport climbing', 'Trad climbing', 'Top rope']
-const GOAL_OPTS = ['Strength', 'Endurance', 'Technique', 'Mental', 'Send a project', 'Stay healthy']
-const EQUIPMENT_OPTS = ['Hangboard', 'Campus', 'Rings', 'Pull-up bar', 'Pinch block', 'Lifting weights']
-const WEAKNESSES_OPTS = ['Crimps', 'Slopers', 'Pinches', 'Pockets', 'Footwork', 'Endurance', 'Power', 'Flexibility']
-const WEEKDAYS = ['monday','tuesday','wednesday','thursday','friday','saturday','sunday']
 
 export default function EditClimbingProfileModal({ profile, onClose, onSaved, onToast }) {
   const [form, setForm] = useState({
@@ -45,51 +40,54 @@ export default function EditClimbingProfileModal({ profile, onClose, onSaved, on
   }
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-start sm:items-center justify-center bg-bg/80 backdrop-blur-sm overflow-y-auto p-4"
-      onClick={(e) => { if (e.target === e.currentTarget) onClose() }}
-    >
-      <div className="relative w-full max-w-lg bg-card border border-line-strong rounded-2xl p-6 my-auto">
-        <button onClick={onClose} aria-label="Close" className="absolute top-3 right-3 text-ink-muted hover:text-ink"><X size={18} /></button>
-        <h2 className="text-xl font-extrabold text-ink tracking-tight mb-1">Edit climbing profile</h2>
-        <p className="text-xs text-ink-muted mb-5">Updates apply to AI coach guidance and training recommendations.</p>
-
-        <Selector label="Experience" value={form.experience_level} options={EXPERIENCE_OPTS} onChange={(v) => setForm((f) => ({ ...f, experience_level: v }))} />
-        <Selector label="Discipline" value={form.primary_discipline} options={DISCIPLINE_OPTS} onChange={(v) => setForm((f) => ({ ...f, primary_discipline: v }))} />
-        <TextRow label="Max boulder grade (e.g. V5)" value={form.max_grade_boulder} onChange={(v) => setForm((f) => ({ ...f, max_grade_boulder: v }))} />
-        <TextRow label="Max route grade (e.g. 5.11a)" value={form.max_grade_route} onChange={(v) => setForm((f) => ({ ...f, max_grade_route: v }))} />
-        <TextRow label="Session length (min)" type="number" value={form.session_length_min} onChange={(v) => setForm((f) => ({ ...f, session_length_min: v }))} />
-        <Selector label="Primary goal" value={form.primary_goal} options={GOAL_OPTS} onChange={(v) => setForm((f) => ({ ...f, primary_goal: v }))} />
-        <TextRow label="Goal grade" value={form.goal_grade} onChange={(v) => setForm((f) => ({ ...f, goal_grade: v }))} />
-
-        <MultiSelect label="Training days" value={form.training_days} options={WEEKDAYS} onToggle={(v) => toggleArr('training_days', v)} />
-        <MultiSelect label="Equipment" value={form.equipment} options={EQUIPMENT_OPTS} onToggle={(v) => toggleArr('equipment', v)} />
-        <MultiSelect label="Weaknesses" value={form.weaknesses} options={WEAKNESSES_OPTS} onToggle={(v) => toggleArr('weaknesses', v)} />
-
-        <div className="flex justify-end gap-2 mt-5">
-          <button onClick={onClose} className="px-4 py-2 rounded-lg border border-line text-sm text-ink-soft">Cancel</button>
-          <button onClick={save} disabled={saving} className="px-4 py-2 rounded-lg bg-accent text-ink text-sm font-bold disabled:opacity-50">
-            {saving ? 'Saving…' : 'Save changes'}
+    <Modal
+      title="Edit climbing profile"
+      subtitle="The assistant and your training plan update from this."
+      onClose={onClose}
+      footer={
+        <div className="flex justify-end gap-2">
+          <button type="button" onClick={onClose} className="btn-secondary">Cancel</button>
+          <button type="button" onClick={save} disabled={saving} className="btn-primary">
+            {saving ? 'Saving' : 'Save changes'}
           </button>
         </div>
+      }
+    >
+      <Selector label="Experience" value={form.experience_level} options={EXPERIENCE_LEVELS} onChange={(v) => setForm((f) => ({ ...f, experience_level: v }))} />
+      <Selector label="Discipline" value={form.primary_discipline} options={DISCIPLINES} onChange={(v) => setForm((f) => ({ ...f, primary_discipline: v }))} />
+      <div className="grid grid-cols-2 gap-x-3">
+        <TextRow label="Max boulder grade" placeholder="V5" value={form.max_grade_boulder} onChange={(v) => setForm((f) => ({ ...f, max_grade_boulder: v }))} />
+        <TextRow label="Max route grade" placeholder="5.11a" value={form.max_grade_route} onChange={(v) => setForm((f) => ({ ...f, max_grade_route: v }))} />
+        <TextRow label="Goal grade" placeholder="V7" value={form.goal_grade} onChange={(v) => setForm((f) => ({ ...f, goal_grade: v }))} />
+        <TextRow label="Session length (minutes)" type="number" value={form.session_length_min} onChange={(v) => setForm((f) => ({ ...f, session_length_min: v }))} />
       </div>
-    </div>
+      <Selector label="Main goal" value={form.primary_goal} options={GOALS} onChange={(v) => setForm((f) => ({ ...f, primary_goal: v }))} />
+
+      <MultiSelect label="Days you climb" value={form.training_days} options={WEEKDAYS} onToggle={(v) => toggleArr('training_days', v)} />
+      <MultiSelect label="Equipment" value={form.equipment} options={EQUIPMENT} onToggle={(v) => toggleArr('equipment', v)} />
+      <MultiSelect label="Working on" value={form.weaknesses} options={WEAKNESSES} onToggle={(v) => toggleArr('weaknesses', v)} />
+    </Modal>
   )
 }
 
 function FieldLabel({ children }) {
-  return <div className="text-[12px] font-bold text-ink-muted mt-3 mb-1.5">{children}</div>
+  return <div className="text-[13px] font-medium text-ink-soft mt-4 mb-1.5">{children}</div>
 }
 
-function TextRow({ label, value, onChange, type = 'text' }) {
+const CHIP = 'px-3 py-1.5 rounded-[3px] text-[14px] border transition-colors '
+const CHIP_ON = 'bg-ink border-ink text-paper font-medium'
+const CHIP_OFF = 'border-line-strong text-ink-soft hover:border-ink hover:text-ink'
+
+function TextRow({ label, value, onChange, type = 'text', placeholder }) {
   return (
     <div>
       <FieldLabel>{label}</FieldLabel>
       <input
         type={type}
         value={value}
+        placeholder={placeholder}
         onChange={(e) => onChange(e.target.value)}
-        className="w-full bg-black/30 border border-line rounded-lg px-3 py-2 text-sm text-ink focus:border-accent/50 focus:outline-none"
+        className="input-base"
       />
     </div>
   )
@@ -102,17 +100,13 @@ function Selector({ label, value, options, onChange }) {
       <div className="flex flex-wrap gap-1.5">
         {options.map((opt) => (
           <button
-            key={opt}
+            key={opt.value}
             type="button"
-            onClick={() => onChange(opt)}
-            className={
-              'px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors ' +
-              (value === opt
-                ? 'bg-accent-tint border-accent/40 text-accent'
-                : 'border-line text-ink-soft hover:border-line-strong')
-            }
+            onClick={() => onChange(opt.value)}
+            aria-pressed={value === opt.value}
+            className={CHIP + (value === opt.value ? CHIP_ON : CHIP_OFF)}
           >
-            {opt}
+            {opt.label}
           </button>
         ))}
       </div>
@@ -126,20 +120,16 @@ function MultiSelect({ label, value, options, onToggle }) {
       <FieldLabel>{label}</FieldLabel>
       <div className="flex flex-wrap gap-1.5">
         {options.map((opt) => {
-          const on = value.includes(opt)
+          const on = value.includes(opt.value)
           return (
             <button
-              key={opt}
+              key={opt.value}
               type="button"
-              onClick={() => onToggle(opt)}
-              className={
-                'px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors ' +
-                (on
-                  ? 'bg-accent-tint border-accent/40 text-accent'
-                  : 'border-line text-ink-soft hover:border-line-strong')
-              }
+              onClick={() => onToggle(opt.value)}
+              aria-pressed={on}
+              className={CHIP + (on ? CHIP_ON : CHIP_OFF)}
             >
-              {opt}
+              {opt.label}
             </button>
           )
         })}

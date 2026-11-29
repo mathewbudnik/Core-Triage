@@ -1,85 +1,33 @@
-import { useCallback, useEffect } from 'react'
-import { motion } from 'framer-motion'
-import { X } from 'lucide-react'
-import { TRANSITIONS } from '../lib/motion'
+import Modal from './ui/Modal'
 
 /**
- * Generic full-screen modal for long-form legal text (Privacy Policy,
- * Terms of Service). Pass `document` from data/legal.js.
+ * Long-form legal text (Privacy Policy, Terms of Service). Pass `document`
+ * from data/legal.js.
  */
 export default function LegalModal({ document, onClose }) {
-  const handleEscape = useCallback((e) => {
-    if (e.key === 'Escape') onClose()
-  }, [onClose])
-
-  useEffect(() => {
-    window.addEventListener('keydown', handleEscape)
-    return () => window.removeEventListener('keydown', handleEscape)
-  }, [handleEscape])
-
-  const handleOverlayClick = useCallback((e) => {
-    if (e.target === e.currentTarget) onClose()
-  }, [onClose])
-
   return (
-    <div
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-bg/90 backdrop-blur-md p-4"
-      onClick={handleOverlayClick}
+    <Modal
+      title={document.title}
+      subtitle={`Effective ${document.effective}`}
+      onClose={onClose}
+      size="lg"
+      footer={
+        <div className="flex justify-end">
+          <button type="button" onClick={onClose} className="btn-secondary">Close</button>
+        </div>
+      }
     >
-      <motion.div
-        initial={{ opacity: 0, scale: 0.96, filter: 'blur(6px)' }}
-        animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
-        transition={TRANSITIONS.dialog_in}
-        className="w-full max-w-2xl max-h-[calc(100dvh-2rem)] bg-card border border-line rounded-2xl shadow-2xl overflow-hidden flex flex-col"
-      >
-        {/* Header */}
-        <div className="px-6 py-4 border-b border-line flex items-center justify-between bg-paper">
-          <div>
-            <h2 className="text-base font-bold text-ink">{document.title}</h2>
-            <p className="text-xs text-ink-soft mt-0.5">Effective {document.effective}</p>
+      <p className="ct-body-soft">{document.intro}</p>
+      {document.sections.map((section) => (
+        <section key={section.heading} className="mt-6">
+          <h3 className="text-[15px] font-semibold text-ink">{section.heading}</h3>
+          <div className="mt-1.5 space-y-2">
+            {section.body.map((para, j) => (
+              <p key={j} className="ct-body-soft">{para}</p>
+            ))}
           </div>
-          <button
-            onClick={onClose}
-            className="text-ink-soft hover:text-ink transition-colors"
-            aria-label="Close"
-          >
-            <X size={18} />
-          </button>
-        </div>
-
-        {/* Body — scrollable */}
-        <div className="px-6 py-5 overflow-y-auto flex-1">
-          <p className="text-sm text-ink-soft leading-relaxed mb-5">
-            {document.intro}
-          </p>
-
-          {document.sections.map((section, i) => (
-            <div key={i} className="mb-5">
-              <h3 className="text-sm font-semibold text-ink mb-2">
-                {section.heading}
-              </h3>
-              <div className="space-y-2">
-                {section.body.map((para, j) => (
-                  <p key={j} className="text-xs text-ink-soft leading-relaxed">
-                    {para}
-                  </p>
-                ))}
-              </div>
-            </div>
-          ))}
-
-        </div>
-
-        {/* Footer */}
-        <div className="px-6 py-3 border-t border-line bg-paper flex justify-end">
-          <button
-            onClick={onClose}
-            className="px-4 py-2 rounded-lg text-sm font-medium bg-line text-ink-soft border border-line-strong hover:brightness-110 transition-all duration-200"
-          >
-            Close
-          </button>
-        </div>
-      </motion.div>
-    </div>
+        </section>
+      ))}
+    </Modal>
   )
 }

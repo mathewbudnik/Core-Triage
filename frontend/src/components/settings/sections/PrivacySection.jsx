@@ -1,11 +1,11 @@
 import { useState } from 'react'
-import { Eye } from 'lucide-react'
 import SettingsSection from '../SettingsSection'
+import SettingsRow from '../SettingsRow'
 import { setLeaderboardPrivate } from '../../../api'
 
 export default function PrivacySection({ user, onUserChange, onToast }) {
-  // user.leaderboard_private = true means HIDDEN. UI label is "Show me on the leaderboard"
-  // which is the inverse — map carefully.
+  // user.leaderboard_private = true means HIDDEN. The switch reads "Show me on
+  // the leaderboard", which is the inverse, so map carefully.
   const visible = !user?.leaderboard_private
   const [saving, setSaving] = useState(false)
 
@@ -26,36 +26,32 @@ export default function PrivacySection({ user, onUserChange, onToast }) {
   }
 
   return (
-    <SettingsSection id="privacy" icon={Eye} title="Visibility" sub="Control what other climbers see.">
-      <div className="flex items-center gap-4 p-5 rounded-2xl bg-side border border-line">
-        <span className="flex-shrink-0 w-14 h-14 rounded-xl border border-sage/40 inline-flex items-center justify-center text-sage-deep" style={{ background: 'rgba(60,122,78,0.16)' }}>
-          <Eye size={22} />
-        </span>
-        <div className="flex-1">
-          <h4 className="font-bold text-ink m-0">Show me on the leaderboard</h4>
-          <p className="text-xs text-ink-muted mt-1 max-w-md">
-            Your stats still count toward cohort aggregates when off. Only the display name is hidden.
-          </p>
-        </div>
-        <button
-          role="switch"
-          aria-checked={visible}
-          onClick={toggle}
-          disabled={saving}
-          className={
-            'relative w-11 h-6 rounded-full transition-colors flex-shrink-0 disabled:opacity-50 ' +
-            (visible ? 'bg-accent' : 'bg-line-strong')
-          }
-          style={visible ? { boxShadow: '0 0 16px rgba(39,71,168,0.45)' } : undefined}
-        >
-          <span
+    <SettingsSection id="privacy" title="Visibility" sub="What other climbers can see.">
+      <SettingsRow
+        title="Show me on the leaderboard"
+        sub="When this is off your sessions still count toward group averages. Only your name is hidden."
+        action={
+          <button
+            type="button"
+            role="switch"
+            aria-checked={visible}
+            aria-label="Show me on the leaderboard"
+            onClick={toggle}
+            disabled={saving}
             className={
-              'absolute top-0.5 w-5 h-5 rounded-full bg-cream transition-[left] ' +
-              (visible ? 'left-[22px]' : 'left-0.5')
+              'relative w-11 h-6 rounded-full transition-colors disabled:opacity-50 ' +
+              (visible ? 'bg-ink' : 'bg-line-strong')
             }
-          />
-        </button>
-      </div>
+          >
+            <span
+              className={
+                'absolute top-0.5 w-5 h-5 rounded-full bg-cream transition-[left] ' +
+                (visible ? 'left-[22px]' : 'left-0.5')
+              }
+            />
+          </button>
+        }
+      />
     </SettingsSection>
   )
 }

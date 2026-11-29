@@ -6,8 +6,9 @@ import BottomNav from './BottomNav'
  * AppShell — the Almanac responsive frame.
  *
  * Composes the Sidebar (desktop: a ~204px sticky column; mobile: an off-canvas
- * drawer toggled by `sidebarOpen`), the Header, a scrollable <main> for the
- * page content, and the mobile-only BottomNav. Self-contained: the wiring step
+ * drawer toggled by `sidebarOpen`), the Header, a <main> for the
+ * page content (the window scrolls, so <main> only clips sideways overflow and
+ * sticky children still stick), and the mobile-only BottomNav. The wiring step
  * passes real props and an account slot.
  *
  * Props:
@@ -72,7 +73,7 @@ export default function AppShell({
           accountSlot={accountSlot}
           onMenuClick={() => onSidebarToggle?.(true)}
         />
-        <main className="flex-1 min-w-0 overflow-auto">{children}</main>
+        <main className="flex-1 min-w-0 overflow-x-clip">{children}</main>
       </div>
 
       {/* Mobile bottom nav */}

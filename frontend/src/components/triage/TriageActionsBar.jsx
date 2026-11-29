@@ -44,8 +44,9 @@ export default function TriageActionsBar({
           <span>{error}</span>
         </div>
       )}
-      <div className="sticky bottom-0 left-0 right-0 -mx-4 px-4
-                      pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))]
+      {/* Sits above the fixed mobile BottomNav; flush to the bottom on desktop. */}
+      <div className="sticky bottom-[calc(4rem+env(safe-area-inset-bottom))] md:bottom-0 left-0 right-0 -mx-4 px-4
+                      pt-3 pb-3
                       bg-paper border-t border-line-strong
                       flex gap-2 z-20">
         <button

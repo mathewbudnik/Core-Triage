@@ -1,8 +1,5 @@
-// Curated climbing-flavored avatar presets. Each preset combines a Lucide
-// icon, a multi-stop gradient background, a contrasting icon color, and a
-// glossy inner highlight (boxShadow inset) for depth. Colors are drawn from
-// the Almanac palette — earthy clay/ochre/sage plus a few muted pastels
-// (plum, slate-blue) so the chips harmonize with the parchment UI.
+// Avatar presets: a Lucide icon on a flat colour from the app palette, with a
+// contrasting icon colour. No gradients or gloss.
 //
 // Keep `key` strings in lockstep with _ALLOWED_AVATAR_ICONS / _ALLOWED_AVATAR_COLORS
 // in main.py — the server rejects anything not in those sets.
@@ -12,46 +9,45 @@ import {
   Compass, Anchor, Triangle, Sparkles, Sun, Moon,
 } from 'lucide-react'
 
-// Glossy inner highlight applied to every chip — gives depth without
-// adding a separate overlay element. Warm cream sheen on top, soft shade below.
-const HIGHLIGHT = 'inset 0 1.5px 0 rgba(253,246,234,0.4), inset 0 -1.5px 0 rgba(0,0,0,0.2)'
+// Kept so callers that compose `boxShadow` still get a valid value.
+const HIGHLIGHT = 'none'
 
 export const AVATAR_PRESETS = [
   { key: 'flame',     Icon: Flame,     label: 'Flame',
-    bg: 'linear-gradient(135deg, #2747a8 0%, #1b347f 60%, #c98a12 100%)',
+    bg: '#1b347f',
     border: 'rgba(27,52,127,0.55)',  iconColor: '#fbf8f1', boxShadow: HIGHLIGHT },
   { key: 'snowflake', Icon: Snowflake, label: 'Snowflake',
-    bg: 'linear-gradient(135deg, #bcc9ad 0%, #3c7a4e 50%, #2f6f9e 100%)',
+    bg: '#3c7a4e',
     border: 'rgba(60,122,78,0.55)', iconColor: '#fbf8f1', boxShadow: HIGHLIGHT },
   { key: 'mountain',  Icon: Mountain,  label: 'Mountain',
-    bg: 'linear-gradient(135deg, #8e4f86 0%, #2f6f9e 55%, #3c7a4e 100%)',
+    bg: '#8e4f86',
     border: 'rgba(160,111,138,0.55)', iconColor: '#fbf8f1', boxShadow: HIGHLIGHT },
   { key: 'zap',       Icon: Zap,       label: 'Zap',
-    bg: 'linear-gradient(135deg, #e6c886 0%, #c98a12 50%, #2747a8 100%)',
+    bg: '#c98a12',
     border: 'rgba(201,138,18,0.6)',   iconColor: '#1c1a16', boxShadow: HIGHLIGHT },
   { key: 'crown',     Icon: Crown,     label: 'Crown',
-    bg: 'linear-gradient(135deg, #ecd6a0 0%, #c98a12 55%, #1b347f 100%)',
+    bg: '#d9b45a',
     border: 'rgba(201,138,18,0.6)',   iconColor: '#1c1a16', boxShadow: HIGHLIGHT },
   { key: 'star',      Icon: Star,      label: 'Star',
-    bg: 'linear-gradient(135deg, #c98a12 0%, #2747a8 50%, #8e4f86 100%)',
+    bg: '#2747a8',
     border: 'rgba(39,71,168,0.55)', iconColor: '#fbf8f1', boxShadow: HIGHLIGHT },
   { key: 'compass',   Icon: Compass,   label: 'Compass',
-    bg: 'linear-gradient(135deg, #3c7a4e 0%, #2f6f9e 50%, #3a566a 100%)',
+    bg: '#2f6f9e',
     border: 'rgba(95,135,160,0.55)',  iconColor: '#fbf8f1', boxShadow: HIGHLIGHT },
   { key: 'anchor',    Icon: Anchor,    label: 'Anchor',
-    bg: 'linear-gradient(135deg, #48433a 0%, #2f6f9e 60%, #3c7a4e 100%)',
+    bg: '#48433a',
     border: 'rgba(95,135,160,0.5)',   iconColor: '#fbf8f1', boxShadow: HIGHLIGHT },
   { key: 'triangle',  Icon: Triangle,  label: 'Triangle',
-    bg: 'linear-gradient(135deg, #2747a8 0%, #1b347f 55%, #8e4f86 100%)',
+    bg: '#3a566a',
     border: 'rgba(39,71,168,0.55)', iconColor: '#fbf8f1', boxShadow: HIGHLIGHT },
   { key: 'sparkles',  Icon: Sparkles,  label: 'Sparkles',
-    bg: 'linear-gradient(135deg, #c98a12 0%, #8e4f86 50%, #3c7a4e 100%)',
+    bg: '#b5583a',
     border: 'rgba(160,111,138,0.55)', iconColor: '#fbf8f1', boxShadow: HIGHLIGHT },
   { key: 'sun',       Icon: Sun,       label: 'Sun',
-    bg: 'linear-gradient(135deg, #ecd6a0 0%, #c98a12 45%, #2747a8 100%)',
+    bg: '#e0c98f',
     border: 'rgba(201,138,18,0.6)',   iconColor: '#1c1a16', boxShadow: HIGHLIGHT },
   { key: 'moon',      Icon: Moon,      label: 'Moon',
-    bg: 'linear-gradient(135deg, #8e4f86 0%, #2f6f9e 55%, #3a566a 100%)',
+    bg: '#6c4a5e',
     border: 'rgba(160,111,138,0.55)', iconColor: '#fbf8f1', boxShadow: HIGHLIGHT },
 ]
 
@@ -59,23 +55,20 @@ export const AVATAR_PRESET_BY_KEY = Object.fromEntries(
   AVATAR_PRESETS.map((p) => [p.key, p]),
 )
 
-// Color overrides — first row is solids, second row is multi-tone combos.
-// When a user picks one, it replaces the preset's default gradient.
+// Colour overrides. Picking one replaces the preset's default colour.
 export const AVATAR_COLORS = [
-  // Solids
-  { key: 'teal',     bg: 'linear-gradient(135deg, #bcc9ad 0%, #3c7a4e 50%, #2c5e3b 100%)', border: 'rgba(60,122,78,0.55)', iconColor: '#fbf8f1', boxShadow: HIGHLIGHT },
-  { key: 'amber',    bg: 'linear-gradient(135deg, #ecd6a0 0%, #c98a12 50%, #9a7a32 100%)', border: 'rgba(201,138,18,0.6)',  iconColor: '#1c1a16', boxShadow: HIGHLIGHT },
-  { key: 'coral',    bg: 'linear-gradient(135deg, #d8a596 0%, #2747a8 50%, #1b347f 100%)', border: 'rgba(39,71,168,0.55)', iconColor: '#fbf8f1', boxShadow: HIGHLIGHT },
-  { key: 'purple',   bg: 'linear-gradient(135deg, #c19bb0 0%, #8e4f86 50%, #6c4a5e 100%)', border: 'rgba(160,111,138,0.55)', iconColor: '#fbf8f1', boxShadow: HIGHLIGHT },
-  { key: 'blue',     bg: 'linear-gradient(135deg, #8fb0c4 0%, #2f6f9e 50%, #3a566a 100%)', border: 'rgba(95,135,160,0.55)',  iconColor: '#fbf8f1', boxShadow: HIGHLIGHT },
-  { key: 'slate',    bg: 'linear-gradient(135deg, #a39a86 0%, #6b6455 50%, #48433a 100%)', border: 'rgba(141,132,114,0.55)', iconColor: '#fbf8f1', boxShadow: HIGHLIGHT },
-  // Multi-color combos
-  { key: 'sunset',   bg: 'linear-gradient(135deg, #c98a12 0%, #2747a8 60%, #8e4f86 100%)', border: 'rgba(39,71,168,0.55)', iconColor: '#fbf8f1', boxShadow: HIGHLIGHT },
-  { key: 'ice',      bg: 'linear-gradient(135deg, #bcc9ad 0%, #2f6f9e 55%, #6c4a5e 100%)', border: 'rgba(95,135,160,0.55)',  iconColor: '#fbf8f1', boxShadow: HIGHLIGHT },
-  { key: 'aurora',   bg: 'linear-gradient(135deg, #8e4f86 0%, #3c7a4e 55%, #c98a12 100%)', border: 'rgba(160,111,138,0.55)', iconColor: '#fbf8f1', boxShadow: HIGHLIGHT },
-  { key: 'ember',    bg: 'linear-gradient(135deg, #2747a8 0%, #1b347f 55%, #6c4a5e 100%)', border: 'rgba(27,52,127,0.55)',  iconColor: '#fbf8f1', boxShadow: HIGHLIGHT },
-  { key: 'lime',     bg: 'linear-gradient(135deg, #c5d3a8 0%, #3c7a4e 55%, #2f6f9e 100%)', border: 'rgba(60,122,78,0.55)', iconColor: '#1c1a16', boxShadow: HIGHLIGHT },
-  { key: 'midnight', bg: 'linear-gradient(135deg, #2f6f9e 0%, #6c4a5e 55%, #3a3a4a 100%)', border: 'rgba(108,74,94,0.55)',   iconColor: '#fbf8f1', boxShadow: HIGHLIGHT },
+  { key: 'teal',     bg: '#3c7a4e', border: 'rgba(60,122,78,0.55)', iconColor: '#fbf8f1', boxShadow: HIGHLIGHT },
+  { key: 'amber',    bg: '#c98a12', border: 'rgba(201,138,18,0.6)',  iconColor: '#1c1a16', boxShadow: HIGHLIGHT },
+  { key: 'coral',    bg: '#b5583a', border: 'rgba(39,71,168,0.55)', iconColor: '#fbf8f1', boxShadow: HIGHLIGHT },
+  { key: 'purple',   bg: '#8e4f86', border: 'rgba(160,111,138,0.55)', iconColor: '#fbf8f1', boxShadow: HIGHLIGHT },
+  { key: 'blue',     bg: '#2f6f9e', border: 'rgba(95,135,160,0.55)',  iconColor: '#fbf8f1', boxShadow: HIGHLIGHT },
+  { key: 'slate',    bg: '#6b6455', border: 'rgba(141,132,114,0.55)', iconColor: '#fbf8f1', boxShadow: HIGHLIGHT },
+  { key: 'sunset',   bg: '#c2562b', border: 'rgba(39,71,168,0.55)', iconColor: '#fbf8f1', boxShadow: HIGHLIGHT },
+  { key: 'ice',      bg: '#8fb0c4', border: 'rgba(95,135,160,0.55)',  iconColor: '#1c1a16', boxShadow: HIGHLIGHT },
+  { key: 'aurora',   bg: '#2c5e3b', border: 'rgba(160,111,138,0.55)', iconColor: '#fbf8f1', boxShadow: HIGHLIGHT },
+  { key: 'ember',    bg: '#8e1f1f', border: 'rgba(27,52,127,0.55)',  iconColor: '#fbf8f1', boxShadow: HIGHLIGHT },
+  { key: 'lime',     bg: '#9bb06a', border: 'rgba(60,122,78,0.55)', iconColor: '#1c1a16', boxShadow: HIGHLIGHT },
+  { key: 'midnight', bg: '#2b2f45', border: 'rgba(108,74,94,0.55)',   iconColor: '#fbf8f1', boxShadow: HIGHLIGHT },
 ]
 
 export const AVATAR_COLOR_BY_KEY = Object.fromEntries(

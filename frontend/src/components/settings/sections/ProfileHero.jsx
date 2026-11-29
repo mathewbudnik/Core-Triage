@@ -13,11 +13,11 @@ import {
 const NAME_RE = /^[A-Za-z0-9_-]{3,20}$/
 
 const TIER_BADGE = {
-  active:   { bg: 'rgba(60,122,78,0.18)', border: 'rgba(60,122,78,0.40)', text: '#2c5e3b', label: 'Subscribed' },
-  trial:    { bg: 'rgba(60,122,78,0.14)', border: 'rgba(60,122,78,0.35)', text: '#2c5e3b', label: 'Trial' },
-  expired:  { bg: 'rgba(27,52,127,0.12)',  border: 'rgba(27,52,127,0.35)',  text: '#1b347f', label: 'Trial ended' },
-  coaching: { bg: 'rgba(201,138,18,0.18)',  border: 'rgba(201,138,18,0.40)',  text: '#9c7a2e', label: 'Coaching' },
-  coach:    { bg: 'rgba(201,138,18,0.18)',  border: 'rgba(201,138,18,0.40)',  text: '#9c7a2e', label: 'Coach' },
+  active:   { text: '#2c5e3b', label: 'Subscribed' },
+  trial:    { text: '#2c5e3b', label: 'Trial' },
+  expired:  { text: '#1b347f', label: 'Trial ended' },
+  coaching: { text: '#9a6a0c', label: 'Coaching' },
+  coach:    { text: '#9a6a0c', label: 'Coach' },
 }
 
 function tierFor(user) {
@@ -47,9 +47,9 @@ export default function ProfileHero({ user, onUserChange, onToast }) {
   const sessionsCount = stats?.all?.sessions ?? 0
   const currentGrade =
     profile?.primary_discipline === 'route'
-      ? (profile?.max_grade_route || '—')
-      : (profile?.max_grade_boulder || '—')
-  const goalGrade = profile?.goal_grade || '—'
+      ? (profile?.max_grade_route || 'Not set')
+      : (profile?.max_grade_boulder || 'Not set')
+  const goalGrade = profile?.goal_grade || 'Not set'
 
   async function handleResend() {
     if (resendBusy) return
@@ -68,10 +68,10 @@ export default function ProfileHero({ user, onUserChange, onToast }) {
     <>
       <section
         id="profile"
-        className="relative pb-6 mb-6"
+        className="pb-10"
         style={{ scrollMarginTop: '110px' }}
       >
-        <div className="relative flex gap-5 items-center">
+        <div className="flex gap-5 items-center">
           <button
             onClick={() => setPickerOpen(true)}
             className="relative group flex-shrink-0"
@@ -93,8 +93,8 @@ export default function ProfileHero({ user, onUserChange, onToast }) {
               <span className="truncate">{user?.display_name || 'No display name'}</span>
               {tier && (
                 <span
-                  className="font-sans text-[13px] font-semibold px-2 py-0.5 rounded-[3px]"
-                  style={{ background: tier.bg, color: tier.text, border: `1px solid ${tier.border}` }}
+                  className="font-sans text-[14px] font-medium"
+                  style={{ color: tier.text }}
                 >
                   {tier.label}
                 </span>
@@ -105,14 +105,14 @@ export default function ProfileHero({ user, onUserChange, onToast }) {
               <span className="truncate">{user?.email}</span>
               {user?.email_verified ? (
                 <span className="inline-flex items-center gap-1 text-accent text-[13px] font-semibold">
-                  <CheckCircle2 size={11} strokeWidth={2.5} />
+                  <CheckCircle2 size={13} strokeWidth={2.25} />
                   Verified
                 </span>
               ) : (
                 <button
                   onClick={handleResend}
                   disabled={resendBusy}
-                  className="inline-flex items-center gap-1 text-accent3 text-[13px] font-semibold hover:underline disabled:opacity-50"
+                  className="inline-flex items-center gap-1 text-accent text-[13px] font-semibold underline underline-offset-4 disabled:opacity-50"
                 >
                   {resendBusy ? <Loader2 size={11} className="animate-spin" /> : null}
                   Resend verification
@@ -122,20 +122,20 @@ export default function ProfileHero({ user, onUserChange, onToast }) {
           </div>
         </div>
 
-        <div className="relative grid grid-cols-3 gap-3 mt-5 max-w-md">
+        <div className="grid grid-cols-3 gap-3 mt-5 max-w-md">
           <Stat value={sessionsCount} label="Sessions" />
           <Stat value={currentGrade} label="Current grade" />
           <Stat value={goalGrade} label="Goal" />
         </div>
 
-        <div className="relative mt-5 pt-5 border-t border-line">
+        <div className="mt-6">
           <DisplayNameRow user={user} onUserChange={onUserChange} onToast={onToast} />
           <BodyMeasurementRow
             user={user}
             profile={profile}
             field="height_cm"
             label="Height"
-            hint="Used by the Movement Analyzer for body-relative calibration"
+            hint="The clip analyzer uses this to scale your body position"
             onSaved={(p) => setProfile(p)}
             onToast={onToast}
           />
@@ -205,10 +205,10 @@ function DisplayNameRow({ user, onUserChange, onToast }) {
   }
 
   return (
-    <div className="flex items-center justify-between gap-4 py-3 border-t border-line first:border-t-0 first:pt-0">
+    <div className="flex items-center justify-between gap-4 py-3.5 border-y border-line">
       <div>
-        <div className="text-sm font-semibold text-ink">Display name</div>
-        <div className="text-[13px] text-ink-muted mt-0.5">Shown on the leaderboard</div>
+        <div className="text-[15px] font-semibold text-ink">Display name</div>
+        <div className="text-[14px] text-ink-muted mt-0.5">Shown on the leaderboard</div>
       </div>
       {editing ? (
         <div className="flex items-center gap-2">
@@ -223,18 +223,18 @@ function DisplayNameRow({ user, onUserChange, onToast }) {
             }}
             maxLength={24}
             disabled={saving}
-            className="bg-card border border-line-strong rounded-lg px-3 py-1.5 text-sm text-ink focus:border-accent/60 focus:outline-none"
+            className="input-base w-40"
           />
-          <button onClick={save} disabled={!!localError || saving} className="px-3 py-1.5 text-xs rounded-md bg-accent/15 border border-accent/40 text-accent-deep disabled:opacity-40">
-            {saving ? '…' : 'Save'}
+          <button onClick={save} disabled={!!localError || saving} className="btn-primary py-2">
+            {saving ? 'Saving' : 'Save'}
           </button>
         </div>
       ) : (
         <button
           onClick={() => setEditing(true)}
-          className="text-sm text-ink px-3 py-1.5 rounded-lg border border-line-strong bg-side hover:border-accent/40 min-w-[140px] text-right"
+          className="btn-secondary min-w-[120px] justify-end"
         >
-          {user?.display_name || <span className="italic text-ink-muted">Set a name</span>}
+          {user?.display_name || <span className="text-ink-muted">Set a name</span>}
         </button>
       )}
     </div>
@@ -276,10 +276,10 @@ function BodyMeasurementRow({ user, profile, field, label, hint, allowNegative =
   const displayValue = profile?.[field] != null ? `${profile[field]} cm` : 'Not set'
 
   return (
-    <div className="flex items-center justify-between gap-4 py-3 border-t border-line">
+    <div className="flex items-center justify-between gap-4 py-3.5 border-b border-line">
       <div>
-        <div className="text-sm font-semibold text-ink">{label}</div>
-        <div className="text-[13px] text-ink-muted mt-0.5">{hint}</div>
+        <div className="text-[15px] font-semibold text-ink">{label}</div>
+        <div className="text-[14px] text-ink-muted mt-0.5">{hint}</div>
       </div>
       {editing ? (
         <div className="flex items-center gap-2">
@@ -293,17 +293,17 @@ function BodyMeasurementRow({ user, profile, field, label, hint, allowNegative =
               if (e.key === 'Escape') { setEditing(false); setDraft(profile?.[field] != null ? String(profile[field]) : '') }
             }}
             disabled={saving}
-            className="w-20 bg-card border border-line-strong rounded-lg px-3 py-1.5 text-sm text-ink focus:border-accent/60 focus:outline-none"
+            className="input-base w-24"
           />
-          <span className="text-xs text-ink-muted">cm</span>
-          <button onClick={save} disabled={saving} className="px-3 py-1.5 text-xs rounded-md bg-accent/15 border border-accent/40 text-accent-deep disabled:opacity-40">
-            {saving ? '…' : 'Save'}
+          <span className="text-[14px] text-ink-muted">cm</span>
+          <button onClick={save} disabled={saving} className="btn-primary py-2">
+            {saving ? 'Saving' : 'Save'}
           </button>
         </div>
       ) : (
         <button
           onClick={() => setEditing(true)}
-          className="text-sm text-ink px-3 py-1.5 rounded-lg border border-line-strong bg-side hover:border-accent/40 min-w-[140px] text-right"
+          className="btn-secondary min-w-[120px] justify-end"
         >
           {displayValue}
         </button>

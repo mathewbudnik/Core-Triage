@@ -46,7 +46,7 @@ export default function LogDrawer({ open, onOpenChange, prefill, user, onLogged 
           <>
             <motion.div
               key="backdrop"
-              className="fixed inset-0 z-40 bg-ink/35 backdrop-blur-sm"
+              className="fixed inset-0 z-40 bg-ink/40"
               initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
               transition={{ duration: REDUCE_MOTION ? 0 : 0.16 }}
               onClick={close}
@@ -75,7 +75,7 @@ export default function LogDrawer({ open, onOpenChange, prefill, user, onLogged 
   return (
     <Drawer.Root open={open} onOpenChange={onOpenChange} repositionInputs>
       <Drawer.Portal>
-        <Drawer.Overlay className="fixed inset-0 z-40 bg-ink/35 backdrop-blur-sm" />
+        <Drawer.Overlay className="fixed inset-0 z-40 bg-ink/40" />
         <Drawer.Content
           className="fixed bottom-0 inset-x-0 z-50 mx-auto max-w-md max-h-[92vh]
                      flex flex-col rounded-t-3xl bg-card border-t border-line-strong outline-none"

@@ -1,7 +1,7 @@
 import { useState } from 'react'
-import { Lock, Loader2 } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 import SettingsSection from '../SettingsSection'
+import SettingsRow from '../SettingsRow'
 import { resendVerification } from '../../../api'
 
 export default function SecuritySection({ user, onToast }) {
@@ -27,48 +27,25 @@ export default function SecuritySection({ user, onToast }) {
   }
 
   return (
-    <SettingsSection id="security" icon={Lock} title="Security" sub="Password and account verification.">
-      <div className="space-y-2">
-        <StatusRow
-          status={user?.email_verified ? 'ok' : 'warn'}
-          title="Email verification"
-          sub={user?.email}
-          action={user?.email_verified
-            ? <span className="text-[13px] font-bold text-accent">VERIFIED</span>
-            : (
-              <button onClick={handleResend} disabled={resendBusy} className="px-3 py-1.5 rounded-lg border border-line text-ink-soft text-xs font-semibold hover:border-accent/35 hover:text-accent disabled:opacity-50">
-                {resendBusy ? <Loader2 size={11} className="animate-spin inline-block mr-1" /> : null}
-                Resend
-              </button>
-            )
-          }
-        />
-        <StatusRow
-          status="ok"
-          title="Password"
-          sub="We'll send a reset link to your inbox."
-          action={
-            <button onClick={changePassword} className="px-3 py-1.5 rounded-lg border border-line text-ink-soft text-xs font-semibold hover:border-accent/35 hover:text-accent">
-              Change password
-            </button>
-          }
-        />
-      </div>
+    <SettingsSection id="security" title="Security" sub="Password and email verification.">
+      <SettingsRow
+        title="Email"
+        sub={user?.email_verified ? `${user?.email}, verified` : `${user?.email}, not verified yet`}
+        action={user?.email_verified ? null : (
+          <button type="button" onClick={handleResend} disabled={resendBusy} className="btn-secondary disabled:opacity-50">
+            {resendBusy ? 'Sending' : 'Resend link'}
+          </button>
+        )}
+      />
+      <SettingsRow
+        title="Password"
+        sub="I'll email you a link to set a new one."
+        action={
+          <button type="button" onClick={changePassword} className="btn-secondary">
+            Change password
+          </button>
+        }
+      />
     </SettingsSection>
-  )
-}
-
-function StatusRow({ status, title, sub, action }) {
-  const dotClass = status === 'warn' ? 'bg-accent3' : 'bg-sage'
-  const dotGlow = status === 'warn' ? '0 0 12px #c98a12' : '0 0 12px #3c7a4e'
-  return (
-    <div className="flex items-center gap-3.5 px-4 py-3.5 rounded-xl bg-side border border-line">
-      <span aria-hidden className={`w-2.5 h-2.5 rounded-full flex-shrink-0 ${dotClass}`} style={{ boxShadow: dotGlow }} />
-      <div className="flex-1 min-w-0">
-        <div className="text-sm font-semibold text-ink">{title}</div>
-        <div className="text-[13px] text-ink-muted mt-0.5 truncate">{sub}</div>
-      </div>
-      {action}
-    </div>
   )
 }

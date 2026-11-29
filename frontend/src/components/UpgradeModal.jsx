@@ -1,53 +1,39 @@
 import { useState } from 'react'
-import { motion } from 'framer-motion'
-import { X, Lock, FileText, Dumbbell, Clock, Activity, MessageSquare, UserCircle2, ChevronRight, Loader2 } from 'lucide-react'
 import { createCheckoutSession } from '../api'
-
-const PRO_BENEFITS = [
-  { icon: Dumbbell,      text: 'Full rehab plans, all three phases' },
-  { icon: FileText,      text: 'PDF injury reports to bring to your physio or doctor' },
-  { icon: Clock,         text: 'Unlimited saved sessions and history' },
-  { icon: Activity,      text: 'Unlimited questions to the assistant' },
-  { icon: MessageSquare, text: 'Training plans built for you' },
-]
-
-const COACHING_BENEFITS = [
-  { icon: MessageSquare, text: 'Send video of your project and get beta, technique fixes, and sequence ideas' },
-  { icon: UserCircle2,   text: 'Direct messages with me: V13 outside, routesetter at Momentum Houston, USAC L1 and L2 certified' },
-  { icon: Dumbbell,      text: 'Training plan shaped around your project, goals, and weaknesses' },
-  { icon: Activity,      text: 'Injury and load-management calls when you need them' },
-  { icon: Clock,         text: 'Includes the full app for the month' },
-]
+import Modal from './ui/Modal'
 
 const PLAN_META = {
   pro: {
-    label: 'Subscription',
+    title: 'Keep your full access',
     price: '$7.99',
     cadence: 'a month, 14-day free trial',
-    headline: 'Keep your full access',
-    sub: 'New accounts get 14 days of unlimited access. Subscribe to keep training plans, full rehab plans, and unlimited questions after the trial ends.',
-    benefits: PRO_BENEFITS,
-    color: 'text-accent-deep',
-    bg: 'bg-accent-tint',
-    border: 'border-accent/30',
-    icon: Lock,
-    note: 'Cancel anytime from your account settings.',
+    sub: 'New accounts get 14 days of everything. Subscribe to keep training plans, full rehab plans, and unlimited questions after the trial.',
+    benefits: [
+      'Full rehab plans, all three phases',
+      'PDF injury reports to bring to your physio or doctor',
+      'Unlimited saved sessions and history',
+      'Unlimited questions to the assistant',
+      'Training plans built for you',
+    ],
+    note: 'Cancel anytime from Settings.',
+    switchLabel: 'Want 1:1 coaching instead? $89 a month',
   },
   coaching: {
-    label: 'Coaching',
+    title: 'Coaching with me',
     price: '$89',
     cadence: 'a month, by application',
-    headline: 'Coaching with me',
-    sub: 'Send video of your project and I reply with beta, technique fixes, and a training plan built around your weak spots. Message me for the calls an algorithm can\'t make: how much to load, when to come back from an injury, the small changes that unlock a move. I climb V13 outside, set at Momentum Houston, and have spent ten years working out what works.',
-    benefits: COACHING_BENEFITS,
+    sub: 'Send video of your project and I reply with beta, technique fixes, and a training plan built around your weak spots. I climb V13 outside, set at Momentum Houston, and have spent ten years working out what works.',
+    benefits: [
+      'Beta, technique fixes, and sequence ideas on your project videos',
+      'Direct messages with me about load, rest, and coming back from an injury',
+      'A training plan shaped around your project and weak spots',
+      'The full app for the month',
+    ],
     mailSubject: 'CoreTriage coaching application',
     mailBody: "Hi Mathew, I'd like to apply for 1:1 coaching. A bit about me:\n\n- Current project / goal:\n- Climbing background (grades, years, disciplines):\n- What you'd want help with (beta breakdown, training plan, injury, technique):\n- Link to a recent project video (optional but recommended):\n\n",
     cta: 'Apply for coaching',
-    color: 'text-accent3',
-    bg: 'bg-accent3/10',
-    border: 'border-accent3/25',
-    icon: UserCircle2,
     note: 'I read every application myself. Spots are limited.',
+    switchLabel: 'Just want the app? $7.99 a month',
   },
 }
 
@@ -61,8 +47,6 @@ export default function UpgradeModal({ onClose, trigger = 'feature', user, onSig
   const [checkoutError, setCheckoutError] = useState(null)
   const meta = PLAN_META[activeView]
   const otherView = activeView === 'pro' ? 'coaching' : 'pro'
-  const otherMeta = PLAN_META[otherView]
-  const Icon = meta.icon
 
   const handleSubscribe = async () => {
     setCheckoutError(null)
@@ -80,99 +64,52 @@ export default function UpgradeModal({ onClose, trigger = 'feature', user, onSig
     }
   }
 
-  return (
-    <div
-      className="fixed inset-0 z-[110] flex items-center justify-center bg-bg/80 backdrop-blur-sm"
-      onClick={(e) => { if (e.target === e.currentTarget) onClose() }}
+  const primary = activeView === 'pro' ? (
+    <button type="button" onClick={handleSubscribe} disabled={checkoutLoading} className="btn-primary w-full">
+      {checkoutLoading ? 'Opening checkout' : user ? 'Subscribe for $7.99 a month' : 'Log in to subscribe'}
+    </button>
+  ) : (
+    <a
+      href={`mailto:mathewbudnik@gmail.com?subject=${encodeURIComponent(meta.mailSubject)}&body=${encodeURIComponent(meta.mailBody)}`}
+      className="btn-primary w-full"
     >
-      <motion.div
-        initial={{ opacity: 0, scale: 0.96, filter: 'blur(6px)' }}
-        animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
-        exit={{ opacity: 0 }}
-        transition={{ duration: 0.30, ease: [0.2, 0.7, 0.2, 1] }}
-        className="relative w-full max-w-sm mx-4 bg-card border border-line rounded-2xl shadow-xl p-6 space-y-5"
+      {meta.cta}
+    </a>
+  )
+
+  return (
+    <Modal
+      title={meta.title}
+      onClose={onClose}
+      z="z-[110]"
+      footer={
+        <div className="space-y-2">
+          {primary}
+          {checkoutError && <p className="text-[14px] text-danger text-center">{checkoutError}</p>}
+          <button type="button" onClick={onClose} className="btn-secondary w-full">Maybe later</button>
+        </div>
+      }
+    >
+      <p className="ct-tnum">
+        <span className="font-serif text-[30px] font-semibold text-ink">{meta.price}</span>
+        <span className="ct-body-soft"> {meta.cadence}</span>
+      </p>
+      <p className="ct-body-soft mt-2">{meta.sub}</p>
+
+      <ul className="mt-5 border-t border-line">
+        {meta.benefits.map((text) => (
+          <li key={text} className="py-2 border-b border-line text-[14px] text-ink-soft">{text}</li>
+        ))}
+      </ul>
+
+      <p className="ct-meta mt-4">{meta.note}</p>
+      <button
+        type="button"
+        onClick={() => setActiveView(otherView)}
+        className="mt-3 text-[14px] text-accent underline underline-offset-4 hover:text-accent-deep"
       >
-        <button
-          onClick={onClose}
-          className="absolute top-4 right-4 text-ink-soft hover:text-ink transition-colors"
-        >
-          <X size={18} />
-        </button>
-
-        {/* Icon + headline */}
-        <div className="flex flex-col items-center text-center space-y-3 pt-2">
-          <div className={`w-14 h-14 rounded-2xl ${meta.bg} border ${meta.border} flex items-center justify-center`}>
-            <Icon size={22} className={meta.color} />
-          </div>
-          <div>
-            <h2 className="text-base font-bold text-ink">{meta.headline}</h2>
-            <p className="text-xs text-ink-soft mt-1 max-w-[260px] mx-auto">{meta.sub}</p>
-          </div>
-        </div>
-
-        {/* Price */}
-        <div className="text-center">
-          <span className={`text-2xl font-bold ${meta.color}`}>{meta.price}</span>
-          <span className="text-sm text-ink-soft"> {meta.cadence}</span>
-        </div>
-
-        {/* Benefits */}
-        <ul className="space-y-2.5">
-          {meta.benefits.map(({ icon: BenefitIcon, text }) => (
-            <li key={text} className="flex items-start gap-2.5">
-              <div className={`w-5 h-5 rounded-md ${meta.bg} border ${meta.border} flex items-center justify-center shrink-0 mt-0.5`}>
-                <BenefitIcon size={11} className={meta.color} />
-              </div>
-              <span className="text-xs text-ink-soft leading-relaxed">{text}</span>
-            </li>
-          ))}
-        </ul>
-
-        {/* CTA */}
-        <div className="space-y-2 pt-1">
-          {activeView === 'pro' ? (
-            <button
-              onClick={handleSubscribe}
-              disabled={checkoutLoading}
-              className="btn-primary w-full flex items-center justify-center gap-2 text-sm disabled:opacity-60"
-            >
-              {checkoutLoading ? (
-                <><Loader2 size={14} className="animate-spin" /> Opening checkout…</>
-              ) : (
-                user ? 'Subscribe for $7.99 a month' : 'Sign in to subscribe'
-              )}
-            </button>
-          ) : (
-            <a
-              href={`mailto:mathewbudnik@gmail.com?subject=${encodeURIComponent(meta.mailSubject)}&body=${encodeURIComponent(meta.mailBody)}`}
-              className="btn-primary w-full flex items-center justify-center gap-2 text-sm"
-            >
-              {meta.cta}
-            </a>
-          )}
-          {checkoutError && (
-            <p className="text-xs text-red-400 text-center">{checkoutError}</p>
-          )}
-          <button
-            onClick={onClose}
-            className="btn-secondary w-full text-sm"
-          >
-            Maybe later
-          </button>
-        </div>
-
-        {/* Cross-sell to the other product */}
-        <button
-          onClick={() => setActiveView(otherView)}
-          className="w-full flex items-center justify-center gap-1 text-[13px] text-ink-muted hover:text-ink-soft transition-colors"
-        >
-          {otherView === 'coaching' ? 'Want personal 1:1 coaching?' : 'Just want the app?'}
-          <span className="font-medium text-ink-soft">{otherMeta.label} ({otherMeta.price}{otherView === 'coaching' ? '/mo' : '/mo'})</span>
-          <ChevronRight size={10} />
-        </button>
-
-        <p className="text-[12px] text-center text-ink-muted -mt-2">{meta.note}</p>
-      </motion.div>
-    </div>
+        {meta.switchLabel}
+      </button>
+    </Modal>
   )
 }

@@ -36,7 +36,7 @@ export default function AvatarChip({ icon, color, name, size = 28, anonymous = f
   }
 
   if (resolved) {
-    const { Icon, bg, border, iconColor, boxShadow } = resolved
+    const { Icon, bg, border, iconColor } = resolved
     return (
       <div
         className={`flex items-center justify-center flex-shrink-0 ${className}`}
@@ -44,9 +44,6 @@ export default function AvatarChip({ icon, color, name, size = 28, anonymous = f
           width: size, height: size, borderRadius: radius,
           background: bg,
           border: `1px solid ${border}`,
-          // Combine outer drop-shadow (depth from canvas) + inner highlight
-          // (glossy bevel) for a more tactile look.
-          boxShadow: `0 2px 6px rgba(0,0,0,0.3), ${boxShadow}`,
         }}
         aria-hidden
       >
