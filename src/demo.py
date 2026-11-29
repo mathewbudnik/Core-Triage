@@ -35,7 +35,10 @@ def create_demo_user() -> tuple[int, str]:
     Returns (user_id, email).
     """
     persona = next(p for p in SEED_PERSONAS if p.cohort == "intermediate")
-    email = f"demo+{secrets.token_hex(6)}@{DEMO_EMAIL_DOMAIN}"
+    suffix = secrets.token_hex(6)
+    email = f"demo+{suffix}@{DEMO_EMAIL_DOMAIN}"
+    # Pre-set so visitors aren't stopped by the "pick a display name" prompt.
+    display_name = f"demo_{suffix}"
     # Nobody can log in with this password; access is only via /api/auth/demo.
     pw_hash = bcrypt.hashpw(secrets.token_bytes(32), bcrypt.gensalt(rounds=4)).decode()
 
@@ -48,13 +51,13 @@ def create_demo_user() -> tuple[int, str]:
             cur.execute(
                 """
                 INSERT INTO users (
-                    email, password_hash, is_seed, avatar_icon, avatar_color,
+                    email, password_hash, is_seed, display_name, avatar_icon, avatar_color,
                     leaderboard_private, tier, email_verified, created_at
                 )
-                VALUES (%s, %s, FALSE, %s, %s, TRUE, 'free', TRUE, NOW())
+                VALUES (%s, %s, FALSE, %s, %s, %s, TRUE, 'free', TRUE, NOW())
                 RETURNING id;
                 """,
-                (email, pw_hash, persona.avatar_icon, persona.avatar_color),
+                (email, pw_hash, display_name, persona.avatar_icon, persona.avatar_color),
             )
             user_id = cur.fetchone()[0]
             cur.execute(
