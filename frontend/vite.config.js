@@ -148,6 +148,10 @@ export default defineConfig({
         navigateFallbackDenylist: [/^\/api\//],
         // Bump cleanup limits so the service worker doesn't fight cached fonts/icons
         cleanupOutdatedCaches: true,
+        // Precached index.html keeps the response headers it was cached with,
+        // including the CSP. Changing cacheId forces returning browsers to
+        // re-precache — bump it whenever vercel.json headers change.
+        cacheId: 'coretriage-csp-render',
       },
     }),
   ],
