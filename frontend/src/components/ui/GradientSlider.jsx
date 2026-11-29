@@ -16,7 +16,7 @@ import { motion } from 'framer-motion'
  */
 export default function GradientSlider({
   value, min, max, step = 1, onChange,
-  gradient, thumbRingColor = 'rgba(42,39,34,0.30)', ariaLabel,
+  gradient, thumbRingColor = 'rgba(28,26,22,0.30)', ariaLabel,
 }) {
   const pct = ((value - min) / (max - min)) * 100
   return (
@@ -30,7 +30,7 @@ export default function GradientSlider({
       />
       {/* Visible draggable pill — non-interactive; the input below catches drags */}
       <motion.div
-        className="absolute top-1/2 w-5 h-5 rounded-full bg-cream shadow-[0_2px_8px_rgba(42,39,34,0.30)]
+        className="absolute top-1/2 w-5 h-5 rounded-full bg-cream shadow-[0_2px_8px_rgba(28,26,22,0.30)]
                    ring-2 -translate-y-1/2 -translate-x-1/2 pointer-events-none"
         style={{ left: `${pct}%`, '--tw-ring-color': thumbRingColor }}
         animate={{ left: `${pct}%` }}

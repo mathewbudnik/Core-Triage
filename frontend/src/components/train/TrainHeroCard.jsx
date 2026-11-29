@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { ArrowRight, Check, Sparkles, Loader2 } from 'lucide-react'
+import { ArrowRight, Check, Loader2 } from 'lucide-react'
 import { getSessionTypeColor, getSessionTypeLabel } from '../../lib/sessionType'
 import Surface from '../ui/Surface'
 import Eyebrow from '../ui/Eyebrow'
@@ -13,16 +13,16 @@ function dayOfWeek(iso) {
 
 function eyebrowText(dayStatus, isoDate, sessionType) {
   if (dayStatus === 'today') {
-    return `Today · ${sessionType || 'Plan'}`
+    return `Today: ${sessionType || 'Plan'}`
   }
   if (dayStatus === 'past') {
-    return `${DOW_SHORT[dayOfWeek(isoDate)]} · Completed`
+    return `${DOW_SHORT[dayOfWeek(isoDate)]}: done`
   }
   if (dayStatus === 'rest') {
-    return `${DOW_LONG[dayOfWeek(isoDate)]} · Rest day`
+    return `${DOW_LONG[dayOfWeek(isoDate)]}: rest day`
   }
   // future
-  return `${DOW_LONG[dayOfWeek(isoDate)]} · ${sessionType || 'Session'}`
+  return `${DOW_LONG[dayOfWeek(isoDate)]}: ${sessionType || 'Session'}`
 }
 
 
@@ -45,34 +45,19 @@ export default function TrainHeroCard({
 }) {
   if (noPlan) {
     return (
-      <Surface tier="hero" padding="lg" rounded="rounded-2xl">
-        <div className="flex items-center gap-2.5 mb-2">
-          <Sparkles size={16} className="text-clay-deep" />
-          <Eyebrow>Ready when you are</Eyebrow>
-        </div>
-        <h2 className="font-serif text-[26px] font-semibold -tracking-[0.025em] leading-tight mb-2 text-ink">
-          Ready to build<br/>your plan
+      <div className="ct-section">
+        <h2 className="font-serif text-[24px] font-semibold tracking-[-0.02em] leading-tight text-ink">
+          No plan yet
         </h2>
-        <p className="text-[12.5px] font-semibold text-ink-soft leading-snug mb-4">
-          We'll generate a 4-week personalised plan based on your profile and
-          adapt it around any injuries in your history.
+        <p className="ct-body-soft mt-2 mb-5 max-w-sm">
+          Get a four-week plan built from your grades, the days you can train, and any injuries you&apos;ve logged.
         </p>
-        {planError && (
-          <p className="text-[11.5px] font-semibold text-clay-deep mb-3">{planError}</p>
-        )}
-        <motion.button
-          type="button"
-          onClick={onGenerate}
-          disabled={generating}
-          whileTap={generating ? undefined : { scale: 0.97 }}
-          className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl
-                     font-bold text-[12.5px] -tracking-[0.01em] disabled:opacity-60
-                     bg-clay text-cream hover:brightness-105 transition-all"
-        >
-          {generating ? <Loader2 size={14} className="animate-spin" /> : <Sparkles size={14} />}
-          {generating ? 'Generating…' : 'Generate my plan'}
-        </motion.button>
-      </Surface>
+        {planError && <p className="text-[13px] text-danger mb-3">{planError}</p>}
+        <button type="button" onClick={onGenerate} disabled={generating} className="btn-primary">
+          {generating && <Loader2 size={15} className="animate-spin" />}
+          {generating ? 'Building your plan' : 'Build my plan'}
+        </button>
+      </div>
     )
   }
 
@@ -97,7 +82,7 @@ export default function TrainHeroCard({
     : [
         durationMin ? `${durationMin} min` : null,
         exerciseCount > 0 ? `${exerciseCount} exercise${exerciseCount === 1 ? '' : 's'}` : null,
-      ].filter(Boolean).join(' · ') || 'Tap to see exercises'
+      ].filter(Boolean).join(', ') || 'Tap to see exercises'
 
   return (
     <Surface tier={rest ? 'default' : 'hero'} padding="lg" rounded="rounded-2xl">
@@ -128,15 +113,15 @@ export default function TrainHeroCard({
               'inline-flex items-center gap-2 px-5 py-3 rounded-2xl',
               'font-bold text-[12.5px] -tracking-[0.01em] transition-all',
               today
-                ? 'bg-clay text-cream hover:brightness-105'
-                : 'bg-card border border-ct-rim text-ink hover:border-clay/50',
+                ? 'bg-accent text-cream hover:brightness-105'
+                : 'bg-card border border-line-strong text-ink hover:border-accent/50',
             ].join(' ')}
           >
             {today ? 'Start session' : 'View session'}
             <ArrowRight size={14} strokeWidth={2.4} />
           </motion.button>
           {past && (
-            <span className="inline-flex items-center gap-1.5 text-[10.5px] font-bold tracking-[0.06em] text-sage-deep">
+            <span className="inline-flex items-center gap-1.5 text-[12px] font-bold tracking-[0.06em] text-sage-deep">
               <Check size={12} strokeWidth={2.8} />
               COMPLETED
             </span>

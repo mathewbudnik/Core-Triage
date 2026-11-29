@@ -1,45 +1,26 @@
-import { Check } from 'lucide-react'
-
 /**
- * The compressed one-line form for a passed section.
- *
- *   ┌─────────────────────────────────────────────┐
- *   │ ✓  ONSET     Gradual                Edit ›  │
- *   └─────────────────────────────────────────────┘
+ * A finished step, collapsed to one row: what was asked and what you
+ * answered, with an Edit link.
  *
  * Props:
- *   label:     uppercase eyebrow ("Onset", "Mechanism")
- *   value:     the chosen value, displayed as the main text
- *   valueTone: optional inline color override (e.g. severity tone for Pain)
- *   onEdit:    () => void   — invoked when the user taps the pill or "Edit ›"
+ *   label:     the step's name ("Onset", "Mechanism")
+ *   value:     the chosen answer
+ *   valueTone: optional colour for the answer (e.g. pain severity)
+ *   onEdit:    () => void
  */
 export default function TriageSummaryPill({ label, value, valueTone, onEdit }) {
   return (
     <button
       type="button"
       onClick={onEdit}
-      className="w-full flex items-center justify-between gap-3
-                 bg-ct-terra-tint border border-ct-terracotta/30
-                 rounded-2xl px-3.5 py-2.5 mb-2.5
-                 hover:bg-ct-terracotta/10 transition-colors text-left"
+      className="w-full grid grid-cols-[120px,1fr,auto] items-baseline gap-3 py-3 border-t border-line-strong text-left group"
       aria-label={`Edit ${label}, currently ${value}`}
     >
-      <div className="flex items-center gap-2.5 min-w-0">
-        <span className="inline-flex items-center justify-center w-5 h-5 rounded-full
-                         bg-ct-terracotta text-ct-cream shrink-0">
-          <Check size={11} strokeWidth={3} />
-        </span>
-        <div className="min-w-0">
-          <p className="text-[10px] font-extrabold uppercase tracking-[0.10em] text-ink-soft leading-tight">
-            {label}
-          </p>
-          <p className="text-[13px] font-bold leading-tight mt-0.5 truncate"
-             style={valueTone ? { color: valueTone } : undefined}>
-            {value}
-          </p>
-        </div>
-      </div>
-      <span className="text-[11px] font-bold text-ct-terra-soft shrink-0">Edit</span>
+      <span className="text-[13px] text-ink-muted">{label}</span>
+      <span className="text-[15px] font-semibold text-ink truncate" style={valueTone ? { color: valueTone } : undefined}>
+        {value}
+      </span>
+      <span className="text-[13px] font-medium text-accent group-hover:underline underline-offset-4">Edit</span>
     </button>
   )
 }

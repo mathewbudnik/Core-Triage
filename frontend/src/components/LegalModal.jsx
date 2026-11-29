@@ -30,17 +30,17 @@ export default function LegalModal({ document, onClose }) {
         initial={{ opacity: 0, scale: 0.96, filter: 'blur(6px)' }}
         animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
         transition={TRANSITIONS.dialog_in}
-        className="w-full max-w-2xl max-h-[calc(100dvh-2rem)] bg-ct-forest-deep border border-ct-hairline rounded-2xl shadow-2xl overflow-hidden flex flex-col"
+        className="w-full max-w-2xl max-h-[calc(100dvh-2rem)] bg-card border border-line rounded-2xl shadow-2xl overflow-hidden flex flex-col"
       >
         {/* Header */}
-        <div className="px-6 py-4 border-b border-ct-hairline flex items-center justify-between bg-ct-forest">
+        <div className="px-6 py-4 border-b border-line flex items-center justify-between bg-paper">
           <div>
-            <h2 className="text-base font-bold text-ct-cream">{document.title}</h2>
+            <h2 className="text-base font-bold text-ink">{document.title}</h2>
             <p className="text-xs text-ink-soft mt-0.5">Effective {document.effective}</p>
           </div>
           <button
             onClick={onClose}
-            className="text-ink-soft hover:text-ct-cream transition-colors"
+            className="text-ink-soft hover:text-ink transition-colors"
             aria-label="Close"
           >
             <X size={18} />
@@ -55,7 +55,7 @@ export default function LegalModal({ document, onClose }) {
 
           {document.sections.map((section, i) => (
             <div key={i} className="mb-5">
-              <h3 className="text-sm font-semibold text-ct-cream mb-2">
+              <h3 className="text-sm font-semibold text-ink mb-2">
                 {section.heading}
               </h3>
               <div className="space-y-2">
@@ -71,10 +71,10 @@ export default function LegalModal({ document, onClose }) {
         </div>
 
         {/* Footer */}
-        <div className="px-6 py-3 border-t border-ct-hairline bg-ct-forest flex justify-end">
+        <div className="px-6 py-3 border-t border-line bg-paper flex justify-end">
           <button
             onClick={onClose}
-            className="px-4 py-2 rounded-lg text-sm font-medium bg-ct-hairline text-ink-soft border border-ct-rim hover:brightness-110 transition-all duration-200"
+            className="px-4 py-2 rounded-lg text-sm font-medium bg-line text-ink-soft border border-line-strong hover:brightness-110 transition-all duration-200"
           >
             Close
           </button>

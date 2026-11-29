@@ -36,8 +36,8 @@ export default function TrainNextUpRow({ weekDates, plan, fromDay, onSelectDay }
   if (!next) {
     return (
       <div className="ct-surface rounded-2xl px-4 py-3.5">
-        <p className="text-[11.5px] font-semibold text-ink-muted italic">
-          End of the week — review your plan in the calendar above.
+        <p className="text-[13px] font-semibold text-ink-muted italic">
+          That's the end of the week. Check the calendar above for what's next.
         </p>
       </div>
     )
@@ -49,7 +49,7 @@ export default function TrainNextUpRow({ weekDates, plan, fromDay, onSelectDay }
   const meta = [
     typeLabel,
     dur ? `${dur} min` : null,
-  ].filter(Boolean).join(' · ')
+  ].filter(Boolean).join(', ')
 
   return (
     <button
@@ -66,11 +66,11 @@ export default function TrainNextUpRow({ weekDates, plan, fromDay, onSelectDay }
           {DOW_LONG[dayOfWeek(next.iso)]}
         </p>
         {meta && (
-          <p className="text-[11.5px] font-semibold text-ink-soft mt-0.5">{meta}</p>
+          <p className="text-[13px] font-semibold text-ink-soft mt-0.5">{meta}</p>
         )}
       </div>
       <span className="shrink-0 w-8 h-8 rounded-full inline-flex items-center justify-center
-                       bg-card border border-ct-rim text-clay-deep">
+                       bg-card border border-line-strong text-accent-deep">
         <ArrowRight size={15} strokeWidth={2.4} />
       </span>
     </button>

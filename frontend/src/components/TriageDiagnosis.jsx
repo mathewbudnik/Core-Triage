@@ -4,46 +4,24 @@ import { ChevronDown, CheckCircle2, XCircle, Hand, AlertTriangle, Activity } fro
 import BucketSources from './triage/BucketSources'
 import QualifierChip from './triage/QualifierChip'
 import { splitBucketTitle } from '../lib/qualifierGlossary'
-import Surface from './ui/Surface'
-import Eyebrow from './ui/Eyebrow'
 
 // Section-name → icon + tone. Lets us treat the API's plan dict generically
 // while still giving each section a recognisable feel. Unknown sections fall
 // through to the default theme.
 const PLAN_SECTION_THEMES = {
-  'Immediate next 7–10 days': { icon: Activity, color: 'text-accent',  badge: 'bg-accent/15 border-accent/30' },
-  'Immediate next 7-10 days': { icon: Activity, color: 'text-accent',  badge: 'bg-accent/15 border-accent/30' },
-  'What to avoid for now':    { icon: XCircle,  color: 'text-accent2', badge: 'bg-accent2/10 border-accent2/30' },
-  'Avoid':                    { icon: XCircle,  color: 'text-accent2', badge: 'bg-accent2/10 border-accent2/30' },
-  'When to escalate':         { icon: AlertTriangle, color: 'text-accent3', badge: 'bg-accent3/12 border-accent3/30' },
-  default:                    { icon: CheckCircle2,  color: 'text-text',    badge: 'bg-panel/60 border-outline' },
+  'Immediate next 7–10 days': { icon: Activity,      color: 'text-accent' },
+  'Immediate next 7-10 days': { icon: Activity,      color: 'text-accent' },
+  'What to avoid for now':    { icon: XCircle,       color: 'text-danger' },
+  'Avoid':                    { icon: XCircle,       color: 'text-danger' },
+  'When to escalate':         { icon: AlertTriangle, color: 'text-danger' },
+  default:                    { icon: CheckCircle2,  color: 'text-ink' },
 }
 
-// Severity-driven hero card theming, Almanac palette. Null-safe via the
-// .mild fallback. severe → clay, moderate → ochre, mild → sage, all rendered
-// as soft parchment field-cards rather than saturated gradients.
+// Severity label colour: red for severe, ochre for moderate, sage for mild.
 const SEVERITY_HERO_THEME = {
-  severe: {
-    bg:     'bg-card bg-clay/[0.07] shadow-[0_2px_10px_rgba(42,39,34,0.05)]',
-    border: 'border-clay/45',
-    pillBg: 'bg-clay/20',
-    pillBd: 'border-clay/45',
-    pillTx: 'text-clay-deep',
-  },
-  moderate: {
-    bg:     'bg-card bg-ochre/[0.07] shadow-[0_2px_10px_rgba(42,39,34,0.05)]',
-    border: 'border-ochre/45',
-    pillBg: 'bg-ochre/20',
-    pillBd: 'border-ochre/45',
-    pillTx: 'text-clay-deep',
-  },
-  mild: {
-    bg:     'bg-card bg-sage/[0.07] shadow-[0_2px_10px_rgba(42,39,34,0.05)]',
-    border: 'border-sage/40',
-    pillBg: 'bg-sage/18',
-    pillBd: 'border-sage/40',
-    pillTx: 'text-sage-deep',
-  },
+  severe:   { pillTx: 'text-danger' },
+  moderate: { pillTx: 'text-[#9a6a0c]' },
+  mild:     { pillTx: 'text-sage-deep' },
 }
 
 // Heuristic chip extractor for the hero "quick-action" grid.
@@ -104,7 +82,7 @@ function BucketDetail({ bucket, isPrimary = false }) {
     <div className="space-y-3 pt-3 mt-3 border-t border-outline/40">
       {hasMatches && (
         <div>
-          <div className="flex items-center gap-1.5 text-[10px] uppercase tracking-wide text-accent font-semibold mb-1.5">
+          <div className="flex items-center gap-1.5 text-[12px] text-accent font-semibold mb-1.5">
             <CheckCircle2 size={11} /> Matches if
           </div>
           <ul className="space-y-1">
@@ -119,7 +97,7 @@ function BucketDetail({ bucket, isPrimary = false }) {
       )}
       {hasNotLikely && (
         <div>
-          <div className="flex items-center gap-1.5 text-[10px] uppercase tracking-wide text-ink-soft font-semibold mb-1.5">
+          <div className="flex items-center gap-1.5 text-[12px] text-ink-soft font-semibold mb-1.5">
             <XCircle size={11} /> Probably not this if
           </div>
           <ul className="space-y-1">
@@ -134,7 +112,7 @@ function BucketDetail({ bucket, isPrimary = false }) {
       )}
       {hasQuickTest && (
         <div>
-          <div className="flex items-center gap-1.5 text-[10px] uppercase tracking-wide text-accent3 font-semibold mb-1.5">
+          <div className="flex items-center gap-1.5 text-[12px] text-accent3 font-semibold mb-1.5">
             <Hand size={11} /> Quick self-check
           </div>
           <p className="text-xs text-ink-soft leading-relaxed">{bucket.quick_test}</p>
@@ -171,22 +149,11 @@ export function ResultsHero({ result, form }) {
   )
 
   return (
-    <div className={`rounded-2xl border ${theme.border} ${theme.bg} p-4 sm:p-5`}>
-      <div className="flex flex-wrap gap-1.5 mb-2">
-        <span className={`text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full ${theme.pillBg} ${theme.pillTx} border ${theme.pillBd}`}>
-          {severityLabel}
-        </span>
-        {form?.region && (
-          <span className="text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-sage/15 text-sage-deep border border-sage/40">
-            {form.region}
-          </span>
-        )}
-        {form?.onset && (
-          <span className="text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-paper text-ink-muted border border-ct-hairline">
-            {form.onset} onset
-          </span>
-        )}
-      </div>
+    <div>
+      <p className={`text-[14px] font-semibold ${theme.pillTx}`}>
+        {severityLabel}
+        {form?.onset && <span className="font-normal text-ink-muted">, {form.onset.toLowerCase()} onset</span>}
+      </p>
 
       {/* Split the bucket title into the base name + qualifier so the
           qualifier renders as a tappable chip with a plain-English tooltip
@@ -195,32 +162,25 @@ export function ResultsHero({ result, form }) {
       {(() => {
         const { baseTitle, qualifier } = splitBucketTitle(title)
         return (
-          <h3 className="text-base sm:text-lg font-bold text-ink leading-snug flex items-baseline flex-wrap gap-x-2 gap-y-1">
+          <h3 className="font-serif text-[24px] font-semibold text-ink leading-tight mt-1 flex items-baseline flex-wrap gap-x-2 gap-y-1">
             <span>{baseTitle}</span>
             {qualifier && <QualifierChip qualifier={qualifier} />}
           </h3>
         )
       })()}
-      <p className="text-xs sm:text-sm text-ink-soft mt-1.5 leading-relaxed">{lead}</p>
+      <p className="ct-body-soft mt-2">{lead}</p>
 
       {chips.length > 0 && (
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 mt-3.5">
+        <ul className="mt-4 pt-3 border-t border-line space-y-1.5">
           {chips.map((c, i) => (
-            <div
-              key={i}
-              className="flex items-center gap-1.5 bg-paper border border-ct-hairline rounded-lg px-2.5 py-1.5"
-            >
-              <span className={`w-4 h-4 rounded flex items-center justify-center text-[9px] font-bold shrink-0 ${
-                c.kind === 'do'
-                  ? 'bg-sage/18 text-sage-deep'
-                  : 'bg-clay/15 text-clay-deep'
-              }`}>
-                {c.kind === 'do' ? '✓' : '✗'}
-              </span>
-              <span className="text-[11px] text-ink leading-tight">{c.text}</span>
-            </div>
+            <li key={i} className="flex items-start gap-2 text-[15px] text-ink">
+              {c.kind === 'do'
+                ? <CheckCircle2 size={16} className="mt-0.5 shrink-0 text-sage-deep" />
+                : <XCircle size={16} className="mt-0.5 shrink-0 text-danger" />}
+              <span>{c.text}</span>
+            </li>
           ))}
-        </div>
+        </ul>
       )}
 
       {hasDetail && (
@@ -228,7 +188,7 @@ export function ResultsHero({ result, form }) {
           <button
             type="button"
             onClick={() => setExpanded((v) => !v)}
-            className="mt-4 flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wide text-ink-soft hover:text-ink transition-colors"
+            className="mt-4 flex items-center gap-1 text-[13px] font-semibold text-ink-soft hover:text-ink transition-colors"
             aria-expanded={expanded}
           >
             <span>{expanded ? 'Hide self-check' : 'Why this might be you'}</span>
@@ -270,21 +230,18 @@ export function OtherPossibilities({ buckets }) {
     })
   }
   return (
-    <div className="space-y-2">
-      <Eyebrow>Also possible</Eyebrow>
-      <div className="space-y-2">
+    <div className="pt-4 border-t border-line-strong">
+      <h4 className="font-serif text-[19px] font-semibold mb-1">Also possible</h4>
+      <div>
         {others.map((b, i) => {
           const hasDetail = (b.matches_if && b.matches_if.length > 0)
             || (b.not_likely_if && b.not_likely_if.length > 0)
             || (b.quick_test && b.quick_test.trim().length > 0)
           const isExpanded = expandedIdx.has(i)
           return (
-            <Surface
+            <div
               key={i}
-              tier="flat"
-              padding="sm"
-              rounded="rounded-xl"
-              className={`p-3 ${hasDetail ? 'cursor-pointer hover:border-ct-terracotta/30 transition-colors' : ''}`}
+              className={`py-3 border-b border-line last:border-b-0 ${hasDetail ? 'cursor-pointer group' : ''}`}
               onClick={hasDetail ? () => toggle(i) : undefined}
               role={hasDetail ? 'button' : undefined}
               tabIndex={hasDetail ? 0 : undefined}
@@ -300,14 +257,14 @@ export function OtherPossibilities({ buckets }) {
                   {(() => {
                     const { baseTitle, qualifier } = splitBucketTitle(b.title)
                     return (
-                      <p className="text-sm font-semibold text-ink leading-snug flex items-baseline flex-wrap gap-x-1.5 gap-y-1">
+                      <p className="text-[15px] font-semibold text-ink leading-snug flex items-baseline flex-wrap gap-x-2 gap-y-1 group-hover:text-accent-deep">
                         <span>{baseTitle}</span>
                         {qualifier && <QualifierChip qualifier={qualifier} size="sm" />}
                       </p>
                     )
                   })()}
                   {b.why && (
-                    <p className="text-xs text-ink-soft mt-1 leading-relaxed">{b.why}</p>
+                    <p className="text-[14px] text-ink-soft mt-1 leading-relaxed">{b.why}</p>
                   )}
                 </div>
                 {hasDetail && (
@@ -331,7 +288,7 @@ export function OtherPossibilities({ buckets }) {
                   </motion.div>
                 )}
               </AnimatePresence>
-            </Surface>
+            </div>
           )
         })}
       </div>
@@ -350,21 +307,21 @@ export function ActionPlan({ plan }) {
   const entries = Object.entries(plan).filter(([, items]) => Array.isArray(items) && items.length > 0)
   if (entries.length === 0) return null
   return (
-    <Surface tier="default" padding="md" rounded="rounded-2xl" className="sm:p-5 space-y-4">
-      <Eyebrow>Your action plan</Eyebrow>
-      <div className="space-y-4">
+    <div className="pt-4 border-t border-line-strong">
+      <h4 className="font-serif text-[19px] font-semibold mb-3">What to do</h4>
+      <div className="space-y-5">
         {entries.map(([section, items]) => {
           const theme = PLAN_SECTION_THEMES[section] ?? PLAN_SECTION_THEMES.default
           const Icon = theme.icon
           return (
             <div key={section}>
-              <div className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md border ${theme.badge} mb-2`}>
-                <Icon size={11} className={theme.color} strokeWidth={2.4} />
-                <span className={`text-[10px] font-bold uppercase tracking-wide ${theme.color}`}>{section}</span>
-              </div>
+              <p className={`flex items-center gap-1.5 text-[14px] font-semibold mb-1.5 ${theme.color}`}>
+                <Icon size={14} strokeWidth={2.4} />
+                {section.replace(/7[–-]10/, '7 to 10')}
+              </p>
               <ul className="space-y-1.5">
                 {items.map((item, i) => (
-                  <li key={i} className="flex items-start gap-2 text-[13px] text-ink leading-relaxed">
+                  <li key={i} className="flex items-start gap-2 text-[15px] text-ink-soft leading-relaxed">
                     <span className={`mt-1.5 w-1 h-1 rounded-full shrink-0 ${theme.color.replace('text-', 'bg-')}`} />
                     <span>{item}</span>
                   </li>
@@ -374,7 +331,7 @@ export function ActionPlan({ plan }) {
           )
         })}
       </div>
-    </Surface>
+    </div>
   )
 }
 
@@ -394,7 +351,7 @@ export default function TriageDiagnosis({ result, form, revealMode = 'instant' }
   if (!result) return null
   if (revealMode !== 'cascade') {
     return (
-      <div className="space-y-3">
+      <div className="space-y-6">
         <ResultsHero result={result} form={form} />
         <ActionPlan plan={result.plan} />
         <OtherPossibilities buckets={result.buckets} />

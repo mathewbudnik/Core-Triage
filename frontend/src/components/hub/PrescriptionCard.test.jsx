@@ -15,13 +15,12 @@ const activePresc = {
 }
 
 describe('PrescriptionCard', () => {
-  it('renders the active block: axis eyebrow, 3 drills, progress', () => {
+  it('renders the active block: gap, 3 drills, progress', () => {
     render(<PrescriptionCard prescription={activePresc} gapAxis="technique" hasSends onCheck={() => {}} />)
-    expect(screen.getByText(/PRESCRIBED/i)).toBeTruthy()
     expect(screen.getByText(/Technique is your gap/i)).toBeTruthy()
     expect(screen.getByText('Silent feet')).toBeTruthy()
     expect(screen.getByText('Slab smearing')).toBeTruthy()
-    expect(screen.getByText(/4 \/ 9|4 of 9/)).toBeTruthy()
+    expect(screen.getByText(/4 of 9 done/)).toBeTruthy()
   })
 
   it('calls onCheck with the drill key when an incomplete drill is tapped', () => {

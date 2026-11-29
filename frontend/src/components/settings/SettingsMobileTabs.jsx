@@ -34,7 +34,7 @@ export default function SettingsMobileTabs({ active, onNavigate }) {
   }, [active])
 
   return (
-    <div className="lg:hidden sticky top-0 z-20 -mx-5 mb-5 bg-ct-forest/95 backdrop-blur-sm border-b border-ct-hairline">
+    <div className="lg:hidden sticky top-0 z-20 -mx-5 mb-5 bg-paper/95 backdrop-blur-sm border-b border-line">
       <div
         className="flex gap-1.5 overflow-x-auto px-5 py-3"
         style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
@@ -56,12 +56,12 @@ export default function SettingsMobileTabs({ active, onNavigate }) {
                   ? ''
                   : danger
                     ? 'text-red-400/55 border-transparent hover:text-red-400'
-                    : 'text-ink-soft border-transparent hover:text-ct-cream')
+                    : 'text-ink-soft border-transparent hover:text-ink')
               }
               style={isActive ? {
-                background: 'rgba(197,138,119,0.14)',
-                color: '#b06a4f',
-                borderColor: 'rgba(197,138,119,0.40)',
+                background: 'rgba(39,71,168,0.14)',
+                color: '#1b347f',
+                borderColor: 'rgba(39,71,168,0.40)',
               } : undefined}
             >
               <Icon size={13} strokeWidth={isActive ? 2.25 : 2} className="flex-shrink-0" />

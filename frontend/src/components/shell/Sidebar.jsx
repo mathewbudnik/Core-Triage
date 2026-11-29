@@ -1,22 +1,10 @@
 import { Home, Dumbbell, TrendingUp, MessageCircle, Stethoscope, AlertTriangle, Bug } from 'lucide-react'
 import NavItem from './NavItem'
-import WeekDots from './WeekDots'
 import SpecimenCard from './SpecimenCard'
 
 /**
- * Sidebar — the Almanac shell's vertical chrome.
- *
- * Top cluster (anchored to the top): brand wordmark + mono sub-line,
- * SpecimenCard, and the 5-item nav. A flexible spacer pushes the bottom
- * cluster (WeekDots, 1:1 coaching CTA, footer links) to the bottom.
- *
- * Props:
- *   user:       optional signed-in user (passed to SpecimenCard)
- *   weekDays:   boolean[7] for the "this week" dots
- *   onNavClick: optional callback fired when any nav item is tapped (used by
- *               AppShell to close the mobile drawer)
- *   onCoachingClick: optional callback for the coaching CTA
- *   onFooterClick:   optional (key) => void for About / Privacy / Terms links
+ * Sidebar: wordmark, who you are, the five sections, then coaching, a
+ * safety note and footer links pinned to the bottom.
  */
 const NAV = [
   { to: '/home', icon: Home, label: 'Home' },
@@ -30,90 +18,64 @@ const FOOTER = ['About', 'Privacy', 'Terms', 'Disclaimer']
 
 export default function Sidebar({
   user,
-  weekDays = [],
   onNavClick,
   onCoachingClick,
   onFooterClick,
 }) {
   return (
-    <div className="h-full flex flex-col bg-side border-r border-ct-rim px-3 py-4">
-      {/* Brand */}
-      <div className="font-serif font-semibold text-[18px] text-ink px-1.5 pt-0.5">
+    <div className="h-full flex flex-col bg-side border-r border-line px-3 py-5 overflow-y-auto">
+      <div className="font-serif font-semibold text-[21px] tracking-[-0.02em] text-ink px-1.5 mb-4">
         CoreTriage
       </div>
-      <div className="font-mono text-[8px] tracking-[0.18em] uppercase text-ink-muted px-1.5 pb-3">
-        climb · progress
-      </div>
 
-      {/* Identity card */}
       <SpecimenCard user={user} />
 
-      {/* Nav */}
       <nav className="flex flex-col gap-0.5">
         {NAV.map((item) => (
-          <NavItem
-            key={item.to}
-            to={item.to}
-            icon={item.icon}
-            label={item.label}
-            onClick={onNavClick}
-          />
+          <NavItem key={item.to} to={item.to} icon={item.icon} label={item.label} onClick={onNavClick} />
         ))}
       </nav>
 
-      {/* Flexible spacer pins the bottom cluster down */}
-      <div className="flex-1 min-h-[14px]" />
+      <div className="flex-1 min-h-[24px]" />
 
-      {/* This-week dots */}
-      <WeekDots days={weekDays} />
-
-      {/* 1:1 Coaching CTA */}
       <button
         type="button"
         onClick={onCoachingClick}
-        className="text-left rounded-lg border border-ct-hairline bg-card p-3 mt-3.5"
+        className="text-left px-1.5 pt-3 border-t border-line group"
       >
-        <div className="font-mono text-[8px] tracking-[0.14em] uppercase text-sage-deep">
-          1:1 Coaching
-        </div>
-        <div className="font-serif text-[12.5px] leading-tight text-ink mt-1 mb-1">
-          Personal review from a V13 boulderer
-        </div>
-        <div className="text-[11px] font-semibold text-clay-deep">Apply →</div>
+        <span className="block text-[13px] font-semibold text-ink">1:1 coaching</span>
+        <span className="block text-[12px] text-ink-soft mt-0.5 leading-snug">
+          Video review and a plan from a V13 boulderer.
+        </span>
+        <span className="block text-[12px] font-semibold text-accent mt-1 group-hover:underline underline-offset-4">Apply</span>
       </button>
 
-      {/* Safety note — important for a triage product */}
-      <div className="flex items-start gap-1.5 px-1.5 mt-3">
-        <AlertTriangle size={11} className="text-clay-deep shrink-0 mt-0.5" />
-        <p className="text-[10px] leading-relaxed text-ink-muted">
-          Severe symptoms or major trauma: seek professional evaluation.
+      <div className="flex items-start gap-1.5 px-1.5 mt-4">
+        <AlertTriangle size={12} className="text-danger shrink-0 mt-0.5" />
+        <p className="text-[13px] leading-snug text-ink-muted">
+          Severe pain, numbness, or a pop you heard: see a professional.
         </p>
       </div>
 
-      {/* Footer links */}
-      <div className="flex flex-wrap gap-x-2 gap-y-1 px-1.5 mt-2.5 font-mono text-[8px] tracking-[0.1em] uppercase text-ink-muted">
-        {FOOTER.map((label, i) => (
-          <span key={label} className="flex gap-2">
-            {i > 0 && <span aria-hidden="true">·</span>}
-            <button
-              type="button"
-              onClick={() => onFooterClick?.(label.toLowerCase())}
-              className="hover:text-ink-soft transition-colors"
-            >
-              {label}
-            </button>
-          </span>
+      <div className="flex flex-wrap gap-x-3 gap-y-1 px-1.5 mt-3 text-[12px] text-ink-muted">
+        {FOOTER.map((label) => (
+          <button
+            key={label}
+            type="button"
+            onClick={() => onFooterClick?.(label.toLowerCase())}
+            className="hover:text-ink transition-colors"
+          >
+            {label}
+          </button>
         ))}
+        <button
+          type="button"
+          onClick={() => onFooterClick?.('bug')}
+          className="flex items-center gap-1 hover:text-ink transition-colors"
+        >
+          <Bug size={11} /> Report a bug
+        </button>
       </div>
-
-      {/* Report a bug */}
-      <button
-        type="button"
-        onClick={() => onFooterClick?.('bug')}
-        className="flex items-center gap-1 px-1.5 mt-2 font-mono text-[8px] tracking-[0.1em] uppercase text-ink-muted hover:text-clay-deep transition-colors"
-      >
-        <Bug size={9} /> Report a bug
-      </button>
     </div>
   )
 }

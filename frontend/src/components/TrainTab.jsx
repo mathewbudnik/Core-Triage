@@ -7,10 +7,8 @@ import { useHubData } from '../hooks/useHubData'
 
 const PROFILE_CACHE_KEY = 'train.profile'
 const PLAN_CACHE_KEY    = 'train.activePlan'
-import { workingTierFromHardest } from '../lib/tier'
 import { currentWeekDates, dayStatusFor, sessionForDay } from '../lib/trainSessions'
 import { useIsDesktop } from '../hooks/useIsDesktop'
-import TierThemeRoot from './TierThemeRoot'
 import ProfileSetup from './ProfileSetup'
 import TrainHeader from './train/TrainHeader'
 import TrainCalendar from './train/TrainCalendar'
@@ -49,8 +47,8 @@ function friendlyPlanError(msg) {
 function EmptyState({ icon: Icon, title, body, action }) {
   return (
     <div className="flex flex-col items-center justify-center h-full text-center px-8 py-16 space-y-5">
-      <div className="w-14 h-14 rounded-2xl bg-clay/10 border border-clay/25 flex items-center justify-center">
-        <Icon size={24} className="text-clay-deep" />
+      <div className="w-14 h-14 rounded-2xl bg-accent/10 border border-accent/25 flex items-center justify-center">
+        <Icon size={24} className="text-accent-deep" />
       </div>
       <div>
         <p className="font-semibold text-ink">{title}</p>
@@ -84,7 +82,6 @@ export default function TrainTab({ user, dbReady, onLoginClick }) {
   const [logPrefill, setLogPrefill] = useState(null) // { sessionType, duration_min } | null
 
   const hub = useHubData(user)
-  const tierId = workingTierFromHardest(hub.hardestSends)
   const isDesktop = useIsDesktop()
 
   const load = useCallback(async () => {
@@ -170,8 +167,8 @@ export default function TrainTab({ user, dbReady, onLoginClick }) {
     return (
       <EmptyState
         icon={Dumbbell}
-        title="Sign in to access training"
-        body="Your training plan and progress are private. Create a free account to get started."
+        title="Log in to see your training"
+        body="A four-week plan built around your grades, schedule, and any injuries."
         action={
           <button onClick={onLoginClick} className="btn-primary flex items-center gap-2">
             <LogIn size={15} />
@@ -184,31 +181,31 @@ export default function TrainTab({ user, dbReady, onLoginClick }) {
 
   if (state === 'loading') {
     return (
-      <TierThemeRoot hardest={hub.hardestSends} global>
+      <>
         <div className="flex items-center justify-center min-h-[60vh]">
-          <Loader2 size={22} className="text-[var(--tier-light)] animate-spin" />
+          <Loader2 size={22} className="text-accent animate-spin" />
         </div>
-      </TierThemeRoot>
+      </>
     )
   }
 
   if (state === 'setup') {
     return (
-      <TierThemeRoot hardest={hub.hardestSends} global>
+      <>
         <AnimatePresence>
           <motion.div key="setup" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}>
             <ProfileSetup user={user} onComplete={handleProfileComplete} />
           </motion.div>
         </AnimatePresence>
-      </TierThemeRoot>
+      </>
     )
   }
 
   if (state === 'generating') {
     return (
-      <TierThemeRoot hardest={hub.hardestSends} global>
+      <>
         <div className="flex flex-col items-center justify-center min-h-[60vh] space-y-4 text-center px-8">
-          <Loader2 size={28} className="text-[var(--tier-light)] animate-spin" />
+          <Loader2 size={28} className="text-accent animate-spin" />
           <div>
             <p className="text-[15px] font-extrabold text-ink -tracking-[0.01em]">Building your plan…</p>
             <p className="text-[12.5px] font-semibold text-ink-soft mt-1">
@@ -216,13 +213,13 @@ export default function TrainTab({ user, dbReady, onLoginClick }) {
             </p>
           </div>
         </div>
-      </TierThemeRoot>
+      </>
     )
   }
 
   if (state === 'error') {
     return (
-      <TierThemeRoot hardest={hub.hardestSends} global>
+      <>
         <div className="max-w-2xl mx-auto px-4 py-8">
           <EmptyState
             icon={Dumbbell}
@@ -232,15 +229,15 @@ export default function TrainTab({ user, dbReady, onLoginClick }) {
               <button onClick={load}
                       className="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl
                                  text-[12px] font-bold text-ink
-                                 bg-card border border-ct-rim
-                                 hover:border-clay/50 hover:text-clay-deep transition-colors">
+                                 bg-card border border-line-strong
+                                 hover:border-accent/50 hover:text-accent-deep transition-colors">
                 <RefreshCw size={13} />
                 Retry
               </button>
             }
           />
         </div>
-      </TierThemeRoot>
+      </>
     )
   }
 
@@ -283,26 +280,24 @@ export default function TrainTab({ user, dbReady, onLoginClick }) {
   const editProfileBlock = (
     <button
       onClick={() => setState('setup')}
-      className="px-1 text-[11px] font-bold text-ink-soft hover:text-ink transition-colors"
+      className="text-[13px] font-medium text-accent hover:underline underline-offset-4"
     >
-      Edit profile ›
+      Edit climbing profile
     </button>
   )
 
   return (
-    <TierThemeRoot hardest={hub.hardestSends} global>
-      <div className="relative p-4 md:p-6 max-w-md md:max-w-4xl mx-auto text-ink">
+    <>
+      <div className="relative px-4 md:px-8 py-6 md:py-10 max-w-5xl mx-auto text-ink">
 
         <TrainHeader
-          tierId={tierId}
           plan={plan}
-          streakDays={hub.streakDays}
           currentWeek={curWeek}
           onOpenPlan={() => setPlanSheetOpen(true)}
         />
 
         {isDesktop ? (
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-2 gap-8">
             <div className="space-y-4">{calendarBlock}</div>
             <div className="space-y-4">
               {heroBlock}
@@ -341,6 +336,6 @@ export default function TrainTab({ user, dbReady, onLoginClick }) {
           onLogged={() => { setLogPrefill(null); load() }}
         />
       </div>
-    </TierThemeRoot>
+    </>
   )
 }

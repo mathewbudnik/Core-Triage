@@ -55,37 +55,15 @@ export default function SettingsPage({ user, onUserChange, onLogout, onToast, on
   }, [])
 
   return (
-    <div
-      className="relative"
-      style={{
-        backgroundImage:
-          'radial-gradient(ellipse 1200px 600px at 20% -10%, rgba(151,168,134,0.07), transparent 60%), ' +
-          'radial-gradient(ellipse 1000px 500px at 90% 10%, rgba(197,138,119,0.06), transparent 60%)',
-      }}
-    >
+    <div className="relative">
       <div className="relative z-[1] max-w-[1140px] mx-auto grid grid-cols-1 lg:grid-cols-[220px_1fr] gap-9 px-5 lg:px-7 pt-7 pb-20">
         <SettingsSidebar active={active} onNavigate={scrollToSection} />
 
         <main className="min-w-0">
-          <div className="mb-7">
-            <div className="text-[11px] font-bold uppercase tracking-[0.16em] text-ink-muted mb-2">
-              Settings
-            </div>
-            <h1 className="text-[34px] font-extrabold tracking-tight leading-[1.05] text-ct-cream m-0">
-              Make it{' '}
-              <span
-                style={{
-                  backgroundImage: 'linear-gradient(90deg, #b06a4f, #c58a77)',
-                  WebkitBackgroundClip: 'text',
-                  WebkitTextFillColor: 'transparent',
-                }}
-              >
-                yours
-              </span>
-              .
-            </h1>
-            <p className="text-ink-soft mt-2 text-sm max-w-[560px]">
-              Profile, climbing style, subscription, and privacy — all in one place.
+          <div className="mb-8">
+            <h1 className="ct-display">Settings</h1>
+            <p className="ct-body-soft mt-2 max-w-[560px]">
+              Your profile, climbing details, subscription, and data.
             </p>
           </div>
 

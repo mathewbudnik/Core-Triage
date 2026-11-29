@@ -50,10 +50,10 @@ export default function PlanArcSheet({ open, plan, onClose, onSelectWeek }) {
   const sheetClass = isDesktop
     ? `fixed top-[6vh] left-1/2 -translate-x-1/2 z-50
        w-full max-w-md max-h-[88vh] overflow-auto overscroll-contain
-       bg-card border-[0.5px] border-ct-rim
+       bg-card border-[0.5px] border-line-strong
        rounded-3xl px-4 pt-3 pb-5`
     : `fixed bottom-0 inset-x-0 z-50
-       bg-card border-t-[0.5px] border-ct-rim
+       bg-card border-t-[0.5px] border-line-strong
        rounded-t-3xl px-4 pt-3
        pb-[calc(1.5rem+env(safe-area-inset-bottom))]
        max-h-[88vh] overflow-auto`
@@ -100,7 +100,7 @@ export default function PlanArcSheet({ open, plan, onClose, onSelectWeek }) {
               </button>
             </div>
             {plan?.phase && (
-              <p className="text-[11px] font-bold uppercase tracking-[0.10em] text-ink-soft mb-3 px-1">
+              <p className="text-[13px] font-bold text-ink-soft mb-3 px-1">
                 {plan.duration_weeks}-week {plan.phase} phase
               </p>
             )}
@@ -111,8 +111,8 @@ export default function PlanArcSheet({ open, plan, onClose, onSelectWeek }) {
                 const icon = status === 'past'
                   ? <Check size={14} strokeWidth={2.8} className="text-sage-deep" />
                   : status === 'current'
-                    ? <span className="w-2.5 h-2.5 rounded-full bg-clay"
-                            style={{ boxShadow: '0 0 8px rgba(176,106,79,0.55)' }} />
+                    ? <span className="w-2.5 h-2.5 rounded-full bg-accent"
+                            style={{ boxShadow: '0 0 8px rgba(27,52,127,0.55)' }} />
                     : <Circle size={12} strokeWidth={2.2} className="text-ink-muted" />
                 const isDeload = (wi + 1) === totalWeeks
                 return (
@@ -121,19 +121,19 @@ export default function PlanArcSheet({ open, plan, onClose, onSelectWeek }) {
                       type="button"
                       onClick={() => { onSelectWeek(weekStartIso); onClose() }}
                       className={`w-full flex items-center justify-between gap-3 px-4 py-3.5 rounded-2xl
-                                  bg-paper border border-ct-rim
-                                  hover:bg-ink/[0.04] transition-colors text-left ${status === 'current' ? 'ring-1 ring-clay/40' : ''}`}
+                                  bg-paper border border-line-strong
+                                  hover:bg-ink/[0.04] transition-colors text-left ${status === 'current' ? 'ring-1 ring-accent/40' : ''}`}
                     >
                       <div className="flex items-center gap-3">
                         <span className="inline-flex items-center justify-center w-6 h-6">{icon}</span>
                         <div>
                           <p className="text-[13.5px] font-extrabold leading-tight text-ink">Week {wi + 1}</p>
-                          <p className="text-[10.5px] font-bold text-ink-soft mt-0.5 uppercase tracking-[0.08em]">
+                          <p className="text-[12px] font-bold text-ink-soft mt-0.5">
                             {isDeload ? 'Deload week' : status === 'current' ? 'This week' : status === 'past' ? 'Complete' : 'Upcoming'}
                           </p>
                         </div>
                       </div>
-                      <span className="text-[10.5px] font-bold text-ink-soft tabular-nums">
+                      <span className="text-[12px] font-bold text-ink-soft tabular-nums">
                         {new Date(weekStartIso + 'T00:00:00').toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}
                       </span>
                     </button>

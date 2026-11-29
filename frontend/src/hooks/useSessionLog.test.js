@@ -48,12 +48,8 @@ describe('useSessionLog (preserved /api/training contract)', () => {
     // Flash → f counter; same merge the legacy TrainingLogEntry produced.
     expect(payload.climbs.boulder.V5).toEqual({ s: 0, f: 1, p: 0 })
 
-    // A successful climb log opens the celebration overlay; onClose only
-    // fires once the user dismisses it (closeSummary) — preserved behavior.
-    await waitFor(() => expect(result.current.summaryOpen).toBe(true))
-    expect(onClose).not.toHaveBeenCalled()
-    act(() => { result.current.closeSummary() })
-    expect(onClose).toHaveBeenCalled()
+    // A successful log closes the host straight away (no celebration overlay).
+    await waitFor(() => expect(onClose).toHaveBeenCalled())
   })
 
   it('merges redpoint→s and project→p across grades', async () => {

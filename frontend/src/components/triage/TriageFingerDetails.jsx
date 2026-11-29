@@ -42,8 +42,8 @@ export default function TriageFingerDetails({
 
       <div>
         <p className="text-xs font-semibold text-ink-soft mb-1">Where on the finger?</p>
-        <p className="text-[11px] text-ink-muted mb-2 leading-snug">
-          Press lightly along your finger to find the tender spot — pick the area closest to it.
+        <p className="text-[13px] text-ink-muted mb-2 leading-snug">
+          Press lightly along your finger to find the tender spot, then pick the area closest to it.
         </p>
         <ChipGroup
           options={locationChips}
@@ -65,9 +65,9 @@ export default function TriageFingerDetails({
         <button
           type="button"
           onClick={onSkip}
-          className="text-[11px] font-semibold text-ink-soft hover:text-ct-cream transition-colors"
+          className="text-[13px] font-semibold text-ink-soft hover:text-ink transition-colors"
         >
-          Skip this — not sure ›
+          Not sure, skip this
         </button>
       )}
     </div>

@@ -45,15 +45,15 @@ const SEVERITY_VISUALS = {
   },
   important: {
     label: 'Important',
-    dotClass:    'text-clay-deep',
-    border:      'border-clay/40',
-    bg:          'bg-clay/10',
-    badgeText:   'text-clay-deep',
+    dotClass:    'text-accent-deep',
+    border:      'border-accent/40',
+    bg:          'bg-accent/10',
+    badgeText:   'text-accent-deep',
   },
   polish: {
     label: 'Polish',
     dotClass:    'text-ink-soft',
-    border:      'border-ct-rim',
+    border:      'border-line-strong',
     bg:          'bg-side',
     badgeText:   'text-ink-soft',
   },
@@ -83,12 +83,12 @@ export default function AnalysisReport({ findings, thumbnails, onJumpTo, onFocus
   if (flags.length === 0 && wins.length === 0) {
     return (
       <div className="ct-surface rounded-2xl p-5 flex items-start gap-3">
-        <Activity size={16} className="text-clay-deep flex-shrink-0 mt-0.5" />
+        <Activity size={16} className="text-accent-deep flex-shrink-0 mt-0.5" />
         <div>
           <p className="text-sm font-bold text-ink">Nothing to call out on this clip.</p>
           <p className="text-xs text-ink-soft mt-1 leading-snug">
             The analyzer didn't find any sustained technique flags or notable wins.
-            Try a clip with a longer attempt or a different angle — early detectors
+            Try a clip with a longer attempt or a different angle. Early detectors
             only catch a few specific patterns.
           </p>
         </div>
@@ -133,7 +133,7 @@ export default function AnalysisReport({ findings, thumbnails, onJumpTo, onFocus
                 ({showTakeaway ? restFlags.length : rankedFlags.length})
               </span>
             </h3>
-            <p className="text-[10px] text-ink-muted">
+            <p className="text-[12px] text-ink-muted">
               Tap a card for details
             </p>
           </div>
@@ -173,10 +173,10 @@ export default function AnalysisReport({ findings, thumbnails, onJumpTo, onFocus
  * fired once. Sorted by descending count.
  */
 const REGION_TINTS = {
-  'shoulders-arms': 'border-ct-rim text-ink-soft bg-side',
-  'hips-core':       'border-clay/40 text-clay-deep bg-clay/10',
-  'knees-feet':      'border-ct-rim text-ink-soft bg-side',
-  'head-gaze':       'border-ct-rim text-ink-soft bg-side',
+  'shoulders-arms': 'border-line-strong text-ink-soft bg-side',
+  'hips-core':       'border-accent/40 text-accent-deep bg-accent/10',
+  'knees-feet':      'border-line-strong text-ink-soft bg-side',
+  'head-gaze':       'border-line-strong text-ink-soft bg-side',
 }
 
 function RegionSummary({ flags }) {
@@ -192,13 +192,13 @@ function RegionSummary({ flags }) {
   const entries = [...totals.entries()].sort((a, b) => b[1] - a[1])
   return (
     <div className="flex flex-wrap items-center gap-1.5">
-      <span className="text-[10px] font-bold uppercase tracking-[0.12em] text-ink-muted">
+      <span className="text-[12px] font-bold text-ink-muted">
         By region
       </span>
       {entries.map(([region, count]) => (
         <span
           key={region}
-          className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md border text-[10px] font-semibold ${REGION_TINTS[region] || REGION_TINTS['shoulders-arms']}`}
+          className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md border text-[12px] font-semibold ${REGION_TINTS[region] || REGION_TINTS['shoulders-arms']}`}
         >
           <span className="ct-tnum">{count}</span>
           <span>{bodyRegionLabel(region)}</span>
@@ -223,30 +223,30 @@ function RegionSummary({ flags }) {
  */
 const SEVERITY_BORDER = {
   critical:  'border-red-500/40 bg-red-500/10',
-  important: 'border-clay/40 bg-clay/10',
-  polish:    'border-ct-rim bg-side',
+  important: 'border-accent/40 bg-accent/10',
+  polish:    'border-line-strong bg-side',
 }
 
 const SEVERITY_DOT = {
   critical:  'text-red-500',
-  important: 'text-clay-deep',
+  important: 'text-accent-deep',
   polish:    'text-ink-soft',
 }
 
 function CompoundMoments({ moments, onJumpTo }) {
   return (
-    <div className="ct-surface rounded-2xl border-clay/40 bg-clay/10 p-4 flex flex-col gap-3">
+    <div className="ct-surface rounded-2xl border-accent/40 bg-accent/10 p-4 flex flex-col gap-3">
       <div className="flex items-center gap-2">
-        <Layers size={14} className="text-clay-deep" />
-        <span className="text-[11px] font-bold uppercase tracking-[0.13em] text-clay-deep">
+        <Layers size={14} className="text-accent-deep" />
+        <span className="text-[13px] font-bold text-accent-deep">
           Moments to study
         </span>
-        <span className="text-[10px] text-ink-muted ml-1">
+        <span className="text-[12px] text-ink-muted ml-1">
           ({moments.length})
         </span>
       </div>
-      <p className="text-[11px] text-ink-soft leading-snug -mt-1">
-        Single moves where multiple issues fired together — usually one fix addresses them all.
+      <p className="text-[13px] text-ink-soft leading-snug -mt-1">
+        Single moves where several issues showed up together. One fix usually covers them all.
       </p>
       <ul className="flex flex-col gap-2">
         {moments.map((moment, i) => (
@@ -266,11 +266,11 @@ function CompoundMomentRow({ moment, onJumpTo }) {
     <li className={`rounded-lg border ${border} p-3 flex items-start gap-3`}>
       <div className="flex-1 min-w-0 flex flex-col gap-1.5">
         <div className="flex items-center gap-2 flex-wrap">
-          <span className="text-[10px] font-bold uppercase tracking-wider text-ink-soft">
+          <span className="text-[12px] font-bold text-ink-soft">
             {regions}
           </span>
-          <span className="text-[10px] text-ink-muted">·</span>
-          <span className="text-[10px] text-ink-soft ct-tnum">
+          <span className="text-[12px] text-ink-muted">·</span>
+          <span className="text-[12px] text-ink-soft ct-tnum">
             {formatTime(moment.ts)}
           </span>
         </div>
@@ -291,7 +291,7 @@ function CompoundMomentRow({ moment, onJumpTo }) {
       <button
         type="button"
         onClick={() => onJumpTo(moment.ts)}
-        className="flex-shrink-0 flex items-center gap-1 self-start px-2.5 py-1 rounded-md text-[11px] font-bold bg-clay-deep text-cream hover:brightness-110 transition"
+        className="flex-shrink-0 flex items-center gap-1 self-start px-2.5 py-1 rounded-md text-[13px] font-bold bg-accent-deep text-cream hover:brightness-110 transition"
       >
         Jump
         <ChevronRight size={11} />
@@ -315,10 +315,10 @@ function WhatWorked({ wins, onJumpTo }) {
     <div className="ct-surface rounded-2xl border-sage/40 bg-sage/10 p-4 flex flex-col gap-3">
       <div className="flex items-center gap-2">
         <Sparkles size={14} className="text-sage-deep" />
-        <span className="text-[11px] font-bold uppercase tracking-[0.13em] text-sage-deep">
+        <span className="text-[13px] font-bold text-sage-deep">
           What worked
         </span>
-        <span className="text-[10px] text-ink-muted ml-1">
+        <span className="text-[12px] text-ink-muted ml-1">
           ({wins.length})
         </span>
       </div>
@@ -346,7 +346,7 @@ function WinRow({ win, onJumpTo }) {
           <button
             type="button"
             onClick={() => onJumpTo(firstTs)}
-            className="self-start flex items-center gap-1 text-[10px] font-semibold text-sage-deep hover:text-clay-deep transition-colors ct-tnum"
+            className="self-start flex items-center gap-1 text-[12px] font-semibold text-sage-deep hover:text-accent-deep transition-colors ct-tnum"
           >
             {count > 1 ? `${count}× · first at ` : ''}{formatTime(firstTs)}
             <ChevronRight size={10} />
@@ -384,19 +384,19 @@ function FindingCard({ finding, thumbnail, onJumpTo, onFocusFinding, feedback, o
         className="w-full text-left p-3 flex items-start gap-3 hover:bg-ink/[0.04] transition-colors"
       >
         {thumbnail && (
-          <div className="flex-shrink-0 w-16 h-12 rounded-md overflow-hidden bg-side border border-ct-hairline">
+          <div className="flex-shrink-0 w-16 h-12 rounded-md overflow-hidden bg-side border border-line">
             <img src={thumbnail} alt="" className="w-full h-full object-cover" />
           </div>
         )}
         <div className="flex-1 min-w-0 flex flex-col gap-1.5">
           {/* Badges */}
           <div className="flex items-center gap-1.5 flex-wrap">
-            <span className={`inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded border border-current ${visuals.badgeText}`}>
+            <span className={`inline-flex items-center gap-1 text-[12px] font-bold px-1.5 py-0.5 rounded border border-current ${visuals.badgeText}`}>
               <Circle size={8} strokeWidth={0} fill="currentColor" className={visuals.dotClass} />
               {visuals.label}
             </span>
             {finding.isFallProximal && (
-              <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-red-500/10 border border-red-500/40 text-red-500">
+              <span className="inline-flex items-center gap-1 text-[12px] font-bold px-1.5 py-0.5 rounded bg-red-500/10 border border-red-500/40 text-red-500">
                 <AlertTriangle size={9} />
                 Near fall
               </span>
@@ -407,8 +407,8 @@ function FindingCard({ finding, thumbnail, onJumpTo, onFocusFinding, feedback, o
             <h4 className="text-sm font-bold text-ink leading-tight">{finding.name}</h4>
             <p className="text-sm text-ink-soft mt-0.5 leading-snug">{finding.cue}</p>
             {showMisfireHint && (
-              <p className="text-[10px] text-ink-muted mt-1.5 leading-snug italic">
-                You&rsquo;ve flagged this rule wrong {totalWrong} times before — does it fit this clip?
+              <p className="text-[12px] text-ink-muted mt-1.5 leading-snug italic">
+                You&rsquo;ve flagged this rule as wrong {totalWrong} times before. Does it fit this clip?
               </p>
             )}
           </div>
@@ -424,7 +424,7 @@ function FindingCard({ finding, thumbnail, onJumpTo, onFocusFinding, feedback, o
 
       {/* Expanded content */}
       {expanded && (
-        <div className="border-t border-ct-hairline px-3 py-3 flex flex-col gap-3 bg-ink/[0.04]">
+        <div className="border-t border-line px-3 py-3 flex flex-col gap-3 bg-ink/[0.04]">
           {finding.whyItMatters && <Section label="Why it matters">{finding.whyItMatters}</Section>}
           {finding.howToFix && <Section label="How to fix">{finding.howToFix}</Section>}
           {finding.whenYouSeeIt && <Section label="When you see it">{finding.whenYouSeeIt}</Section>}
@@ -437,13 +437,13 @@ function FindingCard({ finding, thumbnail, onJumpTo, onFocusFinding, feedback, o
           <button
             type="button"
             onClick={(e) => { e.stopPropagation(); onFocusFinding(finding) }}
-            className="flex items-center gap-1 text-[11px] font-bold text-cream bg-clay hover:brightness-110 px-2.5 py-1 rounded-md transition"
+            className="flex items-center gap-1 text-[13px] font-bold text-cream bg-accent hover:brightness-110 px-2.5 py-1 rounded-md transition"
           >
             <Activity size={11} />
             Show me
           </button>
         )}
-        <span className="text-[10px] text-ink-soft mr-1">
+        <span className="text-[12px] text-ink-soft mr-1">
           {finding.instanceCount === 1 ? '1 instance' : `${finding.instanceCount} instances`}
         </span>
         {finding.timestamps.map((ms, i) => (
@@ -451,7 +451,7 @@ function FindingCard({ finding, thumbnail, onJumpTo, onFocusFinding, feedback, o
             key={i}
             type="button"
             onClick={(e) => { e.stopPropagation(); onJumpTo(ms) }}
-            className="flex items-center gap-1 text-[11px] font-semibold text-ink-soft hover:text-clay-deep bg-card hover:bg-side border border-ct-rim hover:border-clay/50 px-2 py-1 rounded-md transition-colors ct-tnum"
+            className="flex items-center gap-1 text-[13px] font-semibold text-ink-soft hover:text-accent-deep bg-card hover:bg-side border border-line-strong hover:border-accent/50 px-2 py-1 rounded-md transition-colors ct-tnum"
           >
             {formatTime(ms)}
             <ChevronRight size={10} />
@@ -468,13 +468,13 @@ function FindingCard({ finding, thumbnail, onJumpTo, onFocusFinding, feedback, o
               if (markedWrong) onUnmarkWrong(finding.ruleId, firstTs)
               else             onMarkWrong(finding.ruleId, firstTs)
             }}
-            className={`ml-auto flex items-center gap-1 text-[10px] font-semibold px-2 py-1 rounded-md border transition-colors ${
+            className={`ml-auto flex items-center gap-1 text-[12px] font-semibold px-2 py-1 rounded-md border transition-colors ${
               markedWrong
-                ? 'bg-side border-ct-rim text-ink-soft'
-                : 'border-transparent text-ink-muted hover:text-ink-soft hover:border-ct-rim'
+                ? 'bg-side border-line-strong text-ink-soft'
+                : 'border-transparent text-ink-muted hover:text-ink-soft hover:border-line-strong'
             }`}
             aria-pressed={markedWrong}
-            title={markedWrong ? 'You marked this as wrong — tap to undo' : 'Mark as wrong'}
+            title={markedWrong ? 'You marked this as wrong. Tap to undo.' : 'Mark as wrong'}
           >
             <ThumbsDown size={11} />
             {markedWrong ? 'Marked wrong' : 'Was this wrong?'}
@@ -488,7 +488,7 @@ function FindingCard({ finding, thumbnail, onJumpTo, onFocusFinding, feedback, o
 function Section({ label, children }) {
   return (
     <div className="flex flex-col gap-1">
-      <span className="text-[10px] font-bold uppercase tracking-[0.13em] text-ink-muted">
+      <span className="text-[12px] font-bold text-ink-muted">
         {label}
       </span>
       <p className="text-xs text-ink-soft leading-relaxed">{children}</p>

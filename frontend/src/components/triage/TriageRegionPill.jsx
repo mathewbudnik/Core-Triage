@@ -1,29 +1,22 @@
-import Surface from '../ui/Surface'
-
 /**
- * Small region card at the top of the wizard.
- *
- *   ● Wrist                            Change ›
+ * The chosen body area at the top of the injury check, with a link to pick
+ * a different one.
  *
  * Props:
- *   region:          string         — display name ("Wrist", "Lower Back")
- *   onChangeRegion:  () => void     — invoked when the user taps "Change ›"
+ *   region:          string, display name ("Wrist", "Lower Back")
+ *   onChangeRegion:  () => void
  */
 export default function TriageRegionPill({ region, onChangeRegion }) {
   return (
-    <Surface tier="flat" padding="sm" rounded="rounded-2xl" className="flex items-center justify-between px-3.5 py-2.5 mx-0 mb-2.5">
-      <div className="flex items-center gap-2">
-        <span className="w-2 h-2 rounded-full bg-clay
-                         shadow-[0_0_6px_rgba(197,138,119,0.6)]" />
-        <span className="text-sm font-extrabold tracking-tight text-ct-cream">{region}</span>
-      </div>
+    <div className="flex items-baseline justify-between gap-3 mb-6">
+      <h1 className="ct-display">{region}</h1>
       <button
         type="button"
         onClick={onChangeRegion}
-        className="text-[11px] font-semibold text-ink-soft hover:text-ct-cream transition-colors"
+        className="text-[14px] font-medium text-accent underline underline-offset-4 hover:text-accent-deep"
       >
-        Change ›
+        Change area
       </button>
-    </Surface>
+    </div>
   )
 }

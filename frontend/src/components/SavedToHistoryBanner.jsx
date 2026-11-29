@@ -46,14 +46,14 @@ export default function SavedToHistoryBanner({ sessionId }) {
     state === 'undone' ? 'muted' :
                          'teal'
   const styles = {
-    teal:  { border: 'rgba(176,106,79,0.35)', bg: 'rgba(197,138,119,0.12)', icon: '#b06a4f' },
-    muted: { border: 'rgba(141,132,114,0.30)', bg: 'rgba(141,132,114,0.10)', icon: '#8d8472' },
+    teal:  { border: 'rgba(27,52,127,0.35)', bg: 'rgba(39,71,168,0.12)', icon: '#1b347f' },
+    muted: { border: 'rgba(141,132,114,0.30)', bg: 'rgba(141,132,114,0.10)', icon: '#6b6455' },
     rose:  { border: 'rgba(176,74,58,0.40)', bg: 'rgba(176,74,58,0.10)', icon: '#b0492f' },
   }[tone]
 
   return (
     <div
-      className="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl border text-xs bg-ct-forest-deep border-ct-hairline"
+      className="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl border text-xs bg-card border-line"
       style={{ borderColor: styles.border, background: styles.bg }}
     >
       <div className="flex items-center gap-2 min-w-0">
@@ -76,7 +76,7 @@ export default function SavedToHistoryBanner({ sessionId }) {
         <button
           type="button"
           onClick={handleUndo}
-          className="flex items-center gap-1 text-[11px] font-bold whitespace-nowrap text-ink-soft hover:text-ct-cream px-2 py-0.5 rounded"
+          className="flex items-center gap-1 text-[13px] font-bold whitespace-nowrap text-ink-soft hover:text-ink px-2 py-0.5 rounded"
         >
           <RotateCcw size={10} strokeWidth={2.4} />
           Undo
@@ -86,7 +86,7 @@ export default function SavedToHistoryBanner({ sessionId }) {
         <button
           type="button"
           onClick={handleUndo}
-          className="text-[11px] font-bold whitespace-nowrap text-accent2 hover:text-ct-cream"
+          className="text-[13px] font-bold whitespace-nowrap text-accent2 hover:text-ink"
         >
           Try again
         </button>
@@ -95,7 +95,7 @@ export default function SavedToHistoryBanner({ sessionId }) {
         <button
           type="button"
           onClick={() => setState('hidden')}
-          className="text-[11px] font-bold whitespace-nowrap text-ink-soft hover:text-ct-cream"
+          className="text-[13px] font-bold whitespace-nowrap text-ink-soft hover:text-ink"
           aria-label="Dismiss"
         >
           Dismiss

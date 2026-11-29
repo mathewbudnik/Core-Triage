@@ -2,9 +2,6 @@ import { useMemo, useState } from 'react'
 import { logTraining } from '../api'
 import { useTrainingBaseline } from './useTrainingBaseline'
 import { vGradeToTier, ydsToTier, V_TIERS } from '../lib/tier'
-import { useRewardEngine } from '../lib/rewardEngine'
-import { getActiveStyle } from '../lib/styleStore'
-import { modalityFromSessionType, previewSendXP } from '../lib/sendPreview'
 
 // Plausibility-check thresholds. Tier diffs are computed using V_TIERS
 // indices (V0..V10) — for routes the YDS grade is first mapped to a
@@ -131,9 +128,7 @@ function hasAnyBulkClimb(climbs) {
  * legacy TrainingLogEntry so the new drawer UI can reuse it untouched.
  *
  * The save path (merge Quick sends → POST /api/training → dispatch
- * ct:new-pr / ct:award-unlocked / ct:tier-promotion → reward-engine walk →
- * SessionSummaryOverlay) is byte-for-byte equivalent to the old component;
- * only the surrounding presentation changes.
+ * ct:new-pr) then closes the host.
  *
  * Params:
  *   user        — current user (for the plausibility baseline; null = anon)
@@ -154,12 +149,8 @@ export function useSessionLog({ user, prefill = {}, onClose } = {}) {
   }))
   const [bulkMode, setBulkMode] = useState(false)          // single-send vs grade-counter grid
   const [quickSends, setQuickSends] = useState([])         // [{ grade, outcome, stylePrimary }]
-  const [summaryOpen, setSummaryOpen] = useState(false)
-  const [summary, setSummary] = useState({ totalXP: 0, events: [] })
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState(null)
-
-  const { logSends, state: engineState } = useRewardEngine()
 
   // Plausibility check state. When `pending` is set, a modal blocks the
   // save until the user confirms or edits the grade. The baseline hook
@@ -181,36 +172,23 @@ export function useSessionLog({ user, prefill = {}, onClose } = {}) {
     setQuickSends((prev) => prev.filter((_, j) => j !== i))
   }
 
-  // Live session total for the footer: staged Quick sends (isDeepLog:false)
-  // + bulk grade-counter sends (isDeepLog:true), priced with previewSendXP.
+  // Live send count for the footer: staged Quick sends + bulk counter sends.
   const sessionTotal = useMemo(() => {
-    let xp = 0
-    let count = 0
-    const defaultStyle = getActiveStyle()
-    for (const s of quickSends) {
-      xp += previewSendXP({ grade: s.grade, outcome: s.outcome, stylePrimary: s.stylePrimary, sessionType: form.session_type, isDeepLog: false }, engineState).xp
-      count += 1
-    }
+    let count = quickSends.length
     for (const discipline of ['boulder', 'route']) {
-      const gradeMap = form.climbs?.[discipline] || {}
-      for (const [grade, counters] of Object.entries(gradeMap)) {
-        if (!counters) continue
-        for (let i = 0; i < (counters.s || 0); i++) { xp += previewSendXP({ grade, outcome: 'redpoint', stylePrimary: defaultStyle, sessionType: form.session_type, isDeepLog: true }, engineState).xp; count += 1 }
-        for (let i = 0; i < (counters.f || 0); i++) { xp += previewSendXP({ grade, outcome: 'flash', stylePrimary: defaultStyle, sessionType: form.session_type, isDeepLog: true }, engineState).xp; count += 1 }
+      for (const counters of Object.values(form.climbs?.[discipline] || {})) {
+        if (counters) count += (counters.s || 0) + (counters.f || 0)
       }
     }
-    return { xp, count }
-  }, [quickSends, form.climbs, form.session_type, engineState])
+    return { count }
+  }, [quickSends, form.climbs])
 
   // Non-climb sessions are always saveable (no climbs needed). Climb
   // sessions require at least one staged send before the CTA enables —
   // mirrors the old per-mode gating.
   const canSave = !showClimbSection || quickSends.length > 0 || hasAnyBulkClimb(form.climbs)
 
-  // Save the session. The host stays mounted while the API call is in flight
-  // (1–3 s) so the SessionSummaryOverlay can render. onClose?.() fires from:
-  //   1. The overlay's onClose (after the user dismisses the celebration).
-  //   2. Early-return paths (no sends to celebrate, non-climb sessions, errors).
+  // Save the session, then close the host whether it succeeds or fails.
   function performSave(extraNote) {
     setPending(null)
     setError(null)
@@ -230,79 +208,15 @@ export function useSessionLog({ user, prefill = {}, onClose } = {}) {
         if (res?.new_prs && (res.new_prs.boulder || res.new_prs.route)) {
           window.dispatchEvent(new CustomEvent('ct:new-pr', { detail: res.new_prs }))
         }
-        if (Array.isArray(res?.new_awards) && res.new_awards.length) {
-          window.dispatchEvent(new CustomEvent('ct:award-unlocked', { detail: { awards: res.new_awards } }))
-        }
-        if (res?.tier_change && res.tier_change.from !== res.tier_change.to) {
-          window.dispatchEvent(new CustomEvent('ct:tier-promotion', { detail: res.tier_change }))
-        }
         baseline.refresh()
 
-        const defaultStyle = getActiveStyle()
-        const modality = modalityFromSessionType(form.session_type)
-
-        // For non-climb sessions (hangboard/strength/rest) there are no sends
-        // to celebrate — close immediately after the API resolves.
-        if (!CLIMB_SESSION_TYPES.has(form.session_type)) {
-          onClose?.()
-          return
-        }
-
-        // Engine walk: Quick sends (isDeepLog: false) + Deep sends from
-        // form.climbs only (isDeepLog: true). Do NOT walk the merged dict
-        // here to avoid double-counting Quick sends merged for the API.
-        const allSends = []
-        const now = Date.now()
-        for (const s of quickSends) {
-          allSends.push({
-            grade: s.grade, modality, outcome: s.outcome,
-            stylePrimary: s.stylePrimary, isDeepLog: false, ts: now,
-          })
-        }
-        for (const discipline of ['boulder', 'route']) {
-          const gradeMap = payload.climbs?.[discipline] || {}
-          for (const [grade, counters] of Object.entries(gradeMap)) {
-            if (!counters) continue
-            for (let i = 0; i < (counters.s || 0); i++) {
-              allSends.push({ grade, modality, outcome: 'redpoint', stylePrimary: defaultStyle, isDeepLog: true, ts: now })
-            }
-            for (let i = 0; i < (counters.f || 0); i++) {
-              allSends.push({ grade, modality, outcome: 'flash', stylePrimary: defaultStyle, isDeepLog: true, ts: now })
-            }
-          }
-        }
-
-        if (allSends.length === 0) {
-          setQuickSends([])
-          onClose?.()
-          return
-        }
-
-        const allEvents = logSends(allSends)
-        const summaryEvents = []
-        let totalXP = 0
-        for (let i = 0; i < allEvents.length; i++) {
-          const ev = allEvents[i]
-          const send = allSends[i]
-          if (ev.xpEarned > 0) {
-            summaryEvents.push({
-              kind: 'send',
-              label: `${send.grade} ${send.outcome}`,
-              sublabel: send.stylePrimary,
-              xp: ev.xpEarned,
-            })
-            totalXP += ev.xpEarned
-          }
-          if (ev.isPersonalRecord) {
-            summaryEvents.push({ kind: 'pr', label: `New ${send.stylePrimary} PR · ${send.grade}` })
-          }
-          if (ev.leveledUp) {
-            summaryEvents.push({ kind: 'levelUp', label: `Reached Lv ${ev.level}` })
-          }
-        }
-        setSummary({ totalXP, events: summaryEvents })
-        setSummaryOpen(true)
         setQuickSends([])
+        // Pages showing session data (Home, Progress) refetch on this.
+        window.dispatchEvent(new CustomEvent('ct:session-logged'))
+        window.dispatchEvent(new CustomEvent('ct:toast', {
+          detail: { kind: 'info', message: 'Session logged.' },
+        }))
+        onClose?.()
       } catch (err) {
         // Surface the failure via the global toast channel and close the host.
         window.dispatchEvent(new CustomEvent('ct:toast', {
@@ -339,8 +253,6 @@ export function useSessionLog({ user, prefill = {}, onClose } = {}) {
     save, saving, error,
     canSave, sessionTotal,
     pending, confirmPending: (note) => performSave(note), dismissPending: () => setPending(null),
-    summaryOpen, summary, closeSummary: () => { setSummaryOpen(false); onClose?.() },
-    engineState,
     showClimbSection,
   }
 }

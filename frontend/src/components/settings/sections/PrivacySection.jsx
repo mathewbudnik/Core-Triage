@@ -27,14 +27,14 @@ export default function PrivacySection({ user, onUserChange, onToast }) {
 
   return (
     <SettingsSection id="privacy" icon={Eye} title="Visibility" sub="Control what other climbers see.">
-      <div className="flex items-center gap-4 p-5 rounded-2xl bg-side border border-ct-hairline">
-        <span className="flex-shrink-0 w-14 h-14 rounded-xl border border-sage/40 inline-flex items-center justify-center text-sage-deep" style={{ background: 'rgba(151,168,134,0.16)' }}>
+      <div className="flex items-center gap-4 p-5 rounded-2xl bg-side border border-line">
+        <span className="flex-shrink-0 w-14 h-14 rounded-xl border border-sage/40 inline-flex items-center justify-center text-sage-deep" style={{ background: 'rgba(60,122,78,0.16)' }}>
           <Eye size={22} />
         </span>
         <div className="flex-1">
-          <h4 className="font-bold text-ct-cream m-0">Show me on the leaderboard</h4>
+          <h4 className="font-bold text-ink m-0">Show me on the leaderboard</h4>
           <p className="text-xs text-ink-muted mt-1 max-w-md">
-            Your stats still count toward cohort aggregates when off — only the display name is hidden.
+            Your stats still count toward cohort aggregates when off. Only the display name is hidden.
           </p>
         </div>
         <button
@@ -44,9 +44,9 @@ export default function PrivacySection({ user, onUserChange, onToast }) {
           disabled={saving}
           className={
             'relative w-11 h-6 rounded-full transition-colors flex-shrink-0 disabled:opacity-50 ' +
-            (visible ? 'bg-ct-terracotta' : 'bg-ct-rim')
+            (visible ? 'bg-accent' : 'bg-line-strong')
           }
-          style={visible ? { boxShadow: '0 0 16px rgba(197,138,119,0.45)' } : undefined}
+          style={visible ? { boxShadow: '0 0 16px rgba(39,71,168,0.45)' } : undefined}
         >
           <span
             className={

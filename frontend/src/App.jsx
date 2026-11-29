@@ -1,12 +1,11 @@
 import { useEffect, useState, useCallback, useMemo, useRef, lazy, Suspense } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Routes, Route, useNavigate, useLocation, Navigate } from 'react-router-dom'
-import { X, LogIn, Trophy, Loader2 } from 'lucide-react'
+import { X, LogIn, Loader2 } from 'lucide-react'
 import * as Sentry from '@sentry/react'
-import { getMe, getPyramid, getMeState, acceptDisclaimer } from './api'
+import { getMe, acceptDisclaimer } from './api'
 import useBackendHealth from './hooks/useBackendHealth'
 import ServerWakeBanner from './components/ServerWakeBanner'
-import { workingTierFromHardest, TIER_TOKENS } from './lib/tier'
 import { clearAll as clearDataCache } from './lib/dataCache'
 import Landing from './components/Landing'
 import AuthModal from './components/AuthModal'
@@ -16,11 +15,9 @@ import EmailVerificationBanner from './components/EmailVerificationBanner'
 import TrialStatusBanner from './components/TrialStatusBanner'
 import AccountMenu from './components/AccountMenu'
 import AppShell from './components/shell/AppShell'
+import LogDrawer from './components/log/LogDrawer'
 import { PRIVACY_POLICY, TERMS_OF_SERVICE } from './data/legal'
 import UpgradeModal from './components/UpgradeModal'
-import AwardUnlockToast from './components/AwardUnlockToast'
-import TierPromotionTakeover from './components/TierPromotionTakeover'
-import { TierThemeProvider } from './components/ui/TierThemeProvider'
 import TextureDefs from './components/ui/TextureDefs'
 
 // Load each workflow on demand so landing and triage visitors do not pay for
@@ -32,7 +29,6 @@ const ProgressTab          = lazy(() => import('./components/ProgressTab'))
 const CoachTab             = lazy(() => import('./components/CoachTab'))
 const TriageTab            = lazy(() => import('./components/TriageTab'))
 const RehabRegionRedirect  = lazy(() => import('./components/RehabRegionRedirect'))
-const AwardsPage           = lazy(() => import('./components/AwardsPage'))
 const HistoryTab           = lazy(() => import('./components/HistoryTab'))
 const AboutTab             = lazy(() => import('./components/AboutTab'))
 const VerifyEmailPage      = lazy(() => import('./components/VerifyEmailPage'))
@@ -40,10 +36,6 @@ const BillingReturnPage    = lazy(() => import('./components/BillingReturnPage')
 const ForgotPasswordPage   = lazy(() => import('./components/auth/ForgotPasswordPage'))
 const ResetPasswordPage    = lazy(() => import('./components/auth/ResetPasswordPage'))
 const SettingsPage         = lazy(() => import('./components/settings/SettingsPage'))
-const DesignSystem         = import.meta.env.DEV
-  ? lazy(() => import('./components/DesignSystem'))
-  : null
-
 // Tiny full-screen loader used as the Suspense fallback while a route chunk
 // is fetched. Sized to match the visual weight of a real tab so the layout
 // doesn't pop.
@@ -55,21 +47,18 @@ function RouteLoading() {
   )
 }
 
-// Per-route header copy — drives AppShell's pageTitle + pageDateline. The 5
-// primary tabs (ids match the AppShell nav routes) plus the secondary routes
-// that still render inside the shell (Triage / History / Settings / About).
-// The first path segment is looked up here; unknown segments fall back to the
-// Home copy.
+// Header title per route, keyed by the first path segment. Unknown
+// segments fall back to Home.
 const TAB_META = {
-  home:     { title: 'Home',     dateline: 'your dashboard' },
-  train:    { title: 'Train',    dateline: 'plans + log' },
-  progress: { title: 'Progress', dateline: 'the record' },
-  coach:    { title: 'Coach',    dateline: 'ask + analyze' },
-  recover:  { title: 'Recover',  dateline: 'screen + rehab' },
-  triage:   { title: 'Triage',   dateline: 'screen a symptom' },
-  history:  { title: 'History',  dateline: 'your log' },
-  settings: { title: 'Settings', dateline: 'account + plan' },
-  about:    { title: 'About',    dateline: 'CoreTriage' },
+  home:     { title: 'Home' },
+  train:    { title: 'Train' },
+  progress: { title: 'Progress' },
+  coach:    { title: 'Coach' },
+  recover:  { title: 'Recover' },
+  triage:   { title: 'Injury check' },
+  history:  { title: 'History' },
+  settings: { title: 'Settings' },
+  about:    { title: 'About' },
 }
 const DEFAULT_TAB_META = TAB_META.home
 
@@ -92,17 +81,8 @@ export default function App() {
   const [bannerDismissed, setBannerDismissed] = useState(false)
   const [showUpgrade, setShowUpgrade] = useState(false)
   const [upgradeTrigger, setUpgradeTrigger] = useState('coaching')
-  const [toast, setToast] = useState(null) // { kind: 'error'|'info'|'celebration', message: string, link?: string }
-  const [awardQueue, setAwardQueue] = useState([])      // Array of unlocked-award payloads, queued FIFO
-  const [promotion, setPromotion] = useState(null)      // { from, to } | null — tier promotion takeover
-  // userTier drives the nav accent color. Computed from the user's hardest
-  // grades on their athlete profile; null until the profile loads (nav falls
-  // back to the default teal accent via the CSS variable fallback values).
-  const [userTier, setUserTier] = useState(null)
-  // Current streak shown in the Header — sourced from me-state, the same
-  // payload the Hub reads. 0 hides the Header flame.
-  const [streakDays, setStreakDays] = useState(0)
-
+  const [logOpen, setLogOpen] = useState(false)
+  const [toast, setToast] = useState(null) // { kind: 'error'|'info', message: string, link?: string }
   // Derive "is on landing?" and "is on a special standalone page?" from URL
   // — landing has its own full-bleed layout; verify-email + billing/* are
   // standalone pages that bypass the sidebar/header chrome.
@@ -173,8 +153,7 @@ export default function App() {
     return () => window.removeEventListener('ct:toast', handler)
   }, [])
 
-  // Climb log celebration: PR toast on new hardest send. Dispatched by
-  // TrainingLogEntry after a successful log when new_prs has a value.
+  // Toast on a new hardest send, dispatched by useSessionLog after a save.
   useEffect(() => {
     const handler = (ev) => {
       const { boulder, route } = ev.detail || {}
@@ -183,8 +162,8 @@ export default function App() {
       if (route)   parts.push(`${route} route`)
       if (parts.length === 0) return
       setToast({
-        kind: 'celebration',
-        message: `New PR — ${parts.join(' + ')}!`,
+        kind: 'info',
+        message: `New hardest send: ${parts.join(' and ')}.`,
         link: '/progress',
       })
     }
@@ -192,80 +171,10 @@ export default function App() {
     return () => window.removeEventListener('ct:new-pr', handler)
   }, [])
 
-  // Award unlock queue — multiple may unlock in one log
-  useEffect(() => {
-    const handler = (ev) => {
-      const list = ev.detail?.awards || []
-      if (list.length) setAwardQueue((q) => [...q, ...list])
-    }
-    window.addEventListener('ct:award-unlocked', handler)
-    return () => window.removeEventListener('ct:award-unlocked', handler)
-  }, [])
-
-  // Tier promotion — show full-screen takeover, and bump the active nav tier
-  // to the new id so the sidebar / bottom-nav colors update immediately
-  // (no need to wait for a profile refetch).
-  useEffect(() => {
-    const handler = (ev) => {
-      const { from, to } = ev.detail || {}
-      if (from && to) setPromotion({ from, to })
-      if (to) setUserTier(to)
-    }
-    window.addEventListener('ct:tier-promotion', handler)
-    return () => window.removeEventListener('ct:tier-promotion', handler)
-  }, [])
-
-  // Fetch the rolling-30-day grade pyramid once the user is signed in and
-  // derive their working tier from the hardest recent send. This is the
-  // same data source the "Current Tier" widget on the Progress page uses,
-  // so the nav color always matches what the user sees there — not their
-  // lifetime max grade from the profile (which leads to confusing
-  // "I'm V0 Frost on Progress but my nav is V10 coral" mismatches).
-  // No recent sends → workingTierFromHardest falls back to 'rookie' (Quartz).
-  useEffect(() => {
-    if (!user) { setUserTier(null); setStreakDays(0); return }
-    let cancelled = false
-    getPyramid({ window: 'month' })
-      .then((p) => {
-        if (cancelled) return
-        const tier = workingTierFromHardest({
-          boulder: p?.boulder?.hardest_send,
-          route:   p?.route?.hardest_send,
-        })
-        if (tier) setUserTier(tier)
-      })
-      .catch(() => { /* no pyramid data yet — keep default accent */ })
-    // Streak for the Header flame — me-state is the same payload the Hub reads.
-    getMeState()
-      .then((s) => { if (!cancelled) setStreakDays(s?.streak_days_current ?? 0) })
-      .catch(() => { /* no me-state yet — leave streak hidden */ })
-    return () => { cancelled = true }
-  }, [user])
-
-  // Resolve tier color tokens. Pass these as inline CSS variables on the
-  // app root so every `var(--tier-c)` etc. in the nav resolves to the
-  // user's grade color. Fallbacks (clay) only show pre-login.
-  const tierTokens = userTier ? TIER_TOKENS[userTier] : null
-  const tierVars = tierTokens ? {
-    '--tier-c':     tierTokens.c,
-    '--tier-light': tierTokens.light,
-    '--tier-deep':  tierTokens.deep,
-    // 22% alpha glow, matches the tier.js doc comment.
-    '--tier-glow':  `${tierTokens.c}38`,
-  } : undefined
-
-  // Pop the head of the award queue every 5 seconds
-  useEffect(() => {
-    if (!awardQueue.length) return
-    const t = setTimeout(() => setAwardQueue((q) => q.slice(1)), 5000)
-    return () => clearTimeout(t)
-  }, [awardQueue])
-
-  // Auto-dismiss toast — 4s for celebration, 5s for others
+  // Auto-dismiss toast after 5s
   useEffect(() => {
     if (!toast) return
-    const ms = toast.kind === 'celebration' ? 4000 : 5000
-    const t = setTimeout(() => setToast(null), ms)
+    const t = setTimeout(() => setToast(null), 5000)
     return () => clearTimeout(t)
   }, [toast])
 
@@ -398,21 +307,11 @@ export default function App() {
   }
 
   return (
-    <div style={tierVars}>
+    <div>
       {/* Off-screen SVG defs (hatch patterns, foil gradient, ink-blot symbol)
           mounted once so any descendant can reference via fill="url(#ct-foil)"
           etc. */}
       <TextureDefs />
-
-      {/* Ambient background orbs — warm forest-on-forest with a faint
-          terracotta lift up top. Replaces the legacy teal+pink+gold trio
-          that was the dominant source of the cold/blue cast across the
-          app. Subtle so the page surfaces (forest gradients) still read. */}
-      <div className="fixed inset-0 pointer-events-none overflow-hidden">
-        <div className="absolute top-0 left-1/4 w-96 h-96 bg-ct-terracotta/10 rounded-full blur-3xl" />
-        <div className="absolute top-0 right-1/4 w-80 h-80 bg-ct-moss/8 rounded-full blur-3xl" />
-        <div className="absolute bottom-0 left-1/2 w-72 h-72 bg-ct-terra-soft/6 rounded-full blur-3xl" />
-      </div>
 
       {/* Disclaimer (read-only terms view) */}
       {showTerms && (
@@ -431,31 +330,7 @@ export default function App() {
         )}
       </AnimatePresence>
 
-      {/* Award unlock toasts — queue, show first */}
-      <AnimatePresence>
-        {awardQueue.length > 0 && (
-          <div className="fixed top-4 left-1/2 -translate-x-1/2 z-[210] max-w-sm w-[calc(100%-2rem)]">
-            <AwardUnlockToast
-              award={awardQueue[0]}
-              onTap={() => { navigate('/progress'); setAwardQueue((q) => q.slice(1)) }}
-              onClose={() => setAwardQueue((q) => q.slice(1))}
-            />
-          </div>
-        )}
-      </AnimatePresence>
-
-      {/* Tier promotion takeover */}
-      <AnimatePresence>
-        {promotion && (
-          <TierPromotionTakeover
-            from={promotion.from}
-            to={promotion.to}
-            onClose={() => setPromotion(null)}
-          />
-        )}
-      </AnimatePresence>
-
-      {/* Toast (errors, session-expired notices, PR celebration) */}
+      {/* Toast (errors, session-expired notices, new hardest send) */}
       <AnimatePresence>
         {toast && (
           <motion.div
@@ -467,18 +342,11 @@ export default function App() {
           >
             <div
               role="alert"
-              className={`rounded-lg border px-4 py-3 text-sm shadow-lg backdrop-blur-sm flex items-start gap-3 ${
+              className={`rounded-md border px-4 py-3 text-sm shadow-lg flex items-start gap-3 ${
                 toast.kind === 'error'
                   ? 'bg-accent3/10 border-accent3/30 text-accent3'
-                  : toast.kind === 'celebration'
-                    ? 'cursor-pointer text-ct-cream'
-                    : 'bg-ct-forest-deep border-ct-hairline text-ct-cream'
-              }`}
-              style={toast.kind === 'celebration' ? {
-                background: 'linear-gradient(135deg, rgba(197,138,119,0.25), rgba(197,138,119,0.10))',
-                border: '0.5px solid rgba(197,138,119,0.45)',
-                boxShadow: '0 8px 24px rgba(197,138,119,0.30)',
-              } : undefined}
+                  : 'bg-ink border-ink text-paper'
+              } ${toast.link ? 'cursor-pointer' : ''}`}
               onClick={() => {
                 if (toast.link) {
                   navigate(toast.link)
@@ -486,31 +354,13 @@ export default function App() {
                 }
               }}
             >
-              {toast.kind === 'celebration' ? (
-                <>
-                  <span
-                    className="w-7 h-7 rounded-lg flex items-center justify-center shrink-0"
-                    style={{
-                      background: 'rgba(197,138,119,0.28)',
-                      color: '#b06a4f',
-                    }}
-                  >
-                    <Trophy size={14} />
-                  </span>
-                  <span className="flex-1 leading-snug">
-                    {toast.message}
-                    {toast.link && <span className="ml-2 text-ct-terra-soft font-semibold">Tap to view ›</span>}
-                  </span>
-                </>
-              ) : (
-                <span className="flex-1 leading-snug">
-                  {toast.message}
-                  {toast.link && <span className="ml-2 text-ct-terra-soft font-bold">Tap to view ›</span>}
-                </span>
-              )}
+              <span className="flex-1 leading-snug">
+                {toast.message}
+                {toast.link && <span className="ml-2 font-semibold underline underline-offset-2">View</span>}
+              </span>
               <button
                 onClick={(e) => { e.stopPropagation(); setToast(null) }}
-                className="text-ink-soft hover:text-ct-cream shrink-0"
+                className="opacity-70 hover:opacity-100 shrink-0"
                 aria-label="Dismiss"
               >
                 <X size={14} />
@@ -519,6 +369,15 @@ export default function App() {
           </motion.div>
         )}
       </AnimatePresence>
+
+      {user && (
+        <LogDrawer
+          open={logOpen}
+          onOpenChange={setLogOpen}
+          user={user}
+          onLogged={() => setLogOpen(false)}
+        />
+      )}
 
       {/* Auth modal */}
       <AnimatePresence>
@@ -532,16 +391,14 @@ export default function App() {
       </AnimatePresence>
 
       {/* Almanac shell — sidebar + header + bottom nav. The routed page
-          content (Routes, wrapped in TierThemeProvider + the global fade-rise
+          content (Routes, wrapped in the global fade-rise
           motion div) is passed as children. The banners ride at the top of
           the content area, above the page, exactly as before. */}
       <AppShell
         user={user}
         activeTabId={activeTabId}
         pageTitle={tabMeta.title}
-        pageDateline={tabMeta.dateline}
-        streak={streakDays}
-        onLogClick={() => navigate('/train')}
+        onLogClick={() => (user ? setLogOpen(true) : setShowAuth(true))}
         accountSlot={
           user ? (
             <AccountMenu
@@ -561,7 +418,6 @@ export default function App() {
             </button>
           )
         }
-        weekDays={[]}
         sidebarOpen={sidebarOpen}
         onSidebarToggle={setSidebarOpen}
         onCoachingClick={() => { setUpgradeTrigger('coaching'); setShowUpgrade(true) }}
@@ -615,7 +471,6 @@ export default function App() {
                 exit={{ opacity: 0, y: -4 }}
                 transition={{ duration: 0.22, ease: [0.2, 0.7, 0.2, 1] }}
               >
-                <TierThemeProvider tier={userTier}>
                 <Routes location={location}>
                   <Route path="/home/*"        element={<HubTab user={user} onLoginClick={() => setShowAuth(true)} />} />
                   {/* Back-compat: old /hub links redirect to /home. */}
@@ -630,20 +485,16 @@ export default function App() {
                   <Route path="/triage/*"      element={<TriageTab k={k} user={user} />} />
                   <Route path="/train"         element={<TrainTab user={user} dbReady={dbReady} onLoginClick={() => setShowAuth(true)} />} />
                   <Route path="/progress"        element={<ProgressTab user={user} onUserChange={setUser} onLoginClick={() => setShowAuth(true)} />} />
-                  <Route path="/progress/awards" element={<AwardsPage user={user} />} />
+                  <Route path="/progress/awards" element={<Navigate to="/progress" replace />} />
                   <Route path="/settings" element={<SettingsPage user={user} onUserChange={setUser} onLogout={handleLogout} onToast={setToast} onUpgradeClick={() => { setUpgradeTrigger('feature'); setShowUpgrade(true) }} />} />
                   <Route path="/coach"         element={<CoachTab k={k} user={user} onLoginClick={() => setShowAuth(true)} />} />
                   {/* Back-compat: old /chat links redirect to /coach. */}
                   <Route path="/chat"          element={<Navigate to="/coach" replace />} />
                   <Route path="/history/*"     element={<HistoryTab dbReady={dbReady} user={user} onLoginClick={() => setShowAuth(true)} />} />
                   <Route path="/about"         element={<AboutTab />} />
-                  {import.meta.env.DEV && (
-                    <Route path="/design-system" element={<DesignSystem />} />
-                  )}
                   {/* Any unknown path lands the user on Home. */}
                   <Route path="*"              element={<Navigate to="/home" replace />} />
                 </Routes>
-                </TierThemeProvider>
               </motion.div>
             </AnimatePresence>
           </Suspense>

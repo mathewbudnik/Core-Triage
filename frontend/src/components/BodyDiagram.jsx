@@ -1,7 +1,7 @@
 import { memo, useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { motion, AnimatePresence } from 'framer-motion'
-import { ArrowRight, X } from 'lucide-react'
+import { X } from 'lucide-react'
 
 // ── Zones ──────────────────────────────────────────────────────────────────
 const ZONES = [
@@ -95,13 +95,13 @@ function BodyDiagram({ selected, onSelect }) {
   const fill = (zoneId, instanceId) => {
     // Selected / hurt region — high-severity brick so it stands out clearly
     // against the muted figure on parchment.
-    if (zoneId && selected === zoneId) return '#b85c44'
-    if (instanceId && tappedInstance === instanceId) return '#b85c44'
+    if (zoneId && selected === zoneId) return '#c0442b'
+    if (instanceId && tappedInstance === instanceId) return '#c0442b'
     // Hover preview — a softer clay step below the selected brick.
-    if (instanceId && hoveredInstance === instanceId) return '#c58a77'
+    if (instanceId && hoveredInstance === instanceId) return '#2747a8'
     // Resting figure — a faint warm wash; the ink facet strokes (in sp())
     // carry the engraved field-guide character rather than a flat silhouette.
-    return 'rgba(176,106,79,0.10)'
+    return 'rgba(27,52,127,0.10)'
   }
 
   const openSheet = (zoneId, instanceId) => {
@@ -153,7 +153,7 @@ function BodyDiagram({ selected, onSelect }) {
       fill:        fill(zoneId, instanceId),
       // Ink hairline reveals the figure's facets like an engraved anatomy
       // plate — gives it character vs a flat silhouette.
-      stroke:      'rgba(42,39,34,0.5)',
+      stroke:      'rgba(28,26,22,0.5)',
       strokeWidth: 0.9,
       transition:  'fill 0.15s ease',
       cursor:      zoneId ? 'pointer' : 'default',
@@ -316,15 +316,11 @@ function BodyDiagram({ selected, onSelect }) {
         <p style={{ margin: 0, fontSize: 14 }}>
           {preview ? (
             <>
-              <span style={{ color: '#c58a77', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em' }}>
-                {preview.label}
-              </span>
-              <span style={{ color: '#8d8472' }}> · {preview.desc}</span>
+              <span style={{ color: '#2747a8', fontWeight: 600 }}>{preview.id}</span>
+              <span style={{ color: '#6b6455' }}>: {preview.desc}</span>
             </>
           ) : (
-            <span style={{ color: '#8d8472', letterSpacing: '0.06em' }}>
-              Tap the area that is bothering you
-            </span>
+            <span style={{ color: '#6b6455' }}>Nothing selected yet</span>
           )}
         </p>
       </div>
@@ -347,7 +343,7 @@ function BodyDiagram({ selected, onSelect }) {
               exit={{ opacity: 0 }}
               transition={{ duration: 0.15 }}
               onClick={(e) => { if (e.target === e.currentTarget) handleCancel() }}
-              className="fixed inset-0 z-[150] flex items-end sm:items-center justify-center bg-bg/70 backdrop-blur-sm"
+              className="fixed inset-0 z-[150] flex items-end sm:items-center justify-center bg-ink/30"
             >
               <motion.div
                 key="sheet-panel"
@@ -355,7 +351,7 @@ function BodyDiagram({ selected, onSelect }) {
                 animate={{ y: 0 }}
                 exit={{ y: '100%' }}
                 transition={{ type: 'spring', damping: 30, stiffness: 320 }}
-                className="relative w-full sm:max-w-sm bg-panel2 border border-outline rounded-t-3xl sm:rounded-3xl shadow-2xl px-6 pt-5 pb-8 sm:p-7 space-y-5 select-text"
+                className="relative w-full sm:max-w-sm bg-card border border-line-strong rounded-t-xl sm:rounded-lg shadow-[0_12px_40px_rgba(28,26,22,0.18)] px-6 pt-5 pb-8 sm:p-7 space-y-5 select-text"
               >
                 {/* Drag handle (mobile only — visual cue that this is a sheet) */}
                 <div className="sm:hidden -mt-1 mb-2 flex justify-center">
@@ -368,18 +364,16 @@ function BodyDiagram({ selected, onSelect }) {
                   type="button"
                   onClick={handleCancel}
                   aria-label="Close"
-                  className="absolute top-3 right-3 w-10 h-10 rounded-full bg-panel border border-outline flex items-center justify-center text-ink-soft hover:text-ct-cream hover:bg-panel2 active:bg-outline transition-colors"
+                  className="absolute top-3 right-3 w-10 h-10 rounded-full bg-panel border border-outline flex items-center justify-center text-ink-soft hover:text-ink hover:bg-panel2 active:bg-outline transition-colors"
                   style={{ touchAction: 'manipulation' }}
                 >
                   <X size={18} />
                 </button>
 
                 <div className="text-center space-y-1.5">
-                  <p className="text-[11px] font-semibold text-ink-muted uppercase tracking-widest">
-                    You selected
-                  </p>
-                  <h3 className="text-3xl font-bold text-ct-cream tracking-tight">
-                    {zone.label}
+                  <p className="text-[13px] text-ink-muted">You picked</p>
+                  <h3 className="font-serif text-[32px] font-semibold text-ink leading-tight">
+                    {zone.id}
                   </h3>
                   <p className="text-sm text-ink-soft">{zone.desc}</p>
                 </div>
@@ -391,8 +385,7 @@ function BodyDiagram({ selected, onSelect }) {
                     autoFocus
                     className="btn-primary w-full text-base py-3 flex items-center justify-center gap-2"
                   >
-                    Confirm &amp; continue
-                    <ArrowRight size={16} />
+                    Continue with {zone.id.toLowerCase()}
                   </button>
                   <button
                     type="button"
@@ -410,9 +403,9 @@ function BodyDiagram({ selected, onSelect }) {
       document.body)}
 
       {/* ── Back-side region pills ────────────────────────────────────────── */}
-      <div style={{ width: '100%', maxWidth: 360, margin: '20px auto 0', paddingTop: 16, borderTop: '1px solid rgba(42,39,34,0.13)' }}>
-        <p style={{ fontSize: 10, color: '#8d8472', textAlign: 'center', textTransform: 'uppercase', letterSpacing: '0.1em', margin: '0 0 12px' }}>
-          Or pick from the back side
+      <div style={{ width: '100%', maxWidth: 360, margin: '20px auto 0', paddingTop: 16, borderTop: '1px solid rgba(28,26,22,0.13)' }}>
+        <p style={{ fontSize: 13, color: '#6b6455', textAlign: 'center', margin: '0 0 10px' }}>
+          Back of the body
         </p>
         <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 6 }}>
           {BACK_REGIONS.map((zoneId) => {
@@ -429,19 +422,14 @@ function BodyDiagram({ selected, onSelect }) {
                 onClick={() => openSheet(zoneId, zoneId)}
                 style={{
                   padding: '5px 12px',
-                  borderRadius: 999,
-                  fontSize: 11,
-                  fontWeight: 600,
-                  letterSpacing: '0.04em',
+                  borderRadius: 6,
+                  fontSize: 14,
+                  fontWeight: 500,
                   border: `1px solid ${
-                    isSelected ? '#b85c44' : isHovered ? '#c58a77' : 'rgba(42,39,34,0.18)'
+                    isSelected ? '#1c1a16' : isHovered ? '#2747a8' : 'rgba(28,26,22,0.26)'
                   }`,
-                  background: isSelected
-                    ? 'rgba(184,92,68,0.14)'
-                    : isHovered
-                    ? 'rgba(197,138,119,0.12)'
-                    : 'rgba(42,39,34,0.05)',
-                  color: isSelected ? '#b85c44' : isHovered ? '#b06a4f' : '#5f594c',
+                  background: isSelected ? '#1c1a16' : '#f7f2e6',
+                  color: isSelected ? '#ebe3d0' : isHovered ? '#1b347f' : '#1c1a16',
                   cursor: 'pointer',
                   transition: 'all 0.1s ease',
                 }}

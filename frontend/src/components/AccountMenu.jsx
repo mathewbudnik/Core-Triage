@@ -17,11 +17,11 @@ import AvatarPickerModal from './AvatarPickerModal'
 // working — the trial / expired / coaching variants just give clearer
 // context now that we've moved to a trial-then-subscribe model.
 const STATE_BADGES = {
-  active:   { bg: 'rgba(151,168,134,0.18)', border: 'rgba(95,122,78,0.35)',  text: '#5f7a4e', label: 'Subscribed' },
-  trial:    { bg: 'rgba(151,168,134,0.14)', border: 'rgba(95,122,78,0.30)',  text: '#5f7a4e', label: 'Trial' },
-  expired:  { bg: 'rgba(176,106,79,0.12)',  border: 'rgba(176,106,79,0.35)',  text: '#b06a4f', label: 'Trial ended' },
-  coaching: { bg: 'rgba(215,172,91,0.18)',  border: 'rgba(154,123,58,0.35)',  text: '#9a7b3a', label: 'Coaching' },
-  coach:    { bg: 'rgba(215,172,91,0.18)',  border: 'rgba(154,123,58,0.35)',  text: '#9a7b3a', label: 'Coach' },
+  active:   { bg: 'rgba(60,122,78,0.18)', border: 'rgba(95,122,78,0.35)',  text: '#2c5e3b', label: 'Subscribed' },
+  trial:    { bg: 'rgba(60,122,78,0.14)', border: 'rgba(95,122,78,0.30)',  text: '#2c5e3b', label: 'Trial' },
+  expired:  { bg: 'rgba(27,52,127,0.12)',  border: 'rgba(27,52,127,0.35)',  text: '#1b347f', label: 'Trial ended' },
+  coaching: { bg: 'rgba(201,138,18,0.18)',  border: 'rgba(154,123,58,0.35)',  text: '#9a7b3a', label: 'Coaching' },
+  coach:    { bg: 'rgba(201,138,18,0.18)',  border: 'rgba(154,123,58,0.35)',  text: '#9a7b3a', label: 'Coach' },
 }
 
 function badgeFor(user) {
@@ -84,8 +84,8 @@ export default function AccountMenu({ user, onUserChange, onLogout, onUpgradeCli
         onClick={() => setOpen((o) => !o)}
         className={`flex items-center gap-2 text-xs px-2 py-1 rounded-full border transition-colors ${
           open
-            ? 'bg-ct-terra-tint border-ct-terracotta/40 text-ct-cream'
-            : 'bg-ct-hairline border-ct-rim text-ink-soft hover:text-ct-cream hover:border-ct-terracotta/30'
+            ? 'bg-accent-tint border-accent/40 text-ink'
+            : 'bg-line border-line-strong text-ink-soft hover:text-ink hover:border-accent/30'
         }`}
         aria-haspopup="menu"
         aria-expanded={open}
@@ -111,10 +111,10 @@ export default function AccountMenu({ user, onUserChange, onLogout, onUpgradeCli
             transition={{ duration: 0.18, ease: [0.2, 0.7, 0.2, 1] }}
             style={{ transformOrigin: 'top right' }}
             role="menu"
-            className="absolute right-0 top-full mt-2 w-72 max-w-[calc(100vw-1rem)] bg-card border border-ct-rim rounded-xl shadow-xl z-50 overflow-hidden"
+            className="absolute right-0 top-full mt-2 w-72 max-w-[calc(100vw-1rem)] bg-card border border-line-strong rounded-xl shadow-xl z-50 overflow-hidden"
           >
             {/* Header */}
-            <div className="px-4 py-3.5 border-b border-ct-hairline bg-ct-terra-tint">
+            <div className="px-4 py-3.5 border-b border-line bg-accent-tint">
               <div className="flex items-start gap-3">
                 <button
                   onClick={() => { setPickerOpen(true); setOpen(false) }}
@@ -128,17 +128,17 @@ export default function AccountMenu({ user, onUserChange, onLogout, onUpgradeCli
                     size={44}
                   />
                   <span className="absolute inset-0 rounded-xl bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                    <Pencil size={14} className="text-ct-cream" />
+                    <Pencil size={14} className="text-ink" />
                   </span>
                 </button>
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-1.5 flex-wrap">
-                    <p className="text-sm font-bold text-ct-cream truncate">
+                    <p className="text-sm font-bold text-ink truncate">
                       {user.display_name || 'No display name'}
                     </p>
                     {tierBadge && (
                       <span
-                        className="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded"
+                        className="text-[12px] font-bold px-1.5 py-0.5 rounded"
                         style={{ background: tierBadge.bg, color: tierBadge.text, border: `1px solid ${tierBadge.border}` }}
                       >
                         {tierBadge.label}
@@ -148,16 +148,16 @@ export default function AccountMenu({ user, onUserChange, onLogout, onUpgradeCli
                   {/* Trial countdown — only shown during trial, gives the
                       user a glanceable "X days left" right under their name. */}
                   {subState === 'trial' && trialDaysLeft != null && (
-                    <p className="text-[10px] text-accent font-semibold mt-0.5">
+                    <p className="text-[12px] text-accent font-semibold mt-0.5">
                       {trialDaysLeft} day{trialDaysLeft === 1 ? '' : 's'} left in your trial
                     </p>
                   )}
                   {subState === 'expired' && (
-                    <p className="text-[10px] text-accent2 font-semibold mt-0.5">
-                      Trial ended — subscribe to unlock
+                    <p className="text-[12px] text-accent2 font-semibold mt-0.5">
+                      Trial ended. Subscribe to unlock.
                     </p>
                   )}
-                  <p className="text-[11px] text-ink-muted truncate flex items-center gap-1 mt-0.5">
+                  <p className="text-[13px] text-ink-muted truncate flex items-center gap-1 mt-0.5">
                     <Mail size={10} />
                     {user.email}
                   </p>
@@ -166,63 +166,63 @@ export default function AccountMenu({ user, onUserChange, onLogout, onUpgradeCli
             </div>
 
             {/* Settings */}
-            <div className="py-1 border-b border-ct-hairline">
+            <div className="py-1 border-b border-line">
               <button
                 onClick={() => { setOpen(false); navigate('/settings') }}
-                className="w-full flex items-center gap-3 px-4 py-2.5 text-left hover:bg-ct-terra-tint transition-colors"
+                className="w-full flex items-center gap-3 px-4 py-2.5 text-left hover:bg-accent-tint transition-colors"
                 role="menuitem"
               >
                 <Settings size={14} className="text-ink-muted flex-shrink-0" />
-                <span className="text-xs font-semibold text-ct-cream flex-1">Settings</span>
-                <span className="text-[10px] text-ink-muted">Profile · climbing · billing</span>
+                <span className="text-xs font-semibold text-ink flex-1">Settings</span>
+                <span className="text-[12px] text-ink-muted">Profile, climbing, and billing</span>
               </button>
             </div>
 
             {/* History — moved here from the top nav so the bottom nav can
                 stay focused on the 5 primary climbing surfaces. */}
-            <div className="py-1 border-b border-ct-hairline">
+            <div className="py-1 border-b border-line">
               <button
                 onClick={() => { setOpen(false); navigate('/history') }}
-                className="w-full flex items-center gap-3 px-4 py-2.5 text-left hover:bg-ct-terra-tint transition-colors"
+                className="w-full flex items-center gap-3 px-4 py-2.5 text-left hover:bg-accent-tint transition-colors"
                 role="menuitem"
               >
                 <Clock size={14} className="text-ink-muted flex-shrink-0" />
-                <span className="text-xs font-semibold text-ct-cream flex-1">History</span>
-                <span className="text-[10px] text-ink-muted">Your past sessions</span>
+                <span className="text-xs font-semibold text-ink flex-1">History</span>
+                <span className="text-[12px] text-ink-muted">Your past sessions</span>
               </button>
             </div>
 
             {/* Billing */}
-            <div className="py-1 border-b border-ct-hairline">
+            <div className="py-1 border-b border-line">
               {isPaid ? (
                 <button
                   onClick={handleBilling}
                   disabled={billingLoading}
-                  className="w-full flex items-center gap-3 px-4 py-2.5 text-left hover:bg-ct-terra-tint transition-colors disabled:opacity-60"
+                  className="w-full flex items-center gap-3 px-4 py-2.5 text-left hover:bg-accent-tint transition-colors disabled:opacity-60"
                   role="menuitem"
                 >
                   {billingLoading
                     ? <Loader2 size={14} className="animate-spin text-ink-muted flex-shrink-0" />
                     : <CreditCard size={14} className="text-ink-muted flex-shrink-0" />}
-                  <span className="text-xs font-semibold text-ct-cream">Manage subscription</span>
+                  <span className="text-xs font-semibold text-ink">Manage subscription</span>
                 </button>
               ) : (
                 <button
                   onClick={() => { setOpen(false); onUpgradeClick?.() }}
-                  className="w-full flex items-center gap-3 px-4 py-2.5 text-left hover:bg-ct-terra-tint transition-colors"
+                  className="w-full flex items-center gap-3 px-4 py-2.5 text-left hover:bg-accent-tint transition-colors"
                   role="menuitem"
                 >
-                  <Sparkles size={14} className="text-ct-terracotta flex-shrink-0" />
-                  <span className="text-xs font-semibold text-ct-cream">Upgrade to Pro</span>
+                  <Sparkles size={14} className="text-accent flex-shrink-0" />
+                  <span className="text-xs font-semibold text-ink">Upgrade to Pro</span>
                 </button>
               )}
             </div>
 
             {/* Coach badge row (read-only — for coaches only) */}
             {user.is_coach && (
-              <div className="px-4 py-2 border-b border-ct-hairline flex items-center gap-2 bg-ct-terra-tint">
-                <Shield size={12} className="text-ct-terracotta" />
-                <span className="text-[11px] font-semibold text-ct-terracotta">Coach access</span>
+              <div className="px-4 py-2 border-b border-line flex items-center gap-2 bg-accent-tint">
+                <Shield size={12} className="text-accent" />
+                <span className="text-[13px] font-semibold text-accent">Coach access</span>
               </div>
             )}
 

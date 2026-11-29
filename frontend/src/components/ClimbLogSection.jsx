@@ -116,9 +116,9 @@ export default function ClimbLogSection({ value, onChange, defaultTab = 'boulder
               {/* Header */}
               <div className="grid grid-cols-[2rem_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)] items-center gap-1 sm:gap-2 px-1">
                 <span />
-                <span className="text-[10px] uppercase tracking-wide text-muted text-center">Sends</span>
-                <span className="text-[10px] uppercase tracking-wide text-muted text-center">Flashes</span>
-                <span className="text-[10px] uppercase tracking-wide text-muted text-center">Projects</span>
+                <span className="text-[12px] text-muted text-center">Sends</span>
+                <span className="text-[12px] text-muted text-center">Flashes</span>
+                <span className="text-[12px] text-muted text-center">Projects</span>
               </div>
 
               {/* Rows */}

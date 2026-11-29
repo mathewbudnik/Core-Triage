@@ -147,7 +147,7 @@ export default function UploadContextForm({ videoRef, durationS, maxTrimS = 60, 
       <div>
         <h3 className="text-base font-serif font-semibold text-ink">About this climb</h3>
         <p className="text-xs text-ink-soft mt-1 leading-snug">
-          A few quick questions before we analyze — they make the feedback much more accurate.
+          A few questions before the analysis. They make the feedback much more accurate.
         </p>
       </div>
 
@@ -212,8 +212,8 @@ export default function UploadContextForm({ videoRef, durationS, maxTrimS = 60, 
                 }}
                 className={`flex-1 flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-sm font-bold border transition-colors ${
                   selected
-                    ? 'bg-clay border-clay text-cream'
-                    : 'bg-card border-ct-rim text-ink-soft hover:border-clay/50 hover:text-clay-deep'
+                    ? 'bg-accent border-accent text-cream'
+                    : 'bg-card border-line-strong text-ink-soft hover:border-accent/50 hover:text-accent-deep'
                 }`}
               >
                 <Icon size={14} strokeWidth={2.2} />
@@ -228,7 +228,7 @@ export default function UploadContextForm({ videoRef, durationS, maxTrimS = 60, 
       {outcome === 'fell' && (
         <Field
           label="Mark the fall"
-          hint="Scrub to the moment you came off — analysis weights errors here."
+          hint="Scrub to the moment you came off. The analysis weights errors near it."
           required
         >
           <FallScrubber
@@ -243,7 +243,7 @@ export default function UploadContextForm({ videoRef, durationS, maxTrimS = 60, 
       )}
 
       {/* Focus tags (optional, multi-select) */}
-      <Field label="Focus" hint="Optional — pre-biases what the analyzer pays attention to.">
+      <Field label="Focus" hint="Optional. Tells the analyzer what to pay most attention to.">
         <div className="flex flex-wrap gap-2">
           {FOCUS_TAGS.map((tag) => {
             const selected = focus.includes(tag.value)
@@ -254,8 +254,8 @@ export default function UploadContextForm({ videoRef, durationS, maxTrimS = 60, 
                 onClick={() => toggleFocus(tag.value)}
                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors ${
                   selected
-                    ? 'bg-clay/15 border-clay/40 text-clay-deep'
-                    : 'bg-card border-ct-rim text-ink-soft hover:border-clay/40 hover:text-clay-deep'
+                    ? 'bg-accent/15 border-accent/40 text-accent-deep'
+                    : 'bg-card border-line-strong text-ink-soft hover:border-accent/40 hover:text-accent-deep'
                 }`}
               >
                 {selected && <CheckCircle2 size={11} />}
@@ -268,7 +268,7 @@ export default function UploadContextForm({ videoRef, durationS, maxTrimS = 60, 
 
       {/* Validation hint when fields are missing */}
       {!requiredOk && (
-        <div className="flex items-start gap-2 text-[11px] text-ink-muted px-0.5">
+        <div className="flex items-start gap-2 text-[13px] text-ink-muted px-0.5">
           <AlertCircle size={12} className="mt-0.5 flex-shrink-0" />
           <span>
             {!venue && 'Where, '}
@@ -278,7 +278,7 @@ export default function UploadContextForm({ videoRef, durationS, maxTrimS = 60, 
             {!outcome && 'outcome, '}
             {outcome === 'fell' && fallTimeMs == null && 'fall frame, '}
             {!trimOk && `trim window (max ${maxTrimS}s), `}
-            <span className="text-ink-muted">— required.</span>
+            <span className="text-ink-muted">(required)</span>
           </span>
         </div>
       )}
@@ -312,13 +312,13 @@ function Field({ label, hint, required, children }) {
   return (
     <div className="flex flex-col gap-2">
       <div className="flex items-baseline gap-2">
-        <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-ink-soft">
+        <span className="text-[13px] font-bold text-ink-soft">
           {label}
         </span>
-        {required && <span className="text-[10px] text-clay-deep">required</span>}
+        {required && <span className="text-[12px] text-accent-deep">required</span>}
       </div>
       {children}
-      {hint && <p className="text-[11px] text-ink-muted leading-snug">{hint}</p>}
+      {hint && <p className="text-[13px] text-ink-muted leading-snug">{hint}</p>}
     </div>
   )
 }
@@ -337,8 +337,8 @@ function PillGroup({ options, value, onChange }) {
             onClick={() => onChange(opt.value)}
             className={`px-3.5 py-2 rounded-xl text-sm font-bold border transition-colors ${
               selected
-                ? 'bg-clay border-clay text-cream'
-                : 'bg-card border-ct-rim text-ink-soft hover:border-clay/50 hover:text-clay-deep'
+                ? 'bg-accent border-accent text-cream'
+                : 'bg-card border-line-strong text-ink-soft hover:border-accent/50 hover:text-accent-deep'
             }`}
           >
             {opt.label}
@@ -364,8 +364,8 @@ function ScrollPillGroup({ options, value, onChange }) {
               onClick={() => onChange(opt.value)}
               className={`flex-shrink-0 px-3 py-1.5 rounded-lg text-sm font-bold border transition-colors ct-tnum ${
                 selected
-                  ? 'bg-clay border-clay text-cream'
-                  : 'bg-card border-ct-rim text-ink-soft hover:border-clay/50 hover:text-clay-deep'
+                  ? 'bg-accent border-accent text-cream'
+                  : 'bg-card border-line-strong text-ink-soft hover:border-accent/50 hover:text-accent-deep'
               }`}
             >
               {opt.label}

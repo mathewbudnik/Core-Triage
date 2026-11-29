@@ -9,7 +9,7 @@
 export default function Eyebrow({ divider = false, className = '', children }) {
   const cls = [
     'ct-eyebrow',
-    divider ? 'pb-3 border-b border-ct-hairline' : '',
+    divider ? 'pb-3 border-b border-line' : '',
     className,
   ].filter(Boolean).join(' ')
   return <p className={cls}>{children}</p>

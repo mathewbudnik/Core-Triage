@@ -2,13 +2,12 @@ import { useEffect, useState } from 'react'
 import { Loader2 } from 'lucide-react'
 import { getTrainingLogs } from '../api'
 import { vGradeToTier, TIER_TOKENS, V_TIERS } from '../lib/tier'
-import Surface from './ui/Surface'
-import Eyebrow from './ui/Eyebrow'
+import SectionHeading from './ui/SectionHeading'
 
 /**
- * 8-week trend graph. Each column is a stacked bar where every segment
- * is colored by V-tier — so the user can SEE their stack shift up over
- * time toward harder grades.
+ * Boulder sends per week for the last 8 weeks. Column height is the week's
+ * volume; each column is split by grade colour so harder weeks read at a
+ * glance.
  */
 export default function ProgressTrendGraph() {
   const [loading, setLoading] = useState(true)
@@ -21,41 +20,43 @@ export default function ProgressTrendGraph() {
     }).catch(() => setLoading(false))
   }, [])
 
+  const max = Math.max(1, ...weeks.map((w) => w.total))
+  const total = weeks.reduce((n, w) => n + w.total, 0)
+
   return (
-    <Surface tier="default" padding="md" rounded="rounded-2xl">
-      <Eyebrow className="mb-2">Last 8 weeks · climbing volume</Eyebrow>
+    <div>
+      <SectionHeading
+        title="Sends per week"
+        subtitle={loading ? null : `${total} boulder sends in the last 8 weeks, coloured by grade.`}
+      />
       {loading ? (
-        <div className="py-6 flex justify-center"><Loader2 size={16} className="animate-spin text-clay"/></div>
+        <div className="py-6 flex justify-center"><Loader2 size={16} className="animate-spin text-accent" /></div>
       ) : (
-        <>
-          <div className="flex items-end gap-1 h-[72px]">
-            {weeks.map((w) => <WeekColumn key={w.label} week={w} />)}
-          </div>
-          <p className="text-[11px] text-ink-soft mt-2 leading-snug">
-            Each segment is one V-tier — watch the stack shift up as you climb harder grades.
-          </p>
-        </>
+        <div className="flex items-end gap-2 h-[160px] border-b border-line-strong">
+          {weeks.map((w) => <WeekColumn key={w.label} week={w} max={max} />)}
+        </div>
       )}
-    </Surface>
+      {!loading && (
+        <div className="flex gap-2 mt-1.5">
+          {weeks.map((w) => <span key={w.label} className="flex-1 text-center text-[12px] text-ink-muted ct-tnum">{w.label}</span>)}
+        </div>
+      )}
+    </div>
   )
 }
 
-function WeekColumn({ week }) {
-  const total = week.segments.reduce((s, x) => s + x.count, 0) || 1
-  const maxH = 56
+function WeekColumn({ week, max }) {
+  const height = Math.round((week.total / max) * 100)
   return (
-    <div className="flex-1 flex flex-col items-center gap-1">
-      <div className="w-full flex flex-col-reverse gap-[1px]" style={{ height: maxH }}>
-        {week.segments.map(({ tierId, count }) => {
-          const h = Math.max(2, Math.round((count / total) * maxH))
-          return (
-            <span key={tierId}
-                  className="rounded-[2px]"
-                  style={{ height: h, background: TIER_TOKENS[tierId].c }} />
-          )
-        })}
+    <div className="flex-1 h-full flex flex-col justify-end" title={`${week.total} sends`}>
+      {week.total > 0 && (
+        <span className="text-center text-[12px] text-ink-soft ct-tnum mb-1">{week.total}</span>
+      )}
+      <div className="w-full flex flex-col-reverse" style={{ height: `${height}%` }}>
+        {week.segments.map(({ tierId, count }) => (
+          <span key={tierId} style={{ flex: count, background: TIER_TOKENS[tierId].c }} />
+        ))}
       </div>
-      <span className="text-[10px] text-ink-muted font-bold tabular-nums">{week.label}</span>
     </div>
   )
 }
@@ -82,7 +83,8 @@ function buildWeeks(logs) {
     const segments = V_TIERS
       .filter(t => bag[t])
       .map(t => ({ tierId: t, count: bag[t] }))
-    weeks.push({ label: `W${8-i}`, segments })
+    const label = `${d.getMonth() + 1}/${d.getDate()}`
+    weeks.push({ label, segments, total: segments.reduce((n, x) => n + x.count, 0) })
   }
   return weeks
 }

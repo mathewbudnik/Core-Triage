@@ -1,10 +1,15 @@
-import { motion } from 'framer-motion'
 import { useNavigate } from 'react-router-dom'
-import { Activity, ArrowRight, Clock } from 'lucide-react'
-import Eyebrow from './ui/Eyebrow'
+import SectionHeading from './ui/SectionHeading'
+
+const STEPS = [
+  ['Point to it', 'Tap the spot on a body map: fingers, elbow, shoulder, and 13 more areas.'],
+  ['Answer five questions', 'How it started, what you were doing, how bad it is, and what makes it worse.'],
+  ['Get a plan', 'Warning signs to watch for, the likely injuries, and a rehab plan in three phases.'],
+]
 
 /**
- * Recover tab when the user has no active triage.
+ * Recover with no active injury: what the injury check does, a button to
+ * start it, and any past checks.
  *
  * Props:
  *   pastTriage: Array<{ id, injury_area, created_at }>  (most recent first, max 5)
@@ -13,73 +18,52 @@ export default function RecoverEmptyView({ pastTriage = [] }) {
   const navigate = useNavigate()
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 6 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.16, ease: [0.2, 0.7, 0.2, 1] }}
-      className="p-4 md:p-6 max-w-md md:max-w-4xl mx-auto text-ink"
-    >
-      {/* Header */}
-      <Eyebrow className="mb-1">Recover</Eyebrow>
-      <h1 className="text-[26px] font-serif font-semibold leading-tight tracking-tight mb-1 text-ink">
-        All clear right now
-      </h1>
-      <p className="text-xs text-ink-soft mb-5">No active triage or rehab plan.</p>
-
-      {/* Hero CTA — Almanac field-card */}
-      <div className="ct-surface-hero rounded-2xl p-6 text-center mb-4">
-        <div className="inline-flex w-[54px] h-[54px] rounded-2xl items-center justify-center mb-3
-                        bg-clay/12 border border-clay/40 text-clay-deep">
-          <Activity size={26} strokeWidth={2} />
-        </div>
-        <h2 className="text-[20px] font-serif font-semibold text-ink mb-2">Something hurts?</h2>
-        <p className="text-[13px] text-ink-soft leading-relaxed mb-4 max-w-[280px] mx-auto">
-          5-question screen — red-flag warnings, likely injury patterns, and a phase-based rehab plan.
+    <div className="px-4 md:px-8 py-6 md:py-10 max-w-5xl mx-auto text-ink">
+      <section className="max-w-2xl">
+        <h1 className="ct-display">Nothing hurting right now.</h1>
+        <p className="ct-body mt-4">
+          When something flares up, the injury check takes about two minutes. It tells you when to stop and see
+          someone, and when you can rehab it yourself.
         </p>
-        <button
-          type="button"
-          onClick={() => navigate('/triage')}
-          className="btn-primary w-full inline-flex items-center justify-center gap-2"
-        >
-          Run a screen
-          <ArrowRight size={14} strokeWidth={2.6} />
+        <button type="button" onClick={() => navigate('/triage')} className="btn-primary mt-6">
+          Start an injury check
         </button>
-      </div>
+      </section>
 
-      <p className="text-center text-xs text-ink-soft mb-8">
-        Or browse exercises for prehab + mobility — no injury required.{' '}
-        <button onClick={() => navigate('/triage')} className="text-clay-deep font-bold hover:underline">
-          Start triage
-        </button>
-      </p>
-
-      {/* Past triage */}
-      {pastTriage.length > 0 && (
-        <div>
-          <Eyebrow className="mb-2">Past triage</Eyebrow>
-          <div className="space-y-2">
-            {pastTriage.map((t) => (
-              <div
-                key={t.id}
-                className="ct-surface rounded-2xl p-3 flex items-center gap-3"
-              >
-                <span className="w-7 h-7 rounded-[10px] bg-sage/15 border border-sage/40
-                                 inline-flex items-center justify-center text-sage-deep shrink-0">
-                  <Clock size={14} strokeWidth={2} />
+      <div className="mt-12 grid md:grid-cols-2 gap-x-12 gap-y-12">
+        <section className="ct-section">
+          <SectionHeading title="How the check works" />
+          <ol>
+            {STEPS.map(([title, body], i) => (
+              <li key={title} className="grid grid-cols-[28px,1fr] gap-3 py-3 border-b border-line last:border-b-0">
+                <span className="font-serif text-[18px] font-semibold text-accent ct-tnum">{i + 1}</span>
+                <span>
+                  <span className="block text-[15px] font-semibold text-ink">{title}</span>
+                  <span className="block ct-body-soft mt-0.5">{body}</span>
                 </span>
-                <div className="flex-1 min-w-0">
-                  <p className="text-[13px] font-semibold leading-tight text-ink">{t.injury_area}</p>
-                  <p className="text-[11px] text-ink-soft mt-0.5">
-                    {new Date(t.created_at).toLocaleDateString(undefined, {
-                      year: 'numeric', month: 'short', day: 'numeric',
-                    })}
-                  </p>
-                </div>
-              </div>
+              </li>
             ))}
-          </div>
-        </div>
-      )}
-    </motion.div>
+          </ol>
+        </section>
+
+        <section className="ct-section">
+          <SectionHeading title="Past checks" />
+          {pastTriage.length === 0 ? (
+            <p className="ct-body-soft">Checks you run show up here so you can see how an injury changed.</p>
+          ) : (
+            <ul>
+              {pastTriage.map((t) => (
+                <li key={t.id} className="flex items-baseline justify-between gap-3 py-2.5 border-b border-line last:border-b-0">
+                  <span className="text-[15px] font-medium text-ink">{t.injury_area}</span>
+                  <span className="text-[13px] text-ink-muted ct-tnum">
+                    {new Date(t.created_at).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' })}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      </div>
+    </div>
   )
 }

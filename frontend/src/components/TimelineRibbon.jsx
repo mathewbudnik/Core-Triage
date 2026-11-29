@@ -23,8 +23,8 @@ import { MapPin } from 'lucide-react'
 
 const SEVERITY_DOT = {
   critical:  'bg-red-400 border-red-200',
-  important: 'bg-ct-terracotta border-ct-terra-soft',
-  polish:    'bg-ct-cream border-ct-cream/30',
+  important: 'bg-accent border-accent-deep',
+  polish:    'bg-ink border-ink/30',
 }
 
 const SEVERITY_RANK = { critical: 3, important: 2, polish: 1 }
@@ -68,8 +68,8 @@ export default function TimelineRibbon({ findings, durationS, startMs = 0, endMs
   if (markers.length === 0 && fallTimeMs == null) return null
 
   return (
-    <div className="rounded-xl bg-ct-forest-deep border border-ct-hairline px-3 py-2.5">
-      <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-[0.12em] text-ink-muted mb-2">
+    <div className="rounded-xl bg-card border border-line px-3 py-2.5">
+      <div className="flex items-center justify-between text-[12px] font-bold text-ink-muted mb-2">
         <span>Timeline</span>
         <span className="ct-tnum text-ink-muted normal-case tracking-normal">
           {formatTime(laneStart)} – {formatTime(laneEnd)}
@@ -77,7 +77,7 @@ export default function TimelineRibbon({ findings, durationS, startMs = 0, endMs
       </div>
 
       {/* Lane */}
-      <div className="relative h-6 bg-ct-hairline rounded-full">
+      <div className="relative h-6 bg-line rounded-full">
         {/* Fall marker (drawn first so finding markers sit on top of it
             visually for accessibility — tap targets get priority) */}
         {fallTimeMs != null && fallTimeMs >= laneStart && fallTimeMs <= laneEnd && (
@@ -121,7 +121,7 @@ function FallMarker({ leftPct, ts, onJumpTo }) {
       {/* Vertical guideline */}
       <span className="absolute inset-y-0 left-1/2 w-px bg-red-400/70 -translate-x-1/2" aria-hidden />
       {/* Icon at top of lane */}
-      <span className="absolute -top-1 left-1/2 -translate-x-1/2 flex items-center justify-center w-4 h-4 rounded-full bg-red-500 text-ct-cream group-hover:scale-125 transition-transform">
+      <span className="absolute -top-1 left-1/2 -translate-x-1/2 flex items-center justify-center w-4 h-4 rounded-full bg-red-500 text-ink group-hover:scale-125 transition-transform">
         <MapPin size={9} strokeWidth={2.5} />
       </span>
     </button>

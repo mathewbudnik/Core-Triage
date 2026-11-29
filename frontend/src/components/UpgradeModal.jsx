@@ -4,16 +4,16 @@ import { X, Lock, FileText, Dumbbell, Clock, Activity, MessageSquare, UserCircle
 import { createCheckoutSession } from '../api'
 
 const PRO_BENEFITS = [
-  { icon: Dumbbell,      text: 'Full rehab protocols — all three phases' },
-  { icon: FileText,      text: 'PDF triage reports — bring to your physio or doctor' },
-  { icon: Clock,         text: 'Unlimited saved sessions & history' },
-  { icon: Activity,      text: 'Unlimited AI chat' },
-  { icon: MessageSquare, text: 'AI-generated training plans' },
+  { icon: Dumbbell,      text: 'Full rehab plans, all three phases' },
+  { icon: FileText,      text: 'PDF injury reports to bring to your physio or doctor' },
+  { icon: Clock,         text: 'Unlimited saved sessions and history' },
+  { icon: Activity,      text: 'Unlimited questions to the assistant' },
+  { icon: MessageSquare, text: 'Training plans built for you' },
 ]
 
 const COACHING_BENEFITS = [
-  { icon: MessageSquare, text: 'Send video of your project — get a beta breakdown with technique + sequence ideas' },
-  { icon: UserCircle2,   text: 'Direct 1:1 async messaging with Budnik — outdoor V13 boulderer, Momentum Houston routesetter (USAC L1 + L2 certified)' },
+  { icon: MessageSquare, text: 'Send video of your project and get beta, technique fixes, and sequence ideas' },
+  { icon: UserCircle2,   text: 'Direct messages with me: V13 outside, routesetter at Momentum Houston, USAC L1 and L2 certified' },
   { icon: Dumbbell,      text: 'Training plan shaped around your project, goals, and weaknesses' },
   { icon: Activity,      text: 'Injury and load-management calls when you need them' },
   { icon: Clock,         text: 'Includes the full app for the month' },
@@ -23,31 +23,31 @@ const PLAN_META = {
   pro: {
     label: 'Subscription',
     price: '$7.99',
-    cadence: '/ month · 14-day free trial',
+    cadence: 'a month, 14-day free trial',
     headline: 'Keep your full access',
-    sub: 'New accounts get 14 days of unlimited access. Subscribe to keep AI training plans, full rehab progressions, and unlimited AI chat after your trial ends.',
+    sub: 'New accounts get 14 days of unlimited access. Subscribe to keep training plans, full rehab plans, and unlimited questions after the trial ends.',
     benefits: PRO_BENEFITS,
-    color: 'text-ct-terra-soft',
-    bg: 'bg-ct-terra-tint',
-    border: 'border-ct-terracotta/30',
+    color: 'text-accent-deep',
+    bg: 'bg-accent-tint',
+    border: 'border-accent/30',
     icon: Lock,
     note: 'Cancel anytime from your account settings.',
   },
   coaching: {
     label: 'Coaching',
     price: '$89',
-    cadence: '/ month · application only',
-    headline: 'Inside knowledge, climber to climber',
-    sub: 'Send video of your project and get the kind of feedback that only comes from years inside the sport — beta breakdowns, technique fixes, and a training plan shaped around your weaknesses. Plus direct messaging for the calls an algorithm can\'t make: load management, return-to-climb, the small technique tweaks that change everything. Budnik climbs V13 outdoors, sets at Momentum Houston, and has spent a decade figuring out what works.',
+    cadence: 'a month, by application',
+    headline: 'Coaching with me',
+    sub: 'Send video of your project and I reply with beta, technique fixes, and a training plan built around your weak spots. Message me for the calls an algorithm can\'t make: how much to load, when to come back from an injury, the small changes that unlock a move. I climb V13 outside, set at Momentum Houston, and have spent ten years working out what works.',
     benefits: COACHING_BENEFITS,
-    mailSubject: 'CoreTriage Coaching — Application',
-    mailBody: "Hi Budnik, I'd like to apply for 1:1 coaching. A bit about me:\n\n- Current project / goal:\n- Climbing background (grades, years, disciplines):\n- What you'd want help with (beta breakdown, training plan, injury, technique):\n- Link to a recent project video (optional but recommended):\n\n",
-    cta: 'Apply for Coaching',
+    mailSubject: 'CoreTriage coaching application',
+    mailBody: "Hi Mathew, I'd like to apply for 1:1 coaching. A bit about me:\n\n- Current project / goal:\n- Climbing background (grades, years, disciplines):\n- What you'd want help with (beta breakdown, training plan, injury, technique):\n- Link to a recent project video (optional but recommended):\n\n",
+    cta: 'Apply for coaching',
     color: 'text-accent3',
     bg: 'bg-accent3/10',
     border: 'border-accent3/25',
     icon: UserCircle2,
-    note: 'Application reviewed personally — limited spots available.',
+    note: 'I read every application myself. Spots are limited.',
   },
 }
 
@@ -90,11 +90,11 @@ export default function UpgradeModal({ onClose, trigger = 'feature', user, onSig
         animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
         exit={{ opacity: 0 }}
         transition={{ duration: 0.30, ease: [0.2, 0.7, 0.2, 1] }}
-        className="relative w-full max-w-sm mx-4 bg-ct-forest-deep border border-ct-hairline rounded-2xl shadow-xl p-6 space-y-5"
+        className="relative w-full max-w-sm mx-4 bg-card border border-line rounded-2xl shadow-xl p-6 space-y-5"
       >
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 text-ink-soft hover:text-ct-cream transition-colors"
+          className="absolute top-4 right-4 text-ink-soft hover:text-ink transition-colors"
         >
           <X size={18} />
         </button>
@@ -105,7 +105,7 @@ export default function UpgradeModal({ onClose, trigger = 'feature', user, onSig
             <Icon size={22} className={meta.color} />
           </div>
           <div>
-            <h2 className="text-base font-bold text-ct-cream">{meta.headline}</h2>
+            <h2 className="text-base font-bold text-ink">{meta.headline}</h2>
             <p className="text-xs text-ink-soft mt-1 max-w-[260px] mx-auto">{meta.sub}</p>
           </div>
         </div>
@@ -139,7 +139,7 @@ export default function UpgradeModal({ onClose, trigger = 'feature', user, onSig
               {checkoutLoading ? (
                 <><Loader2 size={14} className="animate-spin" /> Opening checkout…</>
               ) : (
-                user ? 'Subscribe — $7.99/mo' : 'Sign in to subscribe'
+                user ? 'Subscribe for $7.99 a month' : 'Sign in to subscribe'
               )}
             </button>
           ) : (
@@ -164,14 +164,14 @@ export default function UpgradeModal({ onClose, trigger = 'feature', user, onSig
         {/* Cross-sell to the other product */}
         <button
           onClick={() => setActiveView(otherView)}
-          className="w-full flex items-center justify-center gap-1 text-[11px] text-ink-muted hover:text-ink-soft transition-colors"
+          className="w-full flex items-center justify-center gap-1 text-[13px] text-ink-muted hover:text-ink-soft transition-colors"
         >
           {otherView === 'coaching' ? 'Want personal 1:1 coaching?' : 'Just want the app?'}
           <span className="font-medium text-ink-soft">{otherMeta.label} ({otherMeta.price}{otherView === 'coaching' ? '/mo' : '/mo'})</span>
           <ChevronRight size={10} />
         </button>
 
-        <p className="text-[10px] text-center text-ink-muted -mt-2">{meta.note}</p>
+        <p className="text-[12px] text-center text-ink-muted -mt-2">{meta.note}</p>
       </motion.div>
     </div>
   )

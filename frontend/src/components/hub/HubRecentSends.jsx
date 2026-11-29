@@ -16,7 +16,7 @@ export default function HubRecentSends() {
     return (
       <Surface tier="default" padding="lg" className="mb-3">
         <Eyebrow>Recent sends</Eyebrow>
-        <p className="text-[13px] text-ct-cream-soft mt-2">
+        <p className="text-[13px] text-ink-soft mt-2">
           Nothing logged. Send something.
         </p>
       </Surface>
@@ -31,16 +31,16 @@ export default function HubRecentSends() {
           <li key={s.ts ?? i}
               className="flex items-center justify-between text-[12px]">
             <span className="flex items-center gap-2 min-w-0 flex-1">
-              <span className="bg-ct-terracotta text-ct-forest px-2 py-0.5 rounded text-[11px] font-extrabold tracking-[0.04em]">
+              <span className="bg-accent text-paper px-2 py-0.5 rounded text-[13px] font-extrabold tracking-[0.04em]">
                 {formatGrade(s.gradeNum)}
               </span>
-              <span className="text-ct-cream truncate">
+              <span className="text-ink truncate">
                 {s.outcome === 'flash' ? 'flash' : s.outcome === 'project' ? 'project' : 'redpoint'}
                 {' · '}
                 {s.stylePrimary}
               </span>
             </span>
-            <span className="text-ct-terra-soft font-extrabold tabular-nums shrink-0">
+            <span className="text-accent-deep font-extrabold tabular-nums shrink-0">
               +{s.xpEarned} XP
             </span>
           </li>

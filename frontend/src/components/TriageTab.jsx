@@ -7,9 +7,6 @@ import {
 import { triageIntake, saveSession, createRehabPlan } from '../api'
 import { saveLastTriage } from '../lib/lastTriage'
 import BodyDiagram from './BodyDiagram'
-import Coachmark from './Coachmark'
-import TourReplayButton from './TourReplayButton'
-import useTriageTour from '../hooks/useTriageTour'
 import TriageWizard from './triage/TriageWizard'
 import { buildSignalsFreeText, chipStructuredFields } from '../data/signalChips'
 
@@ -175,7 +172,6 @@ export default function TriageTab({ k, user }) {
 
   // Tour wiring — only the region-picker step has a coachmark; the smart card
   // is self-explanatory.
-  const tour = useTriageTour({ slug: currentSlug, totalSteps: FLOW.length })
 
   const handleSubmit = useCallback(async () => {
     setLoading(true)
@@ -192,6 +188,9 @@ export default function TriageTab({ k, user }) {
         ...form,
         ...chipFields,
         free_text: synthesizedFreeText,
+        // The form no longer asks for pain type, but /api/triage requires a
+        // non-empty value, so send a neutral one.
+        pain_type: form.pain_type || 'Not specified',
         severity: Number(form.severity),
         which_finger: form.which_finger || '',
         finger_location: form.finger_location || '',
@@ -261,18 +260,11 @@ export default function TriageTab({ k, user }) {
       {/* Step 0: body diagram */}
       {currentSlug === '' && (
         <>
-          <div className="mb-8 space-y-3">
-            <div className="text-center">
-              <div className="flex items-center justify-center gap-2">
-                <h1 className="text-xl font-bold text-ct-cream">Where does it hurt?</h1>
-                <TourReplayButton onReplay={tour.replay} />
-              </div>
-              <p className="text-sm text-ink-soft mt-1">Tap the area that is bothering you</p>
-            </div>
+          <div className="mb-6 text-center">
+            <h1 className="ct-display">Where does it hurt?</h1>
+            <p className="ct-body-soft mt-2">Tap the spot on the body, or pick a back area below it.</p>
           </div>
-          <div ref={tour.anchor('region-diagram')}>
-            <BodyDiagram selected={form.region} onSelect={selectRegion} />
-          </div>
+          <BodyDiagram selected={form.region} onSelect={selectRegion} />
         </>
       )}
 
@@ -296,7 +288,6 @@ export default function TriageTab({ k, user }) {
         />
       )}
 
-      <Coachmark tour={tour} />
     </div>
   )
 }

@@ -1,95 +1,125 @@
 import { useEffect, useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
 import { Link } from 'react-router-dom'
-import { getMeState, getPentagonSnapshots, getPrescription, checkPrescriptionDrill } from '../api'
-import { useIsDesktop } from '../hooks/useIsDesktop'
-import { useRewardEngine } from '../lib/rewardEngine'
+import {
+  getMeState, getPentagonSnapshots, getPrescription, checkPrescriptionDrill, getTrainingStats,
+} from '../api'
 import { useHubData } from '../hooks/useHubData'
-import { levelFromTotalXP } from '../lib/xp'
+import { tokenForGrade } from '../lib/tier'
 import Pentagon from './identity/Pentagon'
 import IdentityLabel from './identity/IdentityLabel'
-import StreakFlame from './identity/StreakFlame'
 import PentagonMorphTimeline from './identity/PentagonMorphTimeline'
 import HubStyleStrip from './hub/HubStyleStrip'
-import TodaysQuestCard from './hub/TodaysQuestCard'
-import HubRecentSends from './hub/HubRecentSends'
-import HubToolsGrid from './hub/HubToolsGrid'
-import HubProjectTile from './hub/HubProjectTile'
-import HomeSegmentNav from './hub/HomeSegmentNav'
 import PrescriptionCard from './hub/PrescriptionCard'
-import CelebrationOverlay from './ui/CelebrationOverlay'
+import SectionHeading from './ui/SectionHeading'
 
 /**
- * Hub — the climber's home screen, "all in one, no long scroll".
+ * Home: who you are as a climber right now, and what to do this week.
  *
- * A pinned identity hero (the single FIFA Pentagon + plain-language identity +
- * apex / streak / level) sits up top. Below it the content is split into three
- * compact sections:
- *   You    — shape over time (morph timeline) + style distribution
- *   Today  — today's quest + recent sends
- *   Tools  — Recover / Train / Coach + your project
- *
- * On mobile a floating frosted pill (HomeSegmentNav) swaps between them so each
- * is one screenful. On desktop there's room, so all three lay out in a grid.
+ * Top: the pentagon beside your hardest grade (the one rank in the app) and
+ * your plain-language identity, with session counts underneath. Below, ruled
+ * sections rather than boxes: this week's focus block, recent sends, and how
+ * your shape has changed.
  */
 
-const SEG_TRANSITION = { duration: 0.16, ease: [0.2, 0.7, 0.2, 1] } // snappy
+function localToday() {
+  const d = new Date()
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+}
+
+function shortDate(iso) {
+  if (!iso) return ''
+  const d = new Date(iso)
+  return d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' })
+}
+
+function gradeColor(grade) {
+  return tokenForGrade(grade).c
+}
+
+function Stat({ label, value, unit }) {
+  return (
+    <div className="py-3 pr-4">
+      <dt className="text-[13px] text-ink-muted">{label}</dt>
+      <dd className="mt-1 font-serif text-[26px] leading-none text-ink ct-tnum">
+        {value}
+        {unit && <span className="ml-1 font-sans text-[13px] text-ink-muted">{unit}</span>}
+      </dd>
+    </div>
+  )
+}
+
+function RecentSends({ sends }) {
+  if (!sends?.length) {
+    return <p className="ct-body-soft">No sends logged yet. Log a session and your sends show up here.</p>
+  }
+  return (
+    <ul>
+      {sends.map((s, i) => (
+        <li key={`${s.sentAt}-${i}`} className="flex items-center gap-3 py-2.5 border-b border-line last:border-b-0">
+          <span className="w-2.5 h-5 rounded-[2px] shrink-0" style={{ background: gradeColor(s.grade) }} aria-hidden="true" />
+          <span className="font-serif text-[18px] font-semibold text-ink w-14 ct-tnum">{s.grade}</span>
+          <span className="text-[14px] text-ink-soft flex-1">Sent</span>
+          <span className="text-[13px] text-ink-muted ct-tnum">{shortDate(s.sentAt)}</span>
+        </li>
+      ))}
+    </ul>
+  )
+}
 
 export default function HubTab({ user, onLoginClick }) {
   const [state, setState] = useState(null)
+  const [stats, setStats] = useState(null)
   const [snapshots, setSnapshots] = useState([])
-  const [seg, setSeg] = useState('today')
-  const [rx, setRx] = useState(null)            // { gap_axis, prescription }
+  const [rx, setRx] = useState(null)
   const [checkingKey, setCheckingKey] = useState(null)
-  const [celebrate, setCelebrate] = useState(null) // { xp } | null
-  const isDesktop = useIsDesktop()
-  const { state: engine, awardPrescription } = useRewardEngine()
+  const [reloadKey, setReloadKey] = useState(0)
   const { styleProfile } = useHubData(user)
+  const today = localToday()
 
-  const today = (() => {
-    const d = new Date()
-    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
-  })()
+  useEffect(() => {
+    const bump = () => setReloadKey((k) => k + 1)
+    window.addEventListener('ct:session-logged', bump)
+    return () => window.removeEventListener('ct:session-logged', bump)
+  }, [])
 
   useEffect(() => {
     if (!user) return
     let cancelled = false
-    Promise.all([getMeState(), getPentagonSnapshots(6), getPrescription(today)])
-      .then(([s, ss, r]) => {
+    Promise.all([
+      getMeState(),
+      getPentagonSnapshots(6).catch(() => ({ snapshots: [] })),
+      getPrescription(today).catch(() => null),
+      getTrainingStats().catch(() => null),
+    ])
+      .then(([s, ss, r, st]) => {
         if (cancelled) return
         setState(s)
-        setSnapshots(
-          (ss.snapshots || []).map((snap) => ({ capturedAt: snap.captured_at, axes: snap.axes })),
-        )
+        setSnapshots((ss.snapshots || []).map((snap) => ({ capturedAt: snap.captured_at, axes: snap.axes })))
         setRx(r)
+        setStats(st)
       })
       .catch((err) => console.error('[HubTab] state fetch failed', err))
     return () => { cancelled = true }
-  }, [user, today])
+  }, [user, today, reloadKey])
 
   if (!user) {
     return (
-      <div className="p-4 md:p-6 max-w-xl mx-auto text-ink">
-        <section className="ct-surface p-6 md:p-8 text-center">
-          <p className="ct-eyebrow">Your climbing hub</p>
-          <h1 className="text-2xl font-bold text-ct-cream mt-2">Start with what you need today</h1>
-          <p className="text-sm text-ink-soft mt-3 max-w-md mx-auto">
-            Explore recovery guidance without an account. Sign in after logging activity to see your progress, quests, and climbing profile here.
-          </p>
-          <div className="flex flex-col sm:flex-row justify-center gap-3 mt-6">
-            <Link to="/triage" className="btn-primary">Check an injury</Link>
-            <Link to="/recover" className="btn-secondary">Explore recovery</Link>
-          </div>
-          <button type="button" onClick={onLoginClick} className="mt-5 text-sm text-ink-soft underline underline-offset-4">
-            Sign in to view your hub
-          </button>
-        </section>
+      <div className="px-4 md:px-8 py-10 max-w-2xl mx-auto">
+        <h1 className="ct-display">Something hurt on the wall?</h1>
+        <p className="ct-body mt-4 max-w-lg">
+          Run a five-question injury screen and get a likely cause, warning signs, and a phased rehab plan.
+          You don&apos;t need an account for that.
+        </p>
+        <div className="flex flex-wrap gap-3 mt-6">
+          <Link to="/triage" className="btn-primary">Check an injury</Link>
+          <button type="button" onClick={onLoginClick} className="btn-secondary">Log in</button>
+        </div>
+        <p className="ct-body-soft mt-10 pt-4 border-t border-line-strong max-w-lg">
+          Log in to track sessions, see your grade pyramid, and get a weekly focus block for your weakest skill.
+        </p>
       </div>
     )
   }
-
-  const { level, xpInLevel, xpForNext } = levelFromTotalXP(engine.totalXP)
-  const xpPct = xpForNext > 0 ? Math.min(100, Math.round((xpInLevel / xpForNext) * 100)) : 0
 
   async function handleCheckDrill(drillKey) {
     if (checkingKey) return
@@ -97,11 +127,7 @@ export default function HubTab({ user, onLoginClick }) {
     try {
       const res = await checkPrescriptionDrill({ drill_key: drillKey, date: today })
       setRx((prev) => ({ ...prev, prescription: res.prescription }))
-      if (res.completed) {
-        if (awardPrescription(res.prescription?.id, res.xp)) setCelebrate({ xp: res.xp })
-        // Re-fetch so the next block (new gap) or the balanced state appears.
-        getPrescription(today).then(setRx).catch(() => {})
-      }
+      if (res.completed) getPrescription(today).then(setRx).catch(() => {})
     } catch (err) {
       console.error('[HubTab] check failed', err)
     } finally {
@@ -109,98 +135,64 @@ export default function HubTab({ user, onLoginClick }) {
     }
   }
 
-  const hero = (
-    <section className="ct-surface p-4 md:p-5 flex flex-col sm:flex-row gap-4 sm:items-center mb-4">
-      <div className="flex-shrink-0 mx-auto sm:mx-0">
-        <Pentagon axes={state?.pentagon} size={150} tier={state?.tier} showLabels showValues animate />
-      </div>
-      <div className="flex-1 min-w-0">
-        <p className="ct-eyebrow">You are</p>
-        <div className="mt-1">
-          <IdentityLabel axes={state?.pentagon} recentSends={state?.recent_sends} variant="inline" />
-        </div>
-        <div className="flex items-center gap-3 mt-3 pt-3 border-t border-ct-hairline font-mono text-[11px] text-ink">
-          <span className="whitespace-nowrap">APEX <strong>{state?.apex_grade || '—'}</strong></span>
-          <StreakFlame days={state?.streak_days_current || 0} size="md" />
-          <span className="flex-1 min-w-0">
-            <span className="text-ink-muted">LVL {level} · {xpInLevel}/{xpForNext}</span>
-            <span className="block h-[5px] mt-1 rounded-full bg-[rgba(42,39,34,0.12)] overflow-hidden">
-              <span
-                className="block h-full rounded-full bg-gradient-to-r from-clay to-ochre"
-                style={{ width: `${xpPct}%` }}
-              />
-            </span>
-          </span>
-        </div>
-      </div>
-    </section>
-  )
-
-  const youSection = (
-    <div className="space-y-4">
-      {snapshots.length >= 2 && <PentagonMorphTimeline snapshots={snapshots} />}
-      <div className="ct-surface p-4">
-        <HubStyleStrip profile={styleProfile} />
-      </div>
-    </div>
-  )
-  const todaySection = (
-    <div className="space-y-4">
-      <PrescriptionCard
-        prescription={rx?.prescription}
-        gapAxis={rx?.gap_axis}
-        hasSends={!!state?.pentagon}
-        onCheck={handleCheckDrill}
-        checkingKey={checkingKey}
-      />
-      <TodaysQuestCard />
-      <HubRecentSends />
-    </div>
-  )
-  const toolsSection = (
-    <div className="space-y-4">
-      <HubToolsGrid />
-      <HubProjectTile user={user} />
-    </div>
-  )
+  const apex = state?.apex_grade
+  const week = stats?.this_week
+  const month = stats?.this_month
 
   return (
-    <div className="p-4 md:p-6 max-w-md md:max-w-4xl mx-auto text-ink">
-      {hero}
-
-      {isDesktop ? (
-        <div className="grid grid-cols-2 gap-4">
-          <div>{todaySection}</div>
-          <div>{toolsSection}</div>
-          <div className="col-span-2">{youSection}</div>
+    <div className="px-4 md:px-8 py-6 md:py-10 max-w-5xl mx-auto text-ink">
+      <section className="grid md:grid-cols-[auto,1fr] gap-6 md:gap-12 items-center">
+        <div className="mx-auto md:mx-0">
+          <Pentagon axes={state?.pentagon} size={220} tier={state?.tier} showLabels showValues animate />
         </div>
-      ) : (
-        <>
-          <div className="pb-36">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={seg}
-                initial={{ opacity: 0, y: 6 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -4 }}
-                transition={SEG_TRANSITION}
-              >
-                {seg === 'you' && youSection}
-                {seg === 'today' && todaySection}
-                {seg === 'tools' && toolsSection}
-              </motion.div>
-            </AnimatePresence>
+        <div className="min-w-0">
+          <p className="text-[13px] text-ink-muted">Hardest send</p>
+          {apex ? (
+            <p className="font-serif font-semibold text-[72px] md:text-[96px] leading-[0.9] tracking-[-0.04em] ct-tnum"
+               style={{ fontVariationSettings: "'opsz' 144" }}>
+              {apex}
+            </p>
+          ) : (
+            <p className="font-serif font-semibold text-[32px] md:text-[40px] leading-tight mt-1">Nothing logged yet</p>
+          )}
+          <div className="mt-3">
+            <IdentityLabel axes={state?.pentagon} recentSends={state?.recent_sends} variant="inline" />
           </div>
-          <HomeSegmentNav value={seg} onChange={setSeg} />
-        </>
-      )}
+          <dl className="mt-6 grid grid-cols-3 border-t border-line-strong max-w-md">
+            <Stat label="This week" value={week?.sessions ?? 0} unit={(week?.sessions ?? 0) === 1 ? 'session' : 'sessions'} />
+            <Stat label="Last 30 days" value={month?.sessions ?? 0} unit={(month?.sessions ?? 0) === 1 ? 'session' : 'sessions'} />
+            <Stat label="Hours, 30 days" value={month?.hours ?? 0} />
+          </dl>
+        </div>
+      </section>
 
-      <CelebrationOverlay
-        open={!!celebrate}
-        onClose={() => setCelebrate(null)}
-        title="BLOCK COMPLETE"
-        subtitle={celebrate ? `+${celebrate.xp} XP` : ''}
-      />
+      <div className="mt-12 grid md:grid-cols-2 gap-x-12 gap-y-12">
+        <section className="ct-section">
+          <SectionHeading title="This week's focus" />
+          <PrescriptionCard
+            prescription={rx?.prescription}
+            gapAxis={rx?.gap_axis}
+            hasSends={!!state?.pentagon}
+            onCheck={handleCheckDrill}
+            checkingKey={checkingKey}
+          />
+        </section>
+
+        <section className="ct-section">
+          <SectionHeading title="Recent sends" action={<Link to="/progress" className="text-[13px] font-medium text-accent hover:underline underline-offset-4">All progress</Link>} />
+          <RecentSends sends={state?.recent_sends} />
+        </section>
+
+        {(snapshots.length >= 2 || (styleProfile && styleProfile.confidence !== 'low')) && (
+          <section className="ct-section md:col-span-2">
+            <SectionHeading title="How your climbing has changed" />
+            <div className="grid md:grid-cols-[1fr,280px] gap-8 items-start">
+              {snapshots.length >= 2 ? <PentagonMorphTimeline snapshots={snapshots} /> : <div />}
+              <HubStyleStrip profile={styleProfile} />
+            </div>
+          </section>
+        )}
+      </div>
     </div>
   )
 }

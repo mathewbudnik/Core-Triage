@@ -20,9 +20,9 @@ export default function TrainPlanArcChip({ currentWeek, totalWeeks, phase, onOpe
       onClick={onOpen}
       aria-label={ariaLabel}
       className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full
-                 text-[10.5px] font-bold uppercase tracking-[0.10em] tabular-nums
-                 bg-card border border-ct-rim
-                 text-clay-deep hover:text-ink transition-colors"
+                 text-[13px] font-semibold tabular-nums
+                 bg-card border border-line-strong
+                 text-accent-deep hover:text-ink transition-colors"
     >
       <span>Week {currentWeek} of {totalWeeks}</span>
       {phaseLabel && <span className="text-ink-muted">·</span>}

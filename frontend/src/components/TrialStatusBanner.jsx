@@ -27,17 +27,17 @@ export default function TrialStatusBanner({ user, onUpgradeClick }) {
     const days = sub.days_remaining
     if (days == null || days > 5) return null
     return (
-      <div className="border-y border-ct-hairline bg-ct-forest-deep px-4 md:px-8 py-2.5 flex items-center gap-3 text-xs">
+      <div className="border-y border-line bg-card px-4 md:px-8 py-2.5 flex items-center gap-3 text-xs">
         <Clock size={13} className="text-accent flex-shrink-0" />
-        <span className="text-ct-cream flex-1">
+        <span className="text-ink flex-1">
           <b className="text-accent">{days} day{days === 1 ? '' : 's'}</b> left in your free trial.
           Subscribe now and your access stays uninterrupted.
         </span>
         <button
           onClick={onUpgradeClick}
-          className="text-[11px] font-bold bg-ct-terracotta text-ct-cream hover:brightness-110 px-3 py-1 rounded-md whitespace-nowrap"
+          className="text-[13px] font-bold bg-accent text-ink hover:brightness-110 px-3 py-1 rounded-md whitespace-nowrap"
         >
-          Subscribe — $7.99/mo →
+          Subscribe for $7.99 a month
         </button>
       </div>
     )
@@ -47,10 +47,10 @@ export default function TrialStatusBanner({ user, onUpgradeClick }) {
   // works for viewing past data, triage, and Phase 1 rehab.
   if (sub.state === 'expired') {
     return (
-      <div className="border-y border-ct-hairline bg-ct-forest-deep px-4 md:px-8 py-2.5 flex items-start gap-3 text-xs">
+      <div className="border-y border-line bg-card px-4 md:px-8 py-2.5 flex items-start gap-3 text-xs">
         <Lock size={13} className="text-accent2 flex-shrink-0 mt-0.5" />
         <div className="flex-1 min-w-0">
-          <p className="text-ct-cream font-semibold leading-snug">
+          <p className="text-ink font-semibold leading-snug">
             Your free trial ended.
           </p>
           <p className="text-ink-soft leading-snug mt-0.5">
@@ -61,7 +61,7 @@ export default function TrialStatusBanner({ user, onUpgradeClick }) {
         </div>
         <button
           onClick={onUpgradeClick}
-          className="flex items-center gap-1.5 text-[11px] font-bold text-ct-cream bg-ct-terracotta hover:brightness-110 px-3 py-1.5 rounded-md whitespace-nowrap"
+          className="flex items-center gap-1.5 text-[13px] font-bold text-ink bg-accent hover:brightness-110 px-3 py-1.5 rounded-md whitespace-nowrap"
         >
           <Sparkles size={11} />
           $7.99/mo

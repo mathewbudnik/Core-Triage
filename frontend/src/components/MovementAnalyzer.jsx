@@ -346,7 +346,7 @@ export default function MovementAnalyzer() {
       return
     }
     if (file.size > MAX_FILE_BYTES) {
-      setError({ kind: 'size', message: 'Video too large — please upload under 400 MB.' })
+      setError({ kind: 'size', message: 'Video too large. Upload one under 400 MB.' })
       return
     }
 
@@ -687,12 +687,12 @@ export default function MovementAnalyzer() {
       return
     }
     if (file.size > MAX_FILE_BYTES) {
-      setError({ kind: 'size', message: 'Video too large — please upload under 400 MB.' })
+      setError({ kind: 'size', message: 'Video too large. Upload one under 400 MB.' })
       return
     }
 
     if (!modelReady) {
-      setError({ kind: 'init', message: 'Pose model still loading — try again in a moment.' })
+      setError({ kind: 'init', message: 'The pose model is still loading. Try again in a moment.' })
       return
     }
 
@@ -894,7 +894,7 @@ export default function MovementAnalyzer() {
 
         {/* Error banner */}
         {error && (
-          <div className="flex items-start gap-2 text-xs text-clay-deep px-3 py-2 rounded-lg bg-clay/10 border border-clay/30">
+          <div className="flex items-start gap-2 text-xs text-accent-deep px-3 py-2 rounded-lg bg-accent/10 border border-accent/30">
             <AlertTriangle size={13} className="flex-shrink-0 mt-0.5" />
             <div className="flex-1 flex flex-col gap-2">
               <span>{error.message}</span>
@@ -902,7 +902,7 @@ export default function MovementAnalyzer() {
                 <button
                   type="button"
                   onClick={() => window.location.reload()}
-                  className="self-start text-[11px] font-bold px-2 py-1 rounded bg-clay-deep text-cream hover:brightness-110 transition"
+                  className="self-start text-[13px] font-bold px-2 py-1 rounded bg-accent-deep text-cream hover:brightness-110 transition"
                 >
                   Reload
                 </button>
@@ -936,19 +936,19 @@ export default function MovementAnalyzer() {
         {status === STATUS.CALIBRATING && (
           <div className="ct-surface rounded-2xl p-4 flex flex-col gap-4">
             <div className="flex items-center gap-2">
-              <Ruler size={14} className="text-clay-deep" />
-              <span className="text-xs font-bold uppercase tracking-[0.12em] text-ink">
+              <Ruler size={14} className="text-accent-deep" />
+              <span className="text-xs font-bold text-ink">
                 Calibrating body proportions
               </span>
             </div>
             <div className="flex flex-col gap-1.5">
               <div className="h-1.5 rounded-full bg-side overflow-hidden">
                 <div
-                  className="h-full bg-clay transition-[width] duration-150"
+                  className="h-full bg-accent transition-[width] duration-150"
                   style={{ width: `${progress.total > 0 ? Math.round((progress.frame / progress.total) * 100) : 0}%` }}
                 />
               </div>
-              <div className="flex items-center justify-between text-[11px] text-ink-soft ct-tnum">
+              <div className="flex items-center justify-between text-[13px] text-ink-soft ct-tnum">
                 <span>Sampling frame {progress.frame} of {progress.total}</span>
                 <span>{progress.total > 0 ? Math.round((progress.frame / progress.total) * 100) : 0}%</span>
               </div>
@@ -956,7 +956,7 @@ export default function MovementAnalyzer() {
             <button
               type="button"
               onClick={() => { cancelRef.current = true; resetToIdle() }}
-              className="self-end flex items-center gap-1.5 text-xs text-ink-soft hover:text-clay-deep px-3 py-1.5 rounded-lg bg-card border border-ct-rim hover:border-clay/50 transition-colors"
+              className="self-end flex items-center gap-1.5 text-xs text-ink-soft hover:text-accent-deep px-3 py-1.5 rounded-lg bg-card border border-line-strong hover:border-accent/50 transition-colors"
             >
               <X size={12} />
               Cancel
@@ -982,11 +982,11 @@ export default function MovementAnalyzer() {
             <div className="flex flex-col gap-1.5">
               <div className="h-1.5 rounded-full bg-side overflow-hidden">
                 <div
-                  className="h-full bg-clay transition-[width] duration-150"
+                  className="h-full bg-accent transition-[width] duration-150"
                   style={{ width: `${pct}%` }}
                 />
               </div>
-              <div className="flex items-center justify-between text-[11px] text-ink-soft ct-tnum">
+              <div className="flex items-center justify-between text-[13px] text-ink-soft ct-tnum">
                 <span>
                   {contextReady && !modelReady
                     ? 'Waiting for pose model…'
@@ -1004,7 +1004,7 @@ export default function MovementAnalyzer() {
                 cancelRef.current = true
                 resetToIdle()
               }}
-              className="self-end flex items-center gap-1.5 text-xs text-ink-soft hover:text-clay-deep px-3 py-1.5 rounded-lg bg-card border border-ct-rim hover:border-clay/50 transition-colors"
+              className="self-end flex items-center gap-1.5 text-xs text-ink-soft hover:text-accent-deep px-3 py-1.5 rounded-lg bg-card border border-line-strong hover:border-accent/50 transition-colors"
             >
               <X size={12} />
               Cancel
@@ -1014,9 +1014,9 @@ export default function MovementAnalyzer() {
 
         {/* "No body detected" banner (only after processing) */}
         {status === STATUS.READY && noBodyWarning && (
-          <div className="flex items-start gap-2 text-xs text-clay-deep px-3 py-2 rounded-lg bg-clay/10 border border-clay/30">
+          <div className="flex items-start gap-2 text-xs text-accent-deep px-3 py-2 rounded-lg bg-accent/10 border border-accent/30">
             <AlertTriangle size={13} className="flex-shrink-0 mt-0.5" />
-            <span>No climber detected in this clip — try one where the full body is visible.</span>
+            <span>No climber found in this clip. Try one where your whole body is visible.</span>
           </div>
         )}
 
@@ -1075,7 +1075,7 @@ export default function MovementAnalyzer() {
           {status === STATUS.READY && focusedFinding && (
             <div className="absolute left-2 right-2 bottom-2 rounded-xl bg-ink/75 border border-[rgba(194,54,43,0.5)] backdrop-blur-sm px-3 py-2.5 pointer-events-auto">
               <div className="flex items-start justify-between gap-2">
-                <p className="text-[10px] font-bold uppercase tracking-[0.12em]" style={{ color: '#e08c7f' }}>
+                <p className="text-[12px] font-bold" style={{ color: '#e08c7f' }}>
                   What we saw
                 </p>
                 <button
@@ -1114,13 +1114,13 @@ export default function MovementAnalyzer() {
         {/* Ready-state toolbar */}
         {status === STATUS.READY && (
           <div className="flex items-center justify-between gap-3">
-            <p className="text-[11px] text-ink-muted leading-snug">
-              Processed entirely on-device — your video never leaves your phone.
+            <p className="text-[13px] text-ink-muted leading-snug">
+              Processed on your device. The video never leaves it.
             </p>
             <button
               type="button"
               onClick={resetToIdle}
-              className="flex items-center gap-1.5 text-xs text-ink-soft hover:text-clay-deep px-3 py-1.5 rounded-lg bg-card border border-ct-rim hover:border-clay/50 transition-colors"
+              className="flex items-center gap-1.5 text-xs text-ink-soft hover:text-accent-deep px-3 py-1.5 rounded-lg bg-card border border-line-strong hover:border-accent/50 transition-colors"
             >
               <RefreshCw size={12} />
               Replace video
@@ -1166,16 +1166,16 @@ function DropZone({ onPick, modelReady }) {
       }}
       className={`flex flex-col items-center justify-center gap-3 px-6 py-12 rounded-2xl border-2 border-dashed transition-colors ${
         dragOver
-          ? 'border-clay bg-clay/10'
-          : 'border-ct-rim hover:border-clay/50'
+          ? 'border-accent bg-accent/10'
+          : 'border-line-strong hover:border-accent/50'
       }`}
     >
-      <div className="w-12 h-12 rounded-full flex items-center justify-center bg-clay/15 text-clay-deep">
+      <div className="w-12 h-12 rounded-full flex items-center justify-center bg-accent/15 text-accent-deep">
         <Upload size={20} />
       </div>
       <p className="text-sm font-bold text-ink text-center">Drop a climbing clip here</p>
       <p className="text-xs text-ink-soft text-center max-w-[280px]">
-        MP4, WebM, or MOV. Up to 400 MB. Trim a window up to {MAX_DURATION_S} seconds inside the app — shorter clips give the cleanest reads. Processed entirely on-device — your video never leaves your phone.
+        MP4, WebM, or MOV. Up to 400 MB. Trim a window up to {MAX_DURATION_S} seconds inside the app — shorter clips give the cleanest reads. Processed on your device. The video never leaves it.
       </p>
       <button
         type="button"
@@ -1185,8 +1185,8 @@ function DropZone({ onPick, modelReady }) {
         Choose video
       </button>
       {!modelReady && (
-        <p className="text-[10px] text-ink-muted text-center mt-1">
-          You can pick a video now — analysis will start once the model finishes loading.
+        <p className="text-[12px] text-ink-muted text-center mt-1">
+          You can pick a video now. Analysis starts once the model finishes loading.
         </p>
       )}
       <input
@@ -1249,8 +1249,8 @@ function ClipQualityChip({ quality }) {
                 : calibrationSource === 'derived' ? 'borderline' : 'borderline'
 
   return (
-    <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[11px] text-ink-soft px-1">
-      <span className="font-bold uppercase tracking-[0.12em] text-ink-muted">
+    <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[13px] text-ink-soft px-1">
+      <span className="font-bold text-ink-muted">
         Analyzer
       </span>
       <QualitySignal tone={trackingTone}>
@@ -1271,7 +1271,7 @@ function ClipQualityChip({ quality }) {
 
 const SIGNAL_DOT = {
   good:       'bg-sage',
-  borderline: 'bg-clay',
+  borderline: 'bg-accent',
   bad:        'bg-red-500',
 }
 
@@ -1299,8 +1299,8 @@ function AngleWarningBanner({ profile }) {
     ? "This clip looks like it was shot near 90° to the wall. Lateral-balance rules (barn-door, knee position, hip rotation) will be less accurate from this angle."
     : "This clip looks like it was shot head-on with the climber facing the camera. Vertical-body-line rules will be less accurate from this angle."
   return (
-    <div className="flex items-start gap-2 text-xs text-ink-soft px-3 py-2 rounded-lg bg-side border border-ct-rim">
-      <Compass size={13} className="flex-shrink-0 mt-0.5 text-clay-deep" />
+    <div className="flex items-start gap-2 text-xs text-ink-soft px-3 py-2 rounded-lg bg-side border border-line-strong">
+      <Compass size={13} className="flex-shrink-0 mt-0.5 text-accent-deep" />
       <div className="flex-1 leading-snug">
         <span className="font-bold text-ink">Camera angle: </span>{msg}{' '}
         <span className="text-ink-soft">For most accurate results, film at about 45° to the wall.</span>
@@ -1362,18 +1362,18 @@ function CalibrationPanel({
         <span className="text-xs font-bold text-ink flex-1">
           Your body proportions
         </span>
-        <span className="text-[10px] text-ink-soft mr-1">{sourceLabel}</span>
+        <span className="text-[12px] text-ink-soft mr-1">{sourceLabel}</span>
         <ChevronDown
           size={14}
           className={`text-ink-muted transition-transform duration-200 ${open ? 'rotate-180' : ''}`}
         />
       </button>
       {flash && (
-        <div className="px-3 py-2 border-t border-ct-rim bg-sage/10 flex items-center gap-2">
+        <div className="px-3 py-2 border-t border-line-strong bg-sage/10 flex items-center gap-2">
           <CheckCircle2 size={12} className="text-sage-deep flex-shrink-0" />
-          <span className="text-[11px] text-ink-soft flex-1">
+          <span className="text-[13px] text-ink-soft flex-1">
             {flash === 'locked'
-              ? 'Calibration saved — analysis is locked to your body proportions.'
+              ? 'Calibration saved. Analysis now uses your body proportions.'
               : 'Your body baseline was refined from this clip.'}
           </span>
           <button
@@ -1387,8 +1387,8 @@ function CalibrationPanel({
         </div>
       )}
       {open && (
-        <div className="border-t border-ct-rim px-3 py-3 flex flex-col gap-4">
-          <p className="text-[11px] text-ink-soft leading-snug">
+        <div className="border-t border-line-strong px-3 py-3 flex flex-col gap-4">
+          <p className="text-[13px] text-ink-soft leading-snug">
             The analyzer measures your technique relative to YOUR body —
             knee position vs. ankle, hip position vs. shoulder, etc.
             Calibrating gives those measurements a stable, accurate
@@ -1428,7 +1428,7 @@ function CalibrationPanel({
                 type="button"
                 onClick={() => setRecording(true)}
                 disabled={!modelReady}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-clay-deep text-cream hover:brightness-110 disabled:opacity-40 transition"
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-accent-deep text-cream hover:brightness-110 disabled:opacity-40 transition"
               >
                 <Camera size={12} />
                 Record now
@@ -1440,8 +1440,8 @@ function CalibrationPanel({
               disabled={!modelReady}
               className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold disabled:opacity-40 transition ${
                 supportsRecording
-                  ? 'bg-card border border-ct-rim text-ink hover:border-clay/60'
-                  : 'bg-clay-deep text-cream hover:brightness-110'
+                  ? 'bg-card border border-line-strong text-ink hover:border-accent/60'
+                  : 'bg-accent-deep text-cream hover:brightness-110'
               }`}
             >
               <Upload size={12} />
@@ -1451,7 +1451,7 @@ function CalibrationPanel({
               <button
                 type="button"
                 onClick={onReset}
-                className="text-[11px] text-ink-soft hover:text-ink px-2 py-1 transition-colors ml-auto"
+                className="text-[13px] text-ink-soft hover:text-ink px-2 py-1 transition-colors ml-auto"
               >
                 Reset
               </button>
@@ -1468,7 +1468,7 @@ function CalibrationPanel({
               }}
             />
           </div>
-          <p className="text-[10px] text-ink-muted leading-snug">
+          <p className="text-[12px] text-ink-muted leading-snug">
             Stand straight, arms at your sides, facing the camera, full body in frame. 3 seconds is enough.
           </p>
         </div>
@@ -1660,10 +1660,10 @@ function CalibrationCameraCapture({ onDone, onCancel }) {
     >
       <div className="relative w-full max-w-md max-h-full flex flex-col ct-surface rounded-2xl overflow-hidden">
         {/* Header */}
-        <div className="flex items-center justify-between px-3 py-2.5 border-b border-ct-hairline">
+        <div className="flex items-center justify-between px-3 py-2.5 border-b border-line">
           <div className="flex items-center gap-2">
-            <Camera size={14} className="text-clay-deep" />
-            <span className="text-xs font-bold uppercase tracking-[0.12em] text-ink">
+            <Camera size={14} className="text-accent-deep" />
+            <span className="text-xs font-bold text-ink">
               Calibrate body proportions
             </span>
           </div>
@@ -1713,7 +1713,7 @@ function CalibrationCameraCapture({ onDone, onCancel }) {
             </div>
           )}
           {stage === 'recording' && (
-            <div className="absolute top-2 left-2 flex items-center gap-1.5 px-2 py-1 rounded-md bg-red-500/90 text-cream text-[10px] font-bold uppercase tracking-wider">
+            <div className="absolute top-2 left-2 flex items-center gap-1.5 px-2 py-1 rounded-md bg-red-500/90 text-cream text-[12px] font-bold">
               <Circle size={8} fill="currentColor" className="animate-pulse" />
               Recording
             </div>
@@ -1724,13 +1724,13 @@ function CalibrationCameraCapture({ onDone, onCancel }) {
         <div className="px-3 py-3 flex flex-col gap-2">
           {stage === 'preview' && (
             <>
-              <p className="text-[11px] text-ink-soft leading-snug text-center">
+              <p className="text-[13px] text-ink-soft leading-snug text-center">
                 Stand back so your full body is in frame. Arms at your sides, facing the camera. We&rsquo;ll record 3 seconds.
               </p>
               <button
                 type="button"
                 onClick={startCountdown}
-                className="self-center flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-bold bg-clay-deep text-cream hover:brightness-110 transition"
+                className="self-center flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-bold bg-accent-deep text-cream hover:brightness-110 transition"
               >
                 <Circle size={12} fill="currentColor" />
                 Start recording
@@ -1738,20 +1738,20 @@ function CalibrationCameraCapture({ onDone, onCancel }) {
             </>
           )}
           {(stage === 'countdown' || stage === 'recording') && (
-            <p className="text-[11px] text-ink-soft leading-snug text-center">
-              Hold still — full body visible.
+            <p className="text-[13px] text-ink-soft leading-snug text-center">
+              Hold still with your whole body in frame.
             </p>
           )}
           {stage === 'review' && (
             <>
-              <p className="text-[11px] text-ink-soft leading-snug text-center">
+              <p className="text-[13px] text-ink-soft leading-snug text-center">
                 Looks good?
               </p>
               <div className="flex items-center justify-center gap-2">
                 <button
                   type="button"
                   onClick={handleRetry}
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-card border border-ct-rim text-ink-soft hover:text-clay-deep hover:border-clay/60 transition"
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-card border border-line-strong text-ink-soft hover:text-accent-deep hover:border-accent/60 transition"
                 >
                   <RefreshCw size={11} />
                   Retake
@@ -1759,7 +1759,7 @@ function CalibrationCameraCapture({ onDone, onCancel }) {
                 <button
                   type="button"
                   onClick={handleConfirm}
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-clay-deep text-cream hover:brightness-110 transition"
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-accent-deep text-cream hover:brightness-110 transition"
                 >
                   <CheckCircle2 size={11} />
                   Use this clip
@@ -1768,7 +1768,7 @@ function CalibrationCameraCapture({ onDone, onCancel }) {
             </>
           )}
           {stage === 'error' && (
-            <div className="flex items-start gap-2 text-xs text-clay-deep px-2 py-2 rounded-lg bg-clay/10 border border-clay/30">
+            <div className="flex items-start gap-2 text-xs text-accent-deep px-2 py-2 rounded-lg bg-accent/10 border border-accent/30">
               <AlertTriangle size={13} className="flex-shrink-0 mt-0.5" />
               <span className="flex-1">{errorMsg}</span>
             </div>
@@ -1797,24 +1797,24 @@ function CalibrationCameraCapture({ onDone, onCancel }) {
 function RecordingTips() {
   const [open, setOpen] = useState(false)
   return (
-    <div className="ct-surface rounded-xl border-clay/40 bg-clay/10 overflow-hidden">
+    <div className="ct-surface rounded-xl border-accent/40 bg-accent/10 overflow-hidden">
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
-        className="w-full flex items-center gap-2 px-3 py-2.5 text-left hover:bg-clay/15 transition-colors"
+        className="w-full flex items-center gap-2 px-3 py-2.5 text-left hover:bg-accent/15 transition-colors"
       >
-        <Video size={14} className="text-clay-deep flex-shrink-0" />
+        <Video size={14} className="text-accent-deep flex-shrink-0" />
         <span className="text-xs font-bold text-ink flex-1">
           How to film for best results
         </span>
         <ChevronDown
           size={14}
-          className={`text-clay-deep transition-transform duration-200 ${open ? 'rotate-180' : ''}`}
+          className={`text-accent-deep transition-transform duration-200 ${open ? 'rotate-180' : ''}`}
         />
       </button>
       {open && (
-        <div className="border-t border-clay/25 px-3 py-3 flex flex-col gap-2.5">
+        <div className="border-t border-accent/25 px-3 py-3 flex flex-col gap-2.5">
           <TipRow Icon={Scissors} title="Short clips read cleanest">
             Aim for 5–15 seconds of the move or sequence you want feedback on. You can upload longer and trim a window inside the app.
           </TipRow>
@@ -1822,13 +1822,13 @@ function RecordingTips() {
             Best angle for the pose detector to read body line and side-to-side balance at once.
           </TipRow>
           <TipRow Icon={User} title="Full body in frame">
-            Head to feet through the whole clip — don't crop limbs.
+            Head to feet for the whole clip. Don't crop arms or legs.
           </TipRow>
           <TipRow Icon={Smartphone} title="Landscape, chest-height">
             Phone sideways, tripod or wedged surface, about 10 ft back.
           </TipRow>
           <TipRow Icon={Sun} title="Even lighting, no backlight">
-            Avoid windows or bright lights behind the climber — silhouettes break tracking.
+            Avoid windows or bright lights behind the climber. Silhouettes break tracking.
           </TipRow>
         </div>
       )}
@@ -1839,12 +1839,12 @@ function RecordingTips() {
 function TipRow({ Icon, title, children }) {
   return (
     <div className="flex items-start gap-2.5">
-      <div className="w-6 h-6 rounded-md bg-clay/15 flex items-center justify-center flex-shrink-0 mt-0.5">
-        <Icon size={12} className="text-clay-deep" />
+      <div className="w-6 h-6 rounded-md bg-accent/15 flex items-center justify-center flex-shrink-0 mt-0.5">
+        <Icon size={12} className="text-accent-deep" />
       </div>
       <div className="flex-1">
         <p className="text-xs font-bold text-ink leading-snug">{title}</p>
-        <p className="text-[11px] text-ink-soft leading-snug mt-0.5">{children}</p>
+        <p className="text-[13px] text-ink-soft leading-snug mt-0.5">{children}</p>
       </div>
     </div>
   )
@@ -1880,8 +1880,8 @@ function ContextSummary({ context }) {
 
   return (
     <div className="flex flex-col gap-1.5 px-1">
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[11px] text-ink-soft">
-        <span className="font-bold uppercase tracking-[0.12em] text-ink-muted">This clip</span>
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[13px] text-ink-soft">
+        <span className="font-bold text-ink-muted">This clip</span>
         {venue && <Chip>{venueLabel(venue)}</Chip>}
         <Chip>{capitalize(wallAngle)}</Chip>
         <Chip>{capitalize(discipline)}</Chip>
@@ -1897,8 +1897,8 @@ function ContextSummary({ context }) {
         )}
       </div>
       {calibrationParts.length > 0 && (
-        <div className="flex items-center gap-1.5 text-[10px] text-ink-muted leading-snug">
-          <SlidersHorizontal size={10} className="text-clay-deep/80 flex-shrink-0" />
+        <div className="flex items-center gap-1.5 text-[12px] text-ink-muted leading-snug">
+          <SlidersHorizontal size={10} className="text-accent-deep/80 flex-shrink-0" />
           <span>
             Calibrated for {calibrationParts.join(' + ')} — only sustained, high-confidence flags surface.
           </span>
@@ -1917,10 +1917,10 @@ function venueLabel(v) {
 
 function Chip({ children, tone }) {
   const toneClass =
-    tone === 'accent' ? 'border-clay/40 text-clay-deep bg-clay/10' :
-                        'border-ct-rim text-ink-soft bg-side'
+    tone === 'accent' ? 'border-accent/40 text-accent-deep bg-accent/10' :
+                        'border-line-strong text-ink-soft bg-side'
   return (
-    <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md border text-[10px] font-semibold ${toneClass}`}>
+    <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md border text-[12px] font-semibold ${toneClass}`}>
       {children}
     </span>
   )
@@ -1947,7 +1947,7 @@ function ModelLoadProgress({ progress }) {
   return (
     <div className="flex flex-col gap-1.5">
       <div className="flex items-center gap-2 text-xs text-ink-soft">
-        <Loader2 size={12} className="animate-spin text-clay-deep flex-shrink-0" />
+        <Loader2 size={12} className="animate-spin text-accent-deep flex-shrink-0" />
         <span className="flex-1">Loading pose model…</span>
         <span className="ct-tnum text-ink-muted">
           {loadedMB} / {totalMB} MB
@@ -1955,7 +1955,7 @@ function ModelLoadProgress({ progress }) {
       </div>
       <div className="h-1 rounded-full bg-side overflow-hidden">
         <div
-          className="h-full bg-clay transition-[width] duration-150"
+          className="h-full bg-accent transition-[width] duration-150"
           style={{ width: total > 0 ? `${pct}%` : '20%' }}
         />
       </div>

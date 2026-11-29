@@ -2,79 +2,31 @@
  * Tier system constants + helpers. Mirrors src/climb_grades.py's
  * tier mapping, but with hex tokens for theming.
  *
- * Each tier exposes three colors: light (highlights), c (main), deep
- * (gradient endpoint + halo). Glow uses c at ~22% alpha.
+ * Each tier exposes three colours: light (tint), c (main), deep (outline).
  */
 
 export const V_TIERS = ['v0','v1','v2','v3','v4','v5','v6','v7','v8','v9','v10']
 
-// `rookie` is the pre-V0 default tier: brand-new climbers who haven't
-// logged a single send sit here. It is NOT in V_TIERS (which represents
-// the earned-tier ladder Bronze→Diamond) — once a user logs V0, the
-// working-tier resolver moves them up to Bronze.
+// `rookie` is the pre-V0 state for climbers with no sends yet. It is not in
+// V_TIERS; once a user logs a V0 the working tier moves to v0.
 //
-// Metals at the base, gemstones rising to Diamond at the apex. Each
-// name picks a real element/gem; the palette below uses muted, desaturated
-// stone tones so each tier feels like the real material weathered into
-// the Almanac's parchment palette (not a neon jewel). Amber sits in the
-// v2 slot (fossilized resin, warm gold-brown) in place of Copper — both
-// warm, common-tier "stepping stones" before the precious gemstones begin.
-export const TIER_NAMES = {
-  rookie: 'Quartz',
-  v0:  'Bronze',
-  v1:  'Silver',
-  v2:  'Amber',
-  v3:  'Aquamarine',
-  v4:  'Rose Gold',
-  v5:  'Sapphire',
-  v6:  'Ruby',
-  v7:  'Emerald',
-  v8:  'Coral',
-  v9:  'Amethyst',
-  v10: 'Diamond',
-}
-
-// Muted, Almanac-harmonious stone palette — desaturated parchment-era
-// tones, NOT neon. Each name still maps to its real stone, but rendered
-// as a dusty, low-chroma analogue that sits quietly against parchment
-// (#e7ddc6) while staying distinct from its neighbors. Adjacent tiers
-// still alternate warm/cool so the ladder reads at a glance, and Diamond
-// holds the apex with the palest, iciest (but still muted) slate-cyan.
+// Grade colours run as one difficulty ramp, cool to hot: green at V0 through
+// blue and purple to deep red at V10+. Saturated enough to read as data on
+// the parchment background, and ordered so a pyramid or chart shows
+// difficulty at a glance. light/deep are tints for fills and outlines.
 export const TIER_TOKENS = {
-  // pre-tier — quartz (soft greyed lavender-stone). Most abundant mineral
-  // on earth: pretty without feeling earned. Brand-new users see this
-  // until they log their first V0, then climb into Bronze.
-  rookie: { light: '#dcd6cb', c: '#aaa295', deep: '#615a4e' },
-  // warm — bronze (dusty weathered copper-bronze, leans toward the clay
-  // token; reads like an aged patina'd coin, not a shiny penny)
-  v0:  { light: '#cb9f7e', c: '#a9774f', deep: '#5f4128' },
-  // cool — silver (muted pewter / weathered steel, low chroma so it stays
-  // a quiet neutral against parchment rather than glaring white)
-  v1:  { light: '#cfcabf', c: '#9a988f', deep: '#54514a' },
-  // warm — amber (mellow ochre-amber, harmonizes with the ochre token —
-  // fossilized resin gone soft and golden-brown)
-  v2:  { light: '#dcb878', c: '#c08f47', deep: '#6e4a1c' },
-  // cool — aquamarine (dusty sea-green teal, muted and green-leaning so it
-  // stays clearly distinct from Diamond's pale slate-cyan at v10)
-  v3:  { light: '#9cc1b4', c: '#6a978a', deep: '#3d5b51' },
-  // warm — rose gold (soft dusty rose, leans toward the clay token; a
-  // greyed pink with no neon magenta)
-  v4:  { light: '#d3a394', c: '#b67d6c', deep: '#6e4339' },
-  // cool — sapphire (muted slate-blue, desaturated denim rather than royal)
-  v5:  { light: '#94a6bb', c: '#647d99', deep: '#384a5e' },
-  // warm — ruby (dusky brick-red, an oxblood / faded-garnet tone, no neon)
-  v6:  { light: '#c08b85', c: '#a35a52', deep: '#5e2c28' },
-  // cool — emerald (muted sage-green that echoes the sage tokens; a quiet
-  // forest-stone green, distinct from Aquamarine's bluer teal)
-  v7:  { light: '#a4b794', c: '#778f63', deep: '#41512f' },
-  // warm — coral (soft terracotta-coral, a sun-faded clay-orange)
-  v8:  { light: '#dba98c', c: '#c47f5a', deep: '#6e3f24' },
-  // cool — amethyst (greyed dusty mauve-purple, low-chroma heather)
-  v9:  { light: '#b4a3bd', c: '#8a738f', deep: '#4d3c52' },
-  // apex — diamond (palest icy slate-cyan; the lightest, coolest stone so
-  // it reads clearly above Aquamarine's greener teal. Paired with the
-  // animated DiamondShimmer overlay.)
-  v10: { light: '#cfdcdc', c: '#9fb6b8', deep: '#54696b' },
+  rookie: { light: '#d6d0c4', c: '#9a9284', deep: '#5c564b' },
+  v0:  { light: '#b5d6b9', c: '#4f9a5b', deep: '#2e5f37' },
+  v1:  { light: '#a9d3c9', c: '#33917c', deep: '#1d5a4c' },
+  v2:  { light: '#a4cbd6', c: '#2a8199', deep: '#17505f' },
+  v3:  { light: '#a8c1e0', c: '#2f6fb0', deep: '#1a426b' },
+  v4:  { light: '#b1b9e3', c: '#3f55b8', deep: '#253270' },
+  v5:  { light: '#bfb4e0', c: '#5c47b0', deep: '#382a6c' },
+  v6:  { light: '#d2b2dd', c: '#7d3ea6', deep: '#4b2465' },
+  v7:  { light: '#e0b0d3', c: '#a0388d', deep: '#612055' },
+  v8:  { light: '#ebb2c4', c: '#bb3566', deep: '#701e3c' },
+  v9:  { light: '#efb6ad', c: '#c63a2c', deep: '#76221a' },
+  v10: { light: '#dca8a2', c: '#8e1f1f', deep: '#541010' },
 }
 
 /** Map a V-grade string ('V0'..'V17') to a tier id. V10+ collapses to 'v10'. */
@@ -114,9 +66,7 @@ export function maxTier(a, b) {
 }
 
 /** Given a hardest-grade dict { boulder, route }, return the working tier id.
- * Returns 'rookie' for users with no logged sends so brand-new climbers see
- * the Quartz pre-tier UI rather than landing on Bronze identically to
- * someone who actually sent a V0. */
+ * Returns 'rookie' for users with no logged sends. */
 export function workingTierFromHardest(hardest) {
   const a = hardest?.boulder ? vGradeToTier(hardest.boulder) : null
   const b = hardest?.route   ? ydsToTier(hardest.route)      : null
@@ -133,7 +83,7 @@ export function nextTier(tierId) {
 
 /**
  * Resolve any climbing grade (V-grade or YDS) to its tier-token entry.
- * Falls back to v0 (Bronze) for unrecognised inputs so callers can always
+ * Falls back to v0 for unrecognised inputs so callers can always
  * read `.c` / `.light` / `.deep` without guarding. (Does NOT fall back to
  * 'rookie' — rookie is a pre-tier state for users with no logs, not a
  * fallback for unknown grade strings.)

@@ -1,41 +1,33 @@
-/* frontend/src/styles/brand-tokens.css
-   Almanac design tokens (CSS-var form) — kept in exact sync with the Tailwind
-   tokens in tailwind.config.js so components styled via these vars match the
-   rest of the Almanac UI. Surfaces = parchment, ink = warm charcoal (NOT the
-   old greenish ink), accents = clay/sage (NOT the old orange/teal). */
+/* Guidebook design tokens in CSS-var form. Keep in sync with tailwind.config.js.
+   Parchment paper, near-black ink, one topo-blue accent. */
 :root {
   /* Paper world palette */
-  --ct-paper-base: #e7ddc6;
-  --ct-paper-mid:  #e0d4b6;
-  --ct-paper-deep: #cdbf9e;
+  --ct-paper-base: #ebe3d0;
+  --ct-paper-mid:  #e3d9c2;
+  --ct-paper-deep: #d3c7aa;
 
   /* Ink (warm charcoal) */
-  --ct-ink:        #2a2722;
-  --ct-ink-soft:   #5f594c;
-  --ct-ink-quiet:  rgba(42, 39, 34, 0.55);
-  --ct-ink-faint:  rgba(42, 39, 34, 0.30);
+  --ct-ink:        #1c1a16;
+  --ct-ink-soft:   #48433a;
+  --ct-ink-quiet:  rgba(28, 26, 22, 0.55);
+  --ct-ink-faint:  rgba(28, 26, 22, 0.30);
 
   /* Cream (inverse text — used ON colored fills) */
-  --ct-cream:       #fdf6ea;
-  --ct-cream-mute:  rgba(253, 246, 234, 0.65);
-  --ct-cream-quiet: rgba(253, 246, 234, 0.40);
+  --ct-cream:       #fbf8f1;
+  --ct-cream-mute:  rgba(251, 248, 241, 0.65);
+  --ct-cream-quiet: rgba(251, 248, 241, 0.40);
 
-  /* Accents (clay primary, sage secondary) */
-  --ct-terracotta: #c58a77;
-  --ct-terra-deep: #b06a4f;
-  --ct-terra-tint: rgba(197, 138, 119, 0.12);
-  --ct-terra-vertex: #d99a72;
-  --ct-mint:       #97a886;
-
-  /* Foil prestige gradient (used as background-image OR via masking) */
-  --ct-foil-stops: #b88a3a, #c75e3a, #7a4a8e, #2f4ea8, #b88a3a;
-  --ct-foil-grad:  linear-gradient(135deg, var(--ct-foil-stops));
+  /* Accent (topo blue) and secondary green. Legacy names kept. */
+  --ct-terracotta: #2747a8;
+  --ct-terra-deep: #1b347f;
+  --ct-terra-tint: rgba(39, 71, 168, 0.12);
+  --ct-terra-vertex: #3a5cc4;
+  --ct-mint:       #3c7a4e;
 
   /* Typography */
-  --ct-font-serif:  "Fraunces", Georgia, serif;
-  --ct-font-script: "Caveat", cursive;
-  --ct-font-mono:   "JetBrains Mono", ui-monospace, monospace;
-  --ct-font-sans:   "Inter", -apple-system, sans-serif;
+  --ct-font-serif:  "Fraunces Variable", "Fraunces", Georgia, serif;
+  --ct-font-mono:   "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace;
+  --ct-font-sans:   "Inter Variable", "Inter", -apple-system, sans-serif;
 
   /* Type scale */
   --ct-type-display-xl: clamp(2.5rem, 5vw, 3.4rem);

@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import json
 import os
+import random
 import secrets
 
 import bcrypt
@@ -19,6 +20,30 @@ from src.seed_climbers import SEED_PERSONAS, generate_initial_history
 
 DEMO_EMAIL_DOMAIN = "demo.coretriage.local"
 DEMO_TTL_HOURS = 24
+
+# Style mix for the demo climber's sends, so the pentagon has a real shape:
+# strong on power and crimps, with technique and mobility as the gaps.
+DEMO_STYLE_WEIGHTS = {
+    "powerful": 0.34,
+    "crimpy": 0.30,
+    "dynamic": 0.18,
+    "technical": 0.12,
+    "mobility": 0.06,
+}
+
+
+def _tag_styles(climbs: dict, rng: random.Random) -> dict:
+    """Add a `styles` count to every grade entry, one style per send."""
+    names = list(DEMO_STYLE_WEIGHTS)
+    weights = list(DEMO_STYLE_WEIGHTS.values())
+    for grades in (climbs or {}).values():
+        for entry in grades.values():
+            sends = int(entry.get("s", 0) or 0)
+            styles: dict[str, int] = {}
+            for style in rng.choices(names, weights=weights, k=sends):
+                styles[style] = styles.get(style, 0) + 1
+            entry["styles"] = styles
+    return climbs
 
 
 def is_enabled() -> bool:
@@ -38,7 +63,8 @@ def create_demo_user() -> tuple[int, str]:
     suffix = secrets.token_hex(6)
     email = f"demo+{suffix}@{DEMO_EMAIL_DOMAIN}"
     # Pre-set so visitors aren't stopped by the "pick a display name" prompt.
-    display_name = f"demo_{suffix}"
+    # Display names are unique, so keep a short suffix.
+    display_name = f"Demo climber {suffix[:4]}"
     # Nobody can log in with this password; access is only via /api/auth/demo.
     pw_hash = bcrypt.hashpw(secrets.token_bytes(32), bcrypt.gensalt(rounds=4)).decode()
 
@@ -65,7 +91,9 @@ def create_demo_user() -> tuple[int, str]:
                 "ON CONFLICT (user_id) DO NOTHING;",
                 (user_id, persona.cohort),
             )
-            history = generate_initial_history(persona, days=30, rng_seed=secrets.randbits(32))
+            seed = secrets.randbits(32)
+            history = generate_initial_history(persona, days=30, rng_seed=seed)
+            style_rng = random.Random(seed)
             for row in history:
                 cur.execute(
                     """
@@ -78,7 +106,7 @@ def create_demo_user() -> tuple[int, str]:
                     # ("this week", "this month") filter on created_at.
                     (user_id, row["date"], row["session_type"], row["duration_min"],
                      row["intensity"], row["grades_sent"], row["notes"],
-                     json.dumps(row.get("climbs") or {}), row["date"]),
+                     json.dumps(_tag_styles(row.get("climbs") or {}, style_rng)), row["date"]),
                 )
         conn.commit()
     return user_id, email

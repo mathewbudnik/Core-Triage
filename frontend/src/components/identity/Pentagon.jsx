@@ -28,15 +28,15 @@ import { SKILL_KEYS, skillColor } from '../../lib/skills'
  */
 
 const AXES = SKILL_KEYS // ['power','crimp','dynamic','technique','mobility']
-const AXIS_LABELS = ['POWER', 'CRIMP', 'DYNAMIC', 'TECHNIQUE', 'MOBILITY']
+const AXIS_LABELS = ['Power', 'Crimp', 'Dynamic', 'Technique', 'Mobility']
 const ALIASES = { crimpy: 'crimp', technical: 'technique' }
 
 // 5 vertices, top-up, at -90, -18, +54, +126, +198 degrees.
 const AXIS_ANGLES = [-90, -18, 54, 126, 198].map((d) => (d * Math.PI) / 180)
 const LABEL_ANCHORS = ['middle', 'start', 'middle', 'middle', 'end']
 
-const INK = '#2a2722'
-const CARD = '#f4ecdb'
+const INK = '#1c1a16'
+const CARD = '#f7f2e6'
 
 function pointAt(value, angle, cx, cy, radius) {
   const r = radius * (value / 10)
@@ -86,7 +86,8 @@ export default function Pentagon({
   const values = normalizeAxes(axes ?? stats)
   const cx = size / 2
   const cy = size / 2
-  const radius = size * 0.4
+  // Leave room for the axis labels outside the shape on the full variant.
+  const radius = mini ? size * 0.4 : size * 0.33
 
   const isEmpty = AXES.every(
     (a) => values[a] === null || values[a] === undefined || values[a] === 0,
@@ -120,6 +121,7 @@ export default function Pentagon({
       width={size}
       height={size}
       className={className}
+      style={{ overflow: 'visible' }}
       data-tier={tier}
       role="img"
       xmlns="http://www.w3.org/2000/svg"
@@ -201,10 +203,9 @@ export default function Pentagon({
                 x={x.toFixed(1)}
                 y={labelY.toFixed(1)}
                 textAnchor={anchor}
-                fontFamily="'JetBrains Mono', ui-monospace, monospace"
-                fontSize={(8 * k).toFixed(1)}
-                fontWeight="500"
-                letterSpacing="0.04em"
+                fontFamily="'Inter Variable', Inter, sans-serif"
+                fontSize={(9.5 * k).toFixed(1)}
+                fontWeight="600"
                 fill={skillColor(axis)}
               >
                 {AXIS_LABELS[i]}
@@ -215,9 +216,9 @@ export default function Pentagon({
                 x={x.toFixed(1)}
                 y={(labelY + (showLabels ? (top ? 11 : 12) * k : 4 * k)).toFixed(1)}
                 textAnchor={anchor}
-                fontFamily="'JetBrains Mono', ui-monospace, monospace"
-                fontSize={(12 * k).toFixed(1)}
-                fontWeight="700"
+                fontFamily="'Fraunces Variable', Fraunces, serif"
+                fontSize={(13 * k).toFixed(1)}
+                fontWeight="600"
                 fill={INK}
               >
                 {Math.round(renderValues[axis])}

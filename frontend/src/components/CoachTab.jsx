@@ -10,16 +10,14 @@ import UpgradeModal from './UpgradeModal'
 // Coach tab's first paint stays fast for users who never open it.
 const MovementAnalyzerView = lazy(() => import('./MovementAnalyzerView'))
 
-const VIEW_KEY = 'coretriage_chat_view'
-
 /**
  * Coach tab router.
  *
  * Decides which sub-view to render based on user state + persisted preference:
  *   - Budnik (coach role)         → Inbox by default
  *   - Coaching subscriber         → Coach chat by default
- *   - Everyone else, first visit  → Picker
- *   - Everyone else, returning    → Last picked view (localStorage)
+ *   - Everyone else               → Picker, so the tab always opens on the
+ *                                   three choices rather than a remembered view
  *
  * Each sub-view receives an `onBack` callback that returns the user to the
  * picker, clears the persisted choice, and lets them re-pick.
@@ -40,14 +38,7 @@ export default function CoachTab({ k, user, onLoginClick }) {
     setView(initialView({ isCoach, isCoachingSub }))
   }, [isCoach, isCoachingSub])
 
-  const persistView = useCallback((next) => {
-    setView(next)
-    if (next === 'picker') {
-      localStorage.removeItem(VIEW_KEY)
-    } else {
-      try { localStorage.setItem(VIEW_KEY, next) } catch {}
-    }
-  }, [])
+  const persistView = useCallback((next) => setView(next), [])
 
   const handleBack = useCallback(() => persistView('picker'), [persistView])
 
@@ -120,8 +111,5 @@ export default function CoachTab({ k, user, onLoginClick }) {
 function initialView({ isCoach, isCoachingSub }) {
   if (isCoach) return 'inbox'
   if (isCoachingSub) return 'coach'
-  if (typeof window === 'undefined') return 'picker'
-  const saved = localStorage.getItem(VIEW_KEY)
-  if (saved === 'coach' || saved === 'ai' || saved === 'inbox' || saved === 'analyzer') return saved
   return 'picker'
 }

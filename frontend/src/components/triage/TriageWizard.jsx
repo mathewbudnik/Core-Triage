@@ -26,9 +26,9 @@ const ONSET_OPTIONS = [
 ]
 
 function painTone(v) {
-  if (v <= 3) return '#97a886'
-  if (v <= 6) return '#d7ac5b'
-  return '#b85c44'
+  if (v <= 3) return '#3c7a4e'
+  if (v <= 6) return '#c98a12'
+  return '#c0442b'
 }
 
 // Build the initial state map for a given section order — first section
@@ -144,7 +144,7 @@ export default function TriageWizard({
     const wf = form.which_finger
     const fl = fingerOptions?.fingerLocation?.find((o) => o.key === form.finger_location)?.label
     const gm = fingerOptions?.gripMode?.find((o) => o.key === form.grip_mode)?.label
-    return [wf, fl, gm].filter(Boolean).join(' · ')
+    return [wf, fl, gm].filter(Boolean).join(', ')
   }, [
     isFinger, fingerOptions,
     form.which_finger, form.finger_location, form.grip_mode,
@@ -196,7 +196,7 @@ export default function TriageWizard({
           <TriageSectionCard
             key="onset-card"
             state={states.onset}
-            eyebrow={`Essentials · ${stepNum('onset')} of ${stepTotal}`}
+            eyebrow={`Step ${stepNum('onset')} of ${stepTotal}: How it started`}
             innerRef={refFor('onset')}
           >
             <p className="text-sm font-bold mb-2">When did it start?</p>
@@ -219,7 +219,7 @@ export default function TriageWizard({
           <TriageSectionCard
             key="mech-card"
             state={states.mechanism}
-            eyebrow={`Mechanism · ${stepNum('mechanism')} of ${stepTotal}`}
+            eyebrow={`Step ${stepNum('mechanism')} of ${stepTotal}: What you were doing`}
             innerRef={refFor('mechanism')}
           >
             <p className="text-sm font-bold mb-2">What were you doing?</p>
@@ -244,7 +244,7 @@ export default function TriageWizard({
             <TriageSectionCard
               key="fd-card"
               state={states.fingerDetails}
-              eyebrow={`Finger details · ${stepNum('fingerDetails')} of ${stepTotal}`}
+              eyebrow={`Step ${stepNum('fingerDetails')} of ${stepTotal}: Finger details`}
               innerRef={refFor('fingerDetails')}
             >
               <TriageFingerDetails
@@ -277,7 +277,7 @@ export default function TriageWizard({
           <TriageSectionCard
             key="pain-card"
             state={states.pain}
-            eyebrow={`Pain · ${stepNum('pain')} of ${stepTotal}`}
+            eyebrow={`Step ${stepNum('pain')} of ${stepTotal}: How bad it is`}
             innerRef={refFor('pain')}
           >
             <PainSlider
@@ -292,7 +292,7 @@ export default function TriageWizard({
         <TriageSectionCard
           key="ae-card"
           state={states.anythingElse}
-          eyebrow="Anything else · optional"
+          eyebrow="Anything else (optional)"
           innerRef={refFor('anythingElse')}
         >
           <p className="text-sm font-bold mb-2">Any of these apply?</p>
@@ -302,12 +302,12 @@ export default function TriageWizard({
             multi
             onChange={onPickSignals}
           />
-          <p className="text-[11px] text-ink-soft mt-2">Pick all that apply — or skip.</p>
+          <p className="text-[13px] text-ink-muted mt-2">Pick any that fit, or skip this.</p>
         </TriageSectionCard>
       </AnimatePresence>
 
       <TriageActionsBar
-        primaryLabel={canSubmit ? 'Get my guidance' : 'Tell us a bit more'}
+        primaryLabel={canSubmit ? 'Get my guidance' : 'Answer the questions above'}
         enabled={canSubmit}
         loading={loading}
         onPrimary={onSubmit}
@@ -525,7 +525,7 @@ function buildAnswersStrip(form, result) {
   // For finger triages, surface the structured fields the classifier used so
   // the user can see the picks that informed the diagnosis (A2 vs A4 hinge).
   if (form.region === 'Finger' && (form.which_finger || form.finger_location)) {
-    const finger = [form.which_finger, form.finger_location].filter(Boolean).join(' · ')
+    const finger = [form.which_finger, form.finger_location].filter(Boolean).join(', ')
     rows.push({ label: 'Finger', value: finger || '—' })
   }
   return rows

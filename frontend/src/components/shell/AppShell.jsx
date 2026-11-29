@@ -14,11 +14,8 @@ import BottomNav from './BottomNav'
  *   user:            optional signed-in user (forwarded to Sidebar/SpecimenCard)
  *   activeTabId:     current tab id (forwarded; reserved for future highlight use)
  *   pageTitle:       Header title
- *   pageDateline:    Header mono dateline
- *   streak:          streak count shown in the Header
  *   onLogClick:      Header "+ Log a climb" handler
  *   accountSlot:     react node rendered at the far right of the Header
- *   weekDays:        boolean[7] forwarded to the sidebar's WeekDots
  *   children:        page content rendered inside <main>
  *   sidebarOpen:     controls the mobile drawer's open/closed state
  *   onSidebarToggle: (open: boolean) => void — open/close the mobile drawer
@@ -29,11 +26,8 @@ export default function AppShell({
   user,
   activeTabId, // eslint-disable-line no-unused-vars -- reserved for nav highlight wiring
   pageTitle,
-  pageDateline,
-  streak,
   onLogClick,
   accountSlot,
-  weekDays = [],
   children,
   sidebarOpen = false,
   onSidebarToggle,
@@ -47,7 +41,7 @@ export default function AppShell({
       {/* Mobile drawer scrim */}
       {sidebarOpen && (
         <div
-          className="fixed inset-0 z-30 bg-ink/30 backdrop-blur-sm md:hidden"
+          className="fixed inset-0 z-30 bg-ink/40 md:hidden"
           onClick={closeDrawer}
           aria-hidden="true"
         />
@@ -57,14 +51,13 @@ export default function AppShell({
       <aside
         className={`
           fixed md:sticky md:top-0 inset-y-0 md:inset-y-auto left-0 z-40
-          md:h-screen w-[204px] shrink-0
+          md:h-screen w-[224px] shrink-0
           transition-transform duration-150 ease-out
           ${sidebarOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'}
         `}
       >
         <Sidebar
           user={user}
-          weekDays={weekDays}
           onNavClick={closeDrawer}
           onCoachingClick={onCoachingClick}
           onFooterClick={onFooterClick}
@@ -75,8 +68,6 @@ export default function AppShell({
       <div className="flex-1 min-w-0 flex flex-col pb-[calc(4rem+env(safe-area-inset-bottom))] md:pb-0">
         <Header
           title={pageTitle}
-          dateline={pageDateline}
-          streak={streak}
           onLogClick={onLogClick}
           accountSlot={accountSlot}
           onMenuClick={() => onSidebarToggle?.(true)}

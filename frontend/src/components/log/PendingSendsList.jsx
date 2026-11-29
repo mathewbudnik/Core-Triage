@@ -26,12 +26,12 @@ export default function PendingSendsList({ sends, onRemove }) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, x: -8 }}
             transition={{ duration: 0.16 }}
-            className="flex items-center justify-between rounded-xl border border-ct-hairline bg-card px-3 py-1.5"
+            className="flex items-center justify-between rounded-xl border border-line bg-card px-3 py-1.5"
           >
             <span className="text-[12px] font-bold text-ink">
               {s.grade}
               <span className="text-ink-muted font-semibold">
-                {' · '}{OUTCOME_LABEL[s.outcome] ?? s.outcome}{' · '}{getStyleLabel(s.stylePrimary)}
+                {', '}{OUTCOME_LABEL[s.outcome] ?? s.outcome}{', '}{getStyleLabel(s.stylePrimary)}
               </span>
             </span>
             <button

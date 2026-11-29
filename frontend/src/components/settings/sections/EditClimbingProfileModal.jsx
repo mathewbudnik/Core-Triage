@@ -49,9 +49,9 @@ export default function EditClimbingProfileModal({ profile, onClose, onSaved, on
       className="fixed inset-0 z-50 flex items-start sm:items-center justify-center bg-bg/80 backdrop-blur-sm overflow-y-auto p-4"
       onClick={(e) => { if (e.target === e.currentTarget) onClose() }}
     >
-      <div className="relative w-full max-w-lg bg-ct-forest-deep border border-ct-rim rounded-2xl p-6 my-auto">
-        <button onClick={onClose} aria-label="Close" className="absolute top-3 right-3 text-ink-muted hover:text-ct-cream"><X size={18} /></button>
-        <h2 className="text-xl font-extrabold text-ct-cream tracking-tight mb-1">Edit climbing profile</h2>
+      <div className="relative w-full max-w-lg bg-card border border-line-strong rounded-2xl p-6 my-auto">
+        <button onClick={onClose} aria-label="Close" className="absolute top-3 right-3 text-ink-muted hover:text-ink"><X size={18} /></button>
+        <h2 className="text-xl font-extrabold text-ink tracking-tight mb-1">Edit climbing profile</h2>
         <p className="text-xs text-ink-muted mb-5">Updates apply to AI coach guidance and training recommendations.</p>
 
         <Selector label="Experience" value={form.experience_level} options={EXPERIENCE_OPTS} onChange={(v) => setForm((f) => ({ ...f, experience_level: v }))} />
@@ -67,8 +67,8 @@ export default function EditClimbingProfileModal({ profile, onClose, onSaved, on
         <MultiSelect label="Weaknesses" value={form.weaknesses} options={WEAKNESSES_OPTS} onToggle={(v) => toggleArr('weaknesses', v)} />
 
         <div className="flex justify-end gap-2 mt-5">
-          <button onClick={onClose} className="px-4 py-2 rounded-lg border border-ct-hairline text-sm text-ink-soft">Cancel</button>
-          <button onClick={save} disabled={saving} className="px-4 py-2 rounded-lg bg-ct-terracotta text-ct-cream text-sm font-bold disabled:opacity-50">
+          <button onClick={onClose} className="px-4 py-2 rounded-lg border border-line text-sm text-ink-soft">Cancel</button>
+          <button onClick={save} disabled={saving} className="px-4 py-2 rounded-lg bg-accent text-ink text-sm font-bold disabled:opacity-50">
             {saving ? 'Saving…' : 'Save changes'}
           </button>
         </div>
@@ -78,7 +78,7 @@ export default function EditClimbingProfileModal({ profile, onClose, onSaved, on
 }
 
 function FieldLabel({ children }) {
-  return <div className="text-[10px] font-bold uppercase tracking-[0.12em] text-ct-moss mt-3 mb-1.5">{children}</div>
+  return <div className="text-[12px] font-bold text-ink-muted mt-3 mb-1.5">{children}</div>
 }
 
 function TextRow({ label, value, onChange, type = 'text' }) {
@@ -89,7 +89,7 @@ function TextRow({ label, value, onChange, type = 'text' }) {
         type={type}
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="w-full bg-black/30 border border-ct-hairline rounded-lg px-3 py-2 text-sm text-ct-cream focus:border-ct-terracotta/50 focus:outline-none"
+        className="w-full bg-black/30 border border-line rounded-lg px-3 py-2 text-sm text-ink focus:border-accent/50 focus:outline-none"
       />
     </div>
   )
@@ -108,8 +108,8 @@ function Selector({ label, value, options, onChange }) {
             className={
               'px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors ' +
               (value === opt
-                ? 'bg-ct-terra-tint border-ct-terracotta/40 text-ct-terracotta'
-                : 'border-ct-hairline text-ink-soft hover:border-ct-rim')
+                ? 'bg-accent-tint border-accent/40 text-accent'
+                : 'border-line text-ink-soft hover:border-line-strong')
             }
           >
             {opt}
@@ -135,8 +135,8 @@ function MultiSelect({ label, value, options, onToggle }) {
               className={
                 'px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors ' +
                 (on
-                  ? 'bg-ct-terra-tint border-ct-terracotta/40 text-ct-terracotta'
-                  : 'border-ct-hairline text-ink-soft hover:border-ct-rim')
+                  ? 'bg-accent-tint border-accent/40 text-accent'
+                  : 'border-line text-ink-soft hover:border-line-strong')
               }
             >
               {opt}

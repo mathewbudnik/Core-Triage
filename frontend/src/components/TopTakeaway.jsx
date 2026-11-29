@@ -63,11 +63,11 @@ export default function TopTakeaway({ finding, thumbnail, onJumpTo, onFocusFindi
     !!finding.whyItMatters || !!finding.howToFix || !!finding.whenYouSeeIt
 
   return (
-    <div className="ct-surface rounded-2xl border-clay/40 p-4 md:p-5 flex flex-col gap-3">
+    <div className="ct-surface rounded-2xl border-accent/40 p-4 md:p-5 flex flex-col gap-3">
       {/* Label */}
       <div className="flex items-center gap-2">
-        <Target size={14} className="text-clay-deep" />
-        <span className="text-[11px] font-bold uppercase tracking-[0.13em] text-clay-deep">
+        <Target size={14} className="text-accent-deep" />
+        <span className="text-[13px] font-bold text-accent-deep">
           Biggest takeaway
         </span>
       </div>
@@ -78,7 +78,7 @@ export default function TopTakeaway({ finding, thumbnail, onJumpTo, onFocusFindi
           <button
             type="button"
             onClick={() => onJumpTo(firstTs)}
-            className="flex-shrink-0 w-24 h-20 rounded-lg overflow-hidden bg-side border border-clay/30 hover:border-clay transition-colors"
+            className="flex-shrink-0 w-24 h-20 rounded-lg overflow-hidden bg-side border border-accent/30 hover:border-accent transition-colors"
             aria-label={`Jump to ${formatTime(firstTs)}`}
           >
             <img src={thumbnail} alt="" className="w-full h-full object-cover" />
@@ -87,9 +87,9 @@ export default function TopTakeaway({ finding, thumbnail, onJumpTo, onFocusFindi
         <div className="flex-1 min-w-0">
           <h3 className="text-base font-bold font-serif text-ink">{finding.name}</h3>
           <p className="text-sm text-ink-soft mt-1 leading-snug">{finding.cue}</p>
-          <p className="text-[11px] text-ink-soft ct-tnum mt-2">
-            {instancesStr} · first at {formatTime(firstTs)}
-            {finding.isFallProximal && ' · near your fall'}
+          <p className="text-[13px] text-ink-soft ct-tnum mt-2">
+            {instancesStr}, first at {formatTime(firstTs)}
+            {finding.isFallProximal && ', near your fall'}
           </p>
         </div>
       </div>
@@ -98,7 +98,7 @@ export default function TopTakeaway({ finding, thumbnail, onJumpTo, onFocusFindi
           rendered inline since the top takeaway has nowhere else to
           link to. */}
       {expanded && hasDetails && (
-        <div className="border-t border-ct-hairline pt-3 flex flex-col gap-3">
+        <div className="border-t border-line pt-3 flex flex-col gap-3">
           {finding.whyItMatters && (
             <DetailSection label="Why it matters">{finding.whyItMatters}</DetailSection>
           )}
@@ -116,7 +116,7 @@ export default function TopTakeaway({ finding, thumbnail, onJumpTo, onFocusFindi
         <button
           type="button"
           onClick={() => onJumpTo(firstTs)}
-          className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-clay text-cream hover:brightness-110 transition"
+          className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-accent text-cream hover:brightness-110 transition"
         >
           Jump to first
           <ChevronRight size={12} />
@@ -125,7 +125,7 @@ export default function TopTakeaway({ finding, thumbnail, onJumpTo, onFocusFindi
           <button
             type="button"
             onClick={() => onFocusFinding(finding)}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-clay text-cream hover:brightness-110 transition"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-accent text-cream hover:brightness-110 transition"
           >
             Show me
           </button>
@@ -135,7 +135,7 @@ export default function TopTakeaway({ finding, thumbnail, onJumpTo, onFocusFindi
             type="button"
             onClick={() => setExpanded((e) => !e)}
             aria-expanded={expanded}
-            className="flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-card border border-ct-rim text-ink-soft hover:text-ink hover:border-clay/60 transition-colors"
+            className="flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-card border border-line-strong text-ink-soft hover:text-ink hover:border-accent/60 transition-colors"
           >
             {expanded ? 'Hide details' : 'What this means'}
             <ChevronDown
@@ -152,7 +152,7 @@ export default function TopTakeaway({ finding, thumbnail, onJumpTo, onFocusFindi
 function DetailSection({ label, children }) {
   return (
     <div className="flex flex-col gap-1">
-      <span className="text-[10px] font-bold uppercase tracking-[0.13em] text-ink-soft">
+      <span className="text-[12px] font-bold text-ink-soft">
         {label}
       </span>
       <p className="text-xs text-ink-soft leading-relaxed">{children}</p>

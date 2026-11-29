@@ -21,7 +21,7 @@ const ITEMS = [
 export default function SettingsSidebar({ active, onNavigate }) {
   return (
     <aside className="hidden lg:block sticky top-[78px] self-start">
-      <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-ink-muted mb-3 px-3">
+      <div className="text-[13px] font-bold text-ink-muted mb-3 px-3">
         Settings
       </div>
       <nav aria-label="Settings sections" className="flex flex-col space-y-1">
@@ -38,13 +38,13 @@ export default function SettingsSidebar({ active, onNavigate }) {
                   ? ''
                   : danger
                     ? 'text-red-400/55 hover:text-red-400 hover:bg-red-500/5 border-transparent'
-                    : 'text-ink-soft hover:text-ct-cream hover:bg-ct-hairline border-transparent')
+                    : 'text-ink-soft hover:text-ink hover:bg-line border-transparent')
               }
               style={isActive ? {
-                background: 'rgba(197,138,119,0.14)',
-                color: '#b06a4f',
-                borderColor: 'rgba(197,138,119,0.40)',
-                boxShadow: '0 0 12px rgba(197,138,119,0.18)',
+                background: 'rgba(39,71,168,0.14)',
+                color: '#1b347f',
+                borderColor: 'rgba(39,71,168,0.40)',
+                boxShadow: '0 0 12px rgba(39,71,168,0.18)',
               } : undefined}
             >
               <Icon size={16} strokeWidth={isActive ? 2.25 : 2} className="flex-shrink-0" />
@@ -55,8 +55,8 @@ export default function SettingsSidebar({ active, onNavigate }) {
                   transition={{ duration: 0.12, ease: [0, 0, 0.2, 1] }}
                   className="ml-auto w-1.5 h-1.5 rounded-full"
                   style={{
-                    background: '#c58a77',
-                    boxShadow: '0 0 6px rgba(197,138,119,0.55)',
+                    background: '#2747a8',
+                    boxShadow: '0 0 6px rgba(39,71,168,0.55)',
                   }}
                 />
               )}

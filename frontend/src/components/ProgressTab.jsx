@@ -1,36 +1,18 @@
 import { useEffect, useState, useCallback } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
 import { useNavigate } from 'react-router-dom'
-import { Trophy, LogIn, Loader2, Dumbbell, Plus } from 'lucide-react'
+import { TrendingUp, LogIn, Loader2, Dumbbell } from 'lucide-react'
 import { getProfile, getMe, getPyramid } from '../api'
-import { workingTierFromHardest, nextTier } from '../lib/tier'
-import { useIsDesktop } from '../hooks/useIsDesktop'
-import TierThemeRoot from './TierThemeRoot'
-import LogDrawer from './log/LogDrawer'
-import ProgressTierHero from './ProgressTierHero'
 import GradePyramidCard from './GradePyramidCard'
-import AwardsStrip from './AwardsStrip'
 import ProgressTrendGraph from './ProgressTrendGraph'
-import StatTrends7Day from './progress/StatTrends7Day'
-import SegmentNav from './shell/SegmentNav'
 import DisplayNamePromptModal from './DisplayNamePromptModal'
-
-const SEG_TRANSITION = { duration: 0.16, ease: [0.2, 0.7, 0.2, 1] } // snappy
-const PROGRESS_SEGMENTS = [
-  { id: 'tier', label: 'Tier' },
-  { id: 'pyramid', label: 'Pyramid' },
-  { id: 'trends', label: 'Trends' },
-]
 
 function EmptyState({ icon: Icon, title, body, action }) {
   return (
     <div className="flex flex-col items-center justify-center h-full text-center px-8 py-16 space-y-5">
-      <div className="w-14 h-14 rounded-2xl bg-accent/10 border border-accent/25 flex items-center justify-center">
-        <Icon size={24} className="text-accent" />
-      </div>
+      <Icon size={28} className="text-accent" />
       <div>
-        <p className="font-semibold text-text">{title}</p>
-        <p className="text-sm text-muted mt-1 max-w-xs">{body}</p>
+        <p className="font-serif text-[22px] font-semibold text-ink">{title}</p>
+        <p className="ct-body-soft mt-1 max-w-xs">{body}</p>
       </div>
       {action}
     </div>
@@ -39,14 +21,16 @@ function EmptyState({ icon: Icon, title, body, action }) {
 
 export default function ProgressTab({ user, onUserChange, onLoginClick }) {
   const navigate = useNavigate()
-  const isDesktop = useIsDesktop()
   const [state, setState] = useState('loading')
   const [error, setError] = useState(null)
   const [displayName, setDisplayName] = useState(user?.display_name ?? null)
-  const [logOpen, setLogOpen] = useState(false)
   const [refreshKey, setRefreshKey] = useState(0)
+  useEffect(() => {
+    const bump = () => setRefreshKey((k) => k + 1)
+    window.addEventListener('ct:session-logged', bump)
+    return () => window.removeEventListener('ct:session-logged', bump)
+  }, [])
   const [pyramid, setPyramid] = useState(null)
-  const [seg, setSeg] = useState('tier')
 
   useEffect(() => { setDisplayName(user?.display_name ?? null) }, [user?.display_name])
 
@@ -72,8 +56,8 @@ export default function ProgressTab({ user, onUserChange, onLoginClick }) {
 
   if (state === 'no-auth') {
     return (
-      <EmptyState icon={Trophy} title="Sign in to see your progress"
-        body="Track your tier, grade pyramid, awards, and how you stack up against other climbers."
+      <EmptyState icon={TrendingUp} title="Log in to see your progress"
+        body="Your hardest sends, grade pyramid, and weekly volume, built from the sessions you log."
         action={<button onClick={onLoginClick} className="btn-primary flex items-center gap-2"><LogIn size={15}/>Log in or create account</button>} />
     )
   }
@@ -82,13 +66,13 @@ export default function ProgressTab({ user, onUserChange, onLoginClick }) {
   }
   if (state === 'no-profile') {
     return (
-      <EmptyState icon={Dumbbell} title="Set up your training profile first"
-        body="Pop over to the Train tab to enter your experience level — then your stats and tier will appear here."
+      <EmptyState icon={Dumbbell} title="Set up your climbing profile first"
+        body="Add your experience level in Train. Your progress shows up here after that."
         action={<button onClick={() => navigate('/train')} className="btn-primary flex items-center gap-2"><Dumbbell size={15}/>Go to Train</button>} />
     )
   }
   if (state === 'error') {
-    return <EmptyState icon={Trophy} title="Something went wrong" body={error||'Could not load your progress data.'}
+    return <EmptyState icon={TrendingUp} title="Progress didn't load" body={error||'Check your connection and try again.'}
       action={<button onClick={load} className="btn-secondary">Retry</button>} />
   }
   if (state === 'needs-name') {
@@ -113,113 +97,39 @@ export default function ProgressTab({ user, onUserChange, onLoginClick }) {
   }
 
   // state === 'ready'
-  const hardest = {
-    boulder: pyramid?.boulder?.hardest_send || null,
-    route:   pyramid?.route?.hardest_send   || null,
-  }
-  const tierId = workingTierFromHardest(hardest)
-  const nextId = nextTier(tierId)
-  // Promotion progress: count sends at next tier this month (from pyramid grades)
-  let promotionProgress = null
-  if (nextId) {
-    const nextV = nextId.toUpperCase()
-    const row = (pyramid?.boulder?.grades || []).find(r => r.grade === nextV)
-    const current = row ? (row.s + row.f) : 0
-    promotionProgress = { current, goal: 5 }
-  }
-  const sendsAtHardest = hardest.boulder
-    ? (pyramid?.boulder?.grades?.find(g => g.grade === hardest.boulder)?.s || 0)
-    : 0
-  const metaLine = hardest.boulder
-    ? `Hardest send last 30 days · ${sendsAtHardest} ${hardest.boulder} send${sendsAtHardest === 1 ? '' : 's'}${nextId && promotionProgress ? ` · ${promotionProgress.current} ${nextId.toUpperCase()} attempts` : ''}`
-    : 'Hardest send last 30 days · no boulder sends yet'
-
-  const logBar = (
-    <>
-      <button
-        onClick={() => setLogOpen(true)}
-        className="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-2xl text-sm font-bold
-                   bg-clay text-cream hover:brightness-105 active:brightness-95 transition-all">
-        <Plus size={15} /> Log a session
-      </button>
-      <LogDrawer
-        open={logOpen}
-        onOpenChange={setLogOpen}
-        user={user}
-        onLogged={() => { setLogOpen(false); setRefreshKey(k => k + 1) }}
-      />
-    </>
-  )
-
-  const tierSection = (
-    <div className="space-y-4">
-      <ProgressTierHero
-        tierId={tierId}
-        metaLine={metaLine}
-        promotionProgress={promotionProgress}
-      />
-      <AwardsStrip user={user} />
-    </div>
-  )
-  const pyramidSection = <GradePyramidCard key={refreshKey} />
-  const trendsSection = (
-    <div className="space-y-4">
-      <StatTrends7Day />
-      <ProgressTrendGraph />
-    </div>
-  )
+  const boulder = pyramid?.boulder
+  const route = pyramid?.route
+  const hardest = boulder?.hardest_send || null
+  const atHardest = hardest ? (boulder?.grades?.find((g) => g.grade === hardest)?.s || 0) : 0
+  const monthSends = (boulder?.grades || []).reduce((n, g) => n + (g.s || 0), 0)
+    + (route?.grades || []).reduce((n, g) => n + (g.s || 0), 0)
 
   return (
-    <TierThemeRoot hardest={hardest} global>
-      <motion.div
-        initial={{ opacity: 0, y: 6 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.15 }}
-        className="p-4 md:p-6 max-w-md md:max-w-4xl mx-auto text-ink"
-        style={{
-          background:
-            'radial-gradient(circle at 50% -10%, color-mix(in srgb, var(--tier-c) 28%, transparent) 0%, transparent 55%)',
-        }}>
-
-        <div className="px-1 pb-3">
-          <h1 className="ct-display">Progress</h1>
-          <p className="ct-meta mt-1">Grade pyramid, awards, and your XP trend</p>
+    <div className="px-4 md:px-8 py-6 md:py-10 max-w-5xl mx-auto text-ink">
+      <section className="flex flex-wrap items-end justify-between gap-6">
+        <div>
+          <p className="text-[13px] text-ink-muted">Hardest boulder, last 30 days</p>
+          <p className="font-serif font-semibold text-[72px] md:text-[96px] leading-[0.9] tracking-[-0.04em] ct-tnum"
+             style={{ fontVariationSettings: "'opsz' 144" }}>
+            {hardest || 'None yet'}
+          </p>
+          <p className="ct-body-soft mt-3">
+            {hardest
+              ? `${atHardest} ${hardest} send${atHardest === 1 ? '' : 's'} and ${monthSends} sends in total this month${route?.hardest_send ? `. Hardest route ${route.hardest_send}.` : '.'}`
+              : 'Log a bouldering session to set your grade.'}
+          </p>
         </div>
+      </section>
 
-        <div className="mb-4">{logBar}</div>
+      <div className="mt-12 grid md:grid-cols-[3fr,2fr] gap-x-12 gap-y-12">
+        <section className="ct-section">
+          <GradePyramidCard key={refreshKey} />
+        </section>
+        <section className="ct-section">
+          <ProgressTrendGraph key={refreshKey} />
+        </section>
+      </div>
 
-        {isDesktop ? (
-          <div className="grid grid-cols-2 gap-4">
-            <div>{tierSection}</div>
-            <div>{pyramidSection}</div>
-            <div className="col-span-2">{trendsSection}</div>
-          </div>
-        ) : (
-          <>
-            <div className="pb-36">
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={seg}
-                  initial={{ opacity: 0, y: 6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -4 }}
-                  transition={SEG_TRANSITION}
-                >
-                  {seg === 'tier' && tierSection}
-                  {seg === 'pyramid' && pyramidSection}
-                  {seg === 'trends' && trendsSection}
-                </motion.div>
-              </AnimatePresence>
-            </div>
-            <SegmentNav
-              segments={PROGRESS_SEGMENTS}
-              value={seg}
-              onChange={setSeg}
-              layoutId="progress-seg-pill"
-            />
-          </>
-        )}
-      </motion.div>
-    </TierThemeRoot>
+    </div>
   )
 }

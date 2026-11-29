@@ -28,9 +28,9 @@ export default function StyleMixSheet({ open, profile, onClose }) {
   const sheetClass = isDesktop
     ? `fixed top-[6vh] left-1/2 -translate-x-1/2 z-50
        w-full max-w-md max-h-[88vh] flex flex-col overflow-hidden
-       bg-[#0a0a0c] border-[0.5px] border-white/[0.10] rounded-3xl px-4 pt-3`
+       bg-card border border-line-strong rounded-lg px-4 pt-3`
     : `fixed bottom-0 inset-x-0 z-50
-       bg-[#0a0a0c] border-t-[0.5px] border-white/[0.10]
+       bg-card border-t border-line-strong
        rounded-t-3xl px-4 pt-3 flex flex-col max-h-[88vh]`
   const enter = isDesktop ? { opacity: 1, scale: 1 } : { y: 0 }
   const exit  = isDesktop ? { opacity: 0, scale: 0.96 } : { y: '100%' }
@@ -70,12 +70,12 @@ export default function StyleMixSheet({ open, profile, onClose }) {
               <div>
                 <p className="ct-eyebrow" style={{ color: 'var(--tier-light)' }}>Style mix</p>
                 <h3 className="text-[19px] font-extrabold -tracking-[0.02em] mt-0.5">Last 30 days</h3>
-                <p className="text-[11.5px] font-bold text-muted mt-1 tabular-nums">
+                <p className="text-[13px] font-bold text-muted mt-1 tabular-nums">
                   {profile?.total || 0} tagged climb{(profile?.total || 0) === 1 ? '' : 's'}
                 </p>
               </div>
               <button onClick={onClose} aria-label="Close"
-                      className="p-1.5 -mr-1 rounded-full hover:bg-white/[0.06]">
+                      className="p-1.5 -mr-1 rounded-full hover:bg-ink/5">
                 <X size={16} className="text-muted" />
               </button>
             </div>
@@ -86,7 +86,7 @@ export default function StyleMixSheet({ open, profile, onClose }) {
                 Desktop keeps the original pb-4 since there's no bottom
                 nav on md+. */}
             <div className="flex-1 overflow-auto pb-[calc(5rem+env(safe-area-inset-bottom))] md:pb-4">
-              <div className="flex h-5 rounded-full overflow-hidden bg-white/[0.04] mb-5">
+              <div className="flex h-5 rounded-full overflow-hidden bg-ink/10 mb-5">
                 {STYLE_ORDER.map((s) => (
                   <div key={s} className="h-full"
                        style={{ width: `${profile?.pct[s] || 0}%`, background: STYLE_COLOR[s].c }} />
@@ -111,7 +111,7 @@ export default function StyleMixSheet({ open, profile, onClose }) {
                         <p className="text-[13.5px] font-extrabold tabular-nums">
                           {profile?.pct[s] || 0}%
                         </p>
-                        <p className="text-[10px] font-bold text-muted tabular-nums">
+                        <p className="text-[12px] font-bold text-muted tabular-nums">
                           {profile?.counts[s] || 0} climb{(profile?.counts[s] || 0) === 1 ? '' : 's'}
                         </p>
                       </div>

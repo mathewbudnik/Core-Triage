@@ -11,10 +11,10 @@ const ABBR = { power: 'POW', crimp: 'CRMP', dynamic: 'DYN', technique: 'TEC', mo
  */
 export default function StatScoreLine({ scores = {}, className = '' }) {
   return (
-    <div className={`inline-flex items-center font-mono text-[11px] tracking-wider uppercase ${className}`}>
+    <div className={`inline-flex items-center text-[13px] ${className}`}>
       {SKILL_KEYS.map((k, i) => (
         <span key={k} className="inline-flex items-center">
-          {i > 0 && <span className="mx-2 h-3 w-px bg-ct-hairline" aria-hidden="true" />}
+          {i > 0 && <span className="mx-2 h-3 w-px bg-line" aria-hidden="true" />}
           <span style={{ color: skillColor(k) }}>
             {ABBR[k]} {scores[k] ?? '—'}
           </span>

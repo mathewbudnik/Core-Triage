@@ -17,18 +17,18 @@ export default function HubStyleStrip({ profile }) {
     const dom = getStyleLabel(profile.dominant)
     const weak = getStyleLabel(profile.weakest)
     if (dom && weak && profile.dominant !== profile.weakest) {
-      return <>Mostly <b className="text-ct-cream">{dom}</b>. <b className="text-ct-terra-soft">{weak}</b> is the gap.</>
+      return <>Mostly <b className="text-ink">{dom}</b>. <b className="text-accent-deep">{weak}</b> is the gap.</>
     }
-    if (dom) return <>Mostly <b className="text-ct-cream">{dom}</b>. Keep mixing.</>
+    if (dom) return <>Mostly <b className="text-ink">{dom}</b>. Keep mixing.</>
     return null
   })()
 
   return (
     <div>
       <div className="flex items-baseline justify-between mb-2">
-        <p className="ct-meta">STYLE · LAST 30D</p>
+        <p className="ct-meta">Climbing style, last 30 days</p>
       </div>
-      <div className="flex h-2 rounded-full overflow-hidden bg-white/[0.04]">
+      <div className="flex h-2 rounded-full overflow-hidden bg-ink/10">
         {STYLE_ORDER.map((s) => (
           <div
             key={s}
@@ -39,7 +39,7 @@ export default function HubStyleStrip({ profile }) {
         ))}
       </div>
       {insight && (
-        <p className="text-[11px] text-ct-cream-soft leading-snug mt-2">
+        <p className="text-[13px] text-ink-soft leading-snug mt-2">
           {insight}
         </p>
       )}

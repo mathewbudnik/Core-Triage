@@ -37,21 +37,20 @@ export default function SubscriptionSection({ user, onUpgradeClick, onToast }) {
       <div
         className="relative overflow-hidden p-5 rounded-2xl border"
         style={{
-          backgroundImage: 'linear-gradient(135deg, rgba(197,138,119,0.20), rgba(197,138,119,0.05))',
-          borderColor: 'rgba(197,138,119,0.40)',
+          backgroundImage: 'linear-gradient(135deg, rgba(39,71,168,0.20), rgba(39,71,168,0.05))',
+          borderColor: 'rgba(39,71,168,0.40)',
         }}
       >
         <div
           aria-hidden
           className="absolute -right-10 -top-10 w-[200px] h-[200px] rounded-full pointer-events-none"
-          style={{ backgroundImage: 'radial-gradient(circle, rgba(197,138,119,0.20), transparent 70%)' }}
         />
         <div className="relative flex items-start justify-between gap-3 flex-wrap">
           <div>
-            <div className="text-[18px] font-extrabold text-ct-cream tracking-tight inline-flex items-center gap-2.5">
+            <div className="text-[18px] font-extrabold text-ink tracking-tight inline-flex items-center gap-2.5">
               {planName}
               {state === 'trial' && (
-                <span className="text-[10px] font-bold uppercase tracking-[0.10em] px-2 py-0.5 rounded-full border border-accent/40 text-clay-deep" style={{ background: 'rgba(197,138,119,0.12)' }}>
+                <span className="text-[12px] font-bold px-2 py-0.5 rounded-full border border-accent/40 text-accent-deep" style={{ background: 'rgba(39,71,168,0.12)' }}>
                   Trial
                 </span>
               )}
@@ -65,11 +64,11 @@ export default function SubscriptionSection({ user, onUpgradeClick, onToast }) {
           </div>
 
           {isPaid ? (
-            <button onClick={manage} disabled={billingBusy} className="px-4 py-2.5 rounded-xl bg-card border border-ct-rim text-ink text-sm font-bold hover:border-ct-terracotta/40 disabled:opacity-50">
+            <button onClick={manage} disabled={billingBusy} className="px-4 py-2.5 rounded-xl bg-card border border-line-strong text-ink text-sm font-bold hover:border-accent/40 disabled:opacity-50">
               {billingBusy ? 'Opening…' : 'Manage subscription'}
             </button>
           ) : (
-            <button onClick={onUpgradeClick} className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-cream text-sm font-bold transition-transform hover:-translate-y-px" style={{ backgroundImage: 'linear-gradient(135deg, #b06a4f, #c58a77)', boxShadow: '0 8px 24px -6px rgba(176,106,79,0.5)' }}>
+            <button onClick={onUpgradeClick} className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-cream text-sm font-bold transition-transform hover:-translate-y-px" style={{ backgroundImage: 'linear-gradient(135deg, #1b347f, #2747a8)', boxShadow: '0 8px 24px -6px rgba(27,52,127,0.5)' }}>
               <Sparkles size={13} />
               Upgrade to Pro
             </button>
@@ -79,11 +78,11 @@ export default function SubscriptionSection({ user, onUpgradeClick, onToast }) {
         {state === 'trial' && daysRemaining != null && (
           <div className="relative mt-4">
             <div className="h-1.5 rounded-full overflow-hidden bg-ink/[0.12]">
-              <div className="h-full rounded-full transition-[width]" style={{ width: `${fillPct}%`, backgroundImage: 'linear-gradient(90deg, #97a886, #c58a77)' }} />
+              <div className="h-full rounded-full transition-[width]" style={{ width: `${fillPct}%`, backgroundImage: 'linear-gradient(90deg, #3c7a4e, #2747a8)' }} />
             </div>
-            <div className="flex justify-between text-[11px] text-ink-muted mt-2">
-              <span><strong className="text-ct-cream font-bold">{daysUsed}</strong> of {TRIAL_DAYS} days used</span>
-              <span><strong className="text-ct-cream font-bold">{daysRemaining}</strong> days remaining</span>
+            <div className="flex justify-between text-[13px] text-ink-muted mt-2">
+              <span><strong className="text-ink font-bold">{daysUsed}</strong> of {TRIAL_DAYS} days used</span>
+              <span><strong className="text-ink font-bold">{daysRemaining}</strong> days remaining</span>
             </div>
           </div>
         )}

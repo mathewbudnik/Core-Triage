@@ -38,12 +38,12 @@ export default function IdentityLabel({
         {title}.
       </p>
       {gap && (
-        <p className={`font-serif ${subSize} m-0 mt-1`} style={{ color: 'var(--ct-ink-soft, #5f594c)' }}>
+        <p className={`font-serif ${subSize} m-0 mt-1`} style={{ color: 'var(--ct-ink-soft, #48433a)' }}>
           {gap}.
         </p>
       )}
       {phase && (
-        <p className={`font-script ${subSize} m-0 mt-1`} style={{ color: 'var(--ct-terra-deep, #a44a2a)' }}>
+        <p className={`text-[14px] font-medium m-0 mt-1.5`} style={{ color: 'var(--ct-terra-deep, #a44a2a)' }}>
           {phase.startsWith('on ') || phase === 'patience rewarded' || phase === 'promoted' || phase === 'grinding'
             ? phase
             : `in the ${phase}`}

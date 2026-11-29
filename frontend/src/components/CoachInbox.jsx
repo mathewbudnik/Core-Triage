@@ -9,8 +9,8 @@ function ThreadRow({ thread, selected, onClick }) {
   return (
     <button
       onClick={onClick}
-      className={`w-full text-left px-4 py-3 border-b border-ct-hairline transition-colors duration-150 ${
-        selected ? 'bg-clay/12 border-l-2 border-l-clay' : 'hover:bg-card'
+      className={`w-full text-left px-4 py-3 border-b border-line transition-colors duration-150 ${
+        selected ? 'bg-accent/12 border-l-2 border-l-accent' : 'hover:bg-card'
       }`}
     >
       <div className="flex items-center justify-between gap-2">
@@ -18,7 +18,7 @@ function ThreadRow({ thread, selected, onClick }) {
           {thread.email}
         </p>
         {hasUnread > 0 && (
-          <span className="shrink-0 text-[10px] font-bold bg-clay text-cream rounded-full w-4 h-4 flex items-center justify-center">
+          <span className="shrink-0 text-[12px] font-bold bg-accent text-cream rounded-full w-4 h-4 flex items-center justify-center">
             {thread.unread_count}
           </span>
         )}
@@ -28,7 +28,7 @@ function ThreadRow({ thread, selected, onClick }) {
           {thread.last_sender === 'coach' ? 'You: ' : ''}{thread.last_msg}
         </p>
       )}
-      <p className="text-[10px] text-ink-muted mt-0.5">
+      <p className="text-[12px] text-ink-muted mt-0.5">
         {new Date(thread.updated_at).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}
       </p>
     </button>
@@ -43,13 +43,13 @@ function Message({ msg }) {
       animate={{ opacity: 1, y: 0 }}
       className={`flex gap-3 ${isCoach ? 'justify-end' : 'justify-start'}`}
     >
-      <div className={`max-w-[75%] rounded-2xl px-4 py-3 text-sm leading-relaxed shadow-[0_2px_8px_rgba(42,39,34,0.08)] ${
+      <div className={`max-w-[75%] rounded-2xl px-4 py-3 text-sm leading-relaxed shadow-[0_2px_8px_rgba(28,26,22,0.08)] ${
         isCoach
-          ? 'bg-clay/15 border border-clay/25 text-ink rounded-tr-sm'
+          ? 'bg-accent/15 border border-accent/25 text-ink rounded-tr-sm'
           : 'ct-surface text-ink-soft rounded-tl-sm'
       }`}>
         <p className="whitespace-pre-wrap">{msg.content}</p>
-        <p className="text-[10px] text-ink-muted mt-1.5">
+        <p className="text-[12px] text-ink-muted mt-1.5">
           {new Date(msg.created_at).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}
         </p>
       </div>
@@ -137,7 +137,7 @@ export default function CoachInbox() {
       setError(null)
       loadThreads()
     } catch (err) {
-      setError(err.message || 'Could not send reply. Your message is still in the input — try again.')
+      setError(err.message || 'Could not send the reply. Your message is still in the box, so try again.')
     } finally {
       setSending(false)
     }
@@ -147,14 +147,14 @@ export default function CoachInbox() {
     <div className="h-full flex">
       {/* Thread list — sidebar */}
       <div className={`
-        w-full md:w-72 shrink-0 border-r border-ct-hairline flex flex-col bg-side
+        w-full md:w-72 shrink-0 border-r border-line flex flex-col bg-side
         ${mobileShowThread ? 'hidden md:flex' : 'flex'}
       `}>
-        <div className="px-4 py-3 border-b border-ct-hairline flex items-center gap-2 bg-[linear-gradient(180deg,rgba(253,246,234,0.85),rgba(244,236,219,0.4))]">
-          <Inbox size={15} className="text-clay-deep" />
+        <div className="px-4 py-3 border-b border-line flex items-center gap-2 bg-[linear-gradient(180deg,rgba(253,246,234,0.85),rgba(244,236,219,0.4))]">
+          <Inbox size={15} className="text-accent-deep" />
           <p className="text-sm font-semibold text-ink">Inbox</p>
           {threads.some(t => t.unread_count > 0) && (
-            <span className="ml-auto text-[10px] font-bold bg-clay text-cream rounded-full px-1.5 py-0.5">
+            <span className="ml-auto text-[12px] font-bold bg-accent text-cream rounded-full px-1.5 py-0.5">
               {threads.reduce((s, t) => s + t.unread_count, 0)} new
             </span>
           )}
@@ -163,7 +163,7 @@ export default function CoachInbox() {
         <div className="flex-1 overflow-y-auto">
           {loading && (
             <div className="flex justify-center py-8">
-              <Loader2 size={18} className="animate-spin text-clay" />
+              <Loader2 size={18} className="animate-spin text-accent" />
             </div>
           )}
           {!loading && threads.length === 0 && (
@@ -193,7 +193,7 @@ export default function CoachInbox() {
         ) : (
           <>
             {/* Thread header */}
-            <div className="border-b border-ct-hairline px-4 py-3 flex items-center gap-3 bg-[linear-gradient(180deg,rgba(253,246,234,0.85),rgba(244,236,219,0.4))]">
+            <div className="border-b border-line px-4 py-3 flex items-center gap-3 bg-[linear-gradient(180deg,rgba(253,246,234,0.85),rgba(244,236,219,0.4))]">
               <button
                 onClick={() => setMobileShowThread(false)}
                 className="md:hidden text-ink-soft hover:text-ink transition-colors"
@@ -218,7 +218,7 @@ export default function CoachInbox() {
                     </p>
                   ) : (
                     <p className="text-[13px] text-ink-soft mt-1">
-                      {clientRx.gap_axis ? `Gap: ${skillLabel(clientRx.gap_axis)}` : 'Well-rounded — no gap'}
+                      {clientRx.gap_axis ? `Gap: ${skillLabel(clientRx.gap_axis)}` : 'Well-rounded, no gap'}
                     </p>
                   )}
                   <div className="flex flex-wrap gap-1.5 mt-2">
@@ -227,7 +227,7 @@ export default function CoachInbox() {
                         key={axis}
                         type="button"
                         onClick={() => assignBlock(axis)}
-                        className="text-[11px] font-semibold px-2 py-1 rounded-full border border-ct-rim text-ink-soft hover:bg-clay/12 hover:text-ink transition-colors"
+                        className="text-[13px] font-semibold px-2 py-1 rounded-full border border-line-strong text-ink-soft hover:bg-accent/12 hover:text-ink transition-colors"
                       >
                         Assign {skillLabel(axis)}
                       </button>
@@ -244,9 +244,9 @@ export default function CoachInbox() {
             </div>
 
             {/* Reply input */}
-            <div className="border-t border-ct-hairline p-4 bg-[linear-gradient(0deg,rgba(253,246,234,0.85),rgba(244,236,219,0.4))]">
+            <div className="border-t border-line p-4 bg-[linear-gradient(0deg,rgba(253,246,234,0.85),rgba(244,236,219,0.4))]">
               {error && (
-                <p className="text-xs text-clay-deep mb-2 text-center">{error}</p>
+                <p className="text-xs text-accent-deep mb-2 text-center">{error}</p>
               )}
               <form onSubmit={handleReply} className="flex gap-3">
                 <input
@@ -254,13 +254,13 @@ export default function CoachInbox() {
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
                   placeholder={`Reply to ${selectedThread.email}…`}
-                  className="flex-1 bg-card border border-ct-rim rounded-lg px-3 py-2 text-ink text-base sm:text-sm placeholder:text-ink-muted focus:outline-none focus:ring-1 focus:ring-clay focus:border-clay transition-colors duration-200"
+                  className="flex-1 bg-card border border-line-strong rounded-lg px-3 py-2 text-ink text-base sm:text-sm placeholder:text-ink-muted focus:outline-none focus:ring-1 focus:ring-accent focus:border-accent transition-colors duration-200"
                   disabled={sending}
                 />
                 <button
                   type="submit"
                   disabled={sending || !input.trim()}
-                  className="flex items-center gap-2 shrink-0 px-5 py-2.5 rounded-lg font-semibold text-sm bg-clay text-cream hover:brightness-105 active:brightness-95 transition-all duration-200 disabled:opacity-40 disabled:cursor-not-allowed"
+                  className="flex items-center gap-2 shrink-0 px-5 py-2.5 rounded-lg font-semibold text-sm bg-accent text-cream hover:brightness-105 active:brightness-95 transition-all duration-200 disabled:opacity-40 disabled:cursor-not-allowed"
                 >
                   {sending ? <Loader2 size={15} className="animate-spin" /> : <Send size={15} />}
                   Send

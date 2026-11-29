@@ -37,9 +37,9 @@ export default function PlausibilityConfirmModal({
         transition={TRANSITIONS.dialog_in}
         className="w-full max-w-sm rounded-2xl p-5 relative"
         style={{
-          background: 'linear-gradient(180deg, #f4ecdb 0%, #e7ddc6 100%)',
-          border: '0.5px solid rgba(197,138,119,0.35)',
-          boxShadow: '0 8px 36px rgba(42,39,34,0.25), 0 0 60px rgba(197,138,119,0.12)',
+          background: 'linear-gradient(180deg, #f7f2e6 0%, #ebe3d0 100%)',
+          border: '0.5px solid rgba(39,71,168,0.35)',
+          boxShadow: '0 8px 36px rgba(28,26,22,0.25), 0 0 60px rgba(39,71,168,0.12)',
         }}
       >
         <button
@@ -47,33 +47,33 @@ export default function PlausibilityConfirmModal({
           onClick={onEdit}
           aria-label="Edit grade"
           className="absolute top-3 right-3 w-7 h-7 rounded-md inline-flex items-center justify-center
-                     text-ink-soft hover:text-ink hover:bg-ct-hairline transition-colors"
+                     text-ink-soft hover:text-ink hover:bg-line transition-colors"
         >
           <X size={14} />
         </button>
 
         <div className="inline-flex items-center justify-center w-10 h-10 rounded-xl
-                        bg-ct-terracotta/15 border border-ct-terracotta/30
-                        text-ct-terracotta mb-3">
+                        bg-accent/15 border border-accent/30
+                        text-accent mb-3">
           <AlertTriangle size={18} strokeWidth={2.2} />
         </div>
 
-        <h2 className="text-lg font-extrabold text-ct-cream -tracking-[0.01em] mb-1.5">
+        <h2 className="text-lg font-extrabold text-ink -tracking-[0.01em] mb-1.5">
           Confirm this send?
         </h2>
         <p className="text-[13px] text-ink-soft leading-relaxed mb-4">
-          <span className="text-ct-cream font-bold">{newGrade}</span> is{' '}
-          <span className="text-ct-terracotta font-bold">
+          <span className="text-ink font-bold">{newGrade}</span> is{' '}
+          <span className="text-accent font-bold">
             +{tierDiff} {tierDiff === 1 ? 'tier' : 'tiers'}
           </span>{' '}
           above your previous hardest
-          {hardestGrade ? <> (<span className="text-ct-cream font-bold">{hardestGrade}</span>)</> : null}.
+          {hardestGrade ? <> (<span className="text-ink font-bold">{hardestGrade}</span>)</> : null}.
           {level === 'strong' && ' Add a quick note about the send to log it.'}
         </p>
 
         {needsNote && (
           <div className="mb-4">
-            <label className="text-[10px] font-extrabold uppercase tracking-[0.1em] text-ink-soft block mb-1.5">
+            <label className="text-[12px] font-semibold text-ink-soft block mb-1.5">
               About this send
             </label>
             <textarea
@@ -82,9 +82,9 @@ export default function PlausibilityConfirmModal({
               placeholder="e.g. flash, project send, outdoor day at Bishop…"
               rows={2}
               maxLength={300}
-              className="w-full bg-ct-forest-deep border border-ct-hairline text-ct-cream placeholder:text-ink-muted focus:border-ct-terracotta/50 rounded-lg px-3 py-2 text-base sm:text-xs leading-snug resize-none outline-none transition-colors"
+              className="w-full bg-card border border-line text-ink placeholder:text-ink-muted focus:border-accent/50 rounded-lg px-3 py-2 text-base sm:text-xs leading-snug resize-none outline-none transition-colors"
             />
-            <p className="text-[10px] text-ink-muted mt-1">
+            <p className="text-[12px] text-ink-muted mt-1">
               {Math.max(0, 10 - note.trim().length)} chars to go
             </p>
           </div>
@@ -95,8 +95,8 @@ export default function PlausibilityConfirmModal({
             type="button"
             onClick={onEdit}
             className="flex-1 h-10 rounded-xl text-xs font-bold
-                       bg-ct-hairline border border-ct-rim
-                       text-ink-soft hover:text-ct-cream transition-colors"
+                       bg-line border border-line-strong
+                       text-ink-soft hover:text-ink transition-colors"
           >
             Edit grade
           </button>
@@ -105,7 +105,7 @@ export default function PlausibilityConfirmModal({
             onClick={() => noteValid && onConfirm(needsNote ? note.trim() : undefined)}
             disabled={!noteValid}
             className="flex-1 h-10 rounded-xl text-xs font-extrabold inline-flex items-center justify-center gap-1.5
-                       bg-clay-deep text-cream transition-opacity
+                       bg-accent-deep text-cream transition-opacity
                        disabled:opacity-40 disabled:cursor-not-allowed"
           >
             Confirm send

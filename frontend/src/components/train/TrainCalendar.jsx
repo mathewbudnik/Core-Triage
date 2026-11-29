@@ -68,8 +68,7 @@ export default function TrainCalendar({ weekDates, plan, loggedDates, selectedDa
   const monthLabel = `${MONTH_NAMES[view.month]} ${view.year}`
 
   return (
-    <div className="ct-surface rounded-2xl p-3 md:p-4">
-      <p className="ct-eyebrow mb-2 px-1">Calendar</p>
+    <div className="border-t border-line-strong pt-3">
       <div className="flex items-center justify-between px-1 mb-2">
         {expanded ? (
           <div className="inline-flex items-center gap-1">
@@ -82,7 +81,7 @@ export default function TrainCalendar({ weekDates, plan, loggedDates, selectedDa
             >
               <ChevronLeft size={14} strokeWidth={2.4} />
             </button>
-            <p className="text-[12.5px] font-bold tabular-nums px-1 text-ink">{monthLabel}</p>
+            <p className="text-[15px] font-semibold tabular-nums px-1 text-ink">{monthLabel}</p>
             <button
               type="button"
               onClick={nextMonth}
@@ -94,7 +93,7 @@ export default function TrainCalendar({ weekDates, plan, loggedDates, selectedDa
             </button>
           </div>
         ) : (
-          <p className="text-[12.5px] font-bold tabular-nums px-1 text-ink">{monthLabel}</p>
+          <p className="text-[15px] font-semibold tabular-nums px-1 text-ink">{monthLabel}</p>
         )}
         <button
           type="button"
@@ -102,7 +101,7 @@ export default function TrainCalendar({ weekDates, plan, loggedDates, selectedDa
           aria-label={expanded ? 'Collapse calendar' : 'Expand calendar'}
           aria-expanded={expanded}
           className="inline-flex items-center gap-1 px-2 py-1 rounded-full
-                     text-[10px] font-bold uppercase tracking-[0.08em]
+                     text-[13px] font-semibold
                      text-ink-soft hover:text-ink hover:bg-card transition-colors"
         >
           {expanded ? 'Week' : 'Month'}

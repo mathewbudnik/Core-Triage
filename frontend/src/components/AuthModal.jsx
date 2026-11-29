@@ -102,12 +102,12 @@ function AuthModal({ onClose, onAuth, demoEnabled = false }) {
         animate={{ opacity: 1, y: 0 }}
         exit={{ opacity: 0, y: 8 }}
         transition={{ duration: 0.12 }}
-        className="relative w-full max-w-sm mx-3 sm:mx-4 my-auto bg-ct-forest-deep border border-ct-hairline rounded-2xl shadow-xl p-5 sm:p-6 space-y-4 sm:space-y-5"
+        className="relative w-full max-w-sm mx-3 sm:mx-4 my-auto bg-card border border-line rounded-2xl shadow-xl p-5 sm:p-6 space-y-4 sm:space-y-5"
       >
         {/* Close */}
         <button
           onClick={onClose}
-          className="absolute top-3 right-3 sm:top-4 sm:right-4 text-ink-soft hover:text-ct-cream transition-colors p-1"
+          className="absolute top-3 right-3 sm:top-4 sm:right-4 text-ink-soft hover:text-ink transition-colors p-1"
           aria-label="Close"
         >
           <X size={18} />
@@ -116,11 +116,11 @@ function AuthModal({ onClose, onAuth, demoEnabled = false }) {
         {/* Logo */}
         <div className="flex items-center gap-2">
           <Logo size={24} dark />
-          <span className="font-bold text-ct-cream text-sm">CoreTriage</span>
+          <span className="font-bold text-ink text-sm">CoreTriage</span>
         </div>
 
         {/* Mode tabs */}
-        <div className="flex border-b border-ct-hairline -mx-5 sm:-mx-6 px-5 sm:px-6">
+        <div className="flex border-b border-line -mx-5 sm:-mx-6 px-5 sm:px-6">
           {[
             { id: 'login', label: 'Log In' },
             { id: 'register', label: 'Create Account' },
@@ -130,8 +130,8 @@ function AuthModal({ onClose, onAuth, demoEnabled = false }) {
               onClick={() => switchMode(m.id)}
               className={`flex-1 pb-2.5 text-sm font-medium transition-colors ${
                 mode === m.id
-                  ? 'text-ct-terracotta border-b-2 border-ct-terracotta'
-                  : 'text-ink-soft hover:text-ct-cream'
+                  ? 'text-accent border-b-2 border-accent'
+                  : 'text-ink-soft hover:text-ink'
               }`}
             >
               {m.label}
@@ -141,24 +141,24 @@ function AuthModal({ onClose, onAuth, demoEnabled = false }) {
 
         <form onSubmit={handleSubmit} className="space-y-3.5 sm:space-y-4">
           <div>
-            <label className="block text-[10px] font-bold text-ct-moss uppercase tracking-wider mb-1.5">Email</label>
+            <label className="block text-[12px] font-bold text-ink-muted mb-1.5">Email</label>
             <input
               ref={emailRef}
               type="email"
               defaultValue=""
-              className="w-full bg-ct-forest-deep border border-ct-hairline text-ct-cream placeholder:text-ink-muted focus:border-ct-terracotta/50 rounded-lg px-3 py-2 text-base sm:text-sm outline-none transition-colors"
+              className="w-full bg-card border border-line text-ink placeholder:text-ink-muted focus:border-accent/50 rounded-lg px-3 py-2 text-base sm:text-sm outline-none transition-colors"
               placeholder="you@example.com"
               required
               autoFocus
             />
           </div>
           <div>
-            <label className="block text-[10px] font-bold text-ct-moss uppercase tracking-wider mb-1.5">Password</label>
+            <label className="block text-[12px] font-bold text-ink-muted mb-1.5">Password</label>
             <input
               ref={passwordRef}
               type="password"
               defaultValue=""
-              className="w-full bg-ct-forest-deep border border-ct-hairline text-ct-cream placeholder:text-ink-muted focus:border-ct-terracotta/50 rounded-lg px-3 py-2 text-base sm:text-sm outline-none transition-colors"
+              className="w-full bg-card border border-line text-ink placeholder:text-ink-muted focus:border-accent/50 rounded-lg px-3 py-2 text-base sm:text-sm outline-none transition-colors"
               placeholder="••••••••"
               required
               minLength={8}
@@ -170,14 +170,14 @@ function AuthModal({ onClose, onAuth, demoEnabled = false }) {
 
           {mode === 'register' && (
             <div>
-              <label className="block text-[10px] font-bold text-ct-moss uppercase tracking-wider mb-1.5">
+              <label className="block text-[12px] font-bold text-ink-muted mb-1.5">
                 Display name <span className="text-ink-muted font-normal normal-case tracking-normal">(optional)</span>
               </label>
               <input
                 ref={displayNameRef}
                 type="text"
                 defaultValue=""
-                className="w-full bg-ct-forest-deep border border-ct-hairline text-ct-cream placeholder:text-ink-muted focus:border-ct-terracotta/50 rounded-lg px-3 py-2 text-base sm:text-sm outline-none transition-colors"
+                className="w-full bg-card border border-line text-ink placeholder:text-ink-muted focus:border-accent/50 rounded-lg px-3 py-2 text-base sm:text-sm outline-none transition-colors"
                 placeholder="e.g. SnowyCrimper42"
                 maxLength={20}
                 pattern={DISPLAY_NAME_RE.source}
@@ -201,7 +201,7 @@ function AuthModal({ onClose, onAuth, demoEnabled = false }) {
             disabled={loading}
             className="w-full flex items-center justify-center gap-2
                        h-11 px-5 rounded-lg text-sm font-semibold
-                       bg-ct-terracotta text-ct-cream
+                       bg-accent text-ink
                        hover:brightness-110 active:brightness-95
                        transition-all duration-200
                        disabled:opacity-50 disabled:cursor-not-allowed"
@@ -228,8 +228,8 @@ function AuthModal({ onClose, onAuth, demoEnabled = false }) {
               disabled={loading}
               className="w-full flex items-center justify-center gap-2
                          h-11 px-5 rounded-lg text-sm font-semibold
-                         border border-ct-terracotta/40 text-ct-terracotta
-                         hover:bg-ct-terracotta/10 transition-colors duration-200
+                         border border-accent/40 text-accent
+                         hover:bg-accent/10 transition-colors duration-200
                          disabled:opacity-50 disabled:cursor-not-allowed"
             >
               <Compass size={14} />
@@ -245,7 +245,7 @@ function AuthModal({ onClose, onAuth, demoEnabled = false }) {
           {mode === 'login' ? "Don't have an account? " : 'Already have an account? '}
           <button
             onClick={() => switchMode(mode === 'login' ? 'register' : 'login')}
-            className="text-ct-terracotta hover:underline"
+            className="text-accent hover:underline"
           >
             {mode === 'login' ? 'Create one' : 'Log in'}
           </button>

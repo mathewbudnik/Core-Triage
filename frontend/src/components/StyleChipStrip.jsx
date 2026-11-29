@@ -33,8 +33,8 @@ export default function StyleChipStrip({ value, onChange }) {
   return (
     <div className="sticky top-0 z-10 -mx-3 px-3 py-2
                     bg-side/90 backdrop-blur-md
-                    border-b-[0.5px] border-ct-rim">
-      <p className="text-[9.5px] font-extrabold uppercase tracking-[0.12em]
+                    border-b-[0.5px] border-line-strong">
+      <p className="text-[12px] font-semibold
                     text-ink-muted mb-2 px-0.5">
         Style of these climbs
       </p>
@@ -60,13 +60,13 @@ export default function StyleChipStrip({ value, onChange }) {
                   }
                 : {
                     background: 'transparent',
-                    borderColor: 'rgba(42,39,34,0.14)',
-                    color: '#8d8472',
+                    borderColor: 'rgba(28,26,22,0.14)',
+                    color: '#6b6455',
                   }
               }
             >
               <Icon size={14} strokeWidth={2.4} />
-              <span className="text-[10.5px] font-extrabold uppercase tracking-[0.04em]">
+              <span className="text-[12px] font-semibold">
                 {getStyleLabel(s)}
               </span>
             </button>

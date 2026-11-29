@@ -4,57 +4,35 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        serif:  ['Fraunces', 'Georgia', 'serif'],
-        sans:   ['Inter', '-apple-system', 'sans-serif'],
-        mono:   ['JetBrains Mono', 'ui-monospace', 'monospace'],
-        script: ['Caveat', 'cursive'],
+        serif: ['"Fraunces Variable"', 'Fraunces', 'Georgia', 'serif'],
+        sans:  ['"Inter Variable"', 'Inter', '-apple-system', 'sans-serif'],
+        mono:  ['"JetBrains Mono Variable"', '"JetBrains Mono"', 'ui-monospace', 'monospace'],
       },
+      // Guidebook palette: parchment paper, near-black ink, and one
+      // topo-blue overprint accent. Keep in sync with styles/brand-tokens.css.
       colors: {
-        // Almanac surfaces / ink
-        bg:     '#e7ddc6',  paper:  '#e7ddc6',
-        side:   '#e0d4b6',
-        panel:  '#f4ecdb',  card:   '#f4ecdb',
-        panel2: '#efe6d2',
-        text:   '#2a2722',  ink:    '#2a2722',
-        'ink-soft': '#5f594c',  'ink-muted': '#8d8472',
-        muted:  '#8d8472',
-        cream:  '#fdf6ea',          // text on colored fills
-        // accents (legacy names remapped so existing usages flip correctly)
-        accent:  '#c58a77',  accent2: '#97a886',  accent3: '#d7ac5b',
-        clay:    '#c58a77',  'clay-deep': '#b06a4f',
-        ochre:   '#d7ac5b',  sage: '#97a886', 'sage-deep': '#5f7a4e',
-        ct: {
-          forest:        '#e7ddc6',
-          'forest-deep': '#f4ecdb',
-          'forest-soft': '#e0d4b6',
-          cream:         '#2a2722',   // NB: now ink — see "inverse text" nuance
-          'cream-soft':  '#5f594c',
-          moss:          '#8d8472',
-          hairline:      'rgba(42,39,34,0.13)',
-          rim:           '#bcae8a',
-          edge:          '#bcae8a',
-          terracotta:    '#c58a77',
-          'terra-soft':  '#b06a4f',
-          'terra-tint':  'rgba(197,138,119,0.10)',
-        },
+        paper:  '#ebe3d0',  bg: '#ebe3d0',
+        side:   '#e3d9c2',
+        card:   '#f7f2e6',  panel: '#f7f2e6',
+        panel2: '#f0e9d9',
+        ink:    '#1c1a16',  text: '#1c1a16',
+        'ink-soft':  '#48433a',
+        'ink-muted': '#6b6455',  muted: '#6b6455',
+        cream:  '#fbf8f1',          // text on coloured fills
+        line:   'rgba(28,26,22,0.14)',
+        'line-strong': 'rgba(28,26,22,0.26)',
+        accent: '#2747a8',  'accent-deep': '#1b347f',  'accent-tint': 'rgba(39,71,168,0.09)',
+        sage:   '#3c7a4e',  'sage-deep': '#2c5e3b',  accent2: '#3c7a4e',
+        ochre:  '#c98a12',  accent3: '#c98a12',
+        danger: '#b8321f',
         // semantic skill colors
         skill: {
-          power: '#b85c44', crimp: '#c79a3c', dynamic: '#5f87a0',
-          technique: '#7f9466', mobility: '#a06f8a',
+          power: '#c0442b', crimp: '#c58a14', dynamic: '#2f6f9e',
+          technique: '#4f7f3a', mobility: '#8e4f86',
         },
-        // keep tier tokens referenced by lib/tier.js (re-paletted in Task 6)
       },
       borderColor: {
-        outline: 'rgba(42,39,34,0.13)',
-      },
-      boxShadow: {
-        glow:        '0 0 24px rgba(197,138,119,0.22)',
-        'glow-coral':'0 0 24px rgba(176,106,79,0.22)',
-        'glow-gold': '0 0 24px rgba(215,172,91,0.20)',
-      },
-      backgroundImage: {
-        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
-        'ct-foil': 'linear-gradient(135deg, #b88a3a, #c75e3a, #7a4a8e, #2f4ea8, #b88a3a)',
+        outline: 'rgba(28,26,22,0.14)',
       },
       animation: {
         'pulse-slow':  'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',

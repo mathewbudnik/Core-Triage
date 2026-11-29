@@ -13,11 +13,11 @@ import {
 const NAME_RE = /^[A-Za-z0-9_-]{3,20}$/
 
 const TIER_BADGE = {
-  active:   { bg: 'rgba(151,168,134,0.18)', border: 'rgba(151,168,134,0.40)', text: '#5f7a4e', label: 'Subscribed' },
-  trial:    { bg: 'rgba(151,168,134,0.14)', border: 'rgba(151,168,134,0.35)', text: '#5f7a4e', label: 'Trial' },
-  expired:  { bg: 'rgba(176,106,79,0.12)',  border: 'rgba(176,106,79,0.35)',  text: '#b06a4f', label: 'Trial ended' },
-  coaching: { bg: 'rgba(215,172,91,0.18)',  border: 'rgba(215,172,91,0.40)',  text: '#9c7a2e', label: 'Coaching' },
-  coach:    { bg: 'rgba(215,172,91,0.18)',  border: 'rgba(215,172,91,0.40)',  text: '#9c7a2e', label: 'Coach' },
+  active:   { bg: 'rgba(60,122,78,0.18)', border: 'rgba(60,122,78,0.40)', text: '#2c5e3b', label: 'Subscribed' },
+  trial:    { bg: 'rgba(60,122,78,0.14)', border: 'rgba(60,122,78,0.35)', text: '#2c5e3b', label: 'Trial' },
+  expired:  { bg: 'rgba(27,52,127,0.12)',  border: 'rgba(27,52,127,0.35)',  text: '#1b347f', label: 'Trial ended' },
+  coaching: { bg: 'rgba(201,138,18,0.18)',  border: 'rgba(201,138,18,0.40)',  text: '#9c7a2e', label: 'Coaching' },
+  coach:    { bg: 'rgba(201,138,18,0.18)',  border: 'rgba(201,138,18,0.40)',  text: '#9c7a2e', label: 'Coach' },
 }
 
 function tierFor(user) {
@@ -45,7 +45,6 @@ export default function ProfileHero({ user, onUserChange, onToast }) {
   const tier = tierFor(user)
   const avatarName = user?.display_name || user?.email || 'You'
   const sessionsCount = stats?.all?.sessions ?? 0
-  const streakDays = stats?.streak_days ?? 0
   const currentGrade =
     profile?.primary_discipline === 'route'
       ? (profile?.max_grade_route || '—')
@@ -69,21 +68,14 @@ export default function ProfileHero({ user, onUserChange, onToast }) {
     <>
       <section
         id="profile"
-        className="relative overflow-hidden rounded-[22px] border border-ct-rim p-7 mb-4"
-        style={{
-          backgroundImage:
-            'radial-gradient(ellipse 600px 300px at 20% 0%, rgba(151,168,134,0.14), transparent 65%), ' +
-            'radial-gradient(ellipse 500px 400px at 100% 100%, rgba(197,138,119,0.14), transparent 60%), ' +
-            'linear-gradient(180deg, #f4ecdb, #efe6d2)',
-          scrollMarginTop: '110px',
-        }}
+        className="relative pb-6 mb-6"
+        style={{ scrollMarginTop: '110px' }}
       >
         <div className="relative flex gap-5 items-center">
           <button
             onClick={() => setPickerOpen(true)}
             className="relative group flex-shrink-0"
             aria-label="Edit avatar"
-            style={{ filter: 'drop-shadow(0 12px 32px rgba(197,138,119,0.4))' }}
           >
             <AvatarChip
               icon={user?.avatar_icon}
@@ -91,17 +83,17 @@ export default function ProfileHero({ user, onUserChange, onToast }) {
               name={avatarName}
               size={96}
             />
-            <span className="absolute -right-1.5 -bottom-1.5 w-7 h-7 rounded-full bg-ct-forest-deep border border-ct-rim flex items-center justify-center text-ink-soft opacity-90 group-hover:opacity-100 transition-opacity">
+            <span className="absolute -right-1.5 -bottom-1.5 w-7 h-7 rounded-full bg-card border border-line-strong flex items-center justify-center text-ink-soft opacity-90 group-hover:opacity-100 transition-opacity">
               <Pencil size={13} />
             </span>
           </button>
 
           <div className="flex-1 min-w-0">
-            <h2 className="text-[26px] font-extrabold tracking-tight m-0 flex items-center gap-3 flex-wrap text-ct-cream">
+            <h2 className="font-serif text-[28px] font-semibold m-0 flex items-center gap-3 flex-wrap text-ink">
               <span className="truncate">{user?.display_name || 'No display name'}</span>
               {tier && (
                 <span
-                  className="text-[10px] font-bold uppercase tracking-[0.12em] px-2.5 py-1 rounded-full"
+                  className="font-sans text-[13px] font-semibold px-2 py-0.5 rounded-[3px]"
                   style={{ background: tier.bg, color: tier.text, border: `1px solid ${tier.border}` }}
                 >
                   {tier.label}
@@ -112,7 +104,7 @@ export default function ProfileHero({ user, onUserChange, onToast }) {
               <Mail size={13} className="opacity-70" />
               <span className="truncate">{user?.email}</span>
               {user?.email_verified ? (
-                <span className="inline-flex items-center gap-1 text-accent text-[11px] font-semibold">
+                <span className="inline-flex items-center gap-1 text-accent text-[13px] font-semibold">
                   <CheckCircle2 size={11} strokeWidth={2.5} />
                   Verified
                 </span>
@@ -120,7 +112,7 @@ export default function ProfileHero({ user, onUserChange, onToast }) {
                 <button
                   onClick={handleResend}
                   disabled={resendBusy}
-                  className="inline-flex items-center gap-1 text-accent3 text-[11px] font-semibold hover:underline disabled:opacity-50"
+                  className="inline-flex items-center gap-1 text-accent3 text-[13px] font-semibold hover:underline disabled:opacity-50"
                 >
                   {resendBusy ? <Loader2 size={11} className="animate-spin" /> : null}
                   Resend verification
@@ -130,14 +122,13 @@ export default function ProfileHero({ user, onUserChange, onToast }) {
           </div>
         </div>
 
-        <div className="relative grid grid-cols-2 sm:grid-cols-4 gap-3 mt-5">
-          <Stat value={sessionsCount} label="Sessions" tone="teal" />
-          <Stat value={streakDays} label="Day streak" tone="terra" />
+        <div className="relative grid grid-cols-3 gap-3 mt-5 max-w-md">
+          <Stat value={sessionsCount} label="Sessions" />
           <Stat value={currentGrade} label="Current grade" />
           <Stat value={goalGrade} label="Goal" />
         </div>
 
-        <div className="relative mt-5 pt-5 border-t border-ct-hairline">
+        <div className="relative mt-5 pt-5 border-t border-line">
           <DisplayNameRow user={user} onUserChange={onUserChange} onToast={onToast} />
           <BodyMeasurementRow
             user={user}
@@ -173,12 +164,11 @@ export default function ProfileHero({ user, onUserChange, onToast }) {
   )
 }
 
-function Stat({ value, label, tone }) {
-  const color = tone === 'teal' ? 'text-sage-deep' : tone === 'terra' ? 'text-clay-deep' : 'text-ink'
+function Stat({ value, label }) {
   return (
-    <div className="rounded-[14px] bg-side border border-ct-hairline p-3.5">
-      <div className={`text-[22px] font-extrabold tracking-tight ${color}`}>{value}</div>
-      <div className="text-[10px] font-bold uppercase tracking-[0.12em] text-ink-muted mt-1">{label}</div>
+    <div className="border-t border-line-strong pt-2">
+      <div className="text-[13px] text-ink-muted">{label}</div>
+      <div className="font-serif text-[24px] font-semibold text-ink mt-0.5 ct-tnum">{value}</div>
     </div>
   )
 }
@@ -193,7 +183,7 @@ function DisplayNameRow({ user, onUserChange, onToast }) {
   const localError = (() => {
     if (!editing) return null
     if (!draft) return 'Required.'
-    if (!NAME_RE.test(draft)) return '3–20 chars · letters, digits, _ -'
+    if (!NAME_RE.test(draft)) return '3 to 20 characters: letters, digits, _ or -'
     return null
   })()
 
@@ -215,10 +205,10 @@ function DisplayNameRow({ user, onUserChange, onToast }) {
   }
 
   return (
-    <div className="flex items-center justify-between gap-4 py-3 border-t border-ct-hairline first:border-t-0 first:pt-0">
+    <div className="flex items-center justify-between gap-4 py-3 border-t border-line first:border-t-0 first:pt-0">
       <div>
-        <div className="text-sm font-semibold text-ct-cream">Display name</div>
-        <div className="text-[11px] text-ink-muted mt-0.5">Shown on the leaderboard</div>
+        <div className="text-sm font-semibold text-ink">Display name</div>
+        <div className="text-[13px] text-ink-muted mt-0.5">Shown on the leaderboard</div>
       </div>
       {editing ? (
         <div className="flex items-center gap-2">
@@ -233,16 +223,16 @@ function DisplayNameRow({ user, onUserChange, onToast }) {
             }}
             maxLength={24}
             disabled={saving}
-            className="bg-card border border-ct-rim rounded-lg px-3 py-1.5 text-sm text-ink focus:border-ct-terracotta/60 focus:outline-none"
+            className="bg-card border border-line-strong rounded-lg px-3 py-1.5 text-sm text-ink focus:border-accent/60 focus:outline-none"
           />
-          <button onClick={save} disabled={!!localError || saving} className="px-3 py-1.5 text-xs rounded-md bg-clay/15 border border-clay/40 text-clay-deep disabled:opacity-40">
+          <button onClick={save} disabled={!!localError || saving} className="px-3 py-1.5 text-xs rounded-md bg-accent/15 border border-accent/40 text-accent-deep disabled:opacity-40">
             {saving ? '…' : 'Save'}
           </button>
         </div>
       ) : (
         <button
           onClick={() => setEditing(true)}
-          className="text-sm text-ink px-3 py-1.5 rounded-lg border border-ct-rim bg-side hover:border-ct-terracotta/40 min-w-[140px] text-right"
+          className="text-sm text-ink px-3 py-1.5 rounded-lg border border-line-strong bg-side hover:border-accent/40 min-w-[140px] text-right"
         >
           {user?.display_name || <span className="italic text-ink-muted">Set a name</span>}
         </button>
@@ -286,10 +276,10 @@ function BodyMeasurementRow({ user, profile, field, label, hint, allowNegative =
   const displayValue = profile?.[field] != null ? `${profile[field]} cm` : 'Not set'
 
   return (
-    <div className="flex items-center justify-between gap-4 py-3 border-t border-ct-hairline">
+    <div className="flex items-center justify-between gap-4 py-3 border-t border-line">
       <div>
-        <div className="text-sm font-semibold text-ct-cream">{label}</div>
-        <div className="text-[11px] text-ink-muted mt-0.5">{hint}</div>
+        <div className="text-sm font-semibold text-ink">{label}</div>
+        <div className="text-[13px] text-ink-muted mt-0.5">{hint}</div>
       </div>
       {editing ? (
         <div className="flex items-center gap-2">
@@ -303,17 +293,17 @@ function BodyMeasurementRow({ user, profile, field, label, hint, allowNegative =
               if (e.key === 'Escape') { setEditing(false); setDraft(profile?.[field] != null ? String(profile[field]) : '') }
             }}
             disabled={saving}
-            className="w-20 bg-card border border-ct-rim rounded-lg px-3 py-1.5 text-sm text-ink focus:border-ct-terracotta/60 focus:outline-none"
+            className="w-20 bg-card border border-line-strong rounded-lg px-3 py-1.5 text-sm text-ink focus:border-accent/60 focus:outline-none"
           />
           <span className="text-xs text-ink-muted">cm</span>
-          <button onClick={save} disabled={saving} className="px-3 py-1.5 text-xs rounded-md bg-clay/15 border border-clay/40 text-clay-deep disabled:opacity-40">
+          <button onClick={save} disabled={saving} className="px-3 py-1.5 text-xs rounded-md bg-accent/15 border border-accent/40 text-accent-deep disabled:opacity-40">
             {saving ? '…' : 'Save'}
           </button>
         </div>
       ) : (
         <button
           onClick={() => setEditing(true)}
-          className="text-sm text-ink px-3 py-1.5 rounded-lg border border-ct-rim bg-side hover:border-ct-terracotta/40 min-w-[140px] text-right"
+          className="text-sm text-ink px-3 py-1.5 rounded-lg border border-line-strong bg-side hover:border-accent/40 min-w-[140px] text-right"
         >
           {displayValue}
         </button>

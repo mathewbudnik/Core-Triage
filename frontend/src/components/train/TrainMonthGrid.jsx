@@ -75,7 +75,7 @@ export default function TrainMonthGrid({ year, monthIndex, plan, loggedDates, se
     <div>
       <div className="grid grid-cols-7 gap-1 mb-1.5 px-0.5">
         {DAY_LETTER.map((l, i) => (
-          <span key={i} className="text-[9.5px] font-bold uppercase tracking-[0.06em]
+          <span key={i} className="text-[12px] font-bold
                                    text-ink-muted text-center">
             {l}
           </span>
@@ -110,25 +110,25 @@ export default function TrainMonthGrid({ year, monthIndex, plan, loggedDates, se
           // a subtle wash in its own session color so the month reads
           // chromatically at a glance.
           const tileClass = [
-            'flex flex-col items-center justify-center py-1.5 rounded-xl',
+            'flex flex-col items-center justify-center py-1.5 rounded-md',
             'border min-h-[44px] transition-colors',
             isSelected
-              ? 'border-clay/45'
+              ? 'border-accent/45'
               : (isToday && !cell.outside)
-                ? 'border-clay/50'
+                ? 'border-accent/50'
                 : 'border-transparent',
           ].join(' ')
 
           const tileBg = isSelected
-            ? { background: 'linear-gradient(180deg, rgba(197,138,119,0.22), rgba(197,138,119,0.06))' }
+            ? { background: 'rgba(39,71,168,0.12)' }
             : (isToday && !cell.outside)
-              ? { boxShadow: '0 0 10px rgba(197,138,119,0.18)' }
+              ? undefined
               : (hasSession && sessColor && !isRest && !cell.outside)
                 ? { background: tint(sessColor, 0.10) }
                 : undefined
 
           const todayStyle = (isToday && !isSelected && !cell.outside)
-            ? { color: '#b06a4f' }
+            ? { color: '#1b347f' }
             : undefined
 
           const indicator = (() => {
@@ -139,16 +139,16 @@ export default function TrainMonthGrid({ year, monthIndex, plan, loggedDates, se
               return <Check size={11} strokeWidth={3} className="text-sage-deep" />
             }
             if (isSelected) {
-              return <span className="w-2 h-2 rounded-full" style={{ background: '#b06a4f' }} />
+              return <span className="w-2 h-2 rounded-full" style={{ background: '#1b347f' }} />
             }
             if (!isRest) {
               return (
                 <span className="w-2 h-2 rounded-full border-[1.5px]"
-                      style={{ borderColor: sessColor || '#b06a4f' }} />
+                      style={{ borderColor: sessColor || '#1b347f' }} />
               )
             }
             if (past && isRest) {
-              return <span className="w-1 h-1 rounded-full" style={{ background: 'rgba(42,39,34,0.25)' }} />
+              return <span className="w-1 h-1 rounded-full" style={{ background: 'rgba(28,26,22,0.25)' }} />
             }
             return <span className="w-2 h-2" />
           })()

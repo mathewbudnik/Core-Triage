@@ -1,165 +1,69 @@
-import { motion } from 'framer-motion'
-import { Shield, Dumbbell, MessageSquare, UserCircle2, AlertTriangle, Mountain, Heart, Stethoscope } from 'lucide-react'
 import Logo from './Logo'
 
-const FEATURES = [
-  {
-    icon: Dumbbell,
-    color: 'text-ct-terracotta',
-    bg: 'bg-ct-terra-tint border-ct-terracotta/20',
-    title: 'Personalised Training Plans',
-    desc: 'Build a 4-week training plan around your goals, current grade, available days, and injury history. Plans adapt to your level — from base-building to limit projects — with full exercise detail, rest periods, and progression cues.',
-  },
-  {
-    icon: Shield,
-    color: 'text-red-400',
-    bg: 'bg-red-500/10 border-red-500/20',
-    title: 'Injury Triage',
-    desc: 'Step through a guided intake to screen for red flags, identify likely injury patterns, and get a conservative return-to-climbing plan — tailored to climbing-specific mechanics like crimp loading, heel hooks, and dynamic catches.',
-  },
-  {
-    icon: Stethoscope,
-    color: 'text-ct-terracotta',
-    bg: 'bg-ct-terra-tint border-ct-terracotta/20',
-    title: 'Rehab Library',
-    desc: 'Week-by-week exercise protocols for every injury area. Phase 1 (gentle reactivation) is always free; Phase 2 and 3 (progressive loading and sport-specific reload) are part of the subscription — included in your 14-day free trial.',
-  },
-  {
-    icon: UserCircle2,
-    color: 'text-ct-terra-soft',
-    bg: 'bg-ct-terra-tint border-ct-terracotta/20',
-    title: 'Coach Chat',
-    desc: 'Direct messaging with an outdoor V13 boulderer and USAC-certified routesetter with over a decade of climbing experience. Personalised advice on training, technique, and recovery — not an AI, a real climber who has lived through the injuries you\'re working through.',
-  },
-  {
-    icon: MessageSquare,
-    color: 'text-ct-terracotta',
-    bg: 'bg-ct-terra-tint border-ct-terracotta/20',
-    title: 'AI Knowledge Base',
-    desc: 'Ask anything about training, climbing injuries, load management, and rehab. Responses are grounded in a curated climbing-specific knowledge base and kept intentionally conservative.',
-  },
+const TOOLS = [
+  ['Injury check', 'Point to where it hurts, answer five questions, and get warning signs, the likely injury, and a plan to get back on the wall. It is tuned to climbing loads like crimping, heel hooks, and catching a dyno.'],
+  ['Rehab plans', 'Exercises for every area the check covers, in three phases. Phase 1 is free. Phases 2 and 3 are part of the subscription and included in the 14-day trial.'],
+  ['Training plans', 'Four weeks built from your goals, grades, the days you can climb, and any injury you are rehabbing.'],
+  ['The assistant', 'Ask about training, injuries, load, or rehab. Answers draw on a climbing-specific knowledge base and stay cautious.'],
+  ['Coaching with me', 'Direct messages with a person, not an AI. Send video of your project and I reply within two days.'],
 ]
 
-const INJURY_AREAS = [
-  // Upper body
-  'Fingers', 'Wrist', 'Elbow', 'Triceps', 'Shoulder', 'Chest',
-  // Trunk
-  'Abs', 'Upper Back', 'Lats', 'Lower Back',
-  // Lower body
-  'Hip', 'Glutes', 'Hamstrings', 'Knee', 'Calves', 'Ankle',
-  // Cervical
-  'Neck',
-]
+const AREAS = 'Fingers, wrist, elbow, triceps, shoulder, chest, abs, upper back, lats, lower back, hip, glutes, hamstrings, knee, calves, ankle, and neck.'
 
 export default function AboutTab() {
   return (
-    <div className="p-6 md:p-8 max-w-4xl mx-auto space-y-10">
-      {/* Hero */}
-      <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="space-y-4">
-        <div className="flex items-center gap-3">
-          <Logo size={40} dark />
-          <h2
-            className="text-3xl font-bold bg-clip-text text-transparent"
-            style={{ backgroundImage: 'linear-gradient(90deg, #b06a4f, #c58a77, #2a2722)' }}
-          >
-            CoreTriage
-          </h2>
-        </div>
-        <p className="text-ink-soft leading-relaxed max-w-2xl">
-          CoreTriage is the complete app for climbers — <span className="text-ct-cream font-medium">personalised training plans</span>, <span className="text-ct-cream font-medium">injury triage and rehab</span>, and <span className="text-ct-cream font-medium">1:1 coaching</span>. Whether you're chasing your next grade, working through an injury, or both at once, it's all built around climbing-specific demands. Built by climbers, for climbers.
-        </p>
-        <div className="flex items-center gap-2 text-xs text-ink-muted">
-          <Mountain size={12} />
-          <span>Built by an outdoor V13 boulderer · Climbing-specific from the ground up</span>
-        </div>
-      </motion.div>
-
-      {/* What we cover */}
-      <div>
-        <h3 className="text-xs font-semibold text-ink-soft uppercase tracking-widest mb-4">What CoreTriage covers</h3>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          {FEATURES.map((f, i) => (
-            <motion.div
-              key={f.title}
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: i * 0.07 }}
-              className="ct-surface p-4 flex gap-4"
-            >
-              <div className={`w-9 h-9 rounded-lg border flex items-center justify-center shrink-0 ${f.bg}`}>
-                <f.icon size={16} className={f.color} />
-              </div>
-              <div>
-                <p className="text-sm font-semibold text-ct-cream">{f.title}</p>
-                <p className="text-xs text-ink-soft mt-0.5 leading-relaxed">{f.desc}</p>
-              </div>
-            </motion.div>
-          ))}
-        </div>
+    <div className="px-4 md:px-8 py-6 md:py-10 max-w-3xl mx-auto text-ink">
+      <div className="flex items-center gap-3">
+        <Logo size={36} dark />
+        <h1 className="ct-display">CoreTriage</h1>
       </div>
+      <p className="ct-body mt-4 max-w-2xl">
+        An injury check, rehab plans, training plans, and coaching, all built around the way climbing loads the body.
+        I built it because I wanted something like it during my own rehabs.
+      </p>
 
-      {/* Injury areas */}
-      <div>
-        <h3 className="text-xs font-semibold text-ink-soft uppercase tracking-widest mb-4">Injury areas covered</h3>
-        <div className="flex flex-wrap gap-2">
-          {INJURY_AREAS.map((area) => (
-            <span
-              key={area}
-              className="text-xs bg-ct-hairline border border-ct-rim rounded-full px-3 py-1.5 text-ink-soft"
-            >
-              {area}
-            </span>
+      <section className="ct-section mt-10">
+        <h2 className="font-serif text-[21px] font-semibold mb-2">What&apos;s in it</h2>
+        <dl>
+          {TOOLS.map(([title, body]) => (
+            <div key={title} className="grid sm:grid-cols-[180px,1fr] gap-1 sm:gap-6 py-3 border-b border-line last:border-b-0">
+              <dt className="text-[15px] font-semibold">{title}</dt>
+              <dd className="ct-body-soft">{body}</dd>
+            </div>
           ))}
-        </div>
-      </div>
+        </dl>
+      </section>
 
-      {/* Coach bio */}
-      <motion.div
-        initial={{ opacity: 0, y: 8 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.3 }}
-        className="ct-surface p-6 flex gap-5"
-      >
-        <div className="w-10 h-10 rounded-xl bg-ct-terra-tint border border-ct-terracotta/30 flex items-center justify-center shrink-0">
-          <UserCircle2 size={20} className="text-ct-terracotta" />
-        </div>
-        <div className="space-y-3">
-          <p className="text-sm font-semibold text-ct-cream">About the Coach</p>
+      <section className="ct-section mt-10">
+        <h2 className="font-serif text-[21px] font-semibold mb-2">Areas the injury check covers</h2>
+        <p className="ct-body-soft">{AREAS}</p>
+      </section>
 
-          <p className="text-xs text-ink-soft leading-relaxed">
-            Budnik is an <span className="text-ct-cream font-medium">outdoor V13 boulderer</span> with over a decade of climbing experience across bouldering, sport, and competition. He's been <span className="text-ct-cream font-medium">routesetting at Momentum Houston for the past five years</span>, holds <span className="text-ct-cream font-medium">USAC L1 and L2 routesetting certifications</span>, and has coached climbers from first-timers to regional competitors. That combination — climbing at a high level AND setting at scale — gives him a rare view of movement from both sides of the wall: how holds load the body, where positions force compromise, and why certain patterns chronically injure climbers.
+      <section className="ct-section mt-10">
+        <h2 className="font-serif text-[21px] font-semibold mb-2">About me</h2>
+        <div className="space-y-3 ct-body-soft max-w-2xl">
+          <p>
+            I&apos;m Mathew. I climb V13 outside and have climbed for over ten years across bouldering, sport, and
+            competition. I&apos;ve set routes at Momentum Houston for five years, hold USAC L1 and L2 setting
+            certifications, and have coached climbers from first-timers to regional competitors. Climbing hard and setting
+            at volume shows you movement from both sides of the wall: how holds load the body, where positions force a
+            compromise, and which habits keep hurting people.
           </p>
-
-          <p className="text-xs text-ink-soft leading-relaxed">
-            He's also lived through the injuries climbers actually get on the way up: the slow comeback from a pulley, the elbow flares that won't quite let go, the wrist that flares whenever volume creeps up. CoreTriage exists because he wished a tool like it had existed during his own rehabs.
+          <p>
+            I&apos;ve also had the injuries most climbers get on the way up: the slow comeback from a pulley, an elbow that
+            won&apos;t settle, a wrist that flares whenever volume creeps up.
           </p>
-
-          <p className="text-xs text-ink-soft leading-relaxed">
-            Coach Chat connects you directly with him for the work an algorithm can't do: <span className="text-ct-cream font-medium">beta breakdowns from video of your project</span>, a training plan shaped around it, plus async messaging for load management, return-to-climbing calls, and technique tweaks — feedback from an <span className="text-ct-cream font-medium">outdoor V13 boulderer</span> and USAC-certified routesetter who's been at this for a decade.
-          </p>
-
-          <div className="pt-1 flex items-center gap-1.5 text-xs text-ct-terra-soft">
-            <Heart size={11} />
-            <span>Real person · Not an AI · Typically responds within 24 hours</span>
-          </div>
         </div>
-      </motion.div>
+      </section>
 
-      {/* Disclaimer */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.4 }}
-        className="bg-ct-terra-tint border border-ct-terracotta/20 rounded-xl p-5"
-      >
-        <div className="flex items-center gap-2 mb-2">
-          <AlertTriangle size={13} className="text-ct-terra-soft" />
-          <p className="text-xs font-semibold text-ct-terra-soft uppercase tracking-wide">Important Disclaimer</p>
-        </div>
-        <p className="text-sm text-ink-soft leading-relaxed">
-          CoreTriage is an educational tool and does not provide medical diagnosis or treatment. Guidance is intentionally conservative and designed to support appropriate medical referral when needed. If your symptoms are severe, worsening, involve neurological signs, or follow significant trauma — seek professional evaluation immediately. Do not delay medical care based on anything in this app.
+      <section className="mt-10 pl-4 border-l-4 border-danger">
+        <p className="text-[15px] font-semibold text-danger">This is not medical care</p>
+        <p className="ct-body-soft mt-1 max-w-2xl">
+          CoreTriage gives general guidance and errs on the side of sending you to a professional. If pain is severe or
+          getting worse, you have numbness or tingling, or it followed a fall or a pop, see a professional now. Don&apos;t
+          put off medical care because of anything in this app.
         </p>
-      </motion.div>
+      </section>
     </div>
   )
 }

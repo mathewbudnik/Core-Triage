@@ -239,18 +239,18 @@ export default function ExerciseTimer({ block, onClose }) {
 
   // Color the countdown by phase — Almanac palette accents
   const digitsColor =
-    isDone                 ? '#5f7a4e' :           // sage-deep (done / positive)
-    isWork && running      ? '#c58a77' :           // clay (work)
-    isResting && running   ? '#d7ac5b' :           // ochre during rest
-    isPrep && running      ? '#b06a4f' :           // clay-deep during prep
-                              '#2a2722'             // ink
+    isDone                 ? '#2c5e3b' :           // sage-deep (done / positive)
+    isWork && running      ? '#2747a8' :           // clay (work)
+    isResting && running   ? '#c98a12' :           // ochre during rest
+    isPrep && running      ? '#1b347f' :           // clay-deep during prep
+                              '#1c1a16'             // ink
 
   const phaseColor =
-    isDone                 ? '#5f7a4e' :           // sage-deep
-    isWork                 ? '#c58a77' :           // clay
-    isResting              ? '#d7ac5b' :           // ochre
-    isPrep                 ? '#b06a4f' :           // clay-deep
-                              '#5f594c'             // ink-soft
+    isDone                 ? '#2c5e3b' :           // sage-deep
+    isWork                 ? '#2747a8' :           // clay
+    isResting              ? '#c98a12' :           // ochre
+    isPrep                 ? '#1b347f' :           // clay-deep
+                              '#48433a'             // ink-soft
 
   // Subtitle line: "Set 2 / 4" plus optional "Rep 3 / 6" if mid-set
   const repMeta = step.repsPerSet && step.repsPerSet > 1 && (isWork || step.kind === 'innerRest')
@@ -276,7 +276,7 @@ export default function ExerciseTimer({ block, onClose }) {
 
   return (
     <div className="mt-3 px-4 py-4 rounded-2xl
-                    bg-ct-terra-tint border-[0.5px] border-ct-terracotta/30
+                    bg-accent-tint border-[0.5px] border-accent/30
                     relative">
       <button
         type="button"
@@ -289,11 +289,11 @@ export default function ExerciseTimer({ block, onClose }) {
       </button>
 
       <div className="flex items-center justify-between pr-7 mb-3">
-        <p className="text-[10px] font-extrabold uppercase tracking-[0.14em]"
+        <p className="text-[12px] font-semibold"
            style={{ color: phaseColor }}>
           {phaseLabel}
         </p>
-        <p className="text-[11px] font-bold text-ink-soft tabular-nums">
+        <p className="text-[13px] font-bold text-ink-soft tabular-nums">
           Set <span className="text-ink font-extrabold">{step.set}</span>
           <span className="opacity-60">/{totalSets}</span>
           {repMeta}
@@ -303,9 +303,9 @@ export default function ExerciseTimer({ block, onClose }) {
       <div className="flex items-center justify-center py-2 mb-3 min-h-[72px]">
         {isDone ? (
           <div className="flex items-center gap-2">
-            <Check size={28} strokeWidth={2.8} style={{ color: '#5f7a4e' }} />
+            <Check size={28} strokeWidth={2.8} style={{ color: '#2c5e3b' }} />
             <p className="text-[28px] font-extrabold -tracking-[0.025em]"
-               style={{ color: '#5f7a4e' }}>
+               style={{ color: '#2c5e3b' }}>
               All sets done
             </p>
           </div>
@@ -330,7 +330,7 @@ export default function ExerciseTimer({ block, onClose }) {
           whileTap={canPrev ? { scale: 0.92 } : undefined}
           aria-label="Previous set"
           className="w-12 h-12 rounded-full flex items-center justify-center
-                     bg-card border border-ct-rim
+                     bg-card border border-line-strong
                      text-ink-soft disabled:opacity-30 disabled:cursor-not-allowed"
         >
           <SkipBack size={18} strokeWidth={2.4} fill={canPrev ? 'currentColor' : 'none'} />
@@ -343,8 +343,8 @@ export default function ExerciseTimer({ block, onClose }) {
           whileTap={!isDone ? { scale: 0.94 } : undefined}
           aria-label={playAriaLabel}
           className={`w-[72px] h-[72px] rounded-full flex items-center justify-center
-                     shadow-[0_4px_16px_rgba(197,138,119,0.30)]
-                     disabled:opacity-60 ${isDone ? 'bg-ink/10 text-ink-soft' : 'bg-clay text-cream'}`}
+                     shadow-[0_4px_16px_rgba(39,71,168,0.30)]
+                     disabled:opacity-60 ${isDone ? 'bg-ink/10 text-ink-soft' : 'bg-accent text-cream'}`}
         >
           {playIcon}
         </motion.button>
@@ -356,7 +356,7 @@ export default function ExerciseTimer({ block, onClose }) {
           whileTap={canNext ? { scale: 0.92 } : undefined}
           aria-label="Next set"
           className="w-12 h-12 rounded-full flex items-center justify-center
-                     bg-card border border-ct-rim
+                     bg-card border border-line-strong
                      text-ink-soft disabled:opacity-30 disabled:cursor-not-allowed"
         >
           <SkipForward size={18} strokeWidth={2.4} fill={canNext ? 'currentColor' : 'none'} />
@@ -368,7 +368,7 @@ export default function ExerciseTimer({ block, onClose }) {
           type="button"
           onClick={reset}
           className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full
-                     text-[10.5px] font-bold uppercase tracking-[0.06em]
+                     text-[13px] font-semibold
                      text-ink-soft hover:text-ink transition-colors"
         >
           <RotateCcw size={11} strokeWidth={2.4} />

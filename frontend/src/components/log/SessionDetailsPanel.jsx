@@ -10,12 +10,12 @@ const INTENSITY_LABELS = {
 
 // Severity ramp on the Almanac palette: sage (≤3) → ochre (4-6) → clay (≥7).
 const INTENSITY_HEX = (val) => {
-  if (val <= 3) return '#97a886'
-  if (val <= 6) return '#d7ac5b'
-  return '#b06a4f'
+  if (val <= 3) return '#3c7a4e'
+  if (val <= 6) return '#c98a12'
+  return '#1b347f'
 }
-const INTENSITY_GRADIENT = 'linear-gradient(90deg, #97a886 0%, #d7ac5b 50%, #b06a4f 100%)'
-const SAGE_GRADIENT      = 'linear-gradient(90deg, #5f7a4e 0%, #97a886 100%)'
+const INTENSITY_GRADIENT = 'linear-gradient(90deg, #3c7a4e 0%, #c98a12 50%, #1b347f 100%)'
+const SAGE_GRADIENT      = 'linear-gradient(90deg, #2c5e3b 0%, #3c7a4e 100%)'
 
 const cap = (s) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : s)
 
@@ -42,7 +42,7 @@ export default function SessionDetailsPanel({ form, set }) {
           <select
             value={form.session_type}
             onChange={(e) => set('session_type', e.target.value)}
-            className="w-full bg-card border border-ct-rim rounded-lg px-3 py-1.5 text-base sm:text-sm text-ink outline-none focus:border-clay capitalize"
+            className="w-full bg-card border border-line-strong rounded-lg px-3 py-1.5 text-base sm:text-sm text-ink outline-none focus:border-accent capitalize"
           >
             {SESSION_TYPES.map((t) => (
               <option key={t} value={t}>{cap(t)}</option>
@@ -55,7 +55,7 @@ export default function SessionDetailsPanel({ form, set }) {
       <div>
         <div className="flex items-baseline justify-between mb-2">
           <p className="ct-eyebrow">Duration</p>
-          <p className="text-lg font-extrabold text-clay-deep">
+          <p className="text-lg font-extrabold text-accent-deep">
             {form.duration_min}<span className="text-xs font-bold text-ink-muted"> min</span>
           </p>
         </div>
@@ -66,12 +66,12 @@ export default function SessionDetailsPanel({ form, set }) {
           step={15}
           onChange={(v) => set('duration_min', v)}
           gradient={SAGE_GRADIENT}
-          thumbRingColor="rgba(151,168,134,0.5)"
+          thumbRingColor="rgba(60,122,78,0.5)"
           ariaLabel="Duration in minutes"
         />
         <div className="flex justify-between mt-1.5">
-          <span className="text-[10px] text-ink-muted">15 min</span>
-          <span className="text-[10px] text-ink-muted">4 hr</span>
+          <span className="text-[12px] text-ink-muted">15 min</span>
+          <span className="text-[12px] text-ink-muted">4 hr</span>
         </div>
       </div>
 
@@ -93,11 +93,11 @@ export default function SessionDetailsPanel({ form, set }) {
           ariaLabel="Intensity (RPE)"
         />
         <div className="flex justify-between mt-1.5">
-          <span className="text-[10px] text-ink-muted">Easy</span>
-          <span className="text-[10px] font-semibold" style={{ color: INTENSITY_HEX(form.intensity) }}>
+          <span className="text-[12px] text-ink-muted">Easy</span>
+          <span className="text-[12px] font-semibold" style={{ color: INTENSITY_HEX(form.intensity) }}>
             {INTENSITY_LABELS[form.intensity]}
           </span>
-          <span className="text-[10px] text-ink-muted">Max</span>
+          <span className="text-[12px] text-ink-muted">Max</span>
         </div>
       </div>
 
@@ -109,7 +109,7 @@ export default function SessionDetailsPanel({ form, set }) {
           placeholder="How did it feel? Any breakthroughs or setbacks?"
           value={form.notes}
           onChange={(e) => set('notes', e.target.value)}
-          className="w-full bg-card border border-ct-rim rounded-lg px-3 py-1.5 text-base sm:text-sm text-ink placeholder:text-ink-muted/60 outline-none focus:border-clay resize-none"
+          className="w-full bg-card border border-line-strong rounded-lg px-3 py-1.5 text-base sm:text-sm text-ink placeholder:text-ink-muted/60 outline-none focus:border-accent resize-none"
         />
       </div>
     </div>

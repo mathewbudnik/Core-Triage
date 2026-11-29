@@ -309,7 +309,7 @@ export default function HistoryTab({ dbReady, user, onLoginClick }) {
                   onClick={() => handleSelectTriage(s.id)}
                   className={`w-full text-left px-4 py-3 rounded-xl border transition-all duration-200 ${
                     selectedId === s.id
-                      ? 'border-accent/40 bg-accent/10 shadow-glow'
+                      ? 'border-accent/40 bg-accent/10'
                       : 'border-outline bg-panel hover:border-accent/25 hover:bg-panel/80'
                   }`}
                 >
@@ -370,15 +370,15 @@ export default function HistoryTab({ dbReady, user, onLoginClick }) {
                       Hidden when re-derivation produced nothing usable. */}
                   {selected.diagnosis?.buckets?.length > 0 && (
                     <div className="pt-3 border-t border-outline/40 space-y-2.5">
-                      <p className="text-[10px] font-extrabold uppercase tracking-[1.5px] text-muted">
+                      <p className="text-[12px] font-semibold tracking-[1.5px] text-muted">
                         Diagnosis
                       </p>
                       {selected.diagnosis.severity?.label && (
-                        <p className="text-[11px] font-bold uppercase tracking-wider"
+                        <p className="text-[13px] font-bold"
                            style={{
                              color: selected.diagnosis.severity?.level === 'severe'   ? '#b0492f'
                                   : selected.diagnosis.severity?.level === 'moderate' ? '#a07d28'
-                                  :                                                     '#5f7a4e',
+                                  :                                                     '#2c5e3b',
                            }}>
                           {selected.diagnosis.severity.label}
                         </p>
@@ -396,7 +396,7 @@ export default function HistoryTab({ dbReady, user, onLoginClick }) {
                       )}
                       {selected.diagnosis.buckets.length > 1 && (
                         <div className="pt-2">
-                          <p className="text-[10px] font-bold uppercase tracking-wider text-muted/70 mb-1.5">
+                          <p className="text-[12px] font-bold text-muted/70 mb-1.5">
                             Other possibilities
                           </p>
                           <ul className="space-y-1">
@@ -408,7 +408,7 @@ export default function HistoryTab({ dbReady, user, onLoginClick }) {
                           </ul>
                         </div>
                       )}
-                      <p className="text-[10px] text-muted/50 italic pt-1">
+                      <p className="text-[12px] text-muted/50 italic pt-1">
                         Re-derived from your saved answers using the current rule set.
                       </p>
                     </div>
@@ -454,7 +454,7 @@ export default function HistoryTab({ dbReady, user, onLoginClick }) {
                     onClick={() => handleSelectTraining(l.id)}
                     className={`w-full text-left px-4 py-3 rounded-xl border transition-all duration-200 ${
                       isSel
-                        ? 'border-accent/40 bg-accent/10 shadow-glow'
+                        ? 'border-accent/40 bg-accent/10'
                         : 'border-outline bg-panel hover:border-accent/25 hover:bg-panel/80'
                     }`}
                   >
@@ -521,7 +521,7 @@ export default function HistoryTab({ dbReady, user, onLoginClick }) {
 
                   {selectedTraining.notes && (
                     <div className="pt-3 border-t border-outline">
-                      <p className="text-xs font-semibold text-muted uppercase tracking-wide mb-1.5">Notes</p>
+                      <p className="text-xs font-semibold text-muted mb-1.5">Notes</p>
                       <p className="text-sm text-muted leading-relaxed whitespace-pre-wrap">{selectedTraining.notes}</p>
                     </div>
                   )}

@@ -35,7 +35,7 @@ function generateCaption(snapshots) {
   const weak = shrank.delta < -0.5
     ? `${shrank.axis} cooled.`
     : (last.axes[shrank.axis] < 5
-       ? `${shrank.axis.charAt(0).toUpperCase() + shrank.axis.slice(1)} stayed quiet — that's the next push.`
+       ? `${shrank.axis.charAt(0).toUpperCase() + shrank.axis.slice(1)} stayed quiet. That's the next push.`
        : '')
 
   return `${months} months. ${arc}. ${detail} ${weak}`.replace(/\s+/g, ' ').trim()
@@ -58,7 +58,7 @@ export default function PentagonMorphTimeline({ snapshots = [], onCellClick }) {
             className="flex flex-col items-center text-center bg-transparent border-0 cursor-pointer"
           >
             <Pentagon axes={snap.axes} size={84} animate={i === cells.length - 1} />
-            <span className="font-mono text-[10px] tracking-widest mt-1" style={{ color: 'var(--ct-ink-quiet)' }}>
+            <span className="font-mono text-[12px] tracking-widest mt-1" style={{ color: 'var(--ct-ink-quiet)' }}>
               {formatMonth(snap.capturedAt)}
             </span>
             <span className="font-serif italic text-xs mt-1" style={{ color: 'var(--ct-ink-soft)' }}>

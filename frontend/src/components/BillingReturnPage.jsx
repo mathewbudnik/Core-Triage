@@ -79,7 +79,7 @@ export default function BillingReturnPage({ outcome, onDone }) {
             <div>
               <h1 className="text-lg font-bold text-text">You're subscribed</h1>
               <p className="text-sm text-muted mt-2">
-                Your subscription is active — full access stays unlocked. Welcome to CoreTriage.
+                Your subscription is active and everything is unlocked.
               </p>
             </div>
             <button onClick={handleContinue} className="btn-primary w-full">
@@ -98,7 +98,7 @@ export default function BillingReturnPage({ outcome, onDone }) {
             <div>
               <h1 className="text-lg font-bold text-text">Payment received</h1>
               <p className="text-sm text-muted mt-2">
-                Your subscription is being activated. This usually takes a few seconds — refresh the app shortly if it hasn't unlocked yet.
+                Your subscription is being activated. This usually takes a few seconds. Refresh the app shortly if it hasn't unlocked yet.
               </p>
             </div>
             <button onClick={handleContinue} className="btn-primary w-full">

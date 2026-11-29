@@ -28,7 +28,7 @@ describe('SettingsPage', () => {
       </MemoryRouter>
     )
     // h1 page title
-    expect(screen.getByRole('heading', { name: /Make it/i })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Settings' })).toBeInTheDocument()
     // h3 section titles (inside SettingsSection) — use heading role to avoid
     // matching sidebar nav links that share the same text
     expect(screen.getByRole('heading', { name: 'Climbing profile' })).toBeInTheDocument()

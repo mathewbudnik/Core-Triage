@@ -30,7 +30,7 @@ export default function AvatarChip({ icon, color, name, size = 28, anonymous = f
         }}
         aria-hidden
       >
-        <span style={{ fontSize, lineHeight: 1, color: '#8d8472' }}>?</span>
+        <span style={{ fontSize, lineHeight: 1, color: '#6b6455' }}>?</span>
       </div>
     )
   }
@@ -62,12 +62,12 @@ export default function AvatarChip({ icon, color, name, size = 28, anonymous = f
       className={`flex items-center justify-center flex-shrink-0 ${className}`}
       style={{
         width: size, height: size, borderRadius: radius,
-        background: 'rgba(151,168,134,0.20)',
-        border: '1px solid rgba(151,168,134,0.45)',
+        background: 'rgba(60,122,78,0.20)',
+        border: '1px solid rgba(60,122,78,0.45)',
       }}
       aria-hidden
     >
-      <span style={{ fontSize, lineHeight: 1, color: '#5f7a4e', fontWeight: 800 }}>
+      <span style={{ fontSize, lineHeight: 1, color: '#2c5e3b', fontWeight: 800 }}>
         {initial}
       </span>
     </div>

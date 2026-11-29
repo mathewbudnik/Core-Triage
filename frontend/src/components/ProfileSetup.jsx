@@ -67,7 +67,7 @@ function ProgressBar({ pct }) {
   return (
     <div className="h-[4px] bg-ink/[0.10] rounded-full overflow-hidden">
       <motion.div
-        className="h-full rounded-full bg-gradient-to-r from-clay to-clay-deep"
+        className="h-full rounded-full bg-gradient-to-r from-accent to-accent-deep"
         initial={false}
         animate={{ width: `${Math.max(0, Math.min(100, pct))}%` }}
         transition={{ duration: 0.16, ease: [0.2, 0.7, 0.2, 1] }}
@@ -107,7 +107,7 @@ function SelectRow({ label, sub, selected, onClick }) {
     >
       <div className="min-w-0">
         <p className={`text-[15px] font-extrabold leading-tight ${selected ? '' : 'text-ink'}`}
-           style={selected ? { color: '#b06a4f' } : {}}>
+           style={selected ? { color: '#1b347f' } : {}}>
           {label}
         </p>
         {sub && (
@@ -121,8 +121,8 @@ function SelectRow({ label, sub, selected, onClick }) {
         className="w-6 h-6 rounded-full inline-flex items-center justify-center shrink-0
                    border-[1.5px]"
         style={selected
-          ? { background: '#c58a77', borderColor: '#c58a77', color: '#fdf6ea' }
-          : { borderColor: 'rgba(42,39,34,0.22)' }
+          ? { background: '#2747a8', borderColor: '#2747a8', color: '#fbf8f1' }
+          : { borderColor: 'rgba(28,26,22,0.22)' }
         }
       >
         {selected && <Check size={13} strokeWidth={3} />}
@@ -141,11 +141,11 @@ function MultiPill({ label, selected, onClick }) {
       className="px-3.5 py-2 rounded-full border-[0.5px] text-[12px] font-bold transition-colors"
       style={selected
         ? {
-            background: 'rgba(197,138,119,0.16)',
-            borderColor: 'rgba(197,138,119,0.55)',
-            color: '#b06a4f',
+            background: 'rgba(39,71,168,0.16)',
+            borderColor: 'rgba(39,71,168,0.55)',
+            color: '#1b347f',
           }
-        : { background: 'rgba(42,39,34,0.04)', borderColor: 'rgba(42,39,34,0.14)', color: '#2a2722' }
+        : { background: 'rgba(28,26,22,0.04)', borderColor: 'rgba(28,26,22,0.14)', color: '#1c1a16' }
       }
     >
       {label}
@@ -160,10 +160,10 @@ function GradeSlider({ value, options, onChange }) {
     <div className="px-1">
       <div className="flex items-baseline justify-between mb-4">
         <p className="text-[28px] font-extrabold tabular-nums -tracking-[0.025em]"
-           style={{ color: '#b06a4f' }}>
+           style={{ color: '#1b347f' }}>
           {value}
         </p>
-        <p className="text-[11px] font-bold uppercase tracking-[0.10em] text-ink-muted">
+        <p className="text-[13px] font-bold text-ink-muted">
           {idx + 1} of {options.length}
         </p>
       </div>
@@ -174,9 +174,9 @@ function GradeSlider({ value, options, onChange }) {
         value={idx}
         onChange={(e) => onChange(options[+e.target.value])}
         className="w-full"
-        style={{ accentColor: '#c58a77' }}
+        style={{ accentColor: '#2747a8' }}
       />
-      <div className="flex justify-between mt-2 text-[11px] font-bold text-ink-muted tabular-nums">
+      <div className="flex justify-between mt-2 text-[13px] font-bold text-ink-muted tabular-nums">
         <span>{options[0]}</span>
         <span>{options[Math.floor(options.length / 2)]}</span>
         <span>{options[options.length - 1]}</span>
@@ -201,18 +201,18 @@ function WeekdayPicker({ value, onToggle }) {
                        border-[0.5px] min-h-[60px] transition-colors"
             style={selected
               ? {
-                  background: 'linear-gradient(180deg, rgba(197,138,119,0.20), rgba(197,138,119,0.05))',
-                  borderColor: 'rgba(197,138,119,0.50)',
+                  background: 'linear-gradient(180deg, rgba(39,71,168,0.20), rgba(39,71,168,0.05))',
+                  borderColor: 'rgba(39,71,168,0.50)',
                 }
               : { borderColor: 'transparent', background: 'transparent' }
             }
           >
-            <span className="text-[10px] font-extrabold uppercase tracking-[0.06em]"
-                  style={{ color: selected ? '#b06a4f' : 'rgba(42,39,34,0.40)' }}>
+            <span className="text-[12px] font-semibold"
+                  style={{ color: selected ? '#1b347f' : 'rgba(28,26,22,0.40)' }}>
               {d.short}
             </span>
             <span className="text-[13px] font-bold mt-1"
-                  style={{ color: selected ? '#b06a4f' : 'rgba(42,39,34,0.75)' }}>
+                  style={{ color: selected ? '#1b347f' : 'rgba(28,26,22,0.75)' }}>
               {d.long}
             </span>
           </button>
@@ -228,7 +228,7 @@ function NumberSlider({ value, min, max, step = 5, unit, onChange, hint }) {
     <div className="px-1">
       <div className="flex items-baseline justify-between mb-4">
         <p className="text-[28px] font-extrabold tabular-nums -tracking-[0.025em]"
-           style={{ color: '#b06a4f' }}>
+           style={{ color: '#1b347f' }}>
           {value} <span className="text-[14px] font-bold text-ink-soft">{unit}</span>
         </p>
       </div>
@@ -240,14 +240,14 @@ function NumberSlider({ value, min, max, step = 5, unit, onChange, hint }) {
         value={value}
         onChange={(e) => onChange(+e.target.value)}
         className="w-full"
-        style={{ accentColor: '#c58a77' }}
+        style={{ accentColor: '#2747a8' }}
       />
-      <div className="flex justify-between mt-2 text-[11px] font-bold text-ink-muted tabular-nums">
+      <div className="flex justify-between mt-2 text-[13px] font-bold text-ink-muted tabular-nums">
         <span>{min} {unit}</span>
         <span>{Math.round((min + max) / 2)} {unit}</span>
         <span>{max} {unit}</span>
       </div>
-      {hint && <p className="text-[11px] font-semibold text-ink-muted mt-3 leading-snug">{hint}</p>}
+      {hint && <p className="text-[13px] font-semibold text-ink-muted mt-3 leading-snug">{hint}</p>}
     </div>
   )
 }
@@ -379,7 +379,7 @@ export default function ProfileSetup({ onComplete }) {
         <>
           <StepHeader stepIndex={step} totalSteps={TOTAL_STEPS}
                       title="A bit about your body"
-                      subtitle="Used so the Movement Analyzer measures your technique relative to YOUR proportions — and so training reccs can normalize grade ranges to your reach. Optional." />
+                      subtitle="Used so the Movement Analyzer measures your technique relative to YOUR proportions and so training reccs can normalize grade ranges to your reach. Optional." />
           <div className="flex items-center justify-end mb-3">
             <UnitToggle
               unit={form.unit_preference || 'cm'}
@@ -404,8 +404,8 @@ export default function ProfileSetup({ onComplete }) {
               allowNegative
             />
           </div>
-          <p className="text-[11px] text-ink-muted mt-3 leading-snug">
-            Skip this if you don't have the numbers handy — you can fill them in later from the Movement Analyzer or your profile.
+          <p className="text-[13px] text-ink-muted mt-3 leading-snug">
+            Skip this if you don't have the numbers handy. You can add them later from your profile.
           </p>
         </>
       )
@@ -427,7 +427,7 @@ export default function ProfileSetup({ onComplete }) {
         <>
           <StepHeader stepIndex={step} totalSteps={TOTAL_STEPS}
                       title="What's your hardest boulder send?"
-                      subtitle="Roughly — the grade you've sent more than once." />
+                      subtitle="Roughly the grade you've sent more than once." />
           <GradeSlider value={form.max_grade_boulder} options={BOULDER_GRADES}
                        onChange={(v) => setField('max_grade_boulder', v)} />
         </>
@@ -445,11 +445,11 @@ export default function ProfileSetup({ onComplete }) {
         <>
           <StepHeader stepIndex={step} totalSteps={TOTAL_STEPS}
                       title="Which days can you train?"
-                      subtitle="Skip days you have work, family, or rest commitments — your plan won't schedule anything on those." />
+                      subtitle="Skip days you have work, family, or rest commitments. Your plan won't schedule anything on those days." />
           <WeekdayPicker value={form.training_days}
                          onToggle={(v) => toggleList('training_days', v)} />
           <p className="text-[12px] font-bold mt-4"
-             style={{ color: '#b06a4f' }}>
+             style={{ color: '#1b347f' }}>
             {form.training_days.length} day{form.training_days.length === 1 ? '' : 's'} / week
           </p>
         </>
@@ -468,7 +468,7 @@ export default function ProfileSetup({ onComplete }) {
         <>
           <StepHeader stepIndex={step} totalSteps={TOTAL_STEPS}
                       title="What gear do you have access to?"
-                      subtitle="Optional. Plans use what you select — leave blank for body-weight-only." />
+                      subtitle="Optional. Leave it blank for body-weight exercises only." />
           <div className="flex flex-wrap gap-2">
             {EQUIPMENT.map((e) => (
               <MultiPill key={e.value} label={e.label}
@@ -490,24 +490,24 @@ export default function ProfileSetup({ onComplete }) {
 
             {conf === 'medium' && weakLabel && (
               <div className="mb-4 px-3.5 py-3 rounded-2xl
-                              bg-[rgba(197,138,119,0.10)]
-                              border-[0.5px] border-[rgba(197,138,119,0.28)]">
-                <p className="text-[11.5px] font-semibold text-ink-soft leading-snug">
+                              bg-[rgba(39,71,168,0.10)]
+                              border-[0.5px] border-[rgba(39,71,168,0.28)]">
+                <p className="text-[13px] font-semibold text-ink-soft leading-snug">
                   Based on <b className="tabular-nums">{styleProfile.total}</b> tagged climbs, your
-                  weakest style looks like <b style={{ color: '#b06a4f' }}>{weakLabel}</b>.
-                  We've pre-checked it — adjust if you disagree.
+                  weakest style looks like <b style={{ color: '#1b347f' }}>{weakLabel}</b>.
+                  We've picked one for you. Change it if it's wrong.
                 </p>
               </div>
             )}
 
             {conf === 'high' && weakLabel && domLabel && (
               <div className="mb-4 px-3.5 py-3 rounded-2xl
-                              bg-[rgba(197,138,119,0.10)]
-                              border-[0.5px] border-[rgba(197,138,119,0.28)]">
-                <p className="text-[11.5px] font-semibold text-ink-soft leading-snug mb-2">
+                              bg-[rgba(39,71,168,0.10)]
+                              border-[0.5px] border-[rgba(39,71,168,0.28)]">
+                <p className="text-[13px] font-semibold text-ink-soft leading-snug mb-2">
                   From <b className="tabular-nums">{styleProfile.total}</b> tagged climbs:
-                  <b style={{ color: '#b06a4f' }}> {domLabel}</b>-heavy,
-                  <b style={{ color: '#b06a4f' }}> {weakLabel}</b> is your gap.
+                  <b style={{ color: '#1b347f' }}> {domLabel}</b>-heavy,
+                  <b style={{ color: '#1b347f' }}> {weakLabel}</b> is your gap.
                 </p>
               </div>
             )}
@@ -536,7 +536,7 @@ export default function ProfileSetup({ onComplete }) {
           </div>
           {form.primary_goal === 'grade_progression' && (
             <div className="mt-5">
-              <p className="text-[11px] font-bold uppercase tracking-[0.10em] text-ink-muted mb-2">
+              <p className="text-[13px] font-bold text-ink-muted mb-2">
                 Target grade
               </p>
               <input
@@ -546,7 +546,7 @@ export default function ProfileSetup({ onComplete }) {
                 onChange={(e) => setField('goal_grade', e.target.value)}
                 className="w-full bg-transparent border-b-[0.5px] border-ink/[0.18]
                            text-base sm:text-[15px] font-bold py-2 outline-none transition-colors
-                           focus:border-[#c58a77]"
+                           focus:border-[#2747a8]"
               />
             </div>
           )}
@@ -557,11 +557,7 @@ export default function ProfileSetup({ onComplete }) {
   }, [step, form, styleProfile])
 
   return (
-    <div className="relative max-w-lg mx-auto px-4 py-6 md:py-10 min-h-[calc(100vh-4rem)] flex flex-col"
-         style={{
-           background:
-             'radial-gradient(circle at 50% -10%, rgba(197,138,119,0.20) 0%, transparent 55%)',
-         }}>
+    <div className="relative max-w-lg mx-auto px-4 py-6 md:py-10 min-h-[calc(100vh-4rem)] flex flex-col">
       {/* Top progress + Train title */}
       <div className="mb-6">
         <div className="flex items-center justify-between mb-3 px-1">
@@ -569,11 +565,11 @@ export default function ProfileSetup({ onComplete }) {
             Train.
           </p>
           <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full
-                           text-[10.5px] font-extrabold uppercase tracking-[0.06em]"
+                           text-[12px] font-semibold"
                 style={{
-                  background: 'rgba(197,138,119,0.14)',
-                  border: '0.5px solid rgba(197,138,119,0.42)',
-                  color: '#b06a4f',
+                  background: 'rgba(39,71,168,0.14)',
+                  border: '0.5px solid rgba(39,71,168,0.42)',
+                  color: '#1b347f',
                 }}>
             <Sparkles size={11} strokeWidth={2.6} />
             Build my plan
@@ -597,7 +593,7 @@ export default function ProfileSetup({ onComplete }) {
         </AnimatePresence>
 
         {error && (
-          <p className="mt-5 text-[12px] font-bold text-clay-deep">{error}</p>
+          <p className="mt-5 text-[12px] font-bold text-accent-deep">{error}</p>
         )}
       </div>
 
@@ -616,11 +612,11 @@ export default function ProfileSetup({ onComplete }) {
                          px-5 py-3.5 rounded-2xl font-extrabold text-[13.5px] -tracking-[0.01em]
                          transition-colors"
               style={ready
-                ? { background: '#c58a77', color: '#fdf6ea' }
+                ? { background: '#2747a8', color: '#fbf8f1' }
                 : {
-                    background: 'rgba(197,138,119,0.16)',
-                    border: '0.5px solid rgba(197,138,119,0.38)',
-                    color: 'rgba(176,106,79,0.55)',
+                    background: 'rgba(39,71,168,0.16)',
+                    border: '0.5px solid rgba(39,71,168,0.38)',
+                    color: 'rgba(27,52,127,0.55)',
                     cursor: 'not-allowed',
                   }
               }
@@ -639,7 +635,7 @@ export default function ProfileSetup({ onComplete }) {
           onClick={back}
           disabled={step === 0 || saving}
           className="mt-3 w-full inline-flex items-center justify-center gap-1
-                     text-[11px] font-extrabold uppercase tracking-[0.10em]
+                     text-[13px] font-semibold
                      text-ink-soft hover:text-ink transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
         >
           <ChevronLeft size={12} strokeWidth={2.6} />

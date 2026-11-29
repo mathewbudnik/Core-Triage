@@ -1,5 +1,4 @@
-import { motion } from 'framer-motion'
-import { ArrowRight, Loader2, Download } from 'lucide-react'
+import { Loader2, Download } from 'lucide-react'
 
 // Haptic helper — silent no-op if vibration API unavailable.
 function submitHaptic() {
@@ -24,8 +23,8 @@ function submitHaptic() {
  *   error:         string | null            — inline error above the bar
  */
 const PRIMARY_BG = {
-  teal:  'bg-clay text-cream',
-  coral: 'bg-clay-deep text-cream',
+  teal:  'bg-accent text-cream hover:bg-accent-deep',
+  coral: 'bg-danger text-cream',
 }
 
 export default function TriageActionsBar({
@@ -41,42 +40,38 @@ export default function TriageActionsBar({
   return (
     <>
       {error && (
-        <div className="px-1 mb-2 flex items-center gap-2 text-clay-deep text-xs">
+        <div className="px-1 mb-2 text-danger text-[14px]">
           <span>{error}</span>
         </div>
       )}
       <div className="sticky bottom-0 left-0 right-0 -mx-4 px-4
                       pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))]
-                      bg-ct-forest-deep/90 backdrop-blur-md border-t border-ct-hairline
+                      bg-paper border-t border-line-strong
                       flex gap-2 z-20">
-        <motion.button
+        <button
           type="button"
           onClick={() => { if (enabled && !loading) { submitHaptic(); onPrimary?.() } }}
           disabled={!enabled || loading}
-          whileTap={enabled && !loading ? { scale: 0.97 } : undefined}
-          transition={{ type: 'spring', stiffness: 400, damping: 22 }}
           className={`flex-1 flex items-center justify-center gap-2
-                      h-12 px-5 rounded-2xl text-sm font-extrabold
-                      tracking-[-0.01em] transition-colors
+                      h-12 px-5 rounded-md text-[15px] font-semibold transition-colors
                       ${enabled && !loading
                         ? PRIMARY_BG[primaryTone] || PRIMARY_BG.teal
-                        : 'bg-ct-forest text-ink-muted border border-ct-hairline cursor-not-allowed'}`}
+                        : 'bg-ink/[0.06] text-ink-muted cursor-not-allowed'}`}
         >
           {loading ? (
-            <><Loader2 size={16} className="animate-spin" /> Reading your screening…</>
+            <><Loader2 size={16} className="animate-spin" /> Checking your answers</>
           ) : (
-            <>{primaryLabel} <ArrowRight size={15} strokeWidth={2.6} /></>
+            primaryLabel
           )}
-        </motion.button>
+        </button>
 
         {showOverflow && (
           <button
             type="button"
             onClick={onOverflow}
-            className="w-12 h-12 rounded-2xl flex items-center justify-center
-                       bg-ct-terra-tint border border-ct-terracotta/30
-                       text-ct-terra-soft hover:text-ct-cream transition-colors"
-            aria-label="More actions"
+            className="w-12 h-12 rounded-md flex items-center justify-center
+                       border border-line-strong text-ink hover:border-ink transition-colors"
+            aria-label="Save or download"
           >
             <Download size={16} strokeWidth={2.2} />
           </button>

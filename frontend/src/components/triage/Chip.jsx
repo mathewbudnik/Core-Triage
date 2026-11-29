@@ -1,15 +1,6 @@
-import { motion } from 'framer-motion'
-
-// Haptic helper — silently no-ops on iOS Safari (no Vibration API) and any
-// browser without navigator.vibrate. Cheap to call unconditionally.
-function tapHaptic() {
-  try { navigator.vibrate?.(10) } catch (_) { /* no-op */ }
-}
-
 /**
- * One chip — pill with active/inactive states. Active uses tier-aware
- * accents via CSS variables (--tier-c, --tier-light) so the chip color
- * follows the user's current tier theme.
+ * One selectable answer in the injury check. Square-cornered, and the chosen
+ * answer goes solid ink, the same as the active nav item.
  *
  * Props:
  *   active:    boolean
@@ -19,20 +10,17 @@ function tapHaptic() {
  */
 export default function Chip({ active, onClick, children, ariaLabel }) {
   return (
-    <motion.button
+    <button
       type="button"
-      onClick={() => { tapHaptic(); onClick?.() }}
-      whileTap={{ scale: 0.94 }}
-      transition={{ type: 'spring', stiffness: 500, damping: 22 }}
+      onClick={onClick}
       aria-pressed={!!active}
       aria-label={ariaLabel}
-      className={`text-xs font-semibold px-3 py-1.5 rounded-full border-[0.5px]
-                  transition-colors
+      className={`text-[14px] font-medium px-3 py-1.5 rounded-md border transition-colors active:translate-y-px
                   ${active
-                    ? 'bg-ct-terra-tint border-ct-terracotta/50 text-ct-terra-soft'
-                    : 'bg-ct-forest border-ct-hairline text-ink-soft hover:text-ct-cream'}`}
+                    ? 'bg-ink border-ink text-paper'
+                    : 'bg-card border-line-strong text-ink hover:border-ink/50'}`}
     >
       {children}
-    </motion.button>
+    </button>
   )
 }

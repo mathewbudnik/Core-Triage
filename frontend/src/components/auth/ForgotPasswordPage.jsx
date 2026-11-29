@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { ArrowRight, Info, AlertTriangle, ExternalLink, Mail } from 'lucide-react'
+import { Info, AlertTriangle, ExternalLink, Mail } from 'lucide-react'
 import { motion } from 'framer-motion'
 import AuthShell from './AuthShell'
 import { forgotPassword } from '../../api'
@@ -33,12 +33,11 @@ export default function ForgotPasswordPage() {
     const isGmail = /@gmail\.com$/i.test(submittedTo)
     return (
       <AuthShell
-        eyebrow="ACCOUNT RECOVERY"
         title="Check your inbox"
         subtitle="If an account exists for that address, a reset link is on its way. It'll arrive within a minute and expires in 60."
         helper={
           <span>
-            Back to <Link to="/" className="text-ct-terracotta font-semibold border-b border-transparent hover:border-ct-terracotta">sign in</Link>
+            Back to <Link to="/" className="text-accent font-semibold border-b border-transparent hover:border-accent">sign in</Link>
           </span>
         }
       >
@@ -46,11 +45,7 @@ export default function ForgotPasswordPage() {
           initial={{ scale: 0.92, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           transition={{ duration: 0.3, ease: [0.2, 0.7, 0.2, 1] }}
-          className="mx-auto mb-5 flex items-center justify-center w-16 h-16 rounded-2xl border border-accent/40 text-clay-deep relative"
-          style={{
-            background: 'radial-gradient(circle, rgba(197,138,119,0.18), rgba(197,138,119,0.04))',
-            boxShadow: '0 0 32px -8px rgba(197,138,119,0.45)',
-          }}
+          className="mx-auto mb-5 flex items-center justify-center w-16 h-16 rounded-2xl border border-accent/40 text-accent-deep relative"
         >
           <Mail size={28} strokeWidth={2.5} />
           <span
@@ -59,7 +54,7 @@ export default function ForgotPasswordPage() {
           />
         </motion.div>
 
-        <div className="mx-auto mb-5 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-paper border border-ct-rim text-sm font-semibold text-ink w-fit">
+        <div className="mx-auto mb-5 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-paper border border-line-strong text-sm font-semibold text-ink w-fit">
           <Mail size={13} className="opacity-70" />
           <span>{submittedTo}</span>
         </div>
@@ -69,15 +64,15 @@ export default function ForgotPasswordPage() {
             href="https://mail.google.com"
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-paper border border-ct-rim text-ink font-semibold text-sm hover:border-ct-terracotta/40 transition-colors"
+            className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-paper border border-line-strong text-ink font-semibold text-sm hover:border-accent/40 transition-colors"
           >
             Open Gmail
             <ExternalLink size={14} />
           </a>
         )}
 
-        <div className="mt-4 flex items-start gap-2.5 p-3 rounded-xl bg-paper border border-ct-rim">
-          <span className="flex-shrink-0 w-6 h-6 rounded-md bg-accent3/20 text-clay-deep inline-flex items-center justify-center">
+        <div className="mt-4 flex items-start gap-2.5 p-3 rounded-xl bg-paper border border-line-strong">
+          <span className="flex-shrink-0 w-6 h-6 rounded-md bg-accent3/20 text-accent-deep inline-flex items-center justify-center">
             <AlertTriangle size={13} />
           </span>
           <div className="text-xs text-ink-soft leading-relaxed">
@@ -85,7 +80,7 @@ export default function ForgotPasswordPage() {
             <button
               type="button"
               onClick={() => setSubmittedTo(null)}
-              className="text-ct-terracotta font-semibold hover:underline"
+              className="text-accent font-semibold hover:underline"
             >
               try a different email
             </button>
@@ -99,32 +94,23 @@ export default function ForgotPasswordPage() {
   // Form state -------------------------------------------------------------
   return (
     <AuthShell
-      eyebrow="ACCOUNT RECOVERY"
       title={
         <>
           Forgot your{' '}
-          <span
-            style={{
-              backgroundImage: 'linear-gradient(90deg, #b06a4f, #c58a77)',
-              WebkitBackgroundClip: 'text',
-              WebkitTextFillColor: 'transparent',
-            }}
-          >
-            password
-          </span>
+          password
           ?
         </>
       }
       subtitle="No worries. Enter the email tied to your account and we'll send a link to set a new one."
       helper={
         <span>
-          Remembered it? <Link to="/" className="text-ct-terracotta font-semibold border-b border-transparent hover:border-ct-terracotta">Back to sign in</Link>
+          Remembered it? <Link to="/" className="text-accent font-semibold border-b border-transparent hover:border-accent">Back to sign in</Link>
         </span>
       }
     >
       <form onSubmit={onSubmit} className="space-y-4">
         <div>
-          <label htmlFor="fp-email" className="block text-[10px] font-bold uppercase tracking-[0.12em] text-ct-moss mb-2">
+          <label htmlFor="fp-email" className="block text-[12px] font-bold text-ink-muted mb-2">
             Email address
           </label>
           <input
@@ -135,7 +121,7 @@ export default function ForgotPasswordPage() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="you@example.com"
-            className="w-full bg-paper border border-ct-rim rounded-xl px-3.5 py-3 text-sm text-ink placeholder:text-ink-muted focus:border-ct-terracotta/50 focus:bg-cream focus:outline-none focus:ring-[3px] focus:ring-ct-terracotta/15 transition-colors"
+            className="w-full bg-paper border border-line-strong rounded-xl px-3.5 py-3 text-sm text-ink placeholder:text-ink-muted focus:border-accent/50 focus:bg-cream focus:outline-none focus:ring-[3px] focus:ring-accent/15 transition-colors"
           />
         </div>
 
@@ -148,22 +134,15 @@ export default function ForgotPasswordPage() {
         <button
           type="submit"
           disabled={busy}
-          className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-cream font-bold text-sm transition-all disabled:opacity-60 disabled:cursor-not-allowed"
-          style={{
-            backgroundImage: 'linear-gradient(135deg, #b06a4f, #c58a77)',
-            boxShadow: '0 8px 24px -8px rgba(176,106,79,0.5)',
-          }}
+          className="btn-primary w-full py-3 disabled:opacity-60 disabled:cursor-not-allowed"
         >
           {busy ? 'Sending…' : (
-            <>
-              Send reset link
-              <ArrowRight size={14} strokeWidth={2.5} />
-            </>
+            'Send reset link'
           )}
         </button>
 
-        <div className="flex items-start gap-2.5 p-3 rounded-xl bg-paper border border-ct-rim">
-          <span className="flex-shrink-0 w-6 h-6 rounded-md bg-accent/15 text-clay-deep inline-flex items-center justify-center">
+        <div className="flex items-start gap-2.5 p-3 rounded-xl bg-paper border border-line-strong">
+          <span className="flex-shrink-0 w-6 h-6 rounded-md bg-accent/15 text-accent-deep inline-flex items-center justify-center">
             <Info size={13} />
           </span>
           <div className="text-xs text-ink-soft leading-relaxed">

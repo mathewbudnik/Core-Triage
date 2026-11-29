@@ -56,5 +56,16 @@ class DemoLoginTests(unittest.TestCase):
         send.assert_not_called()
 
 
+class DemoStyleTagTests(unittest.TestCase):
+    def test_every_send_gets_one_style(self):
+        import random
+        from src.demo import _tag_styles, DEMO_STYLE_WEIGHTS
+        climbs = {"boulder": {"V5": {"s": 3, "f": 1, "p": 0}, "V3": {"s": 0, "f": 0, "p": 2}}}
+        out = _tag_styles(climbs, random.Random(1))
+        self.assertEqual(sum(out["boulder"]["V5"]["styles"].values()), 3)
+        self.assertEqual(out["boulder"]["V3"]["styles"], {})
+        self.assertTrue(set(out["boulder"]["V5"]["styles"]) <= set(DEMO_STYLE_WEIGHTS))
+
+
 if __name__ == "__main__":
     unittest.main()

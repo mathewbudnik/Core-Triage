@@ -21,7 +21,7 @@ export default function HubProjectTile({ user }) {
     return (
       <Surface tier="default" padding="lg" className="mb-3">
         <Eyebrow>The project</Eyebrow>
-        <p className="text-[14px] text-ct-cream-soft mt-2">
+        <p className="text-[14px] text-ink-soft mt-2">
           No project picked. Find a problem you can't send and work it.
         </p>
       </Surface>
@@ -36,16 +36,16 @@ export default function HubProjectTile({ user }) {
       <div className="flex justify-between items-baseline">
         <Eyebrow>The project</Eyebrow>
         {attempts !== null && (
-          <p className="text-[10px] text-ct-moss tracking-[0.10em]">
+          <p className="text-[12px] text-ink-muted tracking-[0.10em]">
             {attempts} attempt{attempts === 1 ? '' : 's'}
           </p>
         )}
       </div>
-      <p className="text-[16px] font-bold text-ct-cream mt-2 tracking-[-0.01em]">
+      <p className="text-[16px] font-bold text-ink mt-2 tracking-[-0.01em]">
         {project.name || 'Unnamed problem'}
       </p>
       {(gradeNum !== null || project.grade) && (
-        <p className="text-[12px] text-ct-terra-soft mt-1 font-extrabold">
+        <p className="text-[12px] text-accent-deep mt-1 font-extrabold">
           {gradeNum !== null ? formatGrade(gradeNum) : project.grade}
         </p>
       )}

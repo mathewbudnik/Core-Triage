@@ -4,8 +4,6 @@ import { AnimatePresence, motion } from 'framer-motion'
 import BucketSources from './BucketSources'
 import QualifierChip from './QualifierChip'
 import { splitBucketTitle } from '../../lib/qualifierGlossary'
-import Surface from '../ui/Surface'
-import Eyebrow from '../ui/Eyebrow'
 
 /**
  * Ranked list of differential diagnoses below the primary hero.
@@ -22,21 +20,14 @@ import Eyebrow from '../ui/Eyebrow'
  *   }>
  *   severity: 'mild' | 'moderate' | 'severe'   — drives the rank pill color
  */
-const RANK_TONE = {
-  mild:     { bg: 'rgba(20,184,166,0.15)',  fg: '#5eead4', border: 'rgba(20,184,166,0.35)' },
-  moderate: { bg: 'rgba(20,184,166,0.15)',  fg: '#5eead4', border: 'rgba(20,184,166,0.35)' },
-  severe:   { bg: 'rgba(251,113,133,0.15)', fg: '#fda4af', border: 'rgba(251,113,133,0.35)' },
-}
-
 export default function TriageDifferentials({ items = [], severity = 'moderate' }) {
   const [openIdx, setOpenIdx] = useState(null)
   if (items.length === 0) return null
-  const t = RANK_TONE[severity] || RANK_TONE.moderate
 
   return (
-    <Surface tier="default" padding="md" rounded="rounded-2xl" as="section" className="mb-3">
-      <Eyebrow className="mb-2.5">Other possibilities</Eyebrow>
-      <ul className="space-y-1.5">
+    <section className="mb-8">
+      <h3 className="font-serif text-[21px] font-semibold mb-2">Other possibilities</h3>
+      <ul className="border-t border-line-strong">
         {items.map((item, i) => {
           const isOpen = openIdx === i
           const hasSources = (item.reasoning_basis && item.reasoning_basis.trim().length > 0)
@@ -47,35 +38,29 @@ export default function TriageDifferentials({ items = [], severity = 'moderate' 
                           || hasSources
           return (
             <li key={i}>
-              <div className="rounded-xl bg-white/[0.03] border-[0.5px] border-white/[0.08]
-                              overflow-hidden">
+              <div className="border-b border-line">
                 <button
                   type="button"
                   onClick={() => setOpenIdx(isOpen ? null : i)}
                   aria-expanded={isOpen}
                   className="w-full flex items-center justify-between gap-3
-                             px-3.5 py-3 text-left hover:bg-white/[0.03] transition-colors"
+                             py-3 text-left group"
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
-                    <span className="inline-flex items-center justify-center w-[22px] h-[22px]
-                                     rounded-full text-[11px] font-extrabold shrink-0 border-[0.5px]"
-                          style={{ background: t.bg, color: t.fg, borderColor: t.border }}>
-                      {i + 2}
-                    </span>
                     <div className="min-w-0">
                       {/* Split title to render the qualifier as a chip with
                           tooltip instead of an embedded em-dash suffix. */}
                       {(() => {
                         const { baseTitle, qualifier } = splitBucketTitle(item.title)
                         return (
-                          <p className="text-[13px] font-bold leading-tight flex items-baseline flex-wrap gap-x-1.5 gap-y-1">
+                          <p className="text-[15px] font-semibold leading-tight flex items-baseline flex-wrap gap-x-2 gap-y-1 group-hover:text-accent-deep">
                             <span>{baseTitle}</span>
                             {qualifier && <QualifierChip qualifier={qualifier} size="sm" />}
                           </p>
                         )
                       })()}
                       {item.subtitle && !isOpen && (
-                        <p className="text-[10px] text-ink-soft font-semibold mt-0.5 truncate">
+                        <p className="text-[14px] text-ink-muted mt-0.5 truncate">
                           {item.subtitle}
                         </p>
                       )}
@@ -100,23 +85,23 @@ export default function TriageDifferentials({ items = [], severity = 'moderate' 
                       transition={{ duration: 0.22, ease: [0, 0, 0.2, 1] }}
                       className="overflow-hidden"
                     >
-                      <div className="px-3.5 pb-3.5 pt-1 space-y-3 border-t border-ct-hairline">
+                      <div className="pb-4 pt-1 space-y-3">
                         {item.subtitle && (
-                          <p className="text-[11.5px] text-ink-soft leading-snug mt-2">
+                          <p className="text-[14px] text-ink-soft leading-snug mt-2">
                             {item.subtitle}
                           </p>
                         )}
 
                         {item.matches_if?.length > 0 && (
                           <Block
-                            icon={<Check size={12} strokeWidth={2.6} className="text-teal-300" />}
+                            icon={<Check size={12} strokeWidth={2.6} className="text-sage-deep" />}
                             label="Looks like this if"
                           >
                             <ul className="space-y-1">
                               {item.matches_if.map((line, k) => (
-                                <li key={k} className="text-[11.5px] text-text/85 leading-snug
+                                <li key={k} className="text-[14px] text-ink-soft leading-snug
                                                        flex gap-1.5">
-                                  <span className="text-teal-300/60 shrink-0">•</span>
+                                  <span className="text-ink-muted shrink-0">•</span>
                                   <span>{line}</span>
                                 </li>
                               ))}
@@ -126,14 +111,14 @@ export default function TriageDifferentials({ items = [], severity = 'moderate' 
 
                         {item.not_likely_if?.length > 0 && (
                           <Block
-                            icon={<AlertCircle size={12} strokeWidth={2.6} className="text-amber-300" />}
+                            icon={<AlertCircle size={12} strokeWidth={2.6} className="text-danger" />}
                             label="Less likely if"
                           >
                             <ul className="space-y-1">
                               {item.not_likely_if.map((line, k) => (
-                                <li key={k} className="text-[11.5px] text-text/85 leading-snug
+                                <li key={k} className="text-[14px] text-ink-soft leading-snug
                                                        flex gap-1.5">
-                                  <span className="text-amber-300/60 shrink-0">•</span>
+                                  <span className="text-ink-muted shrink-0">•</span>
                                   <span>{line}</span>
                                 </li>
                               ))}
@@ -143,10 +128,10 @@ export default function TriageDifferentials({ items = [], severity = 'moderate' 
 
                         {item.quick_test && (
                           <Block
-                            icon={<Stethoscope size={12} strokeWidth={2.4} className="text-ct-terra-soft" />}
+                            icon={<Stethoscope size={12} strokeWidth={2.4} className="text-accent-deep" />}
                             label="Quick self-check"
                           >
-                            <p className="text-[11.5px] text-text/85 leading-snug">
+                            <p className="text-[14px] text-ink-soft leading-snug">
                               {item.quick_test}
                             </p>
                           </Block>
@@ -169,7 +154,7 @@ export default function TriageDifferentials({ items = [], severity = 'moderate' 
           )
         })}
       </ul>
-    </Surface>
+    </section>
   )
 }
 
@@ -178,7 +163,7 @@ function Block({ icon, label, children }) {
     <div>
       <div className="flex items-center gap-1.5 mb-1.5">
         {icon}
-        <p className="text-[9.5px] font-extrabold uppercase tracking-[0.08em] text-ink-muted">
+        <p className="text-[12px] font-semibold text-ink-muted">
           {label}
         </p>
       </div>

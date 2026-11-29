@@ -133,7 +133,7 @@ export default function DatePicker({ value, onChange, className = '' }) {
             {/* Day headers */}
             <div className="grid grid-cols-7 mb-1">
               {DAYS.map(d => (
-                <div key={d} className="text-center text-[10px] font-semibold text-muted py-1">
+                <div key={d} className="text-center text-[12px] font-semibold text-muted py-1">
                   {d}
                 </div>
               ))}

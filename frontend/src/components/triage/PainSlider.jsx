@@ -5,9 +5,9 @@ import { motion } from 'framer-motion'
 // edge of the gradient track. Keeping these in lock-step is the whole point —
 // the bar should always reach the same color the value label shows.
 function painHex(v) {
-  if (v <= 3) return '#97a886'  // sage — low
-  if (v <= 6) return '#d7ac5b'  // ochre — mid
-  return '#b85c44'              // brick — high
+  if (v <= 3) return '#3c7a4e'  // sage — low
+  if (v <= 6) return '#c98a12'  // ochre — mid
+  return '#c0442b'              // brick — high
 }
 
 function painLabel(v) {
@@ -22,9 +22,9 @@ function painLabel(v) {
 // Gradient that always ENDS at the color the current value owns, so the
 // rightmost pixel of the filled bar matches the value-label color.
 function painGradient(v) {
-  if (v <= 3) return 'linear-gradient(90deg, #97a886 0%, #97a886 100%)'
-  if (v <= 6) return 'linear-gradient(90deg, #97a886 0%, #d7ac5b 100%)'
-  return 'linear-gradient(90deg, #97a886 0%, #d7ac5b 50%, #b85c44 100%)'
+  if (v <= 3) return 'linear-gradient(90deg, #3c7a4e 0%, #3c7a4e 100%)'
+  if (v <= 6) return 'linear-gradient(90deg, #3c7a4e 0%, #c98a12 100%)'
+  return 'linear-gradient(90deg, #3c7a4e 0%, #c98a12 50%, #c0442b 100%)'
 }
 
 /**
@@ -88,7 +88,7 @@ export default function PainSlider({ value, onChange, onCommit }) {
   return (
     <div>
       <div className="flex items-baseline justify-between mb-2">
-        <p className="text-sm font-bold text-ct-cream">Pain right now</p>
+        <p className="text-sm font-bold text-ink">Pain right now</p>
         <p className="text-[22px] font-extrabold tabular-nums -tracking-[0.02em]"
            style={{ color }}>
           {value}<span className="text-xs font-bold text-ink-soft">/10</span>
@@ -120,8 +120,8 @@ export default function PainSlider({ value, onChange, onCommit }) {
           />
         </div>
         <motion.div
-          className="absolute top-1/2 w-6 h-6 rounded-full bg-clay shadow-[0_2px_8px_rgba(0,0,0,0.35)]
-                     border-[0.5px] border-clay-deep/40 pointer-events-none"
+          className="absolute top-1/2 w-6 h-6 rounded-full bg-accent shadow-[0_2px_8px_rgba(0,0,0,0.35)]
+                     border-[0.5px] border-accent-deep/40 pointer-events-none"
           animate={{ left: `${pct}%` }}
           transition={{ duration: 0.12, ease: [0, 0, 0.2, 1] }}
           style={{ translateX: '-50%', translateY: '-50%' }}
@@ -129,9 +129,9 @@ export default function PainSlider({ value, onChange, onCommit }) {
       </div>
 
       <div className="flex justify-between mt-2">
-        <span className="text-[10px] text-ink-soft">No pain</span>
-        <span className="text-[10px] font-bold" style={{ color }}>{painLabel(value)}</span>
-        <span className="text-[10px] text-ink-soft">Worst</span>
+        <span className="text-[12px] text-ink-muted">No pain</span>
+        <span className="text-[12px] font-bold" style={{ color }}>{painLabel(value)}</span>
+        <span className="text-[12px] text-ink-muted">Worst</span>
       </div>
     </div>
   )

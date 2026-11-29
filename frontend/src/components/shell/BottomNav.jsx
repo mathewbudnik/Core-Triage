@@ -18,15 +18,15 @@ const NAV = [
 
 export default function BottomNav() {
   return (
-    <nav className="fixed bottom-0 left-0 right-0 z-20 md:hidden bg-[rgba(224,212,182,0.82)] backdrop-blur-lg border-t border-ct-rim pb-[env(safe-area-inset-bottom)]">
+    <nav className="fixed bottom-0 left-0 right-0 z-20 md:hidden bg-[rgba(224,212,182,0.82)] backdrop-blur-lg border-t border-line-strong pb-[env(safe-area-inset-bottom)]">
       <div className="flex">
         {NAV.map(({ to, icon: Icon, label }) => (
           <NavLink
             key={to}
             to={to}
             className={({ isActive }) =>
-              `flex-1 min-w-0 flex flex-col items-center gap-1 pt-2 pb-2.5 text-[10px] font-medium leading-tight transition-colors duration-100 ${
-                isActive ? 'text-clay font-semibold' : 'text-ink-soft'
+              `flex-1 min-w-0 flex flex-col items-center gap-1 pt-2 pb-2.5 text-[12px] font-medium leading-tight transition-colors duration-100 ${
+                isActive ? 'text-accent font-semibold' : 'text-ink-soft'
               }`
             }
           >
@@ -34,7 +34,7 @@ export default function BottomNav() {
               <>
                 <span
                   className={`flex items-center justify-center w-9 h-7 rounded-full ${
-                    isActive ? 'bg-clay text-cream' : ''
+                    isActive ? 'bg-accent text-cream' : ''
                   }`}
                 >
                   <Icon size={18} strokeWidth={isActive ? 2.25 : 2} />

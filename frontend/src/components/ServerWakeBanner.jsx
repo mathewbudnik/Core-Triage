@@ -9,7 +9,7 @@ export default function ServerWakeBanner() {
   return (
     <div
       role="status"
-      className="bg-ct-terra-tint border-y border-ct-terracotta/30 px-4 md:px-8 py-2.5 flex items-center justify-center gap-2 text-xs text-ct-terracotta"
+      className="bg-accent-tint border-y border-accent/30 px-4 md:px-8 py-2.5 flex items-center justify-center gap-2 text-xs text-accent"
     >
       <Loader2 size={14} className="shrink-0 animate-spin" />
       <span className="font-medium">Waking up the server</span>

@@ -11,7 +11,7 @@ describe('MovementScoreCard', () => {
   it('renders the overall score, a directional label, and a row per present region', () => {
     render(<MovementScoreCard findings={findings} />)
     expect(screen.getByText('Movement read')).toBeTruthy()
-    expect(screen.getByText(/directional/i)).toBeTruthy()
+    expect(screen.getByText(/rough read/i)).toBeTruthy()
     // two regions present -> two region rows (queried by their test ids)
     expect(screen.getAllByTestId('region-row').length).toBe(2)
   })

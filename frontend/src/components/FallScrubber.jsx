@@ -72,9 +72,9 @@ export default function FallScrubber({ videoRef, durationS, minS = 0, maxS = nul
           preload="auto"
         />
         {value != null && (
-          <div className="absolute top-2 right-2 flex items-center gap-1 bg-clay-deep text-cream text-[10px] font-bold uppercase tracking-wider px-2 py-1 rounded">
+          <div className="absolute top-2 right-2 flex items-center gap-1 bg-accent-deep text-cream text-[12px] font-bold px-2 py-1 rounded">
             <Pin size={10} />
-            Marked · {formatTime(value / 1000)}
+            Marked at {formatTime(value / 1000)}
           </div>
         )}
       </div>
@@ -88,12 +88,12 @@ export default function FallScrubber({ videoRef, durationS, minS = 0, maxS = nul
         value={scrubT}
         onChange={(e) => setTime(parseFloat(e.target.value))}
         aria-label="Scrub to fall frame"
-        className="w-full accent-ct-terracotta"
+        className="w-full accent-accent"
       />
 
       {/* Time + actions */}
       <div className="flex items-center justify-between gap-3">
-        <span className="text-[11px] text-ink-soft ct-tnum">
+        <span className="text-[13px] text-ink-soft ct-tnum">
           {formatTime(scrubT)} / {formatTime(hi)}
         </span>
         <div className="flex items-center gap-2">
@@ -101,7 +101,7 @@ export default function FallScrubber({ videoRef, durationS, minS = 0, maxS = nul
             <button
               type="button"
               onClick={handleClear}
-              className="text-[11px] text-ink-soft hover:text-ct-cream px-2 py-1 rounded transition-colors"
+              className="text-[13px] text-ink-soft hover:text-ink px-2 py-1 rounded transition-colors"
             >
               Clear
             </button>
@@ -109,7 +109,7 @@ export default function FallScrubber({ videoRef, durationS, minS = 0, maxS = nul
           <button
             type="button"
             onClick={handleMark}
-            className="flex items-center gap-1 text-[11px] font-bold bg-ct-terra-tint border border-ct-terracotta/40 text-ct-terra-soft hover:bg-[rgba(197,138,119,0.16)] px-2.5 py-1 rounded-md transition-colors"
+            className="flex items-center gap-1 text-[13px] font-bold bg-accent-tint border border-accent/40 text-accent-deep hover:bg-[rgba(39,71,168,0.16)] px-2.5 py-1 rounded-md transition-colors"
           >
             <Pin size={11} />
             Mark this frame

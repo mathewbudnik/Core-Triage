@@ -34,32 +34,32 @@ function MainExerciseCard({ block, index }) {
           {block.exercise || 'Exercise'}
         </p>
         {(sets || reps) && (
-          <p className="text-[11px] font-bold text-clay-deep tabular-nums shrink-0">
+          <p className="text-[13px] font-bold text-accent-deep tabular-nums shrink-0">
             {[sets ? `${sets}×` : null, reps].filter(Boolean).join(' ')}
           </p>
         )}
       </div>
       {block.detail && (
-        <p className="text-[11.5px] font-semibold text-ink-soft leading-snug mb-1.5">
+        <p className="text-[13px] font-semibold text-ink-soft leading-snug mb-1.5">
           {block.detail}
         </p>
       )}
       <div className="flex flex-wrap gap-x-3 gap-y-1 mt-1.5">
         {rest != null && (
-          <span className="inline-flex items-center gap-1 text-[10.5px] font-bold text-ink-soft tabular-nums">
+          <span className="inline-flex items-center gap-1 text-[12px] font-bold text-ink-soft tabular-nums">
             <Timer size={11} strokeWidth={2.4} />
             {rest >= 60 ? `${Math.round(rest / 60)} min rest` : `${rest}s rest`}
           </span>
         )}
       </div>
       {block.effort_note && (
-        <p className="text-[11px] font-semibold text-ink-muted italic leading-snug mt-2">
+        <p className="text-[13px] font-semibold text-ink-muted italic leading-snug mt-2">
           {block.effort_note}
         </p>
       )}
       {block.benchmark && (
-        <p className="text-[10.5px] font-semibold text-ink-muted leading-snug mt-1.5
-                      pt-1.5 border-t-[0.5px] border-ct-hairline">
+        <p className="text-[12px] font-semibold text-ink-muted leading-snug mt-1.5
+                      pt-1.5 border-t-[0.5px] border-line">
           {block.benchmark}
         </p>
       )}
@@ -70,8 +70,8 @@ function MainExerciseCard({ block, index }) {
             type="button"
             onClick={() => setTimerOpen(true)}
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full
-                       text-[10.5px] font-extrabold uppercase tracking-[0.06em]
-                       bg-clay text-cream"
+                       text-[13px] font-semibold
+                       bg-accent text-cream"
           >
             <Timer size={11} strokeWidth={2.6} />
             Timer
@@ -83,9 +83,9 @@ function MainExerciseCard({ block, index }) {
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full
-                       text-[10.5px] font-extrabold uppercase tracking-[0.06em]
-                       bg-card border border-ct-rim
-                       text-ink-soft hover:text-ink hover:border-clay/50 transition-colors"
+                       text-[13px] font-semibold
+                       bg-card border border-line-strong
+                       text-ink-soft hover:text-ink hover:border-accent/50 transition-colors"
           >
             <PlayCircle size={11} strokeWidth={2.6} />
             Watch demo
@@ -114,7 +114,7 @@ function PhaseList({ title, items, icon: Icon }) {
       </div>
       <ul className="space-y-1 px-1 mb-1">
         {items.map((line, i) => (
-          <li key={i} className="text-[11.5px] font-semibold text-ink-soft leading-snug flex gap-2">
+          <li key={i} className="text-[13px] font-semibold text-ink-soft leading-snug flex gap-2">
             <span className="text-ink-muted shrink-0">·</span>
             <span>{line}</span>
           </li>
@@ -159,12 +159,12 @@ export default function SessionDetailSheet({ open, session, onClose, onLog }) {
   const sheetClass = isDesktop
     ? `fixed top-[6vh] left-1/2 -translate-x-1/2 z-50
        w-full max-w-md max-h-[88vh] flex flex-col overflow-hidden
-       bg-card border border-ct-rim
+       bg-card border border-line-strong
        rounded-3xl px-4 pt-3`
     // Mobile: bottom edge sits ABOVE the h-16 bottom nav + safe-area inset,
     // so the sticky CTA inside the sheet is never hidden behind the nav bar.
     : `fixed bottom-[calc(4rem+env(safe-area-inset-bottom))] inset-x-0 z-50
-       bg-card border-t border-ct-rim
+       bg-card border-t border-line-strong
        rounded-t-3xl px-4 pt-3 flex flex-col
        max-h-[calc(88vh-4rem-env(safe-area-inset-bottom))]`
   const enter = isDesktop ? { opacity: 1, scale: 1 } : { y: 0 }
@@ -207,14 +207,14 @@ export default function SessionDetailSheet({ open, session, onClose, onLog }) {
             )}
             <div className="flex items-start justify-between gap-3 mb-3 px-1">
               <div>
-                <p className="ct-eyebrow" style={{ color: '#b06a4f' }}>
+                <p className="ct-eyebrow" style={{ color: '#1b347f' }}>
                   {typeLabel}
                 </p>
                 <h3 className="font-serif text-[19px] font-semibold -tracking-[0.02em] mt-0.5 text-ink">
                   {typeLabel} session
                 </h3>
                 {dur && (
-                  <p className="text-[11.5px] font-bold text-ink-soft mt-1 tabular-nums">
+                  <p className="text-[13px] font-bold text-ink-soft mt-1 tabular-nums">
                     {dur} min
                   </p>
                 )}
@@ -230,7 +230,7 @@ export default function SessionDetailSheet({ open, session, onClose, onLog }) {
                 {coachNote && (
                     <Surface tier="default" padding="sm" rounded="rounded-2xl" className="px-3.5 py-3">
                       <div className="flex items-center gap-1.5 mb-1">
-                        <Sparkles size={11} strokeWidth={2.4} className="text-clay-deep" />
+                        <Sparkles size={11} strokeWidth={2.4} className="text-accent-deep" />
                         <Eyebrow>Coach note</Eyebrow>
                       </div>
                       <p className="text-[12px] font-semibold text-ink-soft leading-snug">
@@ -267,7 +267,7 @@ export default function SessionDetailSheet({ open, session, onClose, onLog }) {
             <div className="sticky bottom-0 inset-x-0 -mx-4 px-4 pt-3
                             pb-[calc(0.75rem+env(safe-area-inset-bottom))]
                             bg-card/95 backdrop-blur-md
-                            border-t border-ct-rim">
+                            border-t border-line-strong">
               <motion.button
                 type="button"
                 whileTap={{ scale: 0.97 }}
@@ -275,7 +275,7 @@ export default function SessionDetailSheet({ open, session, onClose, onLog }) {
                 className="w-full inline-flex items-center justify-center gap-2
                            px-5 py-3.5 rounded-2xl
                            font-extrabold text-[13px] -tracking-[0.01em]
-                           bg-clay text-cream"
+                           bg-accent text-cream"
               >
                 Log this session
                 <ArrowRight size={14} strokeWidth={2.4} />

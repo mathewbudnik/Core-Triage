@@ -47,10 +47,10 @@ const LEGS = [
 // visually). Bumped from the original 4/3/3 — the smaller values were
 // hard to see against textured wall backgrounds.
 const STYLES = {
-  torso:    { color: '#b06a4f', lineWidth: 7 },  // clay-deep — central "spine"
-  arms:     { color: '#c58a77', lineWidth: 5 },  // clay
-  legs:     { color: '#5f594c', lineWidth: 5 },  // ink-soft
-  landmark: { color: '#2a2722', radius: 5 },     // ink
+  torso:    { color: '#1b347f', lineWidth: 7 },  // clay-deep — central "spine"
+  arms:     { color: '#2747a8', lineWidth: 5 },  // clay
+  legs:     { color: '#48433a', lineWidth: 5 },  // ink-soft
+  landmark: { color: '#1c1a16', radius: 5 },     // ink
 }
 
 // Clear red for joints the analyzer flags as off-axis / at risk. Stands out

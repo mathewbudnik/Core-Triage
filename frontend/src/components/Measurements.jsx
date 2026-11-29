@@ -37,16 +37,16 @@ export function canRecordVideo() {
  */
 export function UnitToggle({ unit, onChange }) {
   return (
-    <div className="inline-flex bg-ct-hairline rounded-md p-0.5 border border-ct-rim">
+    <div className="inline-flex bg-line rounded-md p-0.5 border border-line-strong">
       {['cm', 'in'].map((u) => (
         <button
           key={u}
           type="button"
           onClick={() => onChange(u)}
-          className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider transition-colors ${
+          className={`px-2 py-0.5 rounded text-[12px] font-bold transition-colors ${
             unit === u
-              ? 'bg-ct-forest text-ct-cream'
-              : 'text-ink-soft hover:text-ct-cream'
+              ? 'bg-paper text-ink'
+              : 'text-ink-soft hover:text-ink'
           }`}
         >
           {u}
@@ -100,7 +100,7 @@ export function MeasurementField({
 
   return (
     <label className="flex flex-col gap-1">
-      <span className="text-[10px] font-bold uppercase tracking-[0.1em] text-ink-soft">{label}</span>
+      <span className="text-[12px] font-bold text-ink-soft">{label}</span>
       <input
         type="number"
         inputMode="decimal"
@@ -109,9 +109,9 @@ export function MeasurementField({
         onChange={(e) => setLocal(e.target.value)}
         onBlur={commit}
         onKeyDown={(e) => { if (e.key === 'Enter') { e.currentTarget.blur() } }}
-        className="px-2.5 py-1.5 rounded-lg bg-ct-hairline border border-ct-rim text-sm text-ct-cream placeholder:text-ink-muted focus:outline-none focus:border-ct-terracotta/60 ct-tnum"
+        className="px-2.5 py-1.5 rounded-lg bg-line border border-line-strong text-sm text-ink placeholder:text-ink-muted focus:outline-none focus:border-accent/60 ct-tnum"
       />
-      {hint && <span className="text-[10px] text-ink-muted leading-snug">{hint}</span>}
+      {hint && <span className="text-[12px] text-ink-muted leading-snug">{hint}</span>}
     </label>
   )
 }

@@ -17,7 +17,7 @@ const OUTCOMES = [
  */
 export default function OutcomeSegmented({ value, onChange }) {
   return (
-    <div className="grid grid-cols-3 gap-1 p-1 rounded-2xl bg-panel/70 border border-ct-hairline">
+    <div className="grid grid-cols-3 gap-1 p-1 rounded-2xl bg-panel/70 border border-line">
       {OUTCOMES.map((o) => {
         const active = o.id === value
         return (
@@ -31,11 +31,11 @@ export default function OutcomeSegmented({ value, onChange }) {
             {active && (
               <motion.span
                 layoutId="outcome-pill"
-                className="absolute inset-0 rounded-xl bg-clay/15 border border-clay/45"
+                className="absolute inset-0 rounded-xl bg-accent/15 border border-accent/45"
                 transition={{ type: 'spring', stiffness: 420, damping: 34 }}
               />
             )}
-            <span className={`relative ${active ? 'text-clay-deep' : 'text-ink-muted'}`}>{o.label}</span>
+            <span className={`relative ${active ? 'text-accent-deep' : 'text-ink-muted'}`}>{o.label}</span>
           </button>
         )
       })}

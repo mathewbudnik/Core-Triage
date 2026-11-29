@@ -23,7 +23,7 @@ export default function SettingsSection({ id, icon: Icon, title, sub, children, 
       className={
         isDanger
           ? 'relative overflow-hidden rounded-2xl border border-red-500/25 p-6 mt-6'
-          : 'rounded-2xl border border-ct-hairline bg-ct-forest-deep p-6 mb-4'
+          : 'rounded-2xl border border-line bg-card p-6 mb-4'
       }
       style={
         isDanger
@@ -49,18 +49,18 @@ export default function SettingsSection({ id, icon: Icon, title, sub, children, 
           className={
             isDanger
               ? 'flex-shrink-0 w-9 h-9 rounded-xl bg-red-500/10 text-red-400 border border-red-500/30 inline-flex items-center justify-center'
-              : 'flex-shrink-0 w-9 h-9 rounded-xl text-ct-terracotta border border-ct-terracotta/20 inline-flex items-center justify-center'
+              : 'flex-shrink-0 w-9 h-9 rounded-xl text-accent border border-accent/20 inline-flex items-center justify-center'
           }
           style={
             isDanger
               ? undefined
-              : { backgroundImage: 'linear-gradient(135deg, rgba(197,138,119,0.16), rgba(197,138,119,0.05))' }
+              : { backgroundImage: 'linear-gradient(135deg, rgba(39,71,168,0.16), rgba(39,71,168,0.05))' }
           }
         >
           {Icon ? <Icon size={18} /> : null}
         </span>
         <div>
-          <h3 className={isDanger ? 'text-red-400 font-bold text-[17px] tracking-tight m-0' : 'text-ct-cream font-bold text-[17px] tracking-tight m-0'}>
+          <h3 className={isDanger ? 'text-red-400 font-bold text-[17px] tracking-tight m-0' : 'text-ink font-bold text-[17px] tracking-tight m-0'}>
             {title}
           </h3>
           {sub && (

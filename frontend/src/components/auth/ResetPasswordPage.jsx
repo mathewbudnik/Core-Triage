@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { Link, useSearchParams, useNavigate } from 'react-router-dom'
-import { ArrowRight } from 'lucide-react'
 import AuthShell from './AuthShell'
 import { resetPassword } from '../../api'
 
@@ -16,11 +15,10 @@ export default function ResetPasswordPage() {
   if (!token) {
     return (
       <AuthShell
-        eyebrow="RESET PASSWORD"
         title="Invalid reset link"
         subtitle="This link is missing a token. Request a new one."
         helper={
-          <Link to="/forgot-password" className="text-ct-terracotta font-semibold border-b border-transparent hover:border-ct-terracotta">
+          <Link to="/forgot-password" className="text-accent font-semibold border-b border-transparent hover:border-accent">
             Request a new link
           </Link>
         }
@@ -46,31 +44,22 @@ export default function ResetPasswordPage() {
 
   return (
     <AuthShell
-      eyebrow="RESET PASSWORD"
       title={
         <>
           Set a new{' '}
-          <span
-            style={{
-              backgroundImage: 'linear-gradient(90deg, #b06a4f, #c58a77)',
-              WebkitBackgroundClip: 'text',
-              WebkitTextFillColor: 'transparent',
-            }}
-          >
-            password
-          </span>
+          password
         </>
       }
       subtitle="At least 8 characters, with a number and a symbol."
       helper={
         <span>
-          Back to <Link to="/" className="text-ct-terracotta font-semibold border-b border-transparent hover:border-ct-terracotta">sign in</Link>
+          Back to <Link to="/" className="text-accent font-semibold border-b border-transparent hover:border-accent">sign in</Link>
         </span>
       }
     >
       <form onSubmit={onSubmit} className="space-y-4">
         <div>
-          <label htmlFor="rp-pw" className="block text-[10px] font-bold uppercase tracking-[0.12em] text-ct-moss mb-2">
+          <label htmlFor="rp-pw" className="block text-[12px] font-bold text-ink-muted mb-2">
             New password
           </label>
           <input
@@ -81,7 +70,7 @@ export default function ResetPasswordPage() {
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             placeholder="••••••••"
-            className="w-full bg-paper border border-ct-rim rounded-xl px-3.5 py-3 text-sm text-ink placeholder:text-ink-muted focus:border-ct-terracotta/50 focus:bg-cream focus:outline-none focus:ring-[3px] focus:ring-ct-terracotta/15 transition-colors"
+            className="w-full bg-paper border border-line-strong rounded-xl px-3.5 py-3 text-sm text-ink placeholder:text-ink-muted focus:border-accent/50 focus:bg-cream focus:outline-none focus:ring-[3px] focus:ring-accent/15 transition-colors"
           />
         </div>
 
@@ -94,17 +83,10 @@ export default function ResetPasswordPage() {
         <button
           type="submit"
           disabled={busy}
-          className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-cream font-bold text-sm transition-all disabled:opacity-60 disabled:cursor-not-allowed"
-          style={{
-            backgroundImage: 'linear-gradient(135deg, #b06a4f, #c58a77)',
-            boxShadow: '0 8px 24px -8px rgba(176,106,79,0.5)',
-          }}
+          className="btn-primary w-full py-3 disabled:opacity-60 disabled:cursor-not-allowed"
         >
           {busy ? 'Updating…' : (
-            <>
-              Set new password
-              <ArrowRight size={14} strokeWidth={2.5} />
-            </>
+            'Set new password'
           )}
         </button>
       </form>

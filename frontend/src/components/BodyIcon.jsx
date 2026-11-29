@@ -14,8 +14,8 @@ import { memo } from 'react'
  * would be a shared module — left as a future refactor).
  */
 
-const BASE = '#8d8472' // muted ink — body silhouette (matches BodyDiagram)
-const HL   = '#b85c44' // brick — selected region (matches BodyDiagram)
+const BASE = '#6b6455' // muted ink — body silhouette (matches BodyDiagram)
+const HL   = '#c0442b' // brick — selected region (matches BodyDiagram)
 
 // Each path entry: zone (region this path belongs to, or null for decorative),
 // transform (translate(x y) string), d (path data), clip (CSS clip-path
