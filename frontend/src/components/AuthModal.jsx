@@ -1,15 +1,15 @@
 import { useState, useCallback, useRef, memo } from 'react'
 import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
-import { X, Loader2, AlertTriangle } from 'lucide-react'
-import { authLogin, authRegister, setDisplayName } from '../api'
+import { X, Loader2, AlertTriangle, Compass } from 'lucide-react'
+import { authLogin, authRegister, authDemo, setDisplayName } from '../api'
 import Logo from './Logo'
 
 // Same validation rules as the server / DisplayNamePromptModal — kept in sync
 // by convention.
 const DISPLAY_NAME_RE = /^[A-Za-z0-9_-]{3,20}$/
 
-function AuthModal({ onClose, onAuth }) {
+function AuthModal({ onClose, onAuth, demoEnabled = false }) {
   const [mode, setMode] = useState('login')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState(null)
@@ -56,6 +56,21 @@ function AuthModal({ onClose, onAuth }) {
       setLoading(false)
     }
   }, [mode, onAuth])
+
+  const handleDemo = useCallback(async () => {
+    setLoading(true)
+    setError(null)
+    try {
+      const data = await authDemo()
+      sessionStorage.setItem('ct_token', data.token)
+      localStorage.removeItem('ct_token')
+      onAuth(data.token, data.user)
+    } catch (err) {
+      setError(err.message)
+    } finally {
+      setLoading(false)
+    }
+  }, [onAuth])
 
   const switchMode = useCallback((m) => {
     setMode(m)
@@ -204,6 +219,27 @@ function AuthModal({ onClose, onAuth }) {
             </Link>
           )}
         </form>
+
+        {demoEnabled && (
+          <div className="space-y-1.5">
+            <button
+              type="button"
+              onClick={handleDemo}
+              disabled={loading}
+              className="w-full flex items-center justify-center gap-2
+                         h-11 px-5 rounded-lg text-sm font-semibold
+                         border border-ct-terracotta/40 text-ct-terracotta
+                         hover:bg-ct-terracotta/10 transition-colors duration-200
+                         disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              <Compass size={14} />
+              Try the demo
+            </button>
+            <p className="text-xs text-center text-ink-muted">
+              No signup. A sample climber with a month of training logged.
+            </p>
+          </div>
+        )}
 
         <p className="text-xs text-center text-ink-soft">
           {mode === 'login' ? "Don't have an account? " : 'Already have an account? '}

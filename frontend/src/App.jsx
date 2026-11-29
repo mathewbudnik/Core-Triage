@@ -3,7 +3,9 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { Routes, Route, useNavigate, useLocation, Navigate } from 'react-router-dom'
 import { X, LogIn, Trophy, Loader2 } from 'lucide-react'
 import * as Sentry from '@sentry/react'
-import { getHealth, getMe, getPyramid, getMeState, acceptDisclaimer } from './api'
+import { getMe, getPyramid, getMeState, acceptDisclaimer } from './api'
+import useBackendHealth from './hooks/useBackendHealth'
+import ServerWakeBanner from './components/ServerWakeBanner'
 import { workingTierFromHardest, TIER_TOKENS } from './lib/tier'
 import { clearAll as clearDataCache } from './lib/dataCache'
 import Landing from './components/Landing'
@@ -78,7 +80,7 @@ export default function App() {
   const location = useLocation()
 
   const k = 4
-  const [dbReady, setDbReady] = useState(false)
+  const { dbReady, demoEnabled, waking: serverWaking } = useBackendHealth()
   const [sidebarOpen, setSidebarOpen] = useState(false)
   const [user, setUser] = useState(null)
   const [showAuth, setShowAuth] = useState(false)
@@ -268,10 +270,6 @@ export default function App() {
   }, [toast])
 
   useEffect(() => {
-    getHealth()
-      .then((data) => setDbReady(data.db_ready))
-      .catch(() => setDbReady(false))
-
     // Restore session — sessionStorage first (current tab), fall back to legacy localStorage
     const token = sessionStorage.getItem('ct_token') ?? localStorage.getItem('ct_token')
     if (token) {
@@ -528,6 +526,7 @@ export default function App() {
           <AuthModal
             onClose={() => setShowAuth(false)}
             onAuth={handleAuth}
+            demoEnabled={demoEnabled}
           />
         )}
       </AnimatePresence>
@@ -578,6 +577,7 @@ export default function App() {
           }
         }}
       >
+        {serverWaking && <ServerWakeBanner />}
         {/* Email verification banner — shown when user is signed in but unverified */}
         {user && user.email_verified === false && !bannerDismissed && (
           <EmailVerificationBanner user={user} onDismiss={() => setBannerDismissed(true)} />

@@ -1,0 +1,60 @@
+"""Demo login: off unless DEMO_MODE=true; demo users can't message the coach."""
+from __future__ import annotations
+
+import os
+import sys
+import unittest
+from unittest import mock
+
+from fastapi.testclient import TestClient
+
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
+
+DEMO_EMAIL = "demo+abc123@demo.coretriage.local"
+
+
+class DemoLoginTests(unittest.TestCase):
+    def setUp(self):
+        from main import app, create_token
+        self.client = TestClient(app)
+        self.create_token = create_token
+        self.create_demo_user = mock.patch("main.demo.create_demo_user", return_value=(42, DEMO_EMAIL)).start()
+        for name in ("log_security_event", "get_user_role", "is_email_verified",
+                     "get_display_name", "get_leaderboard_private", "get_subscription_state"):
+            mock.patch(f"main.{name}").start()
+        mock.patch("main.get_user_tier", return_value="pro").start()
+        mock.patch("main.get_avatar", return_value=("bolt", "teal")).start()
+
+    def tearDown(self):
+        mock.patch.stopall()
+
+    def test_demo_disabled_by_default(self):
+        with mock.patch.dict(os.environ, {"DEMO_MODE": "false"}):
+            r = self.client.post("/api/auth/demo")
+        self.assertEqual(r.status_code, 404)
+        self.create_demo_user.assert_not_called()
+
+    def test_demo_enabled_returns_session(self):
+        with mock.patch.dict(os.environ, {"DEMO_MODE": "true"}):
+            r = self.client.post("/api/auth/demo")
+        self.assertEqual(r.status_code, 200)
+        body = r.json()
+        self.assertTrue(body["token"])
+        self.assertEqual(body["user"]["id"], 42)
+        self.assertEqual(body["user"]["email"], DEMO_EMAIL)
+        self.assertFalse(body["user"]["disclaimer_accepted"])
+
+    def test_demo_user_cannot_message_coach(self):
+        token = self.create_token(42, DEMO_EMAIL)
+        send = mock.patch("main.send_coach_message").start()
+        r = self.client.post(
+            "/api/coach/message",
+            headers={"Authorization": f"Bearer {token}"},
+            json={"content": "hello coach"},
+        )
+        self.assertEqual(r.status_code, 403)
+        send.assert_not_called()
+
+
+if __name__ == "__main__":
+    unittest.main()

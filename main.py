@@ -118,7 +118,7 @@ from database import (
     update_subscription_state,
     verify_email_with_token,
 )
-from src import billing
+from src import billing, demo
 from src.auth_email import send_password_reset_email
 from src.email import send_verification_email
 from src.prescriptions import AXIS_TO_DRILLS, compute_gap_axis, drills_for_keys, select_block
@@ -670,24 +670,42 @@ def login(request: Request, req: LoginRequest):
     reset_failed_login(user[0])
     update_last_login(user[0])
     log_security_event("login_success", ip, req.email)
-    token = create_token(user[0], user[1])
-    tier = get_user_tier(user[0])
+    return _session_response(user[0], user[1], bool(user[5]))
+
+
+def _session_response(user_id: int, email: str, disclaimer_accepted: bool) -> dict[str, Any]:
     return {
-        "token": token,
+        "token": create_token(user_id, email),
         "user": {
-            "id": user[0],
-            "email": user[1],
-            "disclaimer_accepted": bool(user[5]),
-            "tier": tier,
-            "is_coach": get_user_role(user[0]) == "coach",
-            "email_verified": is_email_verified(user[0]),
-            "display_name": get_display_name(user[0]),
-            "leaderboard_private": get_leaderboard_private(user[0]),
-            "avatar_icon": get_avatar(user[0])[0],
-            "avatar_color": get_avatar(user[0])[1],
-            "subscription_state": get_subscription_state(user[0]),
+            "id": user_id,
+            "email": email,
+            "disclaimer_accepted": disclaimer_accepted,
+            "tier": get_user_tier(user_id),
+            "is_coach": get_user_role(user_id) == "coach",
+            "email_verified": is_email_verified(user_id),
+            "display_name": get_display_name(user_id),
+            "leaderboard_private": get_leaderboard_private(user_id),
+            "avatar_icon": get_avatar(user_id)[0],
+            "avatar_color": get_avatar(user_id)[1],
+            "subscription_state": get_subscription_state(user_id),
         },
     }
+
+
+@app.post("/api/auth/demo")
+@limiter.limit("5/minute")
+def demo_login(request: Request):
+    """Create a throwaway, pre-filled demo account and sign the visitor into it."""
+    if not demo.is_enabled():
+        raise HTTPException(status_code=404, detail="Not Found")
+    user_id, email = demo.create_demo_user()
+    log_security_event("demo_login", _get_client_ip(request), email)
+    return _session_response(user_id, email, False)
+
+
+def _reject_demo_user(user: dict[str, Any]) -> None:
+    if demo.is_demo_email(user["email"]):
+        raise HTTPException(status_code=403, detail="This isn't available in the demo. Create a free account to use it.")
 
 
 @app.get("/api/auth/me")
@@ -1295,7 +1313,7 @@ def health(request: Request):
         db_ok = True
     except Exception as exc:
         logger.warning("Health check DB probe failed: %s: %s", type(exc).__name__, exc)
-    return {"ok": True, "db_ready": db_ok}
+    return {"ok": True, "db_ready": db_ok, "demo": demo.is_enabled()}
 
 
 @app.post("/api/triage")
@@ -2119,6 +2137,7 @@ def require_coach(user: dict = Depends(get_current_user)) -> dict:
 @app.post("/api/coach/message")
 @limiter.limit("20/minute")
 def user_send_message(request: Request, req: CoachMessageRequest, user: dict = Depends(get_current_user)):
+    _reject_demo_user(user)
     clean = sanitize_input(req.content)
     if not clean:
         raise HTTPException(status_code=400, detail="Message cannot be empty")
@@ -2208,6 +2227,7 @@ def create_checkout_session_endpoint(
     user: dict = Depends(get_current_user),
 ):
     """Create a Stripe Checkout session and return its URL for client redirect."""
+    _reject_demo_user(user)
     if not billing.is_configured():
         raise HTTPException(status_code=503, detail="Billing is not configured.")
     if req.product not in _VALID_BILLING_PRODUCTS:

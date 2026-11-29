@@ -53,6 +53,7 @@ export const deleteSession = (id) => request('DELETE', `/api/sessions/${id}`)
 // Auth
 export const authRegister = (payload) => request('POST', '/api/auth/register', payload)
 export const authLogin = (payload) => request('POST', '/api/auth/login', payload)
+export const authDemo = () => request('POST', '/api/auth/demo', {})
 export const getMe = () => request('GET', '/api/auth/me')
 export const acceptDisclaimer = () => request('POST', '/api/auth/disclaimer', {})
 export const verifyEmail = (token) => request('POST', '/api/auth/verify-email', { token })

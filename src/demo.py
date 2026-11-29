@@ -1,0 +1,79 @@
+"""Throwaway demo accounts so visitors can try the app without signing up.
+
+Enabled only when DEMO_MODE=true. Each "Try the demo" click creates its own
+account pre-filled with ~30 days of training history, so visitors never share
+state. Demo accounts use a non-routable email domain (no mail is ever sent),
+are hidden from the leaderboard, and are deleted after DEMO_TTL_HOURS — the
+cleanup runs every time a new demo account is created.
+"""
+from __future__ import annotations
+
+import json
+import os
+import secrets
+
+import bcrypt
+
+from database import _connect
+from src.seed_climbers import SEED_PERSONAS, generate_initial_history
+
+DEMO_EMAIL_DOMAIN = "demo.coretriage.local"
+DEMO_TTL_HOURS = 24
+
+
+def is_enabled() -> bool:
+    return os.getenv("DEMO_MODE", "false").lower() == "true"
+
+
+def is_demo_email(email: str) -> bool:
+    return email.lower().endswith("@" + DEMO_EMAIL_DOMAIN)
+
+
+def create_demo_user() -> tuple[int, str]:
+    """Delete expired demo accounts, then create and seed a fresh one.
+
+    Returns (user_id, email).
+    """
+    persona = next(p for p in SEED_PERSONAS if p.cohort == "intermediate")
+    email = f"demo+{secrets.token_hex(6)}@{DEMO_EMAIL_DOMAIN}"
+    # Nobody can log in with this password; access is only via /api/auth/demo.
+    pw_hash = bcrypt.hashpw(secrets.token_bytes(32), bcrypt.gensalt(rounds=4)).decode()
+
+    with _connect() as conn:
+        with conn.cursor() as cur:
+            cur.execute(
+                "DELETE FROM users WHERE email LIKE %s AND created_at < NOW() - make_interval(hours => %s);",
+                (f"%@{DEMO_EMAIL_DOMAIN}", DEMO_TTL_HOURS),
+            )
+            cur.execute(
+                """
+                INSERT INTO users (
+                    email, password_hash, is_seed, avatar_icon, avatar_color,
+                    leaderboard_private, tier, email_verified, created_at
+                )
+                VALUES (%s, %s, FALSE, %s, %s, TRUE, 'free', TRUE, NOW())
+                RETURNING id;
+                """,
+                (email, pw_hash, persona.avatar_icon, persona.avatar_color),
+            )
+            user_id = cur.fetchone()[0]
+            cur.execute(
+                "INSERT INTO athlete_profiles (user_id, experience_level) VALUES (%s, %s) "
+                "ON CONFLICT (user_id) DO NOTHING;",
+                (user_id, persona.cohort),
+            )
+            history = generate_initial_history(persona, days=30, rng_seed=secrets.randbits(32))
+            for row in history:
+                cur.execute(
+                    """
+                    INSERT INTO training_logs
+                        (user_id, date, session_type, duration_min, intensity, grades_sent, notes, climbs)
+                    VALUES (%s, %s, %s, %s, %s, %s, %s, %s::jsonb)
+                    ON CONFLICT (user_id, date) DO NOTHING;
+                    """,
+                    (user_id, row["date"], row["session_type"], row["duration_min"],
+                     row["intensity"], row["grades_sent"], row["notes"],
+                     json.dumps(row.get("climbs") or {})),
+                )
+        conn.commit()
+    return user_id, email
