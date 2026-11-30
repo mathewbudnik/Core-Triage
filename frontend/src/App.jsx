@@ -9,6 +9,7 @@ import ServerWakeBanner from './components/ServerWakeBanner'
 import { clearAll as clearDataCache } from './lib/dataCache'
 import Landing from './components/Landing'
 import AuthModal from './components/AuthModal'
+import RequireUser from './components/shell/RequireUser'
 import DisclaimerModal from './components/DisclaimerModal'
 import LegalModal from './components/LegalModal'
 import EmailVerificationBanner from './components/EmailVerificationBanner'
@@ -73,6 +74,10 @@ export default function App() {
   const [sidebarOpen, setSidebarOpen] = useState(false)
   const [user, setUser] = useState(null)
   const [showAuth, setShowAuth] = useState(false)
+  // Where to send the user after they log in from a signed-in-only page.
+  const returnToRef = useRef(null)
+  // Set on logout so leaving a signed-in-only page doesn't pop the login dialog.
+  const justLoggedOutRef = useRef(false)
 
   // Disclaimer state
   const [disclaimerState, setDisclaimerState] = useState('checking') // 'checking' | 'required' | 'accepted'
@@ -230,17 +235,30 @@ export default function App() {
   const handleAuth = useCallback((_token, userData) => {
     setUser(userData)
     setShowAuth(false)
+    justLoggedOutRef.current = false
+    if (returnToRef.current) {
+      navigate(returnToRef.current, { replace: true })
+      returnToRef.current = null
+    }
     // After login, check if user has accepted disclaimer in DB
     if (!userData.disclaimer_accepted) {
       setDisclaimerState('required')
     }
-  }, [])
+  }, [navigate])
 
   const handleLogout = useCallback(() => {
     sessionStorage.removeItem('ct_token')
     localStorage.removeItem('ct_token')
+    justLoggedOutRef.current = true
     setUser(null)
     clearDataCache()
+  }, [])
+
+  const requireLogin = useCallback((path) => {
+    // Skip once: the logout itself is what sent the user away.
+    if (justLoggedOutRef.current) { justLoggedOutRef.current = false; return }
+    returnToRef.current = path
+    setShowAuth(true)
   }, [])
 
   // Standalone routes (verify-email, billing/*) bypass sidebar/disclaimer chrome
@@ -383,7 +401,7 @@ export default function App() {
       <AnimatePresence>
         {showAuth && (
           <AuthModal
-            onClose={() => setShowAuth(false)}
+            onClose={() => { setShowAuth(false); returnToRef.current = null }}
             onAuth={handleAuth}
             demoEnabled={demoEnabled}
           />
@@ -486,7 +504,11 @@ export default function App() {
                   <Route path="/train"         element={<TrainTab user={user} dbReady={dbReady} onLoginClick={() => setShowAuth(true)} />} />
                   <Route path="/progress"        element={<ProgressTab user={user} onUserChange={setUser} onLoginClick={() => setShowAuth(true)} />} />
                   <Route path="/progress/awards" element={<Navigate to="/progress" replace />} />
-                  <Route path="/settings" element={<SettingsPage user={user} onUserChange={setUser} onLogout={handleLogout} onToast={setToast} onUpgradeClick={() => { setUpgradeTrigger('feature'); setShowUpgrade(true) }} />} />
+                  <Route path="/settings" element={
+                    <RequireUser user={user} onLoginRequired={requireLogin}>
+                      <SettingsPage user={user} onUserChange={setUser} onLogout={handleLogout} onToast={setToast} onUpgradeClick={() => { setUpgradeTrigger('feature'); setShowUpgrade(true) }} />
+                    </RequireUser>
+                  } />
                   <Route path="/coach"         element={<CoachTab k={k} user={user} onLoginClick={() => setShowAuth(true)} />} />
                   {/* Back-compat: old /chat links redirect to /coach. */}
                   <Route path="/chat"          element={<Navigate to="/coach" replace />} />
