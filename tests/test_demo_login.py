@@ -59,7 +59,8 @@ class DemoLoginTests(unittest.TestCase):
 class DemoStyleTagTests(unittest.TestCase):
     def test_every_send_gets_one_style(self):
         import random
-        from src.demo import _tag_styles, DEMO_STYLE_WEIGHTS
+
+        from src.demo import DEMO_STYLE_WEIGHTS, _tag_styles
         climbs = {"boulder": {"V5": {"s": 3, "f": 1, "p": 0}, "V3": {"s": 0, "f": 0, "p": 2}}}
         out = _tag_styles(climbs, random.Random(1))
         self.assertEqual(sum(out["boulder"]["V5"]["styles"].values()), 3)
