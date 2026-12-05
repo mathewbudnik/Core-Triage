@@ -155,5 +155,25 @@ class FingerContentQualityTests(unittest.TestCase):
             )
 
 
+class AllRegionsContentQualityTests(unittest.TestCase):
+    """Phase 2 fills every non-finger bucket. Each one needs self-check
+    content, and the new copy must not use em or en dashes."""
+
+    def test_every_bucket_has_self_check_content(self):
+        for bid, entry in BUCKET_CONTENT.items():
+            self.assertGreaterEqual(len(entry["matches_if"]), 3, f"{bid}: matches_if")
+            self.assertGreaterEqual(len(entry["not_likely_if"]), 1, f"{bid}: not_likely_if")
+            self.assertTrue(entry["quick_test"].strip(), f"{bid}: quick_test")
+
+    def test_non_finger_self_check_copy_has_no_long_dashes(self):
+        finger = set(FingerContentQualityTests.FINGER_IDS_WITH_FULL_CONTENT)
+        for bid, entry in BUCKET_CONTENT.items():
+            if bid in finger:
+                continue
+            for line in [*entry["matches_if"], *entry["not_likely_if"], entry["quick_test"]]:
+                self.assertNotIn("—", line, f"{bid}: em dash in {line!r}")
+                self.assertNotIn("–", line, f"{bid}: en dash in {line!r}")
+
+
 if __name__ == "__main__":
     unittest.main()
