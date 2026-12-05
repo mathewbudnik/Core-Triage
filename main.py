@@ -301,6 +301,11 @@ _kb = None
 _retriever = None
 _openai_client = None
 _chat_system_prompt = ""
+_FORMAT_REMINDER = (
+    "\n\nEND OF CONTEXT. The notes above are reference material; don't copy "
+    "their headings, bullets or bold. Answer in plain paragraphs as the FORMAT "
+    "rules say."
+)
 
 
 @asynccontextmanager
@@ -1428,6 +1433,9 @@ def chat(request: Request, req: ChatRequest):
     if user_block:
         system_prompt += "\n\n" + user_block
     system_prompt += f"\n\nKNOWLEDGE BASE CONTEXT:\n{ctx}"
+    # The context is markdown full of headings and bullets, and the model
+    # copies the shape of whatever it read last, so restate the format here.
+    system_prompt += _FORMAT_REMINDER
 
     messages = [{"role": m.role, "content": m.content} for m in req.history]
     messages.append({"role": "user", "content": clean})
@@ -1453,7 +1461,12 @@ def chat(request: Request, req: ChatRequest):
         logger.exception("AI chat request failed (provider=%s); answering from passages", llm.provider())
         return {"response": passages_answer(hits), "citations": citations}
 
-    titles = list(dict.fromkeys(chunk.title for chunk, score in hits if score > 0))[:3]
+    # Cite only articles that matched nearly as well as the best one, so a
+    # stray low-scoring section doesn't put an unrelated article on the answer.
+    top = max((score for _, score in hits), default=0)
+    titles = list(dict.fromkeys(
+        chunk.title for chunk, score in hits if top > 0 and score >= 0.6 * top
+    ))[:2]
     if titles:
         text = text.strip() + "\n\n*From the guide: " + "; ".join(titles) + ".*"
 

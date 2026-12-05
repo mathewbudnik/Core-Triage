@@ -26,7 +26,14 @@ def split_sections(source: str, text: str) -> list[DocChunk]:
     an article with no "## " headings stays one chunk.
     """
     lines = text.splitlines()
-    title = lines[0].lstrip("#").strip() if lines and lines[0].startswith("# ") else source
+    # The H1 is the title. Some articles open with a disclaimer line first,
+    # so take the first "# " line before any section rather than line one.
+    title_idx = next(
+        (i for i, line in enumerate(lines) if line.startswith("# ") or line.startswith("## ")),
+        None,
+    )
+    has_title = title_idx is not None and lines[title_idx].startswith("# ")
+    title = lines[title_idx][2:].strip() if has_title else source
     chunks: list[DocChunk] = []
     heading = ""
     body: list[str] = []
@@ -37,7 +44,9 @@ def split_sections(source: str, text: str) -> list[DocChunk]:
             label = f"{title}\n{heading}" if heading else title
             chunks.append(DocChunk(source=source, text=f"{label}\n\n{content}", title=title, section=heading))
 
-    for line in lines[1:] if title != source else lines:
+    for i, line in enumerate(lines):
+        if has_title and i == title_idx:
+            continue
         if line.startswith("## "):
             flush()
             heading, body = line[3:].strip(), []
