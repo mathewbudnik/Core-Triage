@@ -1059,10 +1059,10 @@ BUCKET_CONTENT: dict[str, dict] = {
     # ── Tricep ─────────────────────────────────────────────────────────────
     "triceps_tendinopathy_elbow": {
         "base_title": "Triceps tendinopathy at the elbow",
-        "why": "Aching at the back of the elbow where the triceps insert — overuse from heavy lock-offs, mantling, and campus board.",
+        "why": "Aching at the back of the elbow where the triceps insert, from overuse on mantles, pressing moves and campus board.",
         "matches_if": [
             "An ache at the back of the elbow, on the bony point where the triceps attaches",
-            "It built up with mantles, campus board work, heavy lock-offs and pressing moves",
+            "It built up with mantles, press-outs on steep moves, straight-arm compression or campus board work",
             "Straightening the elbow against resistance hurts at that point",
             "The tendon just above the bony point is tender to press",
         ],
@@ -1074,13 +1074,15 @@ BUCKET_CONTENT: dict[str, dict] = {
         "quick_test": "Press on the tendon just above the bony point at the back of the elbow, then push down on a table with the elbow bent to 90 degrees and hold. Tenderness at that point plus the same ache in the hold fits triceps tendinopathy.",
         "reasoning_basis": (
             "Triceps insertional tendinopathy at the olecranon is an overuse "
-            "pattern from repeated heavy extension loading — lock-offs, "
-            "mantling, campus board work. The posterior elbow is loaded "
-            "eccentrically as you decelerate into a deep lock-off. Standard "
-            "tendinopathy progression applies: isometric press / extension "
-            "holds in the irritable phase, then HSR-style loading. Volume "
-            "reduction in pressing/locking movements is necessary while "
-            "rebuilding."
+            "pattern from repeated heavy elbow-straightening load: mantles, "
+            "press-outs on steep moves, straight-arm compression and campus "
+            "board work. The tendon takes the most load as you press out of a "
+            "deep mantle from a bent elbow. A lock-off holds the elbow bent "
+            "with the biceps and brachialis doing the work, so it loads the "
+            "triceps far less. Standard tendinopathy progression applies: "
+            "isometric press or extension holds in the irritable phase, then "
+            "HSR-style loading. Cutting back on mantles and pressing moves is "
+            "necessary while rebuilding."
         ),
         "sources": [
         ],
