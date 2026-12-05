@@ -1345,7 +1345,7 @@ BUCKET_CONTENT: dict[str, dict] = {
     },
     "patellar_tendinopathy": {
         "base_title": "Patellar tendinopathy",
-        "why": "Below-kneecap pain; worse the day after climbing than during. Heel hooks are primary mechanism.",
+        "why": "Below-kneecap pain; worse the day after climbing than during. High steps, rockovers and landings load it most.",
         "matches_if": [
             "Pain just below the kneecap, at the top of the tendon",
             "It is worse the day after climbing than during the session",
@@ -1360,14 +1360,15 @@ BUCKET_CONTENT: dict[str, dict] = {
         "quick_test": "Stand on the sore leg and slowly bend the knee to a half squat, ideally facing down a slight slope. Pain at the bottom tip of the kneecap that gets worse as you go deeper fits patellar tendinopathy.",
         "reasoning_basis": (
             "Patellar tendinopathy (\"jumper's knee\") in climbers most commonly "
-            "follows volume spikes in heel-hook-heavy bouldering. The tendon is "
-            "loaded eccentrically every time you pull yourself into the wall on "
-            "a heel hook. Tendinopathy management has shifted away from rest "
+            "follows volume spikes in bouldering with lots of high steps, "
+            "rockovers and jumps down from the wall. The quads load the tendon "
+            "every time you press up out of a deep knee bend or absorb a "
+            "landing. Tendinopathy management has shifted away from rest "
             "toward progressive loading: isometric holds (Spanish squat, leg "
             "extension iso) in the irritable phase, then heavy slow resistance "
             "(HSR) or eccentric decline-squat protocols once pain is below 3/10. "
-            "Volume reduction from heel-hook positions is necessary during the "
-            "rebuild."
+            "Cutting back on deep high steps, rockovers and jump-offs is "
+            "necessary during the rebuild."
         ),
         "sources": [
             {"type": "paper", "title": "Heavy slow resistance versus eccentric training for patellar tendinopathy: a randomized controlled trial",
