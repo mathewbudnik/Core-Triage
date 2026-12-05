@@ -802,7 +802,7 @@ BUCKET_CONTENT: dict[str, dict] = {
         ],
         "not_likely_if": [
             "You fell on the hand and the pain sits at the base of the thumb (check for a scaphoid fracture first)",
-            "The pain is on the pinky side of the wrist and comes on with sidepulls, gastons or twisting (closer to TFCC)",
+            "The pain is on the pinky side of the wrist and comes on with sidepulls, gastons or twisting (see TFCC irritation)",
             "Your fingers tingle or go numb",
         ],
         "quick_test": "Rest your forearm on a table, palm up, and curl the wrist up while your other hand presses down on the palm. An ache along the palm-side wrist crease that matches your climbing pain fits this pattern.",
@@ -873,7 +873,7 @@ BUCKET_CONTENT: dict[str, dict] = {
         ],
         "not_likely_if": [
             "The pain is on the thumb side of the wrist",
-            "The sore spot is on the surface along a tendon on the back of the wrist rather than deep in the joint (closer to ECU tendon irritation)",
+            "The sore spot is on the surface, along a tendon on the back of the wrist, rather than deep in the joint (closer to a tendon problem)",
             "Twisting does not bother the wrist and only long gripping sessions do",
         ],
         "quick_test": "Make a firm fist, tilt the wrist toward the pinky side, then turn the forearm palm down and palm up a few times. A deep ache or click on the pinky side of the wrist fits a TFCC problem.",
@@ -1026,7 +1026,7 @@ BUCKET_CONTENT: dict[str, dict] = {
             "The tingling is in the thumb and index finger rather than the ring and pinky",
             "The tingling started with neck pain and changes when you move your neck (possible nerve root in the neck)",
         ],
-        "quick_test": "Bend the elbow fully and hold it for about a minute, then tap gently in the groove just behind the inner elbow bump. Tingling into the ring and pinky fingers points to the ulnar nerve. Weakness, or a hollow look between the bones on the back of the hand, needs a doctor soon.",
+        "quick_test": "Bend the elbow fully and hold it for about a minute, then tap gently in the groove just behind the inner elbow bump. Tingling into the ring and pinky fingers points to the ulnar nerve. Weakness, or a hollow look between the bones on the back of the hand, needs a doctor urgently.",
         "reasoning_basis": (
             "Cubital tunnel syndrome is ulnar nerve compression as it passes "
             "behind the medial epicondyle. Symptoms are paresthesias in the "
@@ -1061,7 +1061,7 @@ BUCKET_CONTENT: dict[str, dict] = {
             "The pain is on the outside of the elbow",
             "Turning the palm up is strong and pain free",
         ],
-        "quick_test": "Bend both elbows to 90 degrees and compare them as you turn each palm up against your other hand. If there was a pop and that side is clearly weaker, or the biceps sits higher than on the other arm, get seen within days: a full tear repairs best within 2 to 3 weeks.",
+        "quick_test": "Bend both elbows to 90 degrees and compare them as you turn each palm up against your other hand. If there was a pop and that side is clearly weaker, or the biceps sits higher than on the other arm, treat it as an emergency and get seen today: a full tear repairs best within 2 to 3 weeks.",
         "reasoning_basis": (
             "Distal biceps tendinopathy or rupture in climbers usually follows "
             "a forceful eccentric load — a heavy lock-off, a dyno-catch with "
@@ -1179,7 +1179,7 @@ BUCKET_CONTENT: dict[str, dict] = {
             "The pain is on top of the shoulder over the collarbone joint",
             "The pain came on slowly with volume and there was no event",
         ],
-        "quick_test": "Do not test this by pushing the arm back into a throwing position. Ask yourself whether the shoulder has slipped out, or felt like it would, on a wide reach with the arm rotated back. If yes, stop climbing until a clinician assesses it. An arm that is cold, numb or pale after a dislocation is an emergency.",
+        "quick_test": "Do not test this by pushing the arm back into a throwing position. Ask yourself whether the shoulder has slipped out, or felt like it would, on a wide reach with the arm rotated back. If yes, stop climbing until a clinician assesses it, within 24 to 48 hours if it came out of joint. An arm that is cold, numb or pale after a dislocation is an emergency.",
         "reasoning_basis": (
             "Anterior shoulder instability / Bankart lesion is anterior labral "
             "detachment from the glenoid rim, typically after a traumatic "
@@ -1215,7 +1215,7 @@ BUCKET_CONTENT: dict[str, dict] = {
             "The pain is deep in the joint with clicking on overhead moves",
             "The shoulder feels like it slips out",
         ],
-        "quick_test": "Press gently along the collarbone out to where it meets the point of the shoulder, then reach the arm across your chest toward the other shoulder. Pain right at that joint fits an AC sprain. A visible step at the end of the collarbone needs an orthopedic check.",
+        "quick_test": "Press gently along the collarbone out to where it meets the point of the shoulder, then reach the arm across your chest toward the other shoulder. Pain right at that joint fits an AC sprain. A visible step at the end of the collarbone needs an orthopedic check within 24 to 48 hours.",
         "reasoning_basis": (
             "AC joint injuries are graded I–VI by Rockwood. Grade I–II "
             "(sprain / partial AC ligament tear) are managed conservatively "
@@ -2345,11 +2345,11 @@ BUCKET_CONTENT: dict[str, dict] = {
             "Pushing off the toes or walking uphill hurts, and the upper calf is tender to press",
         ],
         "not_likely_if": [
-            "The pain is low, just above the heel, and you cannot push up on tiptoe (possible Achilles rupture, get seen urgently)",
+            "The pain is low, just above the heel, and you cannot push up on tiptoe (possible Achilles rupture, get seen the same day)",
             "The calf is swollen, hot, red or tight after a long flight, a long drive or time immobilized (possible blood clot, get seen promptly)",
             "It is a general ache or cramp in both calves with no moment of injury",
         ],
-        "quick_test": "Rise onto your toes on both feet, then try it on the sore leg alone. Pain in the upper calf with weaker push-off fits a gastrocnemius strain. If you cannot rise at all and the pain is near the heel, get the Achilles checked urgently.",
+        "quick_test": "Rise onto your toes on both feet, then try it on the sore leg alone. Pain in the upper calf with weaker push-off fits a gastrocnemius strain. If you cannot rise at all and the pain is near the heel, get the Achilles checked the same day.",
         "reasoning_basis": (
             "Gastrocnemius strain is a forceful push-off mechanism — a hard "
             "step on slab, an aggressive smear, a sudden uphill push on "
@@ -2381,7 +2381,7 @@ BUCKET_CONTENT: dict[str, dict] = {
             "The calf is swollen, hot and red, especially after a flight or a long drive (possible blood clot)",
             "There is a clear sore spot in the inner calf muscle (closer to a calf strain)",
         ],
-        "quick_test": "Stand on the sore leg and rise onto your toes. If you can, push-off is working and an Achilles rupture is less likely. If you cannot, or you can feel a gap above the heel, get seen urgently. Only a scan can tell a plantaris tear from a calf muscle tear.",
+        "quick_test": "Stand on the sore leg and rise onto your toes. If you can, push-off is working and an Achilles rupture is less likely. If you cannot, or you can feel a gap above the heel, get seen the same day. Only a scan can tell a plantaris tear from a calf muscle tear.",
         "reasoning_basis": (
             "Plantaris rupture is a small muscle injury that mimics calf "
             "strain or Achilles rupture but is essentially benign. The "
@@ -2476,7 +2476,7 @@ BUCKET_CONTENT: dict[str, dict] = {
             "The calf is swollen, hot and red with no clear moment of injury (possible blood clot)",
             "It is a general ache in both calves after a big volume week",
         ],
-        "quick_test": "Press along the inner half of the calf, then try a calf raise on the sore leg. A sore spot in the middle of the inner calf, with push-off that hurts but works, fits tennis leg. No push-off at all needs an urgent Achilles check.",
+        "quick_test": "Press along the inner half of the calf, then try a calf raise on the sore leg. A sore spot in the middle of the inner calf, with push-off that hurts but works, fits tennis leg. No push-off at all needs an Achilles check the same day.",
         "reasoning_basis": (
             "\"Tennis leg\" is a medial gastrocnemius tear at the "
             "musculotendinous junction — sudden sharp inner-calf pain with "
@@ -2599,15 +2599,15 @@ BUCKET_CONTENT: dict[str, dict] = {
         "base_title": "Lumbar disc irritation",
         "why": "Sudden back pain from a loaded movement may involve disc irritation.",
         "matches_if": [
-            "Back pain that started with a loaded movement, often bending or lifting",
+            "Back pain that started with a sudden loaded move, or after long roof and overhang sessions with the back rounded under load",
             "Sitting and bending forward make it worse",
             "Coughing, sneezing or straining hurts",
             "It may spread down one leg",
         ],
         "not_likely_if": [
             "The pain comes only with arching back and twisting, and nothing goes into the leg",
-            "It eases a lot once you start moving and there is no leg pain",
-            "You have numbness in the groin or inner thighs, weakness in both legs, or bladder or bowel changes (that is an emergency, call 911)",
+            "It eases a lot once you start moving, and sitting and coughing do not bother it",
+            "The pain sits only at the dimple above one buttock (closer to the SI joint)",
         ],
         "quick_test": "Sit slumped for a minute, then cough. If either brings on your back pain or sends pain down one leg, it fits disc irritation. Any numbness in the groin, symptoms in both legs, or a bladder or bowel change means call 911.",
         "reasoning_basis": (
@@ -2634,17 +2634,17 @@ BUCKET_CONTENT: dict[str, dict] = {
         "base_title": "Nerve root irritation / radiculopathy",
         "why": "Numbness or tingling travelling down the leg warrants evaluation — especially if following a dermatomal pattern.",
         "matches_if": [
-            "Numbness, tingling or shooting pain down one leg",
+            "Numbness, tingling or shooting pain down one leg, below the knee",
             "It follows a strip, for example the outer calf and top of the foot, or the heel and outer edge of the foot",
-            "It goes below the knee",
+            "It often follows a back flare-up from loaded moves on roofs and overhangs",
             "Sitting, bending forward or coughing can make the leg symptoms worse",
         ],
         "not_likely_if": [
             "The pain stays in the buttock or back of the thigh and does not go below the knee",
             "The symptoms start in the buttock, with no back pain, and get worse with hip rotation (deep gluteal syndrome can mimic this)",
-            "Both legs are affected, or there is groin numbness or a bladder or bowel change (call 911)",
+            "Pressing one spot in the back of the thigh brings on the exact pain (closer to a hamstring problem)",
         ],
-        "quick_test": "Lie on your back and slowly raise the straight leg with your hands behind the thigh. If it sends pain or tingling below the knee, that fits nerve root irritation. See a doctor or physio within a week, sooner if the leg is getting weaker.",
+        "quick_test": "Lie on your back and slowly raise the straight leg with your hands behind the thigh. If it sends pain or tingling below the knee, that fits nerve root irritation. See a doctor or physio within a week, sooner if the leg is getting weaker. Numbness in the groin, symptoms in both legs, or a bladder or bowel change means call 911.",
         "reasoning_basis": (
             "Radicular pain — numbness, tingling, or sharp shooting pain "
             "following a dermatomal pattern down the leg — suggests nerve "
@@ -2778,7 +2778,7 @@ BUCKET_CONTENT: dict[str, dict] = {
             "Calf raises bring it on, and the tendon may feel thicker than on the other leg",
         ],
         "not_likely_if": [
-            "There was a sudden snap and you cannot push up on tiptoe (possible rupture, get seen urgently)",
+            "There was a sudden snap and you cannot push up on tiptoe (possible rupture, get seen the same day)",
             "The pain is under the heel on the bottom of the foot",
             "The pain is high in the calf muscle after a push-off",
         ],
@@ -2852,7 +2852,7 @@ BUCKET_CONTENT: dict[str, dict] = {
             "The pain is at the joints where the ribs meet the breastbone and gets worse with deep breaths",
             "Squeezing the arm in is strong and the front of the armpit looks the same as on the other side",
         ],
-        "quick_test": "Look in a mirror at the front fold of both armpits, then press your palms together hard in front of your chest. A missing or changed fold, bruising, or clear weakness on one side after a pop needs imaging within days: a full tear repairs best within 2 to 3 weeks.",
+        "quick_test": "Look in a mirror at the front fold of both armpits, then press your palms together hard in front of your chest. A missing or changed fold, bruising, or clear weakness on one side after a pop needs to be seen within 24 to 48 hours: a full tear repairs best within 2 to 3 weeks.",
         "reasoning_basis": (
             "Pec major tears occur with a sudden eccentric load with the "
             "arm abducted and externally rotated — for climbers, typically "
@@ -2975,14 +2975,14 @@ BUCKET_CONTENT: dict[str, dict] = {
             "Sharp, shooting or electric pain from the neck into one arm",
             "Numbness or tingling in a strip of the arm or hand",
             "Weakness in the arm or grip",
-            "Tipping the head back and turning it toward the sore side brings on the arm symptoms",
+            "Looking up at roofs, or turning toward the sore side, can bring on the arm symptoms",
         ],
         "not_likely_if": [
             "The tingling is only in the ring and pinky fingers and changes with how long the elbow stays bent (closer to the ulnar nerve at the elbow)",
             "Both arms or both legs are affected, or your hands feel clumsy (get seen urgently)",
             "There are no arm symptoms at all",
         ],
-        "quick_test": "Gently tip your head back and turn it toward the sore side. If that sends pain or tingling down the arm, stop there: it fits nerve root irritation and needs a professional assessment. Do not keep repeating it to check.",
+        "quick_test": "Do not test this by moving your neck into the position that brings on the arm symptoms. Instead, squeeze a rolled towel hard with each hand and compare, and note where the numbness sits. Arm symptoms from the neck need a professional assessment; weakness that is getting worse, symptoms in both arms, or clumsy hands mean get seen urgently.",
         "reasoning_basis": (
             "Cervical radiculopathy is nerve root compression in the neck, "
             "producing dermatomal arm symptoms (numbness, tingling, weakness) "
@@ -3013,7 +3013,7 @@ BUCKET_CONTENT: dict[str, dict] = {
         "not_likely_if": [
             "It came on gradually over weeks",
             "It is a mild ache that loosens with gentle movement",
-            "Both arms or legs tingle or feel weak, hands are clumsy, walking feels off, or there are bladder or bowel changes (call 911)",
+            "The pain is on one side and only at the end of looking up or turning (closer to facet irritation)",
         ],
         "quick_test": "Do not test this by moving your neck. Check your arms and legs instead: if either arm is numb, tingling or weak, if both sides are affected, or if your balance or walking feels off, get emergency care. Otherwise, get the neck assessed before you climb again.",
         "reasoning_basis": (
@@ -3038,7 +3038,7 @@ BUCKET_CONTENT: dict[str, dict] = {
         "base_title": "Cervical facet irritation",
         "why": "Gradually worsening neck stiffness from repeated sustained positions — common in roof climbers.",
         "matches_if": [
-            "A deep ache on one side of the neck that has built up over weeks",
+            "A deep ache on one side of the neck that built up over weeks of roofs and overhangs with the head tipped back",
             "It is stiffest in the morning",
             "Looking up and turning toward the sore side hurt the most",
             "It may spread to the shoulder or upper back",
