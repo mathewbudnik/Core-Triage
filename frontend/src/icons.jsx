@@ -1,11 +1,12 @@
-// The app's icon set: Phosphor at the light weight, which reads like printed
-// linework on the guidebook paper. Every icon is imported from here, never from
-// Phosphor directly, so the whole set can be restyled in one place.
+// The app's icon set, from Phosphor. Every icon is imported from here, never
+// from Phosphor directly, so the whole set can be restyled in one place.
 //
 // Names stay the ones the app already used. Call sites keep passing size,
-// className, style and color. A fill other than "none" switches to the solid
-// weight, icons at 12px or smaller use the regular weight so they stay legible,
-// and strokeWidth is ignored because Phosphor draws each weight itself.
+// className, style and color, and can pass weight to override the default.
+// The default weight is regular below 24px and light at 24px and up: light
+// lines break up over the translucent glass surfaces at small sizes. A fill
+// other than "none" switches to the solid weight, and strokeWidth is ignored
+// because Phosphor draws each weight itself.
 
 import { forwardRef } from 'react'
 import {
@@ -102,7 +103,7 @@ function make(PhosphorIcon, name) {
     { size = 24, strokeWidth: _strokeWidth, fill, weight, ...rest },
     ref,
   ) {
-    const resolved = weight ?? (fill && fill !== 'none' ? 'fill' : size <= 12 ? 'regular' : 'light')
+    const resolved = weight ?? (fill && fill !== 'none' ? 'fill' : size >= 24 ? 'light' : 'regular')
     const labelled = rest['aria-label'] || rest['aria-labelledby']
     return (
       <PhosphorIcon
