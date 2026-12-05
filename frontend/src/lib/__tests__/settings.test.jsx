@@ -12,19 +12,18 @@ vi.mock('../../api', () => ({
   saveProfile: vi.fn(),
   setLeaderboardPrivate: vi.fn(),
   deleteAccount: vi.fn(),
-  openBillingPortal: vi.fn(),
 }))
 
 describe('SettingsPage', () => {
-  it('renders all 8 section headings', () => {
+  it('renders every section heading and no plan section', () => {
     const user = {
       id: 1, email: 'x@example.com', display_name: 'tester',
       email_verified: true, leaderboard_private: false,
-      subscription_state: { state: 'trial', days_remaining: 12 },
+      subscription_state: { state: 'free', days_remaining: null },
     }
     render(
       <MemoryRouter>
-        <SettingsPage user={user} onUserChange={vi.fn()} onLogout={vi.fn()} onToast={vi.fn()} onUpgradeClick={vi.fn()} />
+        <SettingsPage user={user} onUserChange={vi.fn()} onLogout={vi.fn()} onToast={vi.fn()} />
       </MemoryRouter>
     )
     // h1 page title
@@ -32,11 +31,11 @@ describe('SettingsPage', () => {
     // h2 section titles (inside SettingsSection) — use heading role to avoid
     // matching sidebar nav links that share the same text
     expect(screen.getByRole('heading', { name: 'Climbing profile' })).toBeInTheDocument()
-    expect(screen.getByRole('heading', { name: 'Plan' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Security' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Visibility' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Your data' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'About' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Delete account' })).toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: 'Plan' })).not.toBeInTheDocument()
   })
 })

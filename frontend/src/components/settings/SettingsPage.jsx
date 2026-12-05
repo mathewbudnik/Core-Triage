@@ -3,7 +3,6 @@ import SettingsSidebar from './SettingsSidebar'
 import SettingsMobileTabs from './SettingsMobileTabs'
 import ProfileHero from './sections/ProfileHero'
 import ClimbingProfileSection from './sections/ClimbingProfileSection'
-import SubscriptionSection from './sections/SubscriptionSection'
 import SecuritySection from './sections/SecuritySection'
 import PrivacySection from './sections/PrivacySection'
 import DataSection from './sections/DataSection'
@@ -11,16 +10,16 @@ import AboutSection from './sections/AboutSection'
 import DangerZoneSection from './sections/DangerZoneSection'
 
 const SECTION_IDS = [
-  'profile', 'climbing', 'subscription', 'security', 'privacy', 'data', 'about', 'danger',
+  'profile', 'climbing', 'security', 'privacy', 'data', 'about', 'danger',
 ]
 
 /**
  * Settings page route.
  *
  * Props (passed by App.jsx, mirroring how AccountMenu receives them):
- *   - user, onUserChange, onLogout, onToast, onUpgradeClick
+ *   - user, onUserChange, onLogout, onToast
  */
-export default function SettingsPage({ user, onUserChange, onLogout, onToast, onUpgradeClick }) {
+export default function SettingsPage({ user, onUserChange, onLogout, onToast }) {
   const [active, setActive] = useState('profile')
 
   // Scroll-spy: highlight the section closest to the viewport's "lower top"
@@ -63,7 +62,7 @@ export default function SettingsPage({ user, onUserChange, onLogout, onToast, on
           <div className="mb-8">
             <h1 className="ct-display">Settings</h1>
             <p className="ct-body-soft mt-2 max-w-[560px]">
-              Your profile, climbing details, subscription, and data.
+              Your profile, climbing details, and data.
             </p>
           </div>
 
@@ -71,7 +70,6 @@ export default function SettingsPage({ user, onUserChange, onLogout, onToast, on
 
           <ProfileHero user={user} onUserChange={onUserChange} onToast={onToast} />
           <ClimbingProfileSection user={user} onUserChange={onUserChange} onToast={onToast} />
-          <SubscriptionSection user={user} onUpgradeClick={onUpgradeClick} onToast={onToast} />
           <SecuritySection user={user} onToast={onToast} />
           <PrivacySection user={user} onUserChange={onUserChange} onToast={onToast} />
           <DataSection user={user} />

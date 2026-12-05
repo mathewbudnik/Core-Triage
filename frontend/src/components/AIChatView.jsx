@@ -3,7 +3,6 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { Send, Loader2, Bot, User, AlertTriangle, Lock, ArrowLeft, Sparkle } from 'lucide-react'
 import ReactMarkdown from 'react-markdown'
 import { sendChat, getChatContext } from '../api'
-import UpgradeModal from './UpgradeModal'
 import Surface from './ui/Surface'
 
 // Format the structured context dict from /api/chat/context into a single
@@ -83,12 +82,11 @@ const MessageItem = memo(function MessageItem({ msg }) {
 
 // ── Main view ─────────────────────────────────────────────────────────────────
 
-export default function AIChatView({ k, user, onBack }) {
+export default function AIChatView({ k, user, onBack, onLoginClick }) {
   const [messages, setMessages] = useState([])
   const [input, setInput] = useState('')
   const [loading, setLoading] = useState(false)
   const [chatUsed, setChatUsed] = useState(() => getLocalChatUsed())
-  const [showUpgrade, setShowUpgrade] = useState(false)
   const [userCtx, setUserCtx] = useState(null)
   const bottomRef = useRef(null)
 
@@ -106,9 +104,8 @@ export default function AIChatView({ k, user, onBack }) {
 
   const ctxSummary = useMemo(() => summarizeContext(userCtx), [userCtx])
 
-  const tier = user?.tier ?? 'free'
-  const isCoachRole = user?.is_coach === true
-  const chatUnlimited = isCoachRole || tier === 'pro' || tier === 'coaching'
+  // Accounts are free and unlimited; only logged-out visitors get a few answers.
+  const chatUnlimited = Boolean(user)
   const limitExceeded = !chatUnlimited && chatUsed >= FREE_CHAT_LIMIT
 
   const inputRef = useRef('')
@@ -123,9 +120,9 @@ export default function AIChatView({ k, user, onBack }) {
     const text = inputRef.current.trim()
     if (!text || loading) return
 
-    // Free limit reached → upsell, don't send
+    // Logged-out limit reached → ask them to log in, don't send
     if (limitExceeded) {
-      setShowUpgrade(true)
+      onLoginClick?.()
       return
     }
 
@@ -149,7 +146,7 @@ export default function AIChatView({ k, user, onBack }) {
         setChatUsed(FREE_CHAT_LIMIT)
         localStorage.setItem('ct_chat_used', String(FREE_CHAT_LIMIT))
         setMessages(updated) // rollback optimistic user message
-        setShowUpgrade(true)
+        onLoginClick?.()
       } else {
         setMessages([
           ...updated,
@@ -187,7 +184,7 @@ export default function AIChatView({ k, user, onBack }) {
           Back
         </button>
 
-        {/* Right side: counter (free) or "Unlimited" pill (Pro/Coaching) */}
+        {/* Right side: counter (logged out) or "Unlimited" (signed in) */}
         <div className="ml-auto text-[13px] font-medium flex items-center gap-1.5">
           {chatUnlimited ? (
             <span className="text-accent-deep">Unlimited</span>
@@ -291,7 +288,7 @@ export default function AIChatView({ k, user, onBack }) {
               <Lock size={12} className="text-accent-deep shrink-0" />
               {limitExceeded ? (
                 <p className="text-xs text-ink-soft">
-                  Your free chat answers are used up. Subscribe to keep going.
+                  You have used your free answers. Log in to keep asking. Accounts are free.
                 </p>
               ) : (
                 <p className="text-xs text-ink-soft">
@@ -300,10 +297,10 @@ export default function AIChatView({ k, user, onBack }) {
               )}
             </div>
             <button
-              onClick={() => setShowUpgrade(true)}
+              onClick={() => onLoginClick?.()}
               className="text-xs btn-secondary shrink-0"
             >
-              Subscribe
+              Log in
             </button>
           </div>
         )}
@@ -315,7 +312,7 @@ export default function AIChatView({ k, user, onBack }) {
             onChange={handleInputChange}
             placeholder={
               limitExceeded
-                ? 'Upgrade to keep asking questions…'
+                ? 'Log in to keep asking questions…'
                 : 'Ask about technique, training, movement, or injury…'
             }
             className="flex-1 bg-card border border-line-strong rounded-lg px-3 py-2 text-ink text-base sm:text-sm placeholder:text-ink-muted focus:outline-none focus:ring-1 focus:ring-accent focus:border-accent transition-colors duration-200"
@@ -343,12 +340,6 @@ export default function AIChatView({ k, user, onBack }) {
           <p className="text-xs text-accent-deep mt-1">Message too long. Shorten it before sending.</p>
         )}
       </div>
-
-      <AnimatePresence>
-        {showUpgrade && (
-          <UpgradeModal onClose={() => setShowUpgrade(false)} trigger="chat_limit" />
-        )}
-      </AnimatePresence>
     </div>
   )
 }

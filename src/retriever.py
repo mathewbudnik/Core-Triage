@@ -7,24 +7,54 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
 
-# Represents a single knowledge-base document (filename + full text)
+# One retrievable passage: a "## " section of a knowledge-base article.
+# `source` is the article's filename (used for citations); `title` and
+# `section` are its headings, so answers can say where a passage came from.
 @dataclass(frozen=True)
 class DocChunk:
     source: str
     text: str
+    title: str = ""
+    section: str = ""
 
 
-# Load all markdown files from the KB directory into DocChunk objects
+def split_sections(source: str, text: str) -> list[DocChunk]:
+    """Split one markdown article into its "## " sections.
+
+    Each chunk's text starts with the article and section headings so TF-IDF
+    still matches on them. "### " subsections stay inside their section, and
+    an article with no "## " headings stays one chunk.
+    """
+    lines = text.splitlines()
+    title = lines[0].lstrip("#").strip() if lines and lines[0].startswith("# ") else source
+    chunks: list[DocChunk] = []
+    heading = ""
+    body: list[str] = []
+
+    def flush() -> None:
+        content = "\n".join(line for line in body if line.strip() != "---").strip()
+        if content:
+            label = f"{title}\n{heading}" if heading else title
+            chunks.append(DocChunk(source=source, text=f"{label}\n\n{content}", title=title, section=heading))
+
+    for line in lines[1:] if title != source else lines:
+        if line.startswith("## "):
+            flush()
+            heading, body = line[3:].strip(), []
+        else:
+            body.append(line)
+    flush()
+    return chunks
+
+
+# Load every markdown article in the KB directory, split into sections
 def load_kb(kb_dir: str = "kb") -> list[DocChunk]:
     chunks: list[DocChunk] = []
-    # Iterate over all .md files in the KB folder (sorted for consistency)
+    # Sorted for a stable chunk order (and so stable tie-breaking in search)
     for p in sorted(Path(kb_dir).glob("*.md")):
         text = p.read_text(encoding="utf-8").strip()
-        # Skip empty files to avoid noise in retrieval
-        if not text:
-            continue
-        # Store filename as source for later citation
-        chunks.append(DocChunk(source=p.name, text=text))
+        if text:
+            chunks.extend(split_sections(p.name, text))
     return chunks
 
 

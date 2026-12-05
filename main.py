@@ -42,7 +42,6 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from jose import JWTError, jwt
-from openai import OpenAI
 from pydantic import BaseModel, Field
 from slowapi import Limiter, _rate_limit_exceeded_handler
 from slowapi.errors import RateLimitExceeded
@@ -118,12 +117,12 @@ from database import (
     update_subscription_state,
     verify_email_with_token,
 )
-from src import billing, demo
+from src import billing, demo, llm
 from src.auth_email import send_password_reset_email
 from src.email import send_verification_email
 from src.prescriptions import AXIS_TO_DRILLS, compute_gap_axis, drills_for_keys, select_block
 from src.rehab import rehab_last7, rehab_phase, rehab_streak
-from src.render import build_query, format_citations
+from src.render import build_query, format_citations, passages_answer
 from src.retriever import TfidfRetriever, load_kb
 from src.triage import (
     Intake,
@@ -321,9 +320,7 @@ async def lifespan(app: FastAPI):
     _kb = load_kb("kb")
     _retriever = TfidfRetriever(_kb)
     _chat_system_prompt = _SCOPE_PREFIX + open("src/prompts/chat_system.txt").read().strip()
-    api_key = os.getenv("OPENAI_API_KEY")
-    if api_key:
-        _openai_client = OpenAI(api_key=api_key)
+    _openai_client = llm.make_client()
     yield
 
 
@@ -603,8 +600,8 @@ def register(request: Request, req: RegisterRequest):
     # Role is set during DB seed (COACH_EMAIL → coach) or via admin tool;
     # at the moment of registration the user is always a regular 'user'.
     is_coach = get_user_role(user_id) == "coach"
-    # New users get a 14-day Pro-equivalent trial — get_user_tier returns
-    # 'pro' until trial expires, so all tier-gated features unlock immediately.
+    # The app is free: get_user_tier always returns 'pro', so every
+    # tier-gated feature is unlocked.
     return {
         "token": token,
         "user": {
@@ -716,10 +713,7 @@ def me(request: Request, user: dict = Depends(get_current_user)):
         "id": user["id"],
         "email": user["email"],
         "disclaimer_accepted": bool(db_user[2]) if db_user else False,
-        # Trial-aware tier: returns 'pro' during the 14-day trial window so
-        # existing tier-gated features (plans, AI chat, Phase 2/3 rehab)
-        # unlock immediately for new accounts and lock back to 'free' when
-        # the trial expires without a subscription.
+        # Always 'pro' now that the app is free (see get_user_tier).
         "tier": get_user_tier(user["id"]),
         "is_coach": get_user_role(user["id"]) == "coach",
         "email_verified": is_email_verified(user["id"]),
@@ -1414,7 +1408,10 @@ def chat(request: Request, req: ChatRequest):
 
     hits = _retriever.query(clean, k=req.k)
     citations = format_citations(hits)
-    ctx_parts = [f"SOURCE: {chunk.source}\n{chunk.text}" for chunk, _ in hits]
+    ctx_parts = [
+        f"SOURCE: {chunk.source}" + (f" ({chunk.section})" if chunk.section else "") + f"\n{chunk.text}"
+        for chunk, _ in hits
+    ]
     ctx = "\n\n---\n\n".join(ctx_parts)
 
     # Personalize the system prompt with the asker's climbing context when
@@ -1435,26 +1432,26 @@ def chat(request: Request, req: ChatRequest):
     messages = [{"role": m.role, "content": m.content} for m in req.history]
     messages.append({"role": "user", "content": clean})
 
+    # No model configured, or the provider is down / rate-limited: answer
+    # with the retrieved passages themselves rather than an error.
     if not _openai_client:
-        return {"response": "OPENAI_API_KEY not set.", "citations": citations}
+        return {"response": passages_answer(hits), "citations": citations}
     try:
         response = _openai_client.chat.completions.create(
-            model="gpt-4o",
             messages=[{"role": "system", "content": system_prompt}] + messages,
             temperature=0.2,
             # 1500-token ceiling lets the model give specific week-by-week
             # guidance with sets/reps without being cut off. Short answers
             # still stay short. 25s timeout fits the worst-case generation.
-            max_tokens=1500,
             timeout=25,
+            **llm.request_options(max_tokens=1500),
         )
-        text = response.choices[0].message.content
-    except Exception as exc:
-        logger.exception("AI coach request failed")
-        raise HTTPException(
-            status_code=503,
-            detail="The AI coach is temporarily unavailable. Please try again later.",
-        ) from exc
+        text = (response.choices[0].message.content or "").strip()
+        if not text:
+            raise ValueError("model returned an empty answer")
+    except Exception:
+        logger.exception("AI chat request failed (provider=%s); answering from passages", llm.provider())
+        return {"response": passages_answer(hits), "citations": citations}
 
     if citations:
         text = text.strip() + "\n\nSources used: " + ", ".join([c.split(" (")[0] for c in citations[:5]])

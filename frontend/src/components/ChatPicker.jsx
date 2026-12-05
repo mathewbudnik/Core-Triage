@@ -3,13 +3,12 @@
  *
  * Button labels follow the user's state:
  *   coaching:  anonymous "Log in to apply", free/pro "Apply", subscriber "Open chat"
- *   analyzer:  anonymous "Log in to analyze", expired trial "Upgrade to analyze", else "Analyze a clip"
- * The parent decides what each click does (auth modal, upgrade modal, or view switch).
+ *   analyzer:  anonymous "Log in to analyze", else "Analyze a clip"
+ * The parent decides what each click does (auth modal, coaching modal, or view switch).
  */
 export default function ChatPicker({ user, onSelectCoach, onSelectAI, onSelectAnalyzer }) {
   const isAnon = !user
   const isCoachingSub = user?.tier === 'coaching'
-  const expired = user?.subscription_state?.state === 'expired'
 
   const options = [
     {
@@ -24,8 +23,8 @@ export default function ChatPicker({ user, onSelectCoach, onSelectAI, onSelectAn
     {
       key: 'ai',
       title: 'Ask the assistant',
-      price: '5 free answers',
-      body: 'Questions about technique, training, or a sore finger, answered right away. Unlimited during the 14-day trial and with a subscription.',
+      price: 'Free',
+      body: 'Questions about technique, training, or a sore finger, answered right away.',
       cta: 'Ask a question',
       onClick: onSelectAI,
     },
@@ -34,7 +33,7 @@ export default function ChatPicker({ user, onSelectCoach, onSelectAI, onSelectAn
       title: 'Analyze a climbing clip',
       price: 'Beta',
       body: 'Upload a video and see your body position drawn frame by frame. The video stays on your device.',
-      cta: isAnon ? 'Log in to analyze' : expired ? 'Upgrade to analyze' : 'Analyze a clip',
+      cta: isAnon ? 'Log in to analyze' : 'Analyze a clip',
       onClick: onSelectAnalyzer,
     },
   ]

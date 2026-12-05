@@ -1,39 +1,19 @@
 import { useEffect, useRef, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import {
-  ChevronDown, LogOut, Pencil, CreditCard, Sparkles,
-  Loader2, Shield, Mail, Clock, Settings,
+  ChevronDown, LogOut, Pencil, Shield, Mail, Clock, Settings,
 } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
-import {
-  openBillingPortal,
-  getMe,
-} from '../api'
+import { getMe } from '../api'
 import AvatarChip from './AvatarChip'
 import AvatarPickerModal from './AvatarPickerModal'
 
-// Subscription state badges shown in the menu header. The shape is a
-// superset of the old free/pro tier model so existing layouts keep
-// working — the trial / expired / coaching variants just give clearer
-// context now that we've moved to a trial-then-subscribe model.
-const STATE_BADGES = {
-  active:   { bg: 'rgba(60,122,78,0.18)', border: 'rgba(95,122,78,0.35)',  text: '#2c5e3b', label: 'Subscribed' },
-  trial:    { bg: 'rgba(60,122,78,0.14)', border: 'rgba(95,122,78,0.30)',  text: '#2c5e3b', label: 'Trial' },
-  expired:  { bg: 'rgba(27,52,127,0.12)',  border: 'rgba(27,52,127,0.35)',  text: '#1b347f', label: 'Trial ended' },
-  coaching: { bg: 'rgba(201,138,18,0.18)',  border: 'rgba(154,123,58,0.35)',  text: '#9a7b3a', label: 'Coaching' },
-  coach:    { bg: 'rgba(201,138,18,0.18)',  border: 'rgba(154,123,58,0.35)',  text: '#9a7b3a', label: 'Coach' },
-}
+// Only the coach account gets a badge; everyone else is on the same free plan.
+const COACH_BADGE = { bg: 'rgba(201,138,18,0.18)', border: 'rgba(154,123,58,0.35)', text: '#9a7b3a', label: 'Coach' }
 
-function badgeFor(user) {
-  if (user.is_coach) return STATE_BADGES.coach
-  const state = user.subscription_state?.state
-  return state ? STATE_BADGES[state] : null
-}
-
-export default function AccountMenu({ user, onUserChange, onLogout, onUpgradeClick, onToast }) {
+export default function AccountMenu({ user, onUserChange, onLogout, onToast }) {
   const navigate = useNavigate()
   const [open, setOpen] = useState(false)
-  const [billingLoading, setBillingLoading] = useState(false)
   const [pickerOpen, setPickerOpen] = useState(false)
   const wrapRef = useRef(null)
 
@@ -58,24 +38,7 @@ export default function AccountMenu({ user, onUserChange, onLogout, onUpgradeCli
     } catch {}
   }
 
-  async function handleBilling() {
-    if (billingLoading) return
-    setBillingLoading(true)
-    try {
-      const { url } = await openBillingPortal()
-      window.location.href = url
-    } catch (err) {
-      onToast?.({ kind: 'error', message: err.message || 'Could not open billing portal.' })
-      setBillingLoading(false)
-    }
-  }
-
-  const subState = user.subscription_state?.state
-  const trialDaysLeft = user.subscription_state?.days_remaining
-  // "Paying" for billing-portal purposes = active subscription or coaching.
-  // Trial users should still see the upgrade CTA, not "Manage subscription".
-  const isPaid = subState === 'active' || subState === 'coaching'
-  const tierBadge = badgeFor(user)
+  const tierBadge = user.is_coach ? COACH_BADGE : null
   const avatarName = user.display_name || user.email
 
   return (
@@ -145,18 +108,6 @@ export default function AccountMenu({ user, onUserChange, onLogout, onUpgradeCli
                       </span>
                     )}
                   </div>
-                  {/* Trial countdown — only shown during trial, gives the
-                      user a glanceable "X days left" right under their name. */}
-                  {subState === 'trial' && trialDaysLeft != null && (
-                    <p className="text-[12px] text-accent font-semibold mt-0.5">
-                      {trialDaysLeft} day{trialDaysLeft === 1 ? '' : 's'} left in your trial
-                    </p>
-                  )}
-                  {subState === 'expired' && (
-                    <p className="text-[12px] text-accent2 font-semibold mt-0.5">
-                      Trial ended. Subscribe to unlock.
-                    </p>
-                  )}
                   <p className="text-[13px] text-ink-muted truncate flex items-center gap-1 mt-0.5">
                     <Mail size={10} />
                     {user.email}
@@ -174,7 +125,7 @@ export default function AccountMenu({ user, onUserChange, onLogout, onUpgradeCli
               >
                 <Settings size={14} className="text-ink-muted flex-shrink-0" />
                 <span className="text-xs font-semibold text-ink flex-1">Settings</span>
-                <span className="text-[12px] text-ink-muted">Profile, climbing, and billing</span>
+                <span className="text-[12px] text-ink-muted">Profile, climbing, and data</span>
               </button>
             </div>
 
@@ -190,32 +141,6 @@ export default function AccountMenu({ user, onUserChange, onLogout, onUpgradeCli
                 <span className="text-xs font-semibold text-ink flex-1">History</span>
                 <span className="text-[12px] text-ink-muted">Your past sessions</span>
               </button>
-            </div>
-
-            {/* Billing */}
-            <div className="py-1 border-b border-line">
-              {isPaid ? (
-                <button
-                  onClick={handleBilling}
-                  disabled={billingLoading}
-                  className="w-full flex items-center gap-3 px-4 py-2.5 text-left hover:bg-accent-tint transition-colors disabled:opacity-60"
-                  role="menuitem"
-                >
-                  {billingLoading
-                    ? <Loader2 size={14} className="animate-spin text-ink-muted flex-shrink-0" />
-                    : <CreditCard size={14} className="text-ink-muted flex-shrink-0" />}
-                  <span className="text-xs font-semibold text-ink">Manage subscription</span>
-                </button>
-              ) : (
-                <button
-                  onClick={() => { setOpen(false); onUpgradeClick?.() }}
-                  className="w-full flex items-center gap-3 px-4 py-2.5 text-left hover:bg-accent-tint transition-colors"
-                  role="menuitem"
-                >
-                  <Sparkles size={14} className="text-accent flex-shrink-0" />
-                  <span className="text-xs font-semibold text-ink">Upgrade to Pro</span>
-                </button>
-              )}
             </div>
 
             {/* Coach badge row (read-only — for coaches only) */}

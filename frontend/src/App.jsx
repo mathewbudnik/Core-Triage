@@ -13,12 +13,11 @@ import RequireUser from './components/shell/RequireUser'
 import DisclaimerModal from './components/DisclaimerModal'
 import LegalModal from './components/LegalModal'
 import EmailVerificationBanner from './components/EmailVerificationBanner'
-import TrialStatusBanner from './components/TrialStatusBanner'
 import AccountMenu from './components/AccountMenu'
 import AppShell from './components/shell/AppShell'
 import LogDrawer from './components/log/LogDrawer'
 import { PRIVACY_POLICY, TERMS_OF_SERVICE } from './data/legal'
-import UpgradeModal from './components/UpgradeModal'
+import CoachingModal from './components/CoachingModal'
 import TextureDefs from './components/ui/TextureDefs'
 
 // Load each workflow on demand so landing and triage visitors do not pay for
@@ -33,7 +32,6 @@ const RehabRegionRedirect  = lazy(() => import('./components/RehabRegionRedirect
 const HistoryTab           = lazy(() => import('./components/HistoryTab'))
 const AboutTab             = lazy(() => import('./components/AboutTab'))
 const VerifyEmailPage      = lazy(() => import('./components/VerifyEmailPage'))
-const BillingReturnPage    = lazy(() => import('./components/BillingReturnPage'))
 const ForgotPasswordPage   = lazy(() => import('./components/auth/ForgotPasswordPage'))
 const ResetPasswordPage    = lazy(() => import('./components/auth/ResetPasswordPage'))
 const SettingsPage         = lazy(() => import('./components/settings/SettingsPage'))
@@ -84,17 +82,14 @@ export default function App() {
   const [showTerms, setShowTerms] = useState(false) // read-only re-open
   const [legalDoc, setLegalDoc] = useState(null)    // PRIVACY_POLICY | TERMS_OF_SERVICE | null
   const [bannerDismissed, setBannerDismissed] = useState(false)
-  const [showUpgrade, setShowUpgrade] = useState(false)
-  const [upgradeTrigger, setUpgradeTrigger] = useState('coaching')
+  const [showCoaching, setShowCoaching] = useState(false)
   const [logOpen, setLogOpen] = useState(false)
   const [toast, setToast] = useState(null) // { kind: 'error'|'info', message: string, link?: string }
   // Derive "is on landing?" and "is on a special standalone page?" from URL
-  // — landing has its own full-bleed layout; verify-email + billing/* are
-  // standalone pages that bypass the sidebar/header chrome.
+  // — landing has its own full-bleed layout; verify-email and the password
+  // pages are standalone pages that bypass the sidebar/header chrome.
   const isLandingRoute  = location.pathname === '/'
   const isStandalonePage = location.pathname === '/verify-email'
-                        || location.pathname === '/billing/success'
-                        || location.pathname === '/billing/cancel'
                         || location.pathname === '/forgot-password'
                         || location.pathname === '/reset-password'
 
@@ -261,26 +256,12 @@ export default function App() {
     setShowAuth(true)
   }, [])
 
-  // Standalone routes (verify-email, billing/*) bypass sidebar/disclaimer chrome
+  // Standalone routes (verify-email, password reset) bypass sidebar/disclaimer chrome
   // entirely — user got here from an external link and shouldn't see the rest.
   if (location.pathname === '/verify-email') {
     return (
       <Suspense fallback={<RouteLoading />}>
         <VerifyEmailPage onDone={() => navigate('/')} />
-      </Suspense>
-    )
-  }
-  if (location.pathname === '/billing/success') {
-    return (
-      <Suspense fallback={<RouteLoading />}>
-        <BillingReturnPage outcome="success" onDone={() => navigate('/')} />
-      </Suspense>
-    )
-  }
-  if (location.pathname === '/billing/cancel') {
-    return (
-      <Suspense fallback={<RouteLoading />}>
-        <BillingReturnPage outcome="cancel" onDone={() => navigate('/')} />
       </Suspense>
     )
   }
@@ -341,10 +322,10 @@ export default function App() {
         <LegalModal document={legalDoc} onClose={() => setLegalDoc(null)} />
       )}
 
-      {/* Plans / upgrade modal */}
+      {/* Coaching application modal */}
       <AnimatePresence>
-        {showUpgrade && (
-          <UpgradeModal onClose={() => setShowUpgrade(false)} trigger={upgradeTrigger} user={user} onSignInClick={() => { setShowUpgrade(false); setShowAuth(true) }} />
+        {showCoaching && (
+          <CoachingModal onClose={() => setShowCoaching(false)} />
         )}
       </AnimatePresence>
 
@@ -423,7 +404,6 @@ export default function App() {
               user={user}
               onUserChange={setUser}
               onLogout={handleLogout}
-              onUpgradeClick={() => { setUpgradeTrigger('feature'); setShowUpgrade(true) }}
               onToast={setToast}
             />
           ) : (
@@ -438,7 +418,7 @@ export default function App() {
         }
         sidebarOpen={sidebarOpen}
         onSidebarToggle={setSidebarOpen}
-        onCoachingClick={() => { setUpgradeTrigger('coaching'); setShowUpgrade(true) }}
+        onCoachingClick={() => setShowCoaching(true)}
         onFooterClick={(key) => {
           if (key === 'about') navigate('/about')
           else if (key === 'privacy') setLegalDoc(PRIVACY_POLICY)
@@ -455,14 +435,6 @@ export default function App() {
         {/* Email verification banner — shown when user is signed in but unverified */}
         {user && user.email_verified === false && !bannerDismissed && (
           <EmailVerificationBanner user={user} onDismiss={() => setBannerDismissed(true)} />
-        )}
-        {/* Trial countdown / post-trial paywall banner — only renders in the
-            last 5 days of trial or after expiry, otherwise null. */}
-        {user && (
-          <TrialStatusBanner
-            user={user}
-            onUpgradeClick={() => { setUpgradeTrigger('feature'); setShowUpgrade(true) }}
-          />
         )}
 
         {/* Tab content — driven by URL routes. Each tab handles its own
@@ -506,7 +478,7 @@ export default function App() {
                   <Route path="/progress/awards" element={<Navigate to="/progress" replace />} />
                   <Route path="/settings" element={
                     <RequireUser user={user} onLoginRequired={requireLogin}>
-                      <SettingsPage user={user} onUserChange={setUser} onLogout={handleLogout} onToast={setToast} onUpgradeClick={() => { setUpgradeTrigger('feature'); setShowUpgrade(true) }} />
+                      <SettingsPage user={user} onUserChange={setUser} onLogout={handleLogout} onToast={setToast} />
                     </RequireUser>
                   } />
                   <Route path="/coach"         element={<CoachTab k={k} user={user} onLoginClick={() => setShowAuth(true)} />} />

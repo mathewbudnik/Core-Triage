@@ -4,7 +4,7 @@ import ChatPicker from './ChatPicker'
 import AIChatView from './AIChatView'
 import CoachChatView from './CoachChatView'
 import CoachInboxView from './CoachInboxView'
-import UpgradeModal from './UpgradeModal'
+import CoachingModal from './CoachingModal'
 
 // Heavy: includes a MediaPipe Worker + the pose model. Lazy-loaded so the
 // Coach tab's first paint stays fast for users who never open it.
@@ -51,7 +51,7 @@ export default function CoachTab({ k, user, onLoginClick }) {
       persistView('coach')
       return
     }
-    // Free / Pro user → upsell to coaching plan
+    // Everyone else → coaching pitch (applying opens an email)
     setShowUpgrade(true)
   }, [user, isCoach, isCoachingSub, onLoginClick, persistView])
 
@@ -60,10 +60,6 @@ export default function CoachTab({ k, user, onLoginClick }) {
   const handleSelectAnalyzer = useCallback(() => {
     if (!user) {
       onLoginClick && onLoginClick()
-      return
-    }
-    if (user?.subscription_state?.state === 'expired') {
-      setShowUpgrade(true)
       return
     }
     persistView('analyzer')
@@ -86,7 +82,7 @@ export default function CoachTab({ k, user, onLoginClick }) {
         <CoachInboxView onBack={handleBack} />
       )}
       {view === 'ai' && (
-        <AIChatView k={k} user={user} onBack={handleBack} />
+        <AIChatView k={k} user={user} onBack={handleBack} onLoginClick={onLoginClick} />
       )}
       {view === 'analyzer' && (
         <Suspense fallback={<div className="h-full flex items-center justify-center text-ink-soft text-xs">Loading Movement Analyzer…</div>}>
@@ -96,12 +92,7 @@ export default function CoachTab({ k, user, onLoginClick }) {
 
       <AnimatePresence>
         {showUpgrade && (
-          <UpgradeModal
-            onClose={() => setShowUpgrade(false)}
-            trigger="coaching"
-            user={user}
-            onSignInClick={onLoginClick}
-          />
+          <CoachingModal onClose={() => setShowUpgrade(false)} />
         )}
       </AnimatePresence>
     </>

@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { AnimatePresence } from 'framer-motion'
 import Logo from './Logo'
-import UpgradeModal from './UpgradeModal'
+import CoachingModal from './CoachingModal'
 
 const TOOLS = [
   {
@@ -145,7 +145,7 @@ export default function Landing({ onEnter }) {
       </footer>
 
       <AnimatePresence>
-        {showCoaching && <UpgradeModal onClose={() => setShowCoaching(false)} trigger="coaching" />}
+        {showCoaching && <CoachingModal onClose={() => setShowCoaching(false)} />}
       </AnimatePresence>
     </div>
   )

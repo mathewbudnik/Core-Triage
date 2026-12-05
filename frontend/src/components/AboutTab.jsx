@@ -2,7 +2,7 @@ import Logo from './Logo'
 
 const TOOLS = [
   ['Injury check', 'Point to where it hurts, answer five questions, and get warning signs, the likely injury, and a plan to get back on the wall. It is tuned to climbing loads like crimping, heel hooks, and catching a dyno.'],
-  ['Rehab plans', 'Exercises for every area the check covers, in three phases. Phase 1 is free. Phases 2 and 3 are part of the subscription and included in the 14-day trial.'],
+  ['Rehab plans', 'Exercises for every area the check covers, in three phases. All three phases are free.'],
   ['Training plans', 'Four weeks built from your goals, grades, the days you can climb, and any injury you are rehabbing.'],
   ['The assistant', 'Ask about training, injuries, load, or rehab. Answers draw on a climbing-specific knowledge base and stay cautious.'],
   ['Coaching with me', 'Direct messages with a person, not an AI. Send video of your project and I reply within two days.'],

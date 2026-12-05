@@ -23,6 +23,7 @@ from database import (
     get_user_hardest,
     insert_hub_tip,
 )
+from src import llm
 
 REHAB_REGIONS = {
     "Finger", "Wrist", "Elbow", "Shoulder", "Knee", "Hip", "Ankle",
@@ -291,14 +292,13 @@ def generate_tip(kind: str, context: dict[str, Any], openai_client: Any | None) 
 
     try:
         resp = openai_client.chat.completions.create(
-            model="gpt-4o-mini",
             messages=[
                 {"role": "system", "content": _SYSTEM_PROMPT},
                 {"role": "user",   "content": _build_prompt(kind, context)},
             ],
             response_format={"type": "json_object"},
             temperature=0.7,
-            max_tokens=200,
+            **llm.request_options(max_tokens=200, light=True),
         )
         content = resp.choices[0].message.content
         parsed = json.loads(content)

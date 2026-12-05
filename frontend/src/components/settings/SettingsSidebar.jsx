@@ -1,7 +1,6 @@
 export const SETTINGS_NAV = [
   { id: 'profile',      label: 'Profile' },
   { id: 'climbing',     label: 'Climbing' },
-  { id: 'subscription', label: 'Plan' },
   { id: 'security',     label: 'Security' },
   { id: 'privacy',      label: 'Visibility' },
   { id: 'data',         label: 'Data' },

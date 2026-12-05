@@ -135,10 +135,6 @@ export const setAvatar      = ({ icon = null, color = null } = {}) =>
 export const setLeaderboardPrivate = (isPrivate) =>
   request('PATCH', '/api/auth/me/leaderboard-private', { private: isPrivate })
 
-// Billing (Stripe)
-export const createCheckoutSession = (product) => request('POST', '/api/billing/checkout-session', { product })
-export const openBillingPortal = () => request('POST', '/api/billing/portal', {})
-
 // Coach messaging (user)
 export const sendCoachMessage = (content) => request('POST', '/api/coach/message', { content })
 export const getCoachThread = () => request('GET', '/api/coach/thread')

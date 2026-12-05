@@ -1,8 +1,7 @@
 /**
  * Privacy Policy and Terms of Service content for CoreTriage.
  *
- * These are *templated* documents — adequate for a soft launch and Stripe
- * onboarding, but you should run them past a lawyer (or use a service like
+ * These are *templated* documents — adequate for a soft launch, but you should run them past a lawyer (or use a service like
  * Termly / iubenda) before any significant scale.
  *
  * Edit the OPERATOR / EFFECTIVE_DATE / CONTACT_EMAIL constants below to
@@ -12,7 +11,7 @@
 
 export const OPERATOR = 'Mathew Budnik (CoreTriage)'
 export const CONTACT_EMAIL = 'mathewbudnik@gmail.com'
-export const EFFECTIVE_DATE = 'May 3, 2026'
+export const EFFECTIVE_DATE = 'December 4, 2026'
 
 export const PRIVACY_POLICY = {
   title: 'Privacy Policy',
@@ -26,7 +25,6 @@ export const PRIVACY_POLICY = {
         'Health and injury information: the body region, pain level, mechanism, symptoms, and free-text descriptions you submit through the triage flow. This information is stored under your account so you can review your history.',
         'Profile information: optional details you provide such as climbing experience, primary discipline, and training preferences.',
         'Chat and coaching messages: the text content of messages you send through the AI chat or to a human coach.',
-        'Payment information: if you subscribe to Pro or Coaching, payment details are handled exclusively by our payment processor, Stripe. We never see or store your card number, CVV, or expiration date — we only store a Stripe customer ID and subscription status.',
         'Operational data: log entries for sign-in events (timestamp, IP address, success/failure) used to detect abuse. Standard request logs (route, status, timing) used to operate the service.',
       ],
     },
@@ -36,8 +34,7 @@ export const PRIVACY_POLICY = {
         'To provide the triage, rehab, and training features of the application.',
         'To send your chat or triage content to OpenAI for AI processing. See Section 4 for third-party processing details.',
         'To enable communication between you and a human coach if you have applied for and been accepted into the coaching program.',
-        'To process payments and manage your subscription via Stripe.',
-        'To send transactional emails (account verification, password reset, payment receipts). We do not send marketing emails without your explicit opt-in.',
+        'To send transactional emails (account verification and password reset). We do not send marketing emails without your explicit opt-in.',
         'To detect and prevent abuse, fraud, and security incidents.',
       ],
     },
@@ -51,7 +48,6 @@ export const PRIVACY_POLICY = {
       heading: '4. Third-Party Service Providers',
       body: [
         'OpenAI: We send chat and triage prompts to OpenAI to generate AI responses. OpenAI may retain API requests for up to 30 days for abuse monitoring per their data usage policy. Do not include personally identifying information in your free-text fields.',
-        'Stripe: Handles all payment processing. Subject to Stripe\'s Privacy Policy at https://stripe.com/privacy.',
         'Hosting providers: Our application and database are hosted by third-party infrastructure providers (such as Vercel and a managed Postgres provider). These providers process data only as needed to host the service.',
         'We do not sell, rent, or share your information with advertisers or data brokers.',
       ],
@@ -59,7 +55,7 @@ export const PRIVACY_POLICY = {
     {
       heading: '5. Data Retention',
       body: [
-        'We retain your account, sessions, and profile data for as long as your account is active. If you delete your account, we delete or anonymise your personal data within 30 days, except where we are required to retain certain records (for example, payment records for tax or accounting purposes).',
+        'We retain your account, sessions, and profile data for as long as your account is active. If you delete your account, we delete or anonymise your personal data within 30 days, except where the law requires us to keep certain records.',
         'Operational logs are retained for up to 90 days for security and debugging purposes.',
       ],
     },
@@ -113,7 +109,7 @@ export const TERMS_OF_SERVICE = {
     {
       heading: '1. The Service',
       body: [
-        'CoreTriage provides educational climbing-injury triage, rehab guidance, and training-plan tools. The service may include AI-generated content and, for paying subscribers who apply and are accepted, communication with a human coach.',
+        'CoreTriage provides educational climbing-injury triage, rehab guidance, and training-plan tools. The service may include AI-generated content and, for climbers who apply and are accepted for coaching, communication with a human coach.',
       ],
     },
     {
@@ -138,12 +134,11 @@ export const TERMS_OF_SERVICE = {
       ],
     },
     {
-      heading: '5. Subscriptions and Payments',
+      heading: '5. Price and Coaching',
       body: [
-        'The Pro subscription is billed monthly at the rate displayed at checkout. Payments are processed by Stripe. Your subscription auto-renews each month unless cancelled before the renewal date.',
-        'You may cancel at any time through the account management portal. Cancellation takes effect at the end of the current billing period; no partial refunds are given for unused time.',
-        'Coaching is a separate, application-only service billed monthly. We reserve the right to accept or decline coaching applications at our discretion and to discontinue coaching with a given user with reasonable notice.',
-        'Pricing may change with at least 30 days notice. Existing subscribers will be notified by email before any change takes effect.',
+        'The CoreTriage app is free to use. There are no subscriptions and no payments are taken in the app.',
+        'Coaching is a separate, application-only service. Its price and payment are agreed directly with the coach, outside the app. We reserve the right to accept or decline coaching applications at our discretion and to discontinue coaching with a given user with reasonable notice.',
+        'If we ever introduce paid features, we will update these Terms and tell existing users before any charge applies.',
       ],
     },
     {
@@ -195,7 +190,7 @@ export const TERMS_OF_SERVICE = {
     {
       heading: '13. Termination',
       body: [
-        'You may close your account at any time. We may suspend or terminate your access for violation of these Terms, non-payment, or at our discretion with reasonable notice. Upon termination, your access ceases immediately; data deletion follows the timeline in our Privacy Policy.',
+        'You may close your account at any time. We may suspend or terminate your access for violation of these Terms or at our discretion with reasonable notice. Upon termination, your access ceases immediately; data deletion follows the timeline in our Privacy Policy.',
       ],
     },
     {

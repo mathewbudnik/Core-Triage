@@ -31,9 +31,6 @@ function currentWeekNumber(plan, todayDate = new Date()) {
 
 function friendlyPlanError(msg) {
   if (!msg) return 'Could not generate your plan.'
-  if (msg.includes('plan_tier_required')) {
-    return 'AI training plans unlock during your 14-day trial and stay unlocked with a $7.99/mo subscription. Tap "View plans & pricing" in the sidebar to subscribe.'
-  }
   if (msg.includes('plan_limit_reached')) {
     return 'You already have an active plan. Generate a new one only when you\'re ready to start fresh.'
   }

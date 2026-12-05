@@ -15,6 +15,8 @@ from __future__ import annotations
 from datetime import date
 from typing import Any
 
+from src import llm
+
 # ---------------------------------------------------------------------------
 # Style-profile helpers
 # ---------------------------------------------------------------------------
@@ -1122,13 +1124,14 @@ def _enrich_coach_notes(sessions: list[dict], profile: dict, openai_client: Any)
                 f"Main exercises: {', '.join(e['exercise'] for e in session['main'][:3])}."
             )
             response = openai_client.chat.completions.create(
-                model="gpt-4o",
                 messages=[{"role": "user", "content": prompt}],
                 temperature=0.7,
-                max_tokens=120,
                 timeout=15,
+                **llm.request_options(max_tokens=120),
             )
-            session["coach_note"] = response.choices[0].message.content.strip()
+            note = (response.choices[0].message.content or "").strip()
+            if note:
+                session["coach_note"] = note
     except Exception:
         pass  # fall through to static notes already in place
 

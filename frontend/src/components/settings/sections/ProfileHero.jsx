@@ -12,18 +12,10 @@ import {
 
 const NAME_RE = /^[A-Za-z0-9_-]{3,20}$/
 
-const TIER_BADGE = {
-  active:   { text: '#2c5e3b', label: 'Subscribed' },
-  trial:    { text: '#2c5e3b', label: 'Trial' },
-  expired:  { text: '#1b347f', label: 'Trial ended' },
-  coaching: { text: '#9a6a0c', label: 'Coaching' },
-  coach:    { text: '#9a6a0c', label: 'Coach' },
-}
+const COACH_BADGE = { text: '#9a6a0c', label: 'Coach' }
 
 function tierFor(user) {
-  if (user?.is_coach) return TIER_BADGE.coach
-  const state = user?.subscription_state?.state
-  return state ? TIER_BADGE[state] : null
+  return user?.is_coach ? COACH_BADGE : null
 }
 
 export default function ProfileHero({ user, onUserChange, onToast }) {
