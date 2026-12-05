@@ -26,7 +26,7 @@ Most triceps complaints in climbers are insertional tendinopathy at the back of 
 
 ### Posterior Elbow Impingement
 - **Location:** Back of the elbow at full extension
-- **Common in:** Climbers who snap the elbow fully straight at the top of a mantle press, on dead hangs or on straight-arm compression moves
+- **Common in:** Climbers who lock the arm fully straight at the top of mantles and presses, or hang straight-armed a lot
 - **Presentation:** Pinching or sharp pain at the back of the elbow at full extension. Often pain-free in the middle of the range. May develop a small amount of swelling at the back of the elbow.
 - **Note:** Often a structural issue (bone spur or thickened soft tissue) but begins as a load-management problem. Avoiding hyperextension and strengthening through controlled range usually resolves it. `needs_review`
 

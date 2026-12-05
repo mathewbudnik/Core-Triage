@@ -262,7 +262,7 @@ export default function TriageTab({ k, user }) {
         <>
           <div className="mb-6 text-center">
             <h1 className="ct-display">Where does it hurt?</h1>
-            <p className="ct-body-soft mt-2">Tap the spot on the body, or pick a back area below it.</p>
+            <p className="ct-body-soft mt-2">Tap the spot on the body. Use Back for your back, glutes, and hamstrings.</p>
           </div>
           <BodyDiagram selected={form.region} onSelect={selectRegion} />
         </>

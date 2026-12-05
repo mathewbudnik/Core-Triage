@@ -37,51 +37,14 @@ BUCKET_CONTENT: dict[str, dict] = {
             "of injury during a full-crimp loaded movement (dynamic catch, "
             "small edge, sudden foot cut). The Schöffl grading system "
             "(Grades 1–4, 2003) is the clinical standard for severity "
-            "staging and drives the recovery timeline — Grade 1 strains "
-            "return to climbing in 1–3 weeks; Grade 3 complete ruptures "
-            "typically need 8–16 weeks of progressive loading. Bowstringing "
+            "staging and drives the recovery timeline: a Grade I strain is "
+            "usually back to easy climbing around week 4 and full climbing "
+            "around week 6, while a Grade III complete rupture takes about "
+            "3 months to full climbing. Bowstringing "
             "of the flexor tendon away from the bone (visible on ultrasound "
             "or, in severe cases, the naked eye) confirms structural failure."
         ),
         "sources": [
-            {
-                "type":    "paper",
-                "title":   "Injury and overuse syndromes in climbing — finger flexor tendon pulley injuries",
-                "authors": "Schöffl V, Hochholzer T, Winkelmann HP, Strecker W",
-                "year":    "2003",
-                "venue":   "Sports Medicine",
-                "url":     "https://pubmed.ncbi.nlm.nih.gov/12534470/",
-            },
-            {
-                "type":    "paper",
-                "title":   "Pulley injuries in rock climbers",
-                "authors": "Crowley TP",
-                "year":    "2012",
-                "venue":   "Journal of Hand and Microsurgery",
-                "url":     "https://pubmed.ncbi.nlm.nih.gov/23730141/",
-            },
-            {
-                "type":    "paper",
-                "title":   "Update on injury trends in international competitive rock climbing",
-                "authors": "Lutter C, El-Sheikh Y, Schöffl I, Schöffl V",
-                "year":    "2017",
-                "venue":   "Wilderness & Environmental Medicine",
-                "url":     "https://pubmed.ncbi.nlm.nih.gov/29066144/",
-            },
-            {
-                "type":    "expert",
-                "title":   "Author of the Schöffl grading system used worldwide for pulley injury staging; orthopedic surgeon at Klinikum Bamberg specializing in climbing medicine.",
-                "authors": "Volker Schöffl, MD, PhD",
-                "venue":   "Klinikum Bamberg · IFSC Medical Commission",
-                "url":     "https://www.dav-medizin.de/",
-            },
-            {
-                "type":    "expert",
-                "title":   "Climbing-specific physical therapist; publishes pulley rehab protocols and load-progression frameworks aimed at climbers.",
-                "authors": "Esther Smith, DPT",
-                "venue":   "Grassroots Physical Therapy / The Climbing Doctor podcast",
-                "url":     "https://grassrootsphysicaltherapy.com/",
-            },
         ],
     },
     "lumbrical_tear": {
@@ -113,36 +76,6 @@ BUCKET_CONTENT: dict[str, dict] = {
             "standard conservative course."
         ),
         "sources": [
-            {
-                "type":    "paper",
-                "title":   "Lumbrical muscle injuries in rock climbers",
-                "authors": "Schweizer A",
-                "year":    "2003",
-                "venue":   "Hand Clinics",
-                "url":     "https://pubmed.ncbi.nlm.nih.gov/14596556/",
-            },
-            {
-                "type":    "paper",
-                "title":   "The lumbrical shift syndrome: an unusual cause of palm pain in rock climbers",
-                "authors": "Bollen SR",
-                "year":    "1990",
-                "venue":   "British Journal of Sports Medicine",
-                "url":     "https://pubmed.ncbi.nlm.nih.gov/2078806/",
-            },
-            {
-                "type":    "expert",
-                "title":   "Climbing physician and hand surgeon; writes extensively on finger-injury differential diagnosis including lumbrical involvement in pocket injuries.",
-                "authors": "Andreas Schweizer, MD",
-                "venue":   "Balgrist University Hospital, Zurich",
-                "url":     "https://www.balgrist.ch/",
-            },
-            {
-                "type":    "expert",
-                "title":   "Chiropractor and climbing-injury educator; covers lumbrical mechanics and pocket-injury rehab in his Climbing Doctor content.",
-                "authors": "Jared Vagy, DPT",
-                "venue":   "The Climbing Doctor",
-                "url":     "https://theclimbingdoctor.com/",
-            },
         ],
     },
     "flexor_tenosynovitis": {
@@ -174,29 +107,6 @@ BUCKET_CONTENT: dict[str, dict] = {
             "inflammatory measures, whereas pulley injuries need staged loading."
         ),
         "sources": [
-            {
-                "type":    "paper",
-                "title":   "Injuries and overuse syndromes in sport climbing — diagnosis and treatment",
-                "authors": "Schöffl V, Hochholzer T, Imhoff AB, Schöffl I",
-                "year":    "2010",
-                "venue":   "Sports Medicine",
-                "url":     "https://pubmed.ncbi.nlm.nih.gov/20687745/",
-            },
-            {
-                "type":    "paper",
-                "title":   "Climbing injuries (review)",
-                "authors": "Cole KP, Uhl RL, Rosenbaum AJ",
-                "year":    "2020",
-                "venue":   "Journal of the American Academy of Orthopaedic Surgeons",
-                "url":     "https://pubmed.ncbi.nlm.nih.gov/32301823/",
-            },
-            {
-                "type":    "expert",
-                "title":   "Climbing physical therapist; covers flexor tendon overuse rehab and load-management protocols in 'Overcoming Tendonitis' and ongoing climbing-specific content.",
-                "authors": "Steven Low",
-                "venue":   "Overcoming Gravity / Overcoming Tendonitis",
-                "url":     "https://stevenlow.org/",
-            },
         ],
     },
     "collateral_ligament_finger": {
@@ -227,98 +137,54 @@ BUCKET_CONTENT: dict[str, dict] = {
             "pain is on the joint's side margin."
         ),
         "sources": [
-            {
-                "type":    "paper",
-                "title":   "Climbing injuries (review)",
-                "authors": "Cole KP, Uhl RL, Rosenbaum AJ",
-                "year":    "2020",
-                "venue":   "Journal of the American Academy of Orthopaedic Surgeons",
-                "url":     "https://pubmed.ncbi.nlm.nih.gov/32301823/",
-            },
-            {
-                "type":    "paper",
-                "title":   "Collateral ligament injuries of the proximal interphalangeal joint",
-                "authors": "Carruthers KH, Skie M, Jain M",
-                "year":    "2016",
-                "venue":   "Hand (NY)",
-                "url":     "https://pubmed.ncbi.nlm.nih.gov/27418886/",
-            },
-            {
-                "type":    "expert",
-                "title":   "Hand surgeon and climber; published commentary on collateral and capsular injuries from sideways finger loading in climbing.",
-                "authors": "Andreas Schweizer, MD",
-                "venue":   "Balgrist University Hospital, Zurich",
-                "url":     "https://www.balgrist.ch/",
-            },
         ],
     },
     "boutonniere": {
         "base_title": "Boutonnière deformity / central slip rupture",
-        "why": "PIP that cannot be extended to neutral — requires splinting within 72 hours.",
+        "why": "Middle finger joint you can't straighten on your own after a jam or impact. Needs splinting early.",
         "matches_if": [
-            "You cannot fully straighten (extend) the middle joint of the finger to neutral",
+            "You can't fully straighten the middle joint of the finger yourself, even if someone else can push it straight",
             "The middle joint stays bent while the fingertip joint may hyperextend slightly",
             "Recent finger trauma — usually a jam, hyperflexion, or laceration",
             "Pain on the back (top) of the middle finger joint",
         ],
         "not_likely_if": [
-            "You can still straighten the finger fully without help",
+            "You can still straighten the middle joint fully on your own",
             "Pain is on the palm side rather than the back of the joint",
             "Onset is gradual rather than after a discrete incident",
         ],
-        "quick_test": "Try to straighten the PIP (middle) joint actively against gentle resistance on the back of the finger. If you cannot bring it to neutral, this is urgent — splint within 72 hours and see a hand specialist.",
+        "quick_test": "Bend the finger 90 degrees over a table edge and try to straighten the middle joint against gentle pressure. If it feels weak or the fingertip goes stiff and straight instead, see a hand specialist within a few days for splinting.",
         "reasoning_basis": (
             "Boutonnière deformity follows rupture of the central slip of the "
             "extensor tendon at the PIP joint, typically from forced flexion of "
             "an actively extended finger or from a dorsal laceration. The PIP "
             "buttonholes through the gap in the extensor mechanism, producing "
-            "the characteristic inability to straighten the middle joint. This "
-            "is time-critical: continuous extension splinting of the PIP for "
-            "6 weeks within the first 72 hours of injury gives the best chance "
-            "of avoiding chronic deformity. Missed boutonnières that scar in "
+            "the characteristic inability to straighten the middle joint. "
+            "Early on the joint can usually still be pushed straight, so the "
+            "warning sign is losing the ability to straighten it yourself. "
+            "Early, continuous extension splinting of the PIP for about 6 "
+            "weeks gives the best chance of avoiding a lasting deformity. "
+            "Missed boutonnières that scar in "
             "flexion often require surgical reconstruction with worse outcomes."
         ),
         "sources": [
-            {
-                "type":    "paper",
-                "title":   "Boutonnière deformity: diagnosis and treatment",
-                "authors": "Aronowitz ER, Leddy JP",
-                "year":    "1998",
-                "venue":   "Hand Clinics",
-                "url":     "https://pubmed.ncbi.nlm.nih.gov/9526160/",
-            },
-            {
-                "type":    "paper",
-                "title":   "Acute and chronic boutonnière deformity",
-                "authors": "Matev IB",
-                "year":    "2009",
-                "venue":   "Journal of Hand Surgery (European)",
-                "url":     "https://pubmed.ncbi.nlm.nih.gov/19129356/",
-            },
-            {
-                "type":    "expert",
-                "title":   "Hand surgeon and climbing-medicine specialist; emphasizes urgent splinting within 72 hours for closed central-slip injuries in his climbing-injury teaching.",
-                "authors": "Volker Schöffl, MD, PhD",
-                "venue":   "Klinikum Bamberg · IFSC Medical Commission",
-                "url":     "https://www.dav-medizin.de/",
-            },
         ],
     },
     "pulley_a3": {
         "base_title": "A3 pulley strain",
         "why": "Mid-finger palm-side pain, often on half-crimp or open-hand grips. Less common than A2.",
         "matches_if": [
-            "Palm-side pain in the middle of the finger between the two main joints",
+            "Palm-side pain right over the middle knuckle (PIP joint)",
             "Worse on half-crimp or open-hand grips rather than full crimp",
-            "Tender to press on the proximal third of the middle phalanx, palm side",
+            "Tender to press on the palm side of the middle knuckle",
             "Often gradual onset rather than a discrete pop",
         ],
         "not_likely_if": [
             "Pain is at the base of the finger (consider A2 instead)",
-            "Pain is at the tip near the DIP (fingertip) joint (consider A4 instead)",
+            "Pain is in the middle segment of the finger, past the middle knuckle (consider A4 instead)",
             "Pain is on the side of the joint rather than palm side",
         ],
-        "quick_test": "Press on the palm side of the middle of the finger while pulling on a half-crimp position. Localized pain in that exact spot is the A3 pattern.",
+        "quick_test": "Press on the palm side of the middle knuckle, then pull gently in a half crimp. Pain in that exact spot is the A3 pattern.",
         "reasoning_basis": (
             "A3 pulley strains are uncommon as isolated injuries — the A3 lies "
             "over the PIP joint and bears less load than A2 or A4 during a "
@@ -330,88 +196,35 @@ BUCKET_CONTENT: dict[str, dict] = {
             "than A2 — typically 2–4 weeks for a strain."
         ),
         "sources": [
-            {
-                "type":    "paper",
-                "title":   "Injury and overuse syndromes in climbing — finger flexor tendon pulley injuries",
-                "authors": "Schöffl V, Hochholzer T, Winkelmann HP, Strecker W",
-                "year":    "2003",
-                "venue":   "Sports Medicine",
-                "url":     "https://pubmed.ncbi.nlm.nih.gov/12534470/",
-            },
-            {
-                "type":    "paper",
-                "title":   "Pulley injuries in rock climbers",
-                "authors": "Crowley TP",
-                "year":    "2012",
-                "venue":   "Journal of Hand and Microsurgery",
-                "url":     "https://pubmed.ncbi.nlm.nih.gov/23730141/",
-            },
-            {
-                "type":    "expert",
-                "title":   "Climbing-medicine researcher publishing biomechanical force studies on hangboard and crimp loading; informs grip-position rehab decisions.",
-                "authors": "Tyler Nelson, DC",
-                "venue":   "Camp4 Human Performance",
-                "url":     "https://www.camp4humanperformance.com/",
-            },
         ],
     },
     "pulley_a4": {
         "base_title": "A4 pulley strain",
-        "why": "Palm-side pain at the finger tip, almost always full-crimp loading on small holds.",
+        "why": "Palm-side pain over the middle segment of the finger, almost always from full-crimp loading on small holds.",
         "matches_if": [
-            "Sharp pain on the palm side of the finger near the DIP (fingertip) joint",
+            "Sharp pain on the palm side of the middle segment of the finger, between the two finger joints",
             "Worse on full crimp on small, hard edges",
-            "Tender to press at the distal third of the middle phalanx, palm side",
+            "Tender to press on the middle of the middle segment, palm side",
             "May have heard a small pop on a hard crimp move",
         ],
         "not_likely_if": [
             "Pain is at the base of the finger (consider A2)",
-            "Pain is in the middle of the finger (consider A3)",
+            "Pain is right on the middle knuckle (consider A3)",
             "Pain is on the side of the joint or back of the finger",
         ],
-        "quick_test": "Press at the distal end of the middle phalanx (just before the DIP joint) on the palm side. Sharp localized pain that reproduces during a small-edge full crimp is the A4 pattern.",
+        "quick_test": "Press on the palm side of the middle segment, halfway between the two finger joints. Sharp localized pain that also shows up on a small-edge full crimp is the A4 pattern.",
         "reasoning_basis": (
             "A4 is the second-most-injured pulley after A2 in climbers. It "
             "sits over the middle phalanx and is loaded heavily in full-crimp "
-            "positions on small holds. Isolated A4 ruptures present with sharp "
-            "palm-side pain at the fingertip-end of the finger, often after a "
-            "discrete pop on a small edge. The same Schöffl grading and "
-            "staged-loading rehab framework that drives A2 management applies "
-            "here — Grade 1 strains 1–3 weeks, Grade 3 full ruptures 8–16 "
-            "weeks. Combined A2+A4 ruptures bowstring more dramatically and "
+            "positions on small holds. Isolated A4 injuries present with sharp "
+            "palm-side pain over the middle segment of the finger, often after "
+            "a discrete pop on a small edge. The same Schöffl grading and "
+            "staged-loading rehab applies as for A2: about 6 weeks to full "
+            "climbing for a strain and about 3 months for a complete rupture. "
+            "Combined A2+A4 ruptures bowstring more dramatically and "
             "may need surgical evaluation."
         ),
         "sources": [
-            {
-                "type":    "paper",
-                "title":   "Injury and overuse syndromes in climbing — finger flexor tendon pulley injuries",
-                "authors": "Schöffl V, Hochholzer T, Winkelmann HP, Strecker W",
-                "year":    "2003",
-                "venue":   "Sports Medicine",
-                "url":     "https://pubmed.ncbi.nlm.nih.gov/12534470/",
-            },
-            {
-                "type":    "paper",
-                "title":   "Biomechanical investigation of the annular finger pulleys",
-                "authors": "Schöffl I, Oppelt K, Jüngert J, Schweizer A, Bayer T, Neuhuber W, Schöffl V",
-                "year":    "2009",
-                "venue":   "Journal of Biomechanics",
-                "url":     "https://pubmed.ncbi.nlm.nih.gov/19467663/",
-            },
-            {
-                "type":    "expert",
-                "title":   "Author of the Schöffl pulley grading system; surgical treatment guidance for combined A2+A4 ruptures.",
-                "authors": "Volker Schöffl, MD, PhD",
-                "venue":   "Klinikum Bamberg · IFSC Medical Commission",
-                "url":     "https://www.dav-medizin.de/",
-            },
-            {
-                "type":    "expert",
-                "title":   "Climbing-specific physical therapist; staged pulley rehab + open-hand reintroduction protocols apply across A2 and A4.",
-                "authors": "Esther Smith, DPT",
-                "venue":   "Grassroots Physical Therapy",
-                "url":     "https://grassrootsphysicaltherapy.com/",
-            },
         ],
     },
     "volar_plate": {
@@ -441,29 +254,6 @@ BUCKET_CONTENT: dict[str, dict] = {
             "consultation."
         ),
         "sources": [
-            {
-                "type":    "paper",
-                "title":   "Volar plate injuries of the proximal interphalangeal joint",
-                "authors": "Joyce KM, Joyce CW, Conroy F, Carroll SM",
-                "year":    "2014",
-                "venue":   "Journal of Plastic, Reconstructive & Aesthetic Surgery",
-                "url":     "https://pubmed.ncbi.nlm.nih.gov/24373841/",
-            },
-            {
-                "type":    "paper",
-                "title":   "Climbing injuries (review)",
-                "authors": "Cole KP, Uhl RL, Rosenbaum AJ",
-                "year":    "2020",
-                "venue":   "Journal of the American Academy of Orthopaedic Surgeons",
-                "url":     "https://pubmed.ncbi.nlm.nih.gov/32301823/",
-            },
-            {
-                "type":    "expert",
-                "title":   "Hand surgeon publishing on climbing-specific finger trauma, including volar plate avulsion patterns from pocket and crimp injuries.",
-                "authors": "Andreas Schweizer, MD",
-                "venue":   "Balgrist University Hospital, Zurich",
-                "url":     "https://www.balgrist.ch/",
-            },
         ],
     },
     "trigger_finger": {
@@ -502,21 +292,6 @@ BUCKET_CONTENT: dict[str, dict] = {
                 "venue":   "Current Reviews in Musculoskeletal Medicine",
                 "url":     "https://pubmed.ncbi.nlm.nih.gov/19468879/",
             },
-            {
-                "type":    "paper",
-                "title":   "A1 pulley release in rock climbers — outcomes and considerations",
-                "authors": "Schöffl V, Hochholzer T, Winkelmann HP",
-                "year":    "2009",
-                "venue":   "Journal of Hand Surgery (European)",
-                "url":     "https://pubmed.ncbi.nlm.nih.gov/19414420/",
-            },
-            {
-                "type":    "expert",
-                "title":   "Climbing physical therapist; specifically addresses the difference between climbing-induced flexor irritation and classic A1 trigger finger in his rehab content.",
-                "authors": "Jared Vagy, DPT",
-                "venue":   "The Climbing Doctor",
-                "url":     "https://theclimbingdoctor.com/",
-            },
         ],
     },
     "mallet_finger": {
@@ -547,29 +322,6 @@ BUCKET_CONTENT: dict[str, dict] = {
             "require surgical fixation."
         ),
         "sources": [
-            {
-                "type":    "paper",
-                "title":   "Mallet finger injuries",
-                "authors": "Lin JS, Samora JB",
-                "year":    "2018",
-                "venue":   "Journal of Hand Surgery (American)",
-                "url":     "https://pubmed.ncbi.nlm.nih.gov/29173931/",
-            },
-            {
-                "type":    "paper",
-                "title":   "Conservative versus surgical treatment of mallet finger: a systematic review",
-                "authors": "Handoll HHG, Vaghela MV",
-                "year":    "2017",
-                "venue":   "Cochrane Database of Systematic Reviews",
-                "url":     "https://pubmed.ncbi.nlm.nih.gov/15846659/",
-            },
-            {
-                "type":    "expert",
-                "title":   "Hand surgeon and IFSC medical commission member; manages climbing-related extensor tendon injuries from impact mechanisms.",
-                "authors": "Volker Schöffl, MD, PhD",
-                "venue":   "Klinikum Bamberg",
-                "url":     "https://www.dav-medizin.de/",
-            },
         ],
     },
     "jersey_finger": {
@@ -600,29 +352,6 @@ BUCKET_CONTENT: dict[str, dict] = {
             "drives the urgency."
         ),
         "sources": [
-            {
-                "type":    "paper",
-                "title":   "Avulsions of the flexor digitorum profundus",
-                "authors": "Leddy JP, Packer JW",
-                "year":    "1977",
-                "venue":   "Journal of Hand Surgery (American)",
-                "url":     "https://pubmed.ncbi.nlm.nih.gov/903381/",
-            },
-            {
-                "type":    "paper",
-                "title":   "Jersey finger: avulsion injuries of the flexor digitorum profundus tendon",
-                "authors": "Tuttle HG, Olvey SP, Stern PJ",
-                "year":    "2006",
-                "venue":   "Hand Clinics",
-                "url":     "https://pubmed.ncbi.nlm.nih.gov/16713480/",
-            },
-            {
-                "type":    "expert",
-                "title":   "Hand surgeon publishing on climbing-specific tendon injuries and the surgical window for jersey finger repair in climbers.",
-                "authors": "Andreas Schweizer, MD",
-                "venue":   "Balgrist University Hospital, Zurich",
-                "url":     "https://www.balgrist.ch/",
-            },
         ],
     },
     "sagittal_band_rupture": {
@@ -652,29 +381,6 @@ BUCKET_CONTENT: dict[str, dict] = {
             "ruptures need surgical reconstruction."
         ),
         "sources": [
-            {
-                "type":    "paper",
-                "title":   "Sagittal band injuries — diagnosis and management",
-                "authors": "Catalano LW, Gupta S, Ragland R, Glickel SZ, Johnson C, Barron OA",
-                "year":    "2006",
-                "venue":   "Journal of Hand Surgery (American)",
-                "url":     "https://pubmed.ncbi.nlm.nih.gov/16443094/",
-            },
-            {
-                "type":    "paper",
-                "title":   "Closed traumatic ruptures of the sagittal band of the extensor digitorum communis",
-                "authors": "Rayan GM, Murray D",
-                "year":    "1994",
-                "venue":   "Journal of Hand Surgery (American)",
-                "url":     "https://pubmed.ncbi.nlm.nih.gov/8201199/",
-            },
-            {
-                "type":    "expert",
-                "title":   "Climbing-medicine surgeon; lectures on extensor-side injuries from impact mechanisms in bouldering.",
-                "authors": "Volker Schöffl, MD, PhD",
-                "venue":   "Klinikum Bamberg",
-                "url":     "https://www.dav-medizin.de/",
-            },
         ],
     },
     "hamate_hook_fracture": {
@@ -704,29 +410,6 @@ BUCKET_CONTENT: dict[str, dict] = {
             "casting if caught early."
         ),
         "sources": [
-            {
-                "type":    "paper",
-                "title":   "Fracture of the hook of the hamate: diagnosis and management",
-                "authors": "Stark HH, Chao EK, Zemel NP, Rickard TA, Ashworth CR",
-                "year":    "1989",
-                "venue":   "Journal of Bone and Joint Surgery (American)",
-                "url":     "https://pubmed.ncbi.nlm.nih.gov/2715625/",
-            },
-            {
-                "type":    "paper",
-                "title":   "Wrist injuries in rock climbers — including hook of hamate fractures",
-                "authors": "Bollen SR",
-                "year":    "1988",
-                "venue":   "British Journal of Sports Medicine",
-                "url":     "https://pubmed.ncbi.nlm.nih.gov/3167501/",
-            },
-            {
-                "type":    "expert",
-                "title":   "Hand surgeon publishing on climbing-specific wrist injuries; emphasizes the high miss rate of hook of hamate on plain films.",
-                "authors": "Andreas Schweizer, MD",
-                "venue":   "Balgrist University Hospital, Zurich",
-                "url":     "https://www.balgrist.ch/",
-            },
         ],
     },
     "pip_synovitis": {
@@ -757,36 +440,6 @@ BUCKET_CONTENT: dict[str, dict] = {
             "attention when pain or function changes."
         ),
         "sources": [
-            {
-                "type":    "paper",
-                "title":   "Structural finger joint changes in long-term sport climbers",
-                "authors": "Schöffl I, Schöffl V, Dötsch J, Dörr HG, Jüngert J",
-                "year":    "2018",
-                "venue":   "Journal of Hand Surgery (European)",
-                "url":     "https://pubmed.ncbi.nlm.nih.gov/30016915/",
-            },
-            {
-                "type":    "paper",
-                "title":   "Long-term radiographic adaptations to stress of high-level alpine climbers",
-                "authors": "Bayer T, Schweizer A",
-                "year":    "2009",
-                "venue":   "Journal of Hand Surgery (European)",
-                "url":     "https://pubmed.ncbi.nlm.nih.gov/19282406/",
-            },
-            {
-                "type":    "expert",
-                "title":   "Hand surgeon at Balgrist; publishes extensively on long-term finger adaptation and management of synovitis in lifelong climbers.",
-                "authors": "Andreas Schweizer, MD",
-                "venue":   "Balgrist University Hospital, Zurich",
-                "url":     "https://www.balgrist.ch/",
-            },
-            {
-                "type":    "expert",
-                "title":   "Climbing PT; load-management framework for chronic PIP capsular changes and ongoing climbing with synovitis.",
-                "authors": "Esther Smith, DPT",
-                "venue":   "Grassroots Physical Therapy",
-                "url":     "https://grassrootsphysicaltherapy.com/",
-            },
         ],
     },
 
@@ -815,12 +468,6 @@ BUCKET_CONTENT: dict[str, dict] = {
             "progressive isometric → isotonic loading once pain is below 3/10."
         ),
         "sources": [
-            {"type": "paper", "title": "Wrist injuries in rock climbers", "authors": "Bollen SR",
-             "year": "1988", "venue": "British Journal of Sports Medicine",
-             "url": "https://pubmed.ncbi.nlm.nih.gov/3167501/"},
-            {"type": "expert", "title": "Climbing PT; tendinopathy load-management framework with isometric → isotonic progression.",
-             "authors": "Steven Low", "venue": "Overcoming Tendonitis",
-             "url": "https://stevenlow.org/"},
         ],
     },
     "scaphoid_fracture": {
@@ -849,17 +496,6 @@ BUCKET_CONTENT: dict[str, dict] = {
             "suspected scaphoid without imaging clearance."
         ),
         "sources": [
-            {"type": "paper", "title": "Scaphoid fractures: a review of suspected fracture management",
-             "authors": "Yin ZG, Zhang JB, Kan SL, Wang XG", "year": "2010",
-             "venue": "Clinical Orthopaedics and Related Research",
-             "url": "https://pubmed.ncbi.nlm.nih.gov/19798537/"},
-            {"type": "paper", "title": "Climbing injuries (review)",
-             "authors": "Cole KP, Uhl RL, Rosenbaum AJ", "year": "2020",
-             "venue": "Journal of the American Academy of Orthopaedic Surgeons",
-             "url": "https://pubmed.ncbi.nlm.nih.gov/32301823/"},
-            {"type": "expert", "title": "IFSC medical commission; scaphoid screening guidance for falls onto outstretched hand in climbing.",
-             "authors": "Volker Schöffl, MD, PhD", "venue": "Klinikum Bamberg",
-             "url": "https://www.dav-medizin.de/"},
         ],
     },
     "tfcc": {
@@ -889,13 +525,6 @@ BUCKET_CONTENT: dict[str, dict] = {
             "MRI and hand-surgery consult to rule out a peripheral tear."
         ),
         "sources": [
-            {"type": "paper", "title": "Triangular fibrocartilage complex injuries: a review",
-             "authors": "Ahn AK, Chang D, Plate AM", "year": "2006",
-             "venue": "Bulletin of the NYU Hospital for Joint Diseases",
-             "url": "https://pubmed.ncbi.nlm.nih.gov/17155917/"},
-            {"type": "expert", "title": "Climbing PT; rotational-load rehab progressions for TFCC and ulnar wrist pain.",
-             "authors": "Jared Vagy, DPT", "venue": "The Climbing Doctor",
-             "url": "https://theclimbingdoctor.com/"},
         ],
     },
     "de_quervain": {
@@ -927,9 +556,6 @@ BUCKET_CONTENT: dict[str, dict] = {
             {"type": "paper", "title": "De Quervain's tenosynovitis: a review of the rehabilitative options",
              "authors": "Goel R, Abzug JM", "year": "2015",
              "venue": "Hand (NY)", "url": "https://pubmed.ncbi.nlm.nih.gov/25762881/"},
-            {"type": "expert", "title": "Climbing PT; pinch-grip load management and thumb-side rehab progressions.",
-             "authors": "Esther Smith, DPT", "venue": "Grassroots Physical Therapy",
-             "url": "https://grassrootsphysicaltherapy.com/"},
         ],
     },
 
@@ -961,20 +587,6 @@ BUCKET_CONTENT: dict[str, dict] = {
             "campus, hangboard, hard pulls) is necessary during the rebuild."
         ),
         "sources": [
-            {"type": "paper", "title": "Heavy slow resistance versus eccentric training as treatment for Achilles tendinopathy: a randomized controlled trial",
-             "authors": "Beyer R, Kongsgaard M, Hougs Kjær B, Øhlenschlæger T, Kjær M, Magnusson SP",
-             "year": "2015", "venue": "American Journal of Sports Medicine",
-             "url": "https://pubmed.ncbi.nlm.nih.gov/25979274/"},
-            {"type": "paper", "title": "Climbing injuries (review)",
-             "authors": "Cole KP, Uhl RL, Rosenbaum AJ", "year": "2020",
-             "venue": "Journal of the American Academy of Orthopaedic Surgeons",
-             "url": "https://pubmed.ncbi.nlm.nih.gov/32301823/"},
-            {"type": "expert", "title": "Author of 'Overcoming Tendonitis'; HSR/isometric loading protocols specifically adapted for climbing-elbow rehab.",
-             "authors": "Steven Low", "venue": "Overcoming Tendonitis",
-             "url": "https://stevenlow.org/"},
-            {"type": "expert", "title": "Climbing PT YouTube series; widely-used climber's elbow rehab progressions and load management.",
-             "authors": "Jason Hooper, DPT", "venue": "Hooper's Beta",
-             "url": "https://www.hoopersbeta.com/"},
         ],
     },
     "lateral_epicondylitis": {
@@ -1003,13 +615,6 @@ BUCKET_CONTENT: dict[str, dict] = {
             "loading backbone."
         ),
         "sources": [
-            {"type": "paper", "title": "Lateral epicondylitis: an overview of pathogenesis and treatment",
-             "authors": "Bisset L, Vicenzino B", "year": "2015",
-             "venue": "Journal of Physiotherapy",
-             "url": "https://pubmed.ncbi.nlm.nih.gov/26043936/"},
-            {"type": "expert", "title": "Tendinopathy load-management framework with extensor-side variations for climbers.",
-             "authors": "Steven Low", "venue": "Overcoming Tendonitis",
-             "url": "https://stevenlow.org/"},
         ],
     },
     "cubital_tunnel": {
@@ -1038,13 +643,6 @@ BUCKET_CONTENT: dict[str, dict] = {
             "sleeping position is often as important as climbing modifications."
         ),
         "sources": [
-            {"type": "paper", "title": "Cubital tunnel syndrome — diagnosis and management",
-             "authors": "Palmer BA, Hughes TB", "year": "2010",
-             "venue": "Journal of Hand Surgery (American)",
-             "url": "https://pubmed.ncbi.nlm.nih.gov/20141905/"},
-            {"type": "expert", "title": "Climbing PT; addresses nerve-irritation rehab including sleep posture for cubital tunnel.",
-             "authors": "Jared Vagy, DPT", "venue": "The Climbing Doctor",
-             "url": "https://theclimbingdoctor.com/"},
         ],
     },
     "distal_biceps": {
@@ -1074,13 +672,6 @@ BUCKET_CONTENT: dict[str, dict] = {
             "elbow weakness."
         ),
         "sources": [
-            {"type": "paper", "title": "Distal biceps tendon injuries: diagnosis and treatment",
-             "authors": "Sutton KM, Dodds SD, Ahmad CS, Sethi PM", "year": "2010",
-             "venue": "Journal of the American Academy of Orthopaedic Surgeons",
-             "url": "https://pubmed.ncbi.nlm.nih.gov/20051403/"},
-            {"type": "expert", "title": "Climbing-medicine surgeon; managed climbing-specific distal biceps repairs.",
-             "authors": "Volker Schöffl, MD, PhD", "venue": "Klinikum Bamberg",
-             "url": "https://www.dav-medizin.de/"},
         ],
     },
 
@@ -1112,20 +703,6 @@ BUCKET_CONTENT: dict[str, dict] = {
             "phase, then graded reintroduction."
         ),
         "sources": [
-            {"type": "paper", "title": "Rotator cuff disorders: a survey of current physiotherapy practice",
-             "authors": "Littlewood C, May S, Walters S", "year": "2012",
-             "venue": "Journal of Manipulative and Physiological Therapeutics",
-             "url": "https://pubmed.ncbi.nlm.nih.gov/22534243/"},
-            {"type": "paper", "title": "Climbing injuries (review)",
-             "authors": "Cole KP, Uhl RL, Rosenbaum AJ", "year": "2020",
-             "venue": "Journal of the American Academy of Orthopaedic Surgeons",
-             "url": "https://pubmed.ncbi.nlm.nih.gov/32301823/"},
-            {"type": "expert", "title": "Climbing PT; widely-shared rotator-cuff and antagonist-balance protocols for climbers.",
-             "authors": "Jason Hooper, DPT", "venue": "Hooper's Beta",
-             "url": "https://www.hoopersbeta.com/"},
-            {"type": "expert", "title": "Climbing PT; addresses scapular stabilization and posterior shoulder load in climbing rehab.",
-             "authors": "Esther Smith, DPT", "venue": "Grassroots Physical Therapy",
-             "url": "https://grassrootsphysicaltherapy.com/"},
         ],
     },
     "slap_tear": {
@@ -1147,8 +724,8 @@ BUCKET_CONTENT: dict[str, dict] = {
             "SLAP (Superior Labrum Anterior to Posterior) tears are labral "
             "injuries at the biceps anchor on the glenoid. Climbers most often "
             "get them from dynamic catches with the arm overhead and externally "
-            "rotated — a lock-off campus, a dyno-catch with the elbow extending "
-            "under high tension. Symptoms include deep shoulder pain, clicking "
+            "rotated: catching a dyno, catching a fall on an outstretched arm, "
+            "or hard overhead pulling. Symptoms include deep shoulder pain, clicking "
             "or popping with overhead motion, and weakness with biceps-loaded "
             "tests (O'Brien's, Speed's). Conservative rehab focused on "
             "scapular stability + posterior cuff is first-line; persistent "
@@ -1156,13 +733,10 @@ BUCKET_CONTENT: dict[str, dict] = {
             "and orthopedic consult."
         ),
         "sources": [
-            {"type": "paper", "title": "SLAP lesions: an update on recognition and treatment",
+            {"type": "paper", "title": "SLAP lesions of the shoulder",
              "authors": "Snyder SJ, Karzel RP, Del Pizzo W, Ferkel RD, Friedman MJ",
              "year": "1990", "venue": "Arthroscopy",
              "url": "https://pubmed.ncbi.nlm.nih.gov/2264894/"},
-            {"type": "expert", "title": "Climbing-medicine surgeon; manages climbing-specific labral injuries from dynamic loading.",
-             "authors": "Volker Schöffl, MD, PhD", "venue": "Klinikum Bamberg",
-             "url": "https://www.dav-medizin.de/"},
         ],
     },
     "shoulder_instability_bankart": {
@@ -1192,13 +766,6 @@ BUCKET_CONTENT: dict[str, dict] = {
             "older first-time dislocators may trial structured rehab first."
         ),
         "sources": [
-            {"type": "paper", "title": "Management of first-time anterior shoulder dislocations: a systematic review",
-             "authors": "Polyzois I, Dattani R, Gupta R, Levy O, Narvani AA",
-             "year": "2016", "venue": "Open Orthopaedics Journal",
-             "url": "https://pubmed.ncbi.nlm.nih.gov/27708738/"},
-            {"type": "expert", "title": "Climbing surgeon; addresses dynamic-catch instability events in competitive boulderers.",
-             "authors": "Volker Schöffl, MD, PhD", "venue": "Klinikum Bamberg",
-             "url": "https://www.dav-medizin.de/"},
         ],
     },
     "ac_joint": {
@@ -1228,13 +795,6 @@ BUCKET_CONTENT: dict[str, dict] = {
             "onto an outstretched arm from height."
         ),
         "sources": [
-            {"type": "paper", "title": "Acromioclavicular joint injuries: diagnosis and management",
-             "authors": "Mazzocca AD, Arciero RA, Bicos J", "year": "2007",
-             "venue": "American Journal of Sports Medicine",
-             "url": "https://pubmed.ncbi.nlm.nih.gov/17244786/"},
-            {"type": "expert", "title": "Climbing PT; AC and scapular-region rehab progressions following falls.",
-             "authors": "Jared Vagy, DPT", "venue": "The Climbing Doctor",
-             "url": "https://theclimbingdoctor.com/"},
         ],
     },
 
@@ -1264,13 +824,6 @@ BUCKET_CONTENT: dict[str, dict] = {
             "warrants MRI to evaluate meniscus and posterolateral corner."
         ),
         "sources": [
-            {"type": "paper", "title": "Knee injuries in competitive rock climbers",
-             "authors": "Schöffl V, Pöpsel C, Küpper T", "year": "2009",
-             "venue": "Wilderness & Environmental Medicine",
-             "url": "https://pubmed.ncbi.nlm.nih.gov/19737030/"},
-            {"type": "expert", "title": "Climbing PT; heel-hook knee mechanism and structured return-to-climb after LCL strain.",
-             "authors": "Jared Vagy, DPT", "venue": "The Climbing Doctor",
-             "url": "https://theclimbingdoctor.com/"},
         ],
     },
     "it_band": {
@@ -1289,8 +842,8 @@ BUCKET_CONTENT: dict[str, dict] = {
         ],
         "quick_test": "Stand on the sore leg and do slow small knee bends, or step down off a low step. Burning on the outer knee early in the bend that fades as you straighten fits IT band irritation.",
         "reasoning_basis": (
-            "IT band friction syndrome presents as lateral knee pain at ~30° "
-            "of flexion — the friction point as the IT band rolls over the "
+            "IT band syndrome presents as lateral knee pain at ~30° of "
+            "flexion, where the band compresses the sensitive tissue over the "
             "lateral femoral epicondyle. In climbers, drop-knee positions and "
             "repetitive high-stepping load this exact range repeatedly. Hip "
             "abductor weakness + tight TFL are the proximal drivers. Rehab: "
@@ -1298,13 +851,6 @@ BUCKET_CONTENT: dict[str, dict] = {
             "with progressive hip + lateral chain loading."
         ),
         "sources": [
-            {"type": "paper", "title": "The iliotibial band: clinical and biomechanical considerations",
-             "authors": "Fairclough J, Hayashi K, Toumi H, et al.", "year": "2006",
-             "venue": "Journal of Anatomy",
-             "url": "https://pubmed.ncbi.nlm.nih.gov/16637877/"},
-            {"type": "expert", "title": "Climbing PT; lateral hip and IT band rehab strategies for drop-knee-heavy climbing.",
-             "authors": "Esther Smith, DPT", "venue": "Grassroots Physical Therapy",
-             "url": "https://grassrootsphysicaltherapy.com/"},
         ],
     },
     "meniscus_tear": {
@@ -1334,18 +880,11 @@ BUCKET_CONTENT: dict[str, dict] = {
             "arthroscopic evaluation."
         ),
         "sources": [
-            {"type": "paper", "title": "Diagnostic accuracy of clinical tests for meniscal tears: a systematic review and meta-analysis",
-             "authors": "Hegedus EJ, Cook C, Hasselblad V, Goode A, McCrory DC",
-             "year": "2007", "venue": "Journal of Orthopaedic & Sports Physical Therapy",
-             "url": "https://pubmed.ncbi.nlm.nih.gov/17612356/"},
-            {"type": "expert", "title": "Climbing-medicine surgeon; managing meniscal injuries from heel-hook mechanisms in boulderers.",
-             "authors": "Volker Schöffl, MD, PhD", "venue": "Klinikum Bamberg",
-             "url": "https://www.dav-medizin.de/"},
         ],
     },
     "patellar_tendinopathy": {
         "base_title": "Patellar tendinopathy",
-        "why": "Below-kneecap pain; worse the day after climbing than during. High steps, rockovers and landings load it most.",
+        "why": "Below-kneecap pain; worse the day after climbing than during. High steps, rock-overs and hard landings load it most.",
         "matches_if": [
             "Pain just below the kneecap, at the top of the tendon",
             "It is worse the day after climbing than during the session",
@@ -1360,24 +899,16 @@ BUCKET_CONTENT: dict[str, dict] = {
         "quick_test": "Stand on the sore leg and slowly bend the knee to a half squat, ideally facing down a slight slope. Pain at the bottom tip of the kneecap that gets worse as you go deeper fits patellar tendinopathy.",
         "reasoning_basis": (
             "Patellar tendinopathy (\"jumper's knee\") in climbers most commonly "
-            "follows volume spikes in bouldering with lots of high steps, "
-            "rockovers and jumps down from the wall. The quads load the tendon "
-            "every time you press up out of a deep knee bend or absorb a "
-            "landing. Tendinopathy management has shifted away from rest "
+            "follows volume spikes in high steps, rock-overs and boulder "
+            "landings. The quads load the tendon whenever they straighten a "
+            "deeply bent knee under body weight. Tendinopathy management has shifted away from rest "
             "toward progressive loading: isometric holds (Spanish squat, leg "
             "extension iso) in the irritable phase, then heavy slow resistance "
             "(HSR) or eccentric decline-squat protocols once pain is below 3/10. "
-            "Cutting back on deep high steps, rockovers and jump-offs is "
-            "necessary during the rebuild."
+            "Cut back high steps, rock-overs and jumping down during the "
+            "rebuild."
         ),
         "sources": [
-            {"type": "paper", "title": "Heavy slow resistance versus eccentric training for patellar tendinopathy: a randomized controlled trial",
-             "authors": "Kongsgaard M, Kovanen V, Aagaard P, et al.", "year": "2009",
-             "venue": "American Journal of Sports Medicine",
-             "url": "https://pubmed.ncbi.nlm.nih.gov/19589872/"},
-            {"type": "expert", "title": "Author of 'Overcoming Tendonitis'; HSR protocols adapted for climbing-specific patellar tendinopathy.",
-             "authors": "Steven Low", "venue": "Overcoming Tendonitis",
-             "url": "https://stevenlow.org/"},
         ],
     },
     "acute_knee_ligament_meniscus": {
@@ -1406,16 +937,6 @@ BUCKET_CONTENT: dict[str, dict] = {
             "effusion without imaging clearance."
         ),
         "sources": [
-            {"type": "paper", "title": "The Ottawa knee rule for the use of conventional radiography in acute knee injuries",
-             "authors": "Stiell IG, Greenberg GH, Wells GA, et al.", "year": "1996",
-             "venue": "JAMA", "url": "https://pubmed.ncbi.nlm.nih.gov/8531283/"},
-            {"type": "paper", "title": "Knee injuries in competitive rock climbers",
-             "authors": "Schöffl V, Pöpsel C, Küpper T", "year": "2009",
-             "venue": "Wilderness & Environmental Medicine",
-             "url": "https://pubmed.ncbi.nlm.nih.gov/19737030/"},
-            {"type": "expert", "title": "Climbing-medicine surgeon; acute knee triage and return-to-climb criteria.",
-             "authors": "Volker Schöffl, MD, PhD", "venue": "Klinikum Bamberg",
-             "url": "https://www.dav-medizin.de/"},
         ],
     },
 
@@ -1446,13 +967,6 @@ BUCKET_CONTENT: dict[str, dict] = {
             "worth imaging if symptoms persist >4–6 weeks."
         ),
         "sources": [
-            {"type": "paper", "title": "Acute hip flexor injuries: assessment and management",
-             "authors": "Tyler TF, Fukunaga T, Gellert J", "year": "2014",
-             "venue": "International Journal of Sports Physical Therapy",
-             "url": "https://pubmed.ncbi.nlm.nih.gov/25540709/"},
-            {"type": "expert", "title": "Climbing PT; hip-flexor rehab and high-step load progression for climbers.",
-             "authors": "Jared Vagy, DPT", "venue": "The Climbing Doctor",
-             "url": "https://theclimbingdoctor.com/"},
         ],
     },
     "hip_impingement": {
@@ -1473,24 +987,16 @@ BUCKET_CONTENT: dict[str, dict] = {
         "reasoning_basis": (
             "Femoroacetabular impingement (FAI) is bony overgrowth (cam or "
             "pincer) at the femoral neck or acetabular rim that pinches at "
-            "end-range flexion with internal rotation. That is the position "
-            "demanded by drop knees, deep high steps and rockovers. Frog "
-            "positions turn the hip outward instead, so they are a less likely "
-            "trigger. Climbers with FAI anatomy often discover it via deep "
-            "groin pain that doesn't resolve with standard hip-flexor rehab. "
-            "FADIR test is the typical clinical screen; MRI arthrogram confirms "
-            "labral involvement. Management ranges from rehab and activity "
-            "modification to arthroscopic osteoplasty depending on severity and "
-            "symptom burden."
+            "end-range flexion + internal rotation — exactly the position "
+            "demanded by high steps, rock-overs and drop knees. Climbers "
+            "with FAI anatomy often discover it via deep groin pain that "
+            "doesn't resolve with standard hip-flexor rehab. FADIR test is "
+            "the typical clinical screen; MRI arthrogram confirms labral "
+            "involvement. Management ranges from rehab + activity modification "
+            "to arthroscopic osteoplasty depending on severity and symptom "
+            "burden."
         ),
         "sources": [
-            {"type": "paper", "title": "Femoroacetabular impingement: a review of current concepts",
-             "authors": "Ganz R, Parvizi J, Beck M, Leunig M, Nötzli H, Siebenrock KA",
-             "year": "2003", "venue": "Clinical Orthopaedics and Related Research",
-             "url": "https://pubmed.ncbi.nlm.nih.gov/14646738/"},
-            {"type": "expert", "title": "Climbing PT; FAI-aware rehab and high-step position modifications for climbers.",
-             "authors": "Esther Smith, DPT", "venue": "Grassroots Physical Therapy",
-             "url": "https://grassrootsphysicaltherapy.com/"},
         ],
     },
     "adductor_strain": {
@@ -1518,13 +1024,6 @@ BUCKET_CONTENT: dict[str, dict] = {
             "tendinopathy or sports hernia."
         ),
         "sources": [
-            {"type": "paper", "title": "Acute groin injury in athletes: assessment and management",
-             "authors": "Tyler TF, Silvers HJ, Gerhardt MB, Nicholas SJ",
-             "year": "2010", "venue": "Current Sports Medicine Reports",
-             "url": "https://pubmed.ncbi.nlm.nih.gov/20071925/"},
-            {"type": "expert", "title": "Climbing PT; addresses adductor loading and Copenhagen-style rehab for stem-heavy climbers.",
-             "authors": "Jared Vagy, DPT", "venue": "The Climbing Doctor",
-             "url": "https://theclimbingdoctor.com/"},
         ],
     },
     "hip_labral": {
@@ -1554,13 +1053,6 @@ BUCKET_CONTENT: dict[str, dict] = {
             "functional limitation."
         ),
         "sources": [
-            {"type": "paper", "title": "The acetabular labrum: review of current concepts",
-             "authors": "Lewis CL, Sahrmann SA", "year": "2006",
-             "venue": "Physical Therapy",
-             "url": "https://pubmed.ncbi.nlm.nih.gov/16386065/"},
-            {"type": "expert", "title": "Climbing PT; conservative labral rehab and FAI-aware movement modifications for climbers.",
-             "authors": "Esther Smith, DPT", "venue": "Grassroots Physical Therapy",
-             "url": "https://grassrootsphysicaltherapy.com/"},
         ],
     },
 
@@ -1593,13 +1085,6 @@ BUCKET_CONTENT: dict[str, dict] = {
             "necessary while rebuilding."
         ),
         "sources": [
-            {"type": "paper", "title": "Triceps tendon disorders: a literature review",
-             "authors": "Madsen M, Marx RG, Millett PJ, Rodeo SA, Sperling JW, Warren RF",
-             "year": "2006", "venue": "Sports Medicine and Arthroscopy Review",
-             "url": "https://pubmed.ncbi.nlm.nih.gov/18004214/"},
-            {"type": "expert", "title": "HSR-based tendinopathy framework with application to elbow posterior overuse in climbing.",
-             "authors": "Steven Low", "venue": "Overcoming Tendonitis",
-             "url": "https://stevenlow.org/"},
         ],
     },
     "long_head_triceps_strain": {
@@ -1628,18 +1113,11 @@ BUCKET_CONTENT: dict[str, dict] = {
             "tendon tear at the scapular origin."
         ),
         "sources": [
-            {"type": "paper", "title": "Muscle strain injuries: clinical and basic aspects",
-             "authors": "Jarvinen TA, Jarvinen TL, Kaariainen M, Kalimo H, Jarvinen M",
-             "year": "2005", "venue": "Medicine & Science in Sports & Exercise",
-             "url": "https://pubmed.ncbi.nlm.nih.gov/15735379/"},
-            {"type": "expert", "title": "Climbing PT; lock-off rehab progressions for posterior arm and elbow.",
-             "authors": "Jason Hooper, DPT", "venue": "Hooper's Beta",
-             "url": "https://www.hoopersbeta.com/"},
         ],
     },
     "posterior_elbow_impingement": {
         "base_title": "Posterior elbow impingement",
-        "why": "Pinching at the back of the elbow at full extension, more common with repeated mantles, dead hangs and locking the arm out straight.",
+        "why": "Pinching at the back of the elbow at full extension, common with mantles, dead hangs and locking out at the top of a press.",
         "matches_if": [
             "A pinch or sharp pain at the back of the elbow when the arm is fully straight",
             "The middle of the range is pain free",
@@ -1653,24 +1131,16 @@ BUCKET_CONTENT: dict[str, dict] = {
         ],
         "quick_test": "Straighten the elbow fully and give it a gentle extra push at the end with your other hand. A pinch at the back of the elbow only at that end point fits posterior impingement.",
         "reasoning_basis": (
-            "Posterior elbow impingement (\"boxer's elbow\") is pinching of soft "
-            "tissue or bone spurs at the back of the elbow when it is forced "
-            "fully straight. In climbers it surfaces with repeated mantles, "
-            "dead hangs and straight-arm moves that snap the elbow fully "
-            "straight, such as locking out at the top of a mantle press. "
-            "Conservative care includes modifying end-range extension load and "
-            "addressing scapular stability and triceps balance; persistent "
-            "mechanical symptoms or loose bodies on imaging may warrant "
-            "arthroscopic debridement."
+            "Posterior elbow impingement (\"boxer's elbow\") is pinching of "
+            "soft tissue or osteophytes in the olecranon fossa during forced "
+            "elbow extension. In climbers it surfaces with repeated mantles "
+            "or locking the arm out at the top of a press — anyone who climbs into lots of "
+            "deep press positions over time. Conservative care includes "
+            "modifying terminal extension load and addressing scapular "
+            "stability + triceps balance; persistent mechanical symptoms or "
+            "loose bodies on imaging may warrant arthroscopic debridement."
         ),
         "sources": [
-            {"type": "paper", "title": "Posterior elbow impingement: an overview",
-             "authors": "Ahmad CS, ElAttrache NS", "year": "2004",
-             "venue": "Sports Medicine and Arthroscopy Review",
-             "url": "https://pubmed.ncbi.nlm.nih.gov/15022086/"},
-            {"type": "expert", "title": "Climbing PT; addresses posterior elbow mechanics during press / lock-off positions.",
-             "authors": "Jared Vagy, DPT", "venue": "The Climbing Doctor",
-             "url": "https://theclimbingdoctor.com/"},
         ],
     },
     "triceps_overuse_doms": {
@@ -1703,9 +1173,6 @@ BUCKET_CONTENT: dict[str, dict] = {
              "authors": "Cheung K, Hume P, Maxwell L", "year": "2003",
              "venue": "Sports Medicine",
              "url": "https://pubmed.ncbi.nlm.nih.gov/12617692/"},
-            {"type": "expert", "title": "Volume-management and recovery framework for climbing-specific training spikes.",
-             "authors": "Steven Low", "venue": "Overcoming Gravity",
-             "url": "https://stevenlow.org/"},
         ],
     },
 
@@ -1734,12 +1201,6 @@ BUCKET_CONTENT: dict[str, dict] = {
             "retraction strength + thoracic mobility, return to volume gradually."
         ),
         "sources": [
-            {"type": "expert", "title": "Climbing PT; scapular control + retraction rehab framework for steep-pulling climbers.",
-             "authors": "Esther Smith, DPT", "venue": "Grassroots Physical Therapy",
-             "url": "https://grassrootsphysicaltherapy.com/"},
-            {"type": "expert", "title": "Climbing PT; widely-shared mid-back rehab progressions for steep climbing.",
-             "authors": "Jason Hooper, DPT", "venue": "Hooper's Beta",
-             "url": "https://www.hoopersbeta.com/"},
         ],
     },
     "upper_trap_overactivity": {
@@ -1768,12 +1229,6 @@ BUCKET_CONTENT: dict[str, dict] = {
             "don't shrug)."
         ),
         "sources": [
-            {"type": "expert", "title": "Climbing PT; scapular balance and lower-trap activation work specifically for hangboarding climbers.",
-             "authors": "Jared Vagy, DPT", "venue": "The Climbing Doctor",
-             "url": "https://theclimbingdoctor.com/"},
-            {"type": "expert", "title": "Climbing PT; addresses upper-trap dominance and breath-pattern contributors.",
-             "authors": "Esther Smith, DPT", "venue": "Grassroots Physical Therapy",
-             "url": "https://grassrootsphysicaltherapy.com/"},
         ],
     },
     "scapular_dyskinesis": {
@@ -1803,13 +1258,6 @@ BUCKET_CONTENT: dict[str, dict] = {
             "downstream rotator cuff and labral problems."
         ),
         "sources": [
-            {"type": "paper", "title": "Scapular dyskinesis and its relation to shoulder pain",
-             "authors": "Kibler WB, McMullen J", "year": "2003",
-             "venue": "Journal of the American Academy of Orthopaedic Surgeons",
-             "url": "https://pubmed.ncbi.nlm.nih.gov/12670137/"},
-            {"type": "expert", "title": "Climbing PT; scapular-stability rehab framework for climber-specific imbalances.",
-             "authors": "Jason Hooper, DPT", "venue": "Hooper's Beta",
-             "url": "https://www.hoopersbeta.com/"},
         ],
     },
     "levator_scapulae_strain": {
@@ -1837,9 +1285,6 @@ BUCKET_CONTENT: dict[str, dict] = {
             "neck breaks address the root."
         ),
         "sources": [
-            {"type": "expert", "title": "Climbing PT; belayer neck syndrome and levator-specific rehab.",
-             "authors": "Jared Vagy, DPT", "venue": "The Climbing Doctor",
-             "url": "https://theclimbingdoctor.com/"},
         ],
     },
     "thoracic_spine_hypomobility": {
@@ -1868,13 +1313,6 @@ BUCKET_CONTENT: dict[str, dict] = {
             "shoulder treatment."
         ),
         "sources": [
-            {"type": "paper", "title": "The role of thoracic spine mobility in shoulder pain: a systematic review",
-             "authors": "Heneghan NR, Smith R, Tyros I, et al.", "year": "2019",
-             "venue": "BMJ Open Sport & Exercise Medicine",
-             "url": "https://pubmed.ncbi.nlm.nih.gov/31548904/"},
-            {"type": "expert", "title": "Climbing PT; thoracic-mobility-first approach for upper-back and shoulder pain in climbers.",
-             "authors": "Esther Smith, DPT", "venue": "Grassroots Physical Therapy",
-             "url": "https://grassrootsphysicaltherapy.com/"},
         ],
     },
     "costovertebral_rib_dysfunction": {
@@ -1903,9 +1341,6 @@ BUCKET_CONTENT: dict[str, dict] = {
             "costochondritis vs rib stress fracture."
         ),
         "sources": [
-            {"type": "expert", "title": "Climbing PT; rib + thoracic dysfunction rehab for twisting-heavy climbers.",
-             "authors": "Jared Vagy, DPT", "venue": "The Climbing Doctor",
-             "url": "https://theclimbingdoctor.com/"},
         ],
     },
     "cervicothoracic_junction_strain": {
@@ -1933,9 +1368,6 @@ BUCKET_CONTENT: dict[str, dict] = {
             "(belay glasses on long routes)."
         ),
         "sources": [
-            {"type": "expert", "title": "Climbing PT; neck-shoulder rehab framework specific to overhanging-climbing posture demands.",
-             "authors": "Jason Hooper, DPT", "venue": "Hooper's Beta",
-             "url": "https://www.hoopersbeta.com/"},
         ],
     },
 
@@ -1964,13 +1396,6 @@ BUCKET_CONTENT: dict[str, dict] = {
             "humeral insertion are rare but surgical-evaluation territory."
         ),
         "sources": [
-            {"type": "paper", "title": "Latissimus dorsi muscle injuries in athletes",
-             "authors": "Ellman MB, Yanke A, Juhan T, et al.", "year": "2013",
-             "venue": "American Journal of Sports Medicine",
-             "url": "https://pubmed.ncbi.nlm.nih.gov/24095571/"},
-            {"type": "expert", "title": "Climbing PT; lat rehab and dynamic-catch loading reintroduction for boulderers.",
-             "authors": "Jason Hooper, DPT", "venue": "Hooper's Beta",
-             "url": "https://www.hoopersbeta.com/"},
         ],
     },
     "teres_major_strain": {
@@ -1997,9 +1422,6 @@ BUCKET_CONTENT: dict[str, dict] = {
             "and reintroduction of full-range overhead work."
         ),
         "sources": [
-            {"type": "expert", "title": "Climbing PT; teres/lat differential and rehab for steep-pulling injuries.",
-             "authors": "Esther Smith, DPT", "venue": "Grassroots Physical Therapy",
-             "url": "https://grassrootsphysicaltherapy.com/"},
         ],
     },
     "lat_tendinopathy_humerus": {
@@ -2026,9 +1448,6 @@ BUCKET_CONTENT: dict[str, dict] = {
             "and max-pull volume during the rebuild."
         ),
         "sources": [
-            {"type": "expert", "title": "Tendinopathy load-management framework with lat-specific applications for climbers.",
-             "authors": "Steven Low", "venue": "Overcoming Tendonitis",
-             "url": "https://stevenlow.org/"},
         ],
     },
     "posterior_chain_overuse": {
@@ -2094,9 +1513,6 @@ BUCKET_CONTENT: dict[str, dict] = {
              "authors": "Martin HD, Reddy M, Gómez-Hoyos J", "year": "2015",
              "venue": "Journal of Hip Preservation Surgery",
              "url": "https://pubmed.ncbi.nlm.nih.gov/27011826/"},
-            {"type": "expert", "title": "Climbing PT; deep-gluteal rehab and heel-hook load management.",
-             "authors": "Jared Vagy, DPT", "venue": "The Climbing Doctor",
-             "url": "https://theclimbingdoctor.com/"},
         ],
     },
     "glute_med_strain": {
@@ -2125,9 +1541,6 @@ BUCKET_CONTENT: dict[str, dict] = {
             "a one-off rehab block."
         ),
         "sources": [
-            {"type": "expert", "title": "Climbing PT; glute med activation and side-plank progressions for climbers.",
-             "authors": "Esther Smith, DPT", "venue": "Grassroots Physical Therapy",
-             "url": "https://grassrootsphysicaltherapy.com/"},
         ],
     },
     "gtps": {
@@ -2156,12 +1569,6 @@ BUCKET_CONTENT: dict[str, dict] = {
             "side-lying compression of the trochanter."
         ),
         "sources": [
-            {"type": "paper", "title": "Education plus exercise versus corticosteroid injection use versus a wait and see approach for chronic gluteal tendinopathy: prospective, single blinded, randomised clinical trial",
-             "authors": "Mellor R, Bennell K, Grimaldi A, et al.", "year": "2018",
-             "venue": "BMJ", "url": "https://pubmed.ncbi.nlm.nih.gov/29720479/"},
-            {"type": "expert", "title": "Tendinopathy load framework applied to GTPS.",
-             "authors": "Steven Low", "venue": "Overcoming Tendonitis",
-             "url": "https://stevenlow.org/"},
         ],
     },
     "si_joint_dysfunction": {
@@ -2191,13 +1598,6 @@ BUCKET_CONTENT: dict[str, dict] = {
             "interventions take hold."
         ),
         "sources": [
-            {"type": "paper", "title": "The value of medical history and physical examination in diagnosing sacroiliac joint pain",
-             "authors": "Laslett M", "year": "2008",
-             "venue": "Journal of Manual & Manipulative Therapy",
-             "url": "https://pubmed.ncbi.nlm.nih.gov/19119406/"},
-            {"type": "expert", "title": "Climbing PT; pelvic stability and asymmetry-correction approach for SI dysfunction.",
-             "authors": "Jared Vagy, DPT", "venue": "The Climbing Doctor",
-             "url": "https://theclimbingdoctor.com/"},
         ],
     },
 
@@ -2233,9 +1633,6 @@ BUCKET_CONTENT: dict[str, dict] = {
              "authors": "Goom TS, Malliaras P, Reiman MP, Purdam CR", "year": "2016",
              "venue": "Journal of Orthopaedic & Sports Physical Therapy",
              "url": "https://pubmed.ncbi.nlm.nih.gov/27084841/"},
-            {"type": "expert", "title": "Climbing PT; hamstring rehab + heel-hook reintroduction framework.",
-             "authors": "Esther Smith, DPT", "venue": "Grassroots Physical Therapy",
-             "url": "https://grassrootsphysicaltherapy.com/"},
         ],
     },
     "biceps_femoris_strain": {
@@ -2264,13 +1661,6 @@ BUCKET_CONTENT: dict[str, dict] = {
             "reintroduction."
         ),
         "sources": [
-            {"type": "paper", "title": "Acute first-time hamstring strains: muscle complex injury at the proximal MTJ",
-             "authors": "Askling CM, Tengvar M, Saartok T, Thorstensson A",
-             "year": "2007", "venue": "American Journal of Sports Medicine",
-             "url": "https://pubmed.ncbi.nlm.nih.gov/17293469/"},
-            {"type": "expert", "title": "Climbing PT; biceps femoris rehab after heel-hook injuries.",
-             "authors": "Jared Vagy, DPT", "venue": "The Climbing Doctor",
-             "url": "https://theclimbingdoctor.com/"},
         ],
     },
     "hamstring_midbelly": {
@@ -2298,13 +1688,6 @@ BUCKET_CONTENT: dict[str, dict] = {
             "to climbing volume gradually."
         ),
         "sources": [
-            {"type": "paper", "title": "The Nordic Hamstring Exercise: a systematic review",
-             "authors": "van der Horst N, Smits DW, Petersen J, Goedhart EA, Backx FJG",
-             "year": "2015", "venue": "British Journal of Sports Medicine",
-             "url": "https://pubmed.ncbi.nlm.nih.gov/25883135/"},
-            {"type": "expert", "title": "Tendinopathy and muscle strain rehab framework with hamstring-specific protocols.",
-             "authors": "Steven Low", "venue": "Overcoming Tendonitis",
-             "url": "https://stevenlow.org/"},
         ],
     },
     "high_hamstring_tendinopathy": {
@@ -2366,7 +1749,7 @@ BUCKET_CONTENT: dict[str, dict] = {
             "positive Thompson test)."
         ),
         "sources": [
-            {"type": "paper", "title": "Acute calf muscle strain: a systematic review",
+            {"type": "paper", "title": "Calf muscle strain injuries in sport: a systematic review of risk factors for injury",
              "authors": "Green B, Pizzari T", "year": "2017",
              "venue": "British Journal of Sports Medicine",
              "url": "https://pubmed.ncbi.nlm.nih.gov/28259848/"},
@@ -2397,10 +1780,6 @@ BUCKET_CONTENT: dict[str, dict] = {
             "Reassurance + relative rest is the management."
         ),
         "sources": [
-            {"type": "paper", "title": "Plantaris muscle rupture: a literature review",
-             "authors": "Spang C, Alfredson H, Forsgren S", "year": "2016",
-             "venue": "Knee Surgery, Sports Traumatology, Arthroscopy",
-             "url": "https://pubmed.ncbi.nlm.nih.gov/25288334/"},
         ],
     },
     "soleus_strain": {
@@ -2429,10 +1808,6 @@ BUCKET_CONTENT: dict[str, dict] = {
             "specifically."
         ),
         "sources": [
-            {"type": "paper", "title": "Soleus muscle strain: a comprehensive review",
-             "authors": "Werner BC, Belkin NS, Kennelly S, et al.", "year": "2017",
-             "venue": "Sports Health",
-             "url": "https://pubmed.ncbi.nlm.nih.gov/27932620/"},
         ],
     },
     "calf_overuse_cramp": {
@@ -2461,10 +1836,6 @@ BUCKET_CONTENT: dict[str, dict] = {
             "past 5 days."
         ),
         "sources": [
-            {"type": "paper", "title": "Exercise-associated muscle cramps: causes, treatment, and prevention",
-             "authors": "Schwellnus MP", "year": "2009",
-             "venue": "Sports Health",
-             "url": "https://pubmed.ncbi.nlm.nih.gov/23015881/"},
         ],
     },
     "tennis_leg": {
@@ -2493,10 +1864,6 @@ BUCKET_CONTENT: dict[str, dict] = {
             "Achilles rupture (Thompson test, location)."
         ),
         "sources": [
-            {"type": "paper", "title": "Tennis leg: clinical findings and management",
-             "authors": "Bryan Dixon J", "year": "2009",
-             "venue": "Current Reviews in Musculoskeletal Medicine",
-             "url": "https://pubmed.ncbi.nlm.nih.gov/19468867/"},
         ],
     },
     "posterior_tibial_tendinopathy": {
@@ -2525,10 +1892,6 @@ BUCKET_CONTENT: dict[str, dict] = {
             "orthotics for the medial arch."
         ),
         "sources": [
-            {"type": "paper", "title": "Tibialis posterior tendinopathy: an updated overview",
-             "authors": "Ross MH, Smith MD, Mellor R, Vicenzino B", "year": "2018",
-             "venue": "Foot (Edinburgh)",
-             "url": "https://pubmed.ncbi.nlm.nih.gov/29960185/"},
         ],
     },
 
@@ -2564,9 +1927,6 @@ BUCKET_CONTENT: dict[str, dict] = {
              "authors": "Maher C, Underwood M, Buchbinder R", "year": "2017",
              "venue": "The Lancet",
              "url": "https://pubmed.ncbi.nlm.nih.gov/27745712/"},
-            {"type": "expert", "title": "Climbing PT; back-pain frameworks for steep-climbing and core-demand patterns.",
-             "authors": "Jared Vagy, DPT", "venue": "The Climbing Doctor",
-             "url": "https://theclimbingdoctor.com/"},
         ],
     },
     "lumbar_strain_facet": {
@@ -2594,10 +1954,6 @@ BUCKET_CONTENT: dict[str, dict] = {
             "core symmetry + hip mobility to reduce recurrence."
         ),
         "sources": [
-            {"type": "paper", "title": "Lumbar facet joint syndrome: a comprehensive review",
-             "authors": "Cohen SP, Raja SN", "year": "2007",
-             "venue": "Anesthesiology",
-             "url": "https://pubmed.ncbi.nlm.nih.gov/17413912/"},
         ],
     },
     "lumbar_disc": {
@@ -2626,13 +1982,6 @@ BUCKET_CONTENT: dict[str, dict] = {
             "neurologic deficit or refractory radicular pain."
         ),
         "sources": [
-            {"type": "paper", "title": "Lumbar disc herniation",
-             "authors": "Deyo RA, Mirza SK", "year": "2016",
-             "venue": "New England Journal of Medicine",
-             "url": "https://pubmed.ncbi.nlm.nih.gov/27144852/"},
-            {"type": "expert", "title": "Climbing PT; directional-preference assessment and load progression for climbing-related back pain.",
-             "authors": "Esther Smith, DPT", "venue": "Grassroots Physical Therapy",
-             "url": "https://grassrootsphysicaltherapy.com/"},
         ],
     },
     "radiculopathy": {
@@ -2662,10 +2011,6 @@ BUCKET_CONTENT: dict[str, dict] = {
             "radicular pain warrants imaging + surgical eval."
         ),
         "sources": [
-            {"type": "paper", "title": "Lumbar radiculopathy: a review",
-             "authors": "Tarulli AW, Raynor EM", "year": "2007",
-             "venue": "Neurologic Clinics",
-             "url": "https://pubmed.ncbi.nlm.nih.gov/17445733/"},
         ],
     },
 
@@ -2697,11 +2042,11 @@ BUCKET_CONTENT: dict[str, dict] = {
             "uneven landings are the typical mechanism."
         ),
         "sources": [
-            {"type": "paper", "title": "The Ottawa ankle rules: a systematic review",
+            {"type": "paper", "title": "Accuracy of Ottawa ankle rules to exclude fractures of the ankle and mid-foot: systematic review",
              "authors": "Bachmann LM, Kolb E, Koller MT, Steurer J, ter Riet G",
              "year": "2003", "venue": "BMJ",
              "url": "https://pubmed.ncbi.nlm.nih.gov/12595378/"},
-            {"type": "paper", "title": "Lateral ankle sprain in athletes: diagnosis and treatment",
+            {"type": "paper", "title": "Diagnosis and treatment of acute ankle injuries: development of an evidence-based algorithm",
              "authors": "Polzer H, Kanz KG, Prall WC, et al.", "year": "2012",
              "venue": "Orthopaedic Reviews",
              "url": "https://pubmed.ncbi.nlm.nih.gov/22577506/"},
@@ -2733,10 +2078,6 @@ BUCKET_CONTENT: dict[str, dict] = {
             "loading."
         ),
         "sources": [
-            {"type": "paper", "title": "Peroneal tendon injuries",
-             "authors": "Heckman DS, Reddy S, Pedowitz D, Wapner KL, Parekh SG",
-             "year": "2008", "venue": "Journal of Bone and Joint Surgery (American)",
-             "url": "https://pubmed.ncbi.nlm.nih.gov/18450977/"},
         ],
     },
     "plantar_fasciitis": {
@@ -2793,10 +2134,10 @@ BUCKET_CONTENT: dict[str, dict] = {
             "presenting as posterior calf/heel pain that's worst with "
             "loading after rest (morning stiffness, first steps). In "
             "climbers, the trigger is usually a hiking volume spike "
-            "(approaches on climbing trips). Heavy slow resistance (Alfredson "
-            "eccentric heel-drop protocol) is the well-validated rehab — "
-            "two sets of 15 reps, knee straight + bent, twice daily for "
-            "12 weeks. Volume reduction during the early irritable phase, "
+            "(approaches on climbing trips). Progressive loading is the "
+            "well-validated rehab: either the Alfredson eccentric heel-drop "
+            "protocol (3 sets of 15, knee straight and bent, twice daily for "
+            "12 weeks) or heavy slow resistance calf raises. Volume reduction during the early irritable phase, "
             "then graded reintroduction."
         ),
         "sources": [
@@ -2804,9 +2145,6 @@ BUCKET_CONTENT: dict[str, dict] = {
              "authors": "Alfredson H, Pietilä T, Jonsson P, Lorentzon R",
              "year": "1998", "venue": "American Journal of Sports Medicine",
              "url": "https://pubmed.ncbi.nlm.nih.gov/9617396/"},
-            {"type": "expert", "title": "Tendinopathy load framework with Achilles-specific application.",
-             "authors": "Steven Low", "venue": "Overcoming Tendonitis",
-             "url": "https://stevenlow.org/"},
         ],
     },
 
@@ -2838,9 +2176,6 @@ BUCKET_CONTENT: dict[str, dict] = {
             "cardiac etiology."
         ),
         "sources": [
-            {"type": "expert", "title": "Climbing PT; pec minor / anterior chain rehab for steep-pulling imbalances.",
-             "authors": "Jared Vagy, DPT", "venue": "The Climbing Doctor",
-             "url": "https://theclimbingdoctor.com/"},
         ],
     },
     "pec_major_tear": {
@@ -2870,13 +2205,6 @@ BUCKET_CONTENT: dict[str, dict] = {
             "pain with weakness."
         ),
         "sources": [
-            {"type": "paper", "title": "Pectoralis major tendon rupture: surgical vs nonsurgical management",
-             "authors": "Bak K, Cameron EA, Henderson IJ", "year": "2000",
-             "venue": "Knee Surgery, Sports Traumatology, Arthroscopy",
-             "url": "https://pubmed.ncbi.nlm.nih.gov/10963365/"},
-            {"type": "expert", "title": "Climbing-medicine surgeon; managing pec injuries from dynamic-catch mechanisms.",
-             "authors": "Volker Schöffl, MD, PhD", "venue": "Klinikum Bamberg",
-             "url": "https://www.dav-medizin.de/"},
         ],
     },
     "rib_costochondritis": {
@@ -2905,10 +2233,6 @@ BUCKET_CONTENT: dict[str, dict] = {
             "fracture, pleuritis, or referred visceral pain."
         ),
         "sources": [
-            {"type": "paper", "title": "Costochondritis",
-             "authors": "Proulx AM, Zryd TW", "year": "2009",
-             "venue": "American Family Physician",
-             "url": "https://pubmed.ncbi.nlm.nih.gov/19873964/"},
         ],
     },
     "serratus_intercostal_overuse": {
@@ -2937,9 +2261,6 @@ BUCKET_CONTENT: dict[str, dict] = {
             "or costochondritis."
         ),
         "sources": [
-            {"type": "expert", "title": "Climbing PT; addresses serratus and lateral chest wall overuse from steep climbing.",
-             "authors": "Jared Vagy, DPT", "venue": "The Climbing Doctor",
-             "url": "https://theclimbingdoctor.com/"},
         ],
     },
 
@@ -2968,9 +2289,6 @@ BUCKET_CONTENT: dict[str, dict] = {
             "activation work, and addressing thoracic mobility upstream."
         ),
         "sources": [
-            {"type": "expert", "title": "Climbing PT; belayer's neck and cervical strain rehab framework.",
-             "authors": "Jared Vagy, DPT", "venue": "The Climbing Doctor",
-             "url": "https://theclimbingdoctor.com/"},
         ],
     },
     "cervical_radiculopathy": {
@@ -3000,10 +2318,6 @@ BUCKET_CONTENT: dict[str, dict] = {
             "imaging + surgical eval."
         ),
         "sources": [
-            {"type": "paper", "title": "Cervical radiculopathy: a review",
-             "authors": "Caridi JM, Pumberger M, Hughes AP", "year": "2011",
-             "venue": "HSS Journal",
-             "url": "https://pubmed.ncbi.nlm.nih.gov/22942844/"},
         ],
     },
     "acute_cervical_disc": {
@@ -3033,10 +2347,6 @@ BUCKET_CONTENT: dict[str, dict] = {
             "neurologic findings."
         ),
         "sources": [
-            {"type": "paper", "title": "Cervical disc herniation: clinical features and management",
-             "authors": "Eubanks JD", "year": "2010",
-             "venue": "American Family Physician",
-             "url": "https://pubmed.ncbi.nlm.nih.gov/20146493/"},
         ],
     },
     "cervical_facet": {
@@ -3065,10 +2375,6 @@ BUCKET_CONTENT: dict[str, dict] = {
             "or progressive symptoms warrant imaging."
         ),
         "sources": [
-            {"type": "paper", "title": "Cervical facet joint pain: a review",
-             "authors": "Manchikanti L, Boswell MV, Singh V, et al.", "year": "2004",
-             "venue": "Pain Physician",
-             "url": "https://pubmed.ncbi.nlm.nih.gov/16868606/"},
         ],
     },
 
@@ -3100,13 +2406,6 @@ BUCKET_CONTENT: dict[str, dict] = {
             "it's a safety screen."
         ),
         "sources": [
-            {"type": "paper", "title": "Acute musculoskeletal injury: diagnosis and management principles",
-             "authors": "Järvinen TA, Järvinen TL, Kääriäinen M, Kalimo H, Järvinen M",
-             "year": "2005", "venue": "Medicine & Science in Sports & Exercise",
-             "url": "https://pubmed.ncbi.nlm.nih.gov/15735379/"},
-            {"type": "expert", "title": "IFSC Medical Commission; acute climbing injury triage guidance.",
-             "authors": "Volker Schöffl, MD, PhD", "venue": "Klinikum Bamberg",
-             "url": "https://www.dav-medizin.de/"},
         ],
     },
     "overuse_load_spike": {
@@ -3141,12 +2440,32 @@ BUCKET_CONTENT: dict[str, dict] = {
              "authors": "Hulin BT, Gabbett TJ, Lawson DW, Caputi P, Sampson JA",
              "year": "2016", "venue": "British Journal of Sports Medicine",
              "url": "https://pubmed.ncbi.nlm.nih.gov/26511006/"},
-            {"type": "expert", "title": "Load-management framework for sport training; widely-cited 10% rule for progression.",
-             "authors": "Tim Gabbett, PhD", "venue": "Gabbett Performance Solutions",
-             "url": "https://www.gabbettperformance.com.au/"},
-            {"type": "expert", "title": "Climbing-specific volume and periodization framework.",
-             "authors": "Steven Low", "venue": "Overcoming Gravity",
-             "url": "https://stevenlow.org/"},
         ],
+    },
+    "abdominal_wall_strain": {
+        "base_title": "Abdominal or oblique strain",
+        "why": "Sharp pain in the abs or side of the waist after a hard core move, like a heel hook, toe hook, or cutting feet on a roof.",
+        "matches_if": [
+            "Pain started on a specific move that loaded your core hard",
+            "It hurts to sit up from lying down, or to twist toward the sore side",
+            "Coughing, sneezing, or laughing makes it sharper",
+            "Tender to press on one spot of the abs or the side of the waist",
+        ],
+        "not_likely_if": [
+            "There is a lump that pushes out when you strain or cough (see the hernia note)",
+            "You have fever, vomiting, or pain that came on without any effort",
+            "The pain sits deep in the belly rather than in the muscle wall",
+        ],
+        "quick_test": "Lie on your back and lift your head and shoulders a few inches. Pain in the same spot points to the muscle wall. Pain deep inside instead needs a doctor to look at it.",
+        "reasoning_basis": (
+            "Steep climbing loads the abdominal wall hard: keeping feet on in a "
+            "roof, pulling through a toe hook, or catching a cut foot. A strain "
+            "of the rectus abdominis or obliques hurts on the move, on sit-ups "
+            "and twisting, and when coughing. Most settle in 2 to 6 weeks with "
+            "reduced core load and gradual return. A bulge with straining "
+            "suggests a hernia, and pain with fever or vomiting points away "
+            "from the muscle entirely."
+        ),
+        "sources": [],
     },
 }

@@ -16,7 +16,7 @@ Lower back pain is common in climbers training heavily on overhanging terrain an
 - Bilateral leg weakness or numbness
 - Progressive lower limb weakness
 
-Cauda equina syndrome is caused by massive disc herniation compressing the spinal cord bundle. Delayed treatment causes permanent paralysis and incontinence. Do not wait.
+Cauda equina syndrome is caused by massive disc herniation compressing the bundle of nerve roots below the end of the spinal cord. Delayed treatment causes permanent paralysis and incontinence. Do not wait.
 
 ---
 

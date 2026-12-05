@@ -42,7 +42,7 @@ Educational only. This information does not constitute medical advice or diagnos
 
 ## Ottawa Ankle Rules — X-ray Required If
 
-After ankle injury: bone tenderness at the posterior edge or tip of the lateral or medial malleolus, OR inability to take 4 steps immediately after injury and at evaluation. Seek evaluation before climbing.
+After ankle injury: bone tenderness at the posterior edge or tip of the lateral or medial malleolus, at the base of the 5th metatarsal or over the navicular, OR inability to take 4 steps immediately after injury and at evaluation. Seek evaluation before climbing.
 
 ---
 

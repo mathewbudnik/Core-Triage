@@ -11,16 +11,16 @@ Knee injuries in climbing are more common than many climbers realise. Heel hooks
 ## Patellar Tendinopathy ("Jumper's Knee")
 
 **Clinical name:** Patellar tendinosis / patellar tendinopathy
-**Mechanism:** High steps and rockovers that press up out of a deep knee bend, jumping or dropping down from boulders, repeated loading and unloading of the patellar tendon
+**Mechanism:** High steps and rock-overs, pressing out of a deep knee bend, boulder landings, repeated loading and unloading of the patellar tendon
 **Location:** Inferior pole of the patella (just below the kneecap)
 
-**Climbing-specific:** The quads load the patellar tendon when you press up out of a deep knee bend on a high step or rockover, and when you absorb a landing. Heel hooks pull mainly through the hamstrings, so they are not the main driver. Pain often spikes the next day rather than during the session.
+**Climbing-specific:** The quads load the patellar tendon whenever they straighten a deeply bent knee under body weight, so rocking over a high foot and landing from boulders are the main climbing loads. A heel hook mostly loads the hamstrings instead. Pain often spikes the next day rather than during the session.
 
 **Symptoms:**
 - Pain at the inferior pole of the patella
 - Pain with knee flexion under load
 - Pain that is worse the day after climbing rather than during
-- Pain below the kneecap on a single-leg squat or decline squat, usually worse as the knee bends deeper
+- Pain at the bottom of the kneecap on a single-leg squat, worse as the knee bends deeper (a decline board makes it clearer)
 - Stiff and tender in the morning
 
 **Recovery:** 8–16 weeks minimum. Chronic cases: 6–12 months.
@@ -34,10 +34,10 @@ Knee injuries in climbing are more common than many climbers realise. Heel hooks
 **Return to climbing criteria:**
 - Pain-free single-leg squat
 - VISA-P score >80
-- Pain-free high steps and rockovers on easy terrain before progressing
+- Pain-free high steps and rock-overs on easy terrain before progressing
 
-**Severity:** Mild: modify. Moderate (pain >4/10 with daily activities): physio within 1 week. Severe: avoid deep high steps, rockovers and jumping down entirely.
-**Can continue climbing:** Modified: avoid deep high steps, rockovers and jumping off boulders; footwork-focused slab or vertical
+**Severity:** Mild: modify. Moderate (pain >4/10 with daily activities): physio within 1 week. Severe: avoid high steps, rock-overs and jumping down entirely.
+**Can continue climbing:** Modified — avoid high steps and rock-overs, and downclimb instead of jumping off
 **Hangboard clearance:** Hangboard not a direct concern for knee
 **Campus board clearance:** Avoid aggressive bouldering that requires deep knee flexion
 

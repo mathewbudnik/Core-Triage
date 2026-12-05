@@ -30,6 +30,12 @@ class SplitSectionsTests(unittest.TestCase):
         self.assertIn("### Grading", chunks[1].text)
         self.assertNotIn("---", chunks[0].text)
 
+    def test_title_found_after_a_leading_disclaimer(self):
+        text = "> Educational only.\n\n# Calf Injuries\n\n## Overview\n\nTight calves."
+        chunks = split_sections("calves.md", text)
+        self.assertEqual(chunks[0].title, "Calf Injuries")
+        self.assertNotIn("# Calf Injuries", chunks[-1].text.split("\n\n", 1)[1])
+
     def test_article_without_sections_is_one_chunk(self):
         chunks = split_sections("plain.md", "# Plain\n\nJust text.")
         self.assertEqual(len(chunks), 1)

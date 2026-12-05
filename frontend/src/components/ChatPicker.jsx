@@ -2,7 +2,7 @@
  * Coach tab landing: three ways to get help, as ruled rows.
  *
  * Button labels follow the user's state:
- *   coaching:  anonymous "Log in to apply", free/pro "Apply", subscriber "Open chat"
+ *   coaching:  subscriber "Open chat", everyone else "Get in touch"
  *   analyzer:  anonymous "Log in to analyze", else "Analyze a clip"
  * The parent decides what each click does (auth modal, coaching modal, or view switch).
  */
@@ -14,9 +14,9 @@ export default function ChatPicker({ user, onSelectCoach, onSelectAI, onSelectAn
     {
       key: 'coach',
       title: 'Work with me 1:1',
-      price: '$89 a month',
+      price: 'By email',
       body: 'Send video of your project and I reply with beta, training changes, and return-to-climbing calls after an injury. I climb V13 outside and set routes with a USAC certification. Replies within two days.',
-      cta: isAnon ? 'Log in to apply' : isCoachingSub ? 'Open chat' : 'Apply',
+      cta: isCoachingSub ? 'Open chat' : 'Get in touch',
       onClick: onSelectCoach,
       primary: true,
     },

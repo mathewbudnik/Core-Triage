@@ -31,7 +31,9 @@ def _from_address() -> str:
     return os.getenv("RESEND_FROM_EMAIL", _DEFAULT_FROM)
 
 
-def send_email(to: str, subject: str, html: str, text: str | None = None) -> bool:
+def send_email(
+    to: str, subject: str, html: str, text: str | None = None, reply_to: str | None = None,
+) -> bool:
     """Send a transactional email via Resend. Returns True on success.
 
     Failures are logged but never raised — email failures should not break the
@@ -49,6 +51,8 @@ def send_email(to: str, subject: str, html: str, text: str | None = None) -> boo
     }
     if text:
         payload["text"] = text
+    if reply_to:
+        payload["reply_to"] = reply_to
 
     try:
         resp = requests.post(

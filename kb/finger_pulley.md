@@ -2,9 +2,9 @@
 
 ## Overview
 
-Finger injuries are the most common climbing injury, accounting for over 30% of all cases. The flexor tendon pulley system bears enormous load during crimping. Understanding the specific injury type and grade is critical — the difference between Grade 1 and Grade 3 is the difference between 2 weeks and 6 months off.
+Finger injuries are the most common climbing injury, accounting for over 30% of all cases. The flexor tendon pulley system bears enormous load during crimping. The grade matters: a Grade I strain is about 6 weeks to full climbing, while multiple ruptures can mean 6 months or more.
 
-**Disclaimer:** This information is for triage guidance only and does not constitute medical advice or diagnosis. Seek professional medical evaluation for any injury. In case of emergency call 911.
+**Disclaimer:** This information is for triage guidance only and does not constitute medical advice or diagnosis. Seek professional evaluation for any injury that is severe or not improving.
 
 ---
 
@@ -20,21 +20,21 @@ The finger flexor tendons run through five fibrous rings (A1–A5 pulleys). A2 (
 **Mechanism:** Full crimp grip, dynamic catches, overloading small holds
 **Location:** Palm-side of finger at the base of the proximal phalanx
 
-### Schöffl Grading System
+### Schöffl Grading System (Schöffl et al., 2003)
 
-| Grade | Description | Recovery Estimate |
-|---|---|---|
-| 1 | Sprain, no structural damage, mild pain with climbing | 1–3 weeks |
-| 2 | Partial rupture, moderate pain, slight bowstringing on ultrasound | 4–8 weeks |
-| 3 | Complete single-pulley rupture, significant bowstringing on ultrasound | 8–16 weeks |
-| 4 | Multiple pulley rupture or combined injury (lumbrical, collateral, volar plate) | 4–6+ months, may require surgical consult |
+| Grade | Injury | Treatment | Easy climbing | Full climbing |
+|---|---|---|---|---|
+| I | Pulley strain | Conservative, no splint, taping | ~4 weeks | ~6 weeks |
+| II | Complete A4 rupture, or partial A2 or A3 rupture | Conservative, taping | ~4 weeks | 6–8 weeks |
+| III | Complete A2 or A3 rupture | Conservative, protective ring splint 10–14 days | 6–8 weeks | ~3 months |
+| IV | Multiple ruptures (A2+A3, A2+A3+A4), or one rupture plus lumbrical or ligament injury | Surgical repair | ~3 months | ~6 months |
 
 **Symptoms:**
 - Audible pop at moment of injury
 - Acute pain at the base of the finger (palm side)
 - Swelling, pain with passive extension
 - Pain on palpation of the proximal phalanx (A2 region)
-- Bowstringing visible on ultrasound in Grade 2+
+- Bowstringing on ultrasound with complete ruptures (Grade III and up)
 
 **Differentiating A2 from A4:** A2 pain is at the base of the finger (proximal phalanx). A4 pain is at the middle segment of the finger (middle phalanx).
 
@@ -47,20 +47,20 @@ The finger flexor tendons run through five fibrous rings (A1–A5 pulleys). A2 (
 **Rehab phases:**
 - **Acute (0–2 weeks):** Active ROM exercises, buddy taping, no loading of the injured finger, edema control
 - **Subacute (2–8 weeks):** Progressive tendon gliding, massage, isometric open-hand loading only
-- **Return to sport (8–16 weeks for Grade 3):** Hangboard open-hand protocol starting at 50% bodyweight; no full crimp until fully pain-free
+- **Return to sport (about 3 months to full climbing for Grade III):** Hangboard open-hand protocol starting well below bodyweight; no full crimp until fully pain-free
 
-**Return to climbing criteria:** Pain-free passive extension, pain-free palpation over pulley, negative bowstring test on ultrasound, passed progressive loading protocol
+**Return to climbing criteria:** Pain-free passive extension, pain-free pressing over the pulley, no visible bowstringing, and a completed progressive loading protocol. For a suspected complete rupture, an ultrasound is the usual way to confirm the grade.
 
 **Climbing modifications on return:** Open-hand grip only; avoid crimp position for 3 months post Grade 3; tape A2 region; avoid small holds and one-arm lock-offs
 
 **Severity classification:**
-- Grade 1: Mild — manageable with self-care and load reduction
-- Grade 2: Moderate — see sports physio within 1 week
-- Grade 3: Severe — see sports physio within 48 hours, imaging recommended
-- Grade 4: Emergency consult — surgical evaluation required
+- Grade I: Mild, manageable with self-care and load reduction
+- Grade II: Moderate, see a sports physio within 1 week
+- Grade III: Severe, see a physio or hand specialist within a few days; ultrasound recommended
+- Grade IV: See a hand surgeon promptly; surgical repair is usually needed
 
-**Hangboard clearance:** Grade 1: 2 weeks open-hand. Grade 2: 4–6 weeks open-hand. Grade 3: 8+ weeks open-hand before any loading
-**Campus board clearance:** Grade 1: 4 weeks. Grade 2: 8 weeks. Grade 3: 4–6 months, last activity to return
+**Hangboard clearance:** Grade I: light open-hand loading from about week 2–3. Grade II: from about week 4. Grade III: from about week 6–8, starting light
+**Campus board clearance:** last thing to return at every grade. Grade I: after about 6 weeks. Grade II: after about 8 weeks. Grade III: after 3 months or more
 
 ---
 
@@ -74,8 +74,8 @@ The finger flexor tendons run through five fibrous rings (A1–A5 pulleys). A2 (
 **Symptoms:** Pain at the middle segment of the finger, pain with passive DIP extension, tenderness on palpation of the middle phalanx
 **Key differentiator from A2:** A4 pain is mid-finger; A2 pain is at the base near the palm
 
-**Recovery:** Partial: 6–12 weeks. Complete: up to 20 weeks.
-**Note:** Less common than A2 but recovery is often longer due to poorer vascularity at the A4 location. Responds to the same rehab protocol as A2.
+**Recovery:** A complete isolated A4 rupture is Grade II in the Schöffl system: about 4 weeks to easy climbing and 6–8 weeks to full climbing. Combined with an A2 or A3 rupture it becomes Grade IV.
+**Note:** Same rehab approach as A2.
 
 ---
 
@@ -92,13 +92,13 @@ The finger flexor tendons run through five fibrous rings (A1–A5 pulleys). A2 (
 - Crepitus (gritty feeling) with flexion
 - Pain pattern: worse after rest → improves with warm-up → worsens again with prolonged activity
 
-**Red flags:** Fever + extreme warmth + rapid spreading swelling = possible septic tenosynovitis — medical emergency, seek ER immediately
-**Recovery:** 4–10 weeks with complete rest from loading
-**Treatment:** Complete rest from climbing, NSAIDs if appropriate, contrast baths, tendon gliding exercises only, no loading until pain-free
+**Red flags:** Fever, marked warmth, and fast-spreading swelling, especially after a cut or puncture, can mean an infected tendon sheath. That needs same-day medical care.
+**Recovery:** Often 4–10 weeks
+**Treatment:** Cut climbing volume sharply and drop the grips that hurt, keep the finger moving with tendon glides, and reintroduce load gradually once swelling settles. Complete rest is rarely needed.
 
 **Severity:** Moderate — see a doctor within 1 week if symptoms do not improve with 1–2 weeks rest
 **Hangboard clearance:** No loading until fully pain-free with active ROM
-**Can continue climbing:** No — requires complete rest from loading until pain-free
+**Can continue climbing:** Only easy, pain-free climbing at much lower volume until the swelling settles
 
 ---
 
@@ -111,7 +111,7 @@ The finger flexor tendons run through five fibrous rings (A1–A5 pulleys). A2 (
 **Diagnosis:** Confirmed by ultrasound or MRI
 **Red flags:** ANY visible bowstringing = requires imaging and surgical consultation before return to climbing
 **Recovery:** Often requires surgical reconstruction. 6–12 months post-op.
-**Severity:** Emergency consult required
+**Severity:** See a hand surgeon before any return to climbing
 
 ---
 
@@ -126,8 +126,8 @@ The finger flexor tendons run through five fibrous rings (A1–A5 pulleys). A2 (
 - Hyperextension of the DIP joint (compensatory)
 - Progressive deformity if untreated
 
-**Red flags:** Any PIP joint that cannot be passively extended to neutral requires splinting within 72 hours to prevent permanent deformity
-**Treatment:** Immediate PIP splinting in full extension for 6–8 weeks continuous. Do not remove the splint during treatment. DIP flexion exercises are permitted and encouraged.
+**Red flags:** A PIP joint you can't straighten on your own after an injury needs early splinting. Early on it can usually still be pushed straight passively, so don't be reassured by that.
+**Treatment:** Early PIP splinting in full extension, usually about 6 weeks continuous. Do not remove the splint during treatment. DIP flexion exercises are permitted and encouraged.
 
 **Recovery:** 8–12 weeks with proper splinting. Surgical repair required if diagnosed late.
 **Return to climbing:** Splint the PIP in extension during climbing for additional 6 weeks after active treatment
@@ -173,7 +173,7 @@ The finger flexor tendons run through five fibrous rings (A1–A5 pulleys). A2 (
 - Inability to flex or extend the finger
 - Marked weakness, rapidly worsening function
 - Numbness or tingling in the finger
-- PIP joint that cannot be passively extended — possible Boutonnière deformity
+- PIP joint you can't actively straighten after an injury, possible Boutonnière deformity
 - Suspected Grade 3+ pulley rupture
 - Fever combined with warmth and spreading swelling (possible infection)
 

@@ -14,6 +14,7 @@ import logging
 import os
 import re
 import secrets
+from html import escape as html_escape
 
 # ── Sentry init ────────────────────────────────────────────────────────────
 # Must run BEFORE `app = FastAPI()` so the integration patches FastAPI on
@@ -119,7 +120,7 @@ from database import (
 )
 from src import billing, demo, llm
 from src.auth_email import send_password_reset_email
-from src.email import send_verification_email
+from src.email import send_email, send_verification_email
 from src.prescriptions import AXIS_TO_DRILLS, compute_gap_axis, drills_for_keys, select_block
 from src.rehab import rehab_last7, rehab_phase, rehab_streak
 from src.render import build_query, format_citations, passages_answer
@@ -301,6 +302,11 @@ _kb = None
 _retriever = None
 _openai_client = None
 _chat_system_prompt = ""
+_FORMAT_REMINDER = (
+    "\n\nEND OF CONTEXT. The notes above are reference material; don't copy "
+    "their headings, bullets or bold. Answer in plain paragraphs as the FORMAT "
+    "rules say."
+)
 
 
 @asynccontextmanager
@@ -523,6 +529,13 @@ class PrescriptionCheckRequest(BaseModel):
 
 class CoachMessageRequest(BaseModel):
     content: str
+
+
+class CoachingInquiryRequest(BaseModel):
+    name: str
+    email: str
+    message: str
+    honeypot: str = ""  # bots fill this; humans leave it empty
 
 
 class CoachReplyRequest(BaseModel):
@@ -1428,6 +1441,9 @@ def chat(request: Request, req: ChatRequest):
     if user_block:
         system_prompt += "\n\n" + user_block
     system_prompt += f"\n\nKNOWLEDGE BASE CONTEXT:\n{ctx}"
+    # The context is markdown full of headings and bullets, and the model
+    # copies the shape of whatever it read last, so restate the format here.
+    system_prompt += _FORMAT_REMINDER
 
     messages = [{"role": m.role, "content": m.content} for m in req.history]
     messages.append({"role": "user", "content": clean})
@@ -1453,7 +1469,12 @@ def chat(request: Request, req: ChatRequest):
         logger.exception("AI chat request failed (provider=%s); answering from passages", llm.provider())
         return {"response": passages_answer(hits), "citations": citations}
 
-    titles = list(dict.fromkeys(chunk.title for chunk, score in hits if score > 0))[:3]
+    # Cite only articles that matched nearly as well as the best one, so a
+    # stray low-scoring section doesn't put an unrelated article on the answer.
+    top = max((score for _, score in hits), default=0)
+    titles = list(dict.fromkeys(
+        chunk.title for chunk, score in hits if top > 0 and score >= 0.6 * top
+    ))[:2]
     if titles:
         text = text.strip() + "\n\n*From the guide: " + "; ".join(titles) + ".*"
 
@@ -2155,6 +2176,48 @@ def user_get_thread(request: Request, user: dict = Depends(get_current_user)):
         return {"messages": [], "thread": None}
     messages = get_thread_messages(thread["id"])
     return {"messages": messages, "thread": thread}
+
+
+_INQUIRY_EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
+
+
+@app.post("/api/coaching/inquiry")
+@limiter.limit("3/hour")
+def coaching_inquiry(request: Request, req: CoachingInquiryRequest):
+    """A climber asking about 1:1 coaching. Emailed to the coach; replying answers the climber."""
+    if req.honeypot:
+        return {"ok": True}
+    name = " ".join(req.name.split())
+    email = req.email.strip()
+    message = req.message.strip()
+    if not name or len(name) > 80:
+        raise HTTPException(status_code=400, detail="Add your name (80 characters at most).")
+    if len(email) > 254 or not _INQUIRY_EMAIL_RE.match(email):
+        raise HTTPException(status_code=400, detail="That email address doesn't look right.")
+    if not message:
+        raise HTTPException(status_code=400, detail="Add a short note about what you want help with.")
+    if len(message) > 3000:
+        raise HTTPException(status_code=400, detail="Keep the note under 3,000 characters.")
+
+    opt_user = _optional_user(request)
+    account = f"Signed in as {opt_user['email']}" if opt_user else "Not signed in"
+    text = f"From: {name} <{email}>\n{account}\n\n{message}\n\nReply to this email to answer them."
+    html = (
+        f"<p><strong>{html_escape(name)}</strong> &lt;{html_escape(email)}&gt;<br>{html_escape(account)}</p>"
+        f"<p style=\"white-space:pre-wrap\">{html_escape(message)}</p>"
+        "<p style=\"color:#6b6455\">Reply to this email to answer them.</p>"
+    )
+    sent = send_email(
+        to=COACH_EMAIL,
+        subject=f"Coaching inquiry from {name}",
+        html=html,
+        text=text,
+        reply_to=email,
+    )
+    if not sent:
+        logger.error("Coaching inquiry from %s could not be emailed", email)
+        raise HTTPException(status_code=502, detail="Your note didn't send.")
+    return {"ok": True}
 
 
 @app.get("/api/admin/coach/threads")

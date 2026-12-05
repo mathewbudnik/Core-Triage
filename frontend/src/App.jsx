@@ -325,7 +325,7 @@ export default function App() {
       {/* Coaching application modal */}
       <AnimatePresence>
         {showCoaching && (
-          <CoachingModal onClose={() => setShowCoaching(false)} />
+          <CoachingModal user={user} onClose={() => setShowCoaching(false)} />
         )}
       </AnimatePresence>
 

@@ -119,7 +119,7 @@ export default function Landing({ onEnter }) {
         <section className="max-w-6xl mx-auto border-t border-line-strong py-12 md:py-16 grid md:grid-cols-[1fr,1.2fr] gap-10">
           <div>
             <h2 className="font-serif text-[28px] font-semibold">Coaching with me</h2>
-            <p className="text-[15px] text-ink-muted mt-1">$89 a month, by application</p>
+            <p className="text-[15px] text-ink-muted mt-1">One on one, by email</p>
           </div>
           <div>
             <p className="ct-body max-w-xl">
@@ -132,7 +132,7 @@ export default function Landing({ onEnter }) {
               ))}
             </ul>
             <button type="button" onClick={() => setShowCoaching(true)} className="btn-primary mt-6">
-              Apply for coaching
+              Get in touch
             </button>
           </div>
         </section>
