@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { X } from 'lucide-react'
+import { X } from '../icons'
 import { STYLE_ORDER, STYLE_COLOR, getStyleLabel } from '../lib/styleColors'
 import { useIsDesktop } from '../hooks/useIsDesktop'
 

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Pencil, Mail, CheckCircle2, Loader2 } from 'lucide-react'
+import { Pencil, Mail, CheckCircle2, Loader2 } from '../../../icons'
 import AvatarChip from '../../AvatarChip'
 import AvatarPickerModal from '../../AvatarPickerModal'
 import {

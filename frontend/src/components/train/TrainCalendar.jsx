@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ChevronDown, ChevronLeft, ChevronRight } from 'lucide-react'
+import { ChevronDown, ChevronLeft, ChevronRight } from '../../icons'
 import TrainWeekStrip from './TrainWeekStrip'
 import TrainMonthGrid from './TrainMonthGrid'
 

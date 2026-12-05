@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { ChevronDown } from 'lucide-react'
+import { ChevronDown } from '../../icons'
 import { useSessionLog } from '../../hooks/useSessionLog'
 import { getActiveStyle, setActiveStyle } from '../../lib/styleStore'
 import GradeScroller from './GradeScroller'

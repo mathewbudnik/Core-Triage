@@ -3,7 +3,7 @@ import { useLocation, useNavigate } from 'react-router-dom'
 import {
   Clock, Zap, Grip, Target, TrendingUp, Mountain, ChevronsUp, HelpCircle,
   RotateCcw, RotateCw, ArrowUp, Maximize2, AlertCircle,
-} from 'lucide-react'
+} from '../icons'
 import { triageIntake, saveSession, createRehabPlan } from '../api'
 import { saveLastTriage } from '../lib/lastTriage'
 import BodyDiagram from './BodyDiagram'

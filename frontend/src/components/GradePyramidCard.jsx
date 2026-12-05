@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from 'react'
-import { Loader2 } from 'lucide-react'
+import { Loader2 } from '../icons'
 import { getPyramid } from '../api'
 import { tokenForGrade } from '../lib/tier'
 import SectionHeading from './ui/SectionHeading'

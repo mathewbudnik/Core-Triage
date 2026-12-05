@@ -1,7 +1,7 @@
 import { memo, useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { motion, AnimatePresence } from 'framer-motion'
-import { X } from 'lucide-react'
+import { X } from '../icons'
 import { ANATOMY_VIEWBOX, FRONT_REGIONS, BACK_REGIONS } from '../data/anatomyRegions'
 
 // Triage areas. A tapped region (see data/anatomyRegions.js) feeds one of these.

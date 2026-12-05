@@ -1,7 +1,7 @@
 import { useEffect, useState, useCallback, useMemo, useRef, lazy, Suspense } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Routes, Route, useNavigate, useLocation, Navigate } from 'react-router-dom'
-import { X, LogIn, Loader2 } from 'lucide-react'
+import { X, LogIn, Loader2 } from './icons'
 import * as Sentry from '@sentry/react'
 import { getMe, acceptDisclaimer } from './api'
 import useBackendHealth from './hooks/useBackendHealth'

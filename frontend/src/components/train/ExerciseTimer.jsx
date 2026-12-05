@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
-import { Play, Pause, SkipBack, SkipForward, RotateCcw, X, Check } from 'lucide-react'
+import { Play, Pause, SkipBack, SkipForward, RotateCcw, X, Check } from '../../icons'
 
 // Schedule-driven interval timer. The exercise's `reps` field is parsed for
 // timed work patterns ("6 × (7s on / 3s off)", "10s on / 50s off", etc.) and

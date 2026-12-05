@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { ChevronRight, CheckCircle2, AlertCircle, XCircle } from 'lucide-react'
+import { ChevronRight, CheckCircle2, AlertCircle, XCircle } from '../icons'
 import FallScrubber from './FallScrubber'
 import TrimScrubber from './TrimScrubber'
 

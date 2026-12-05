@@ -1,6 +1,6 @@
 import { useMemo, useState, useEffect } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { Check } from 'lucide-react'
+import { Check } from '../icons'
 import { saveProfile, getTrainingLogs } from '../api'
 import { deriveStyleProfile } from '../lib/styleProfile'
 import { getStyleLabel } from '../lib/styleColors'

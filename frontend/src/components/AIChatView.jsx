@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef, useCallback, useMemo, memo } from 'react'
-import { Loader2, ArrowLeft } from 'lucide-react'
+import { Loader2, ArrowLeft } from '../icons'
 import ReactMarkdown from 'react-markdown'
 import { sendChat, getChatContext } from '../api'
 

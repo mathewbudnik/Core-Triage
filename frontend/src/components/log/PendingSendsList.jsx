@@ -1,5 +1,5 @@
 import { motion, AnimatePresence } from 'framer-motion'
-import { X } from 'lucide-react'
+import { X } from '../../icons'
 import { getStyleLabel } from '../../lib/styleColors'
 
 const OUTCOME_LABEL = { flash: 'flash', redpoint: 'send', project: 'project' }

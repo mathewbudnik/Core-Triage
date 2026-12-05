@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { Info, AlertTriangle, ExternalLink, Mail } from 'lucide-react'
+import { Info, AlertTriangle, ExternalLink, Mail } from '../../icons'
 import { motion } from 'framer-motion'
 import AuthShell from './AuthShell'
 import { forgotPassword } from '../../api'

@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { Check, Circle, X } from 'lucide-react'
+import { Check, Circle, X } from '../../icons'
 import { useIsDesktop } from '../../hooks/useIsDesktop'
 import { toLocalIso, localTodayIso } from '../../lib/localDate'
 

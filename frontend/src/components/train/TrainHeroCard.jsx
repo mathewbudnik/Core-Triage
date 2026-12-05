@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { ArrowRight, Check, Loader2 } from 'lucide-react'
+import { ArrowRight, Check, Loader2 } from '../../icons'
 import { getSessionTypeColor, getSessionTypeLabel } from '../../lib/sessionType'
 import Surface from '../ui/Surface'
 import Eyebrow from '../ui/Eyebrow'

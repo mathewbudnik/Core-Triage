@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { Scissors } from 'lucide-react'
+import { Scissors } from '../icons'
 
 /**
  * Dual-handle trim selector. Lets the user pick a [startMs, endMs] window

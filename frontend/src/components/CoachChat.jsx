@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef, useCallback } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Send, Loader2, LogIn } from 'lucide-react'
+import { Send, Loader2, LogIn } from '../icons'
 import { getCoachThread, sendCoachMessage } from '../api'
 
 const COACH_EMAIL = 'mathewbudnik@gmail.com'

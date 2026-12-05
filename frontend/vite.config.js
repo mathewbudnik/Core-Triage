@@ -172,7 +172,7 @@ export default defineConfig({
           'vendor-motion':      ['framer-motion'],
           'vendor-sentry':      ['@sentry/react'],
           'vendor-markdown':    ['react-markdown'],
-          'vendor-icons':       ['lucide-react'],
+          'vendor-icons':       ['@phosphor-icons/react'],
         },
       },
     },

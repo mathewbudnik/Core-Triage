@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef, useCallback } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Send, Loader2, Inbox, ChevronLeft } from 'lucide-react'
+import { Send, Loader2, Inbox, ChevronLeft } from '../icons'
 import { adminGetThreads, adminGetMessages, adminReply, getClientPrescription, assignClientPrescription } from '../api'
 import { skillLabel, SKILL_KEYS } from '../lib/skills'
 

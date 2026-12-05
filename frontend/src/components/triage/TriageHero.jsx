@@ -1,4 +1,4 @@
-import { AlertTriangle, Check, X } from 'lucide-react'
+import { AlertTriangle, Check, X } from '../../icons'
 import { splitBucketTitle } from '../../lib/qualifierGlossary'
 import QualifierChip from './QualifierChip'
 

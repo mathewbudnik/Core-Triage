@@ -4,7 +4,7 @@ import { useLocation, useNavigate } from 'react-router-dom'
 import {
   Clock, Trash2, AlertTriangle, Database, RefreshCw, Loader2, LogIn,
   Dumbbell, Activity,
-} from 'lucide-react'
+} from '../icons'
 import { getSessions, fetchSession, deleteSession, getTrainingLogs } from '../api'
 
 const PAIN_COLOR = (level) => {

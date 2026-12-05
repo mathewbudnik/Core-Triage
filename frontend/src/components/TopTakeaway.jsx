@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Target, ChevronRight, ChevronDown } from 'lucide-react'
+import { Target, ChevronRight, ChevronDown } from '../icons'
 
 /**
  * Top Takeaway — the single most important finding, pulled to the top

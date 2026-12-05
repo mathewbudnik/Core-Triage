@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Check, Loader2, RotateCcw, XCircle } from 'lucide-react'
+import { Check, Loader2, RotateCcw, XCircle } from '../icons'
 import { deleteSession } from '../api'
 import { forgetLastTriageSessionId } from '../lib/lastTriage'
 

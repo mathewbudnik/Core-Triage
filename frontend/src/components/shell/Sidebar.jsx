@@ -1,4 +1,4 @@
-import { Home, Dumbbell, TrendingUp, MessageCircle, Stethoscope, AlertTriangle, Bug } from 'lucide-react'
+import { Home, Dumbbell, TrendingUp, MessageCircle, Stethoscope, AlertTriangle, Bug } from '../../icons'
 import NavItem from './NavItem'
 import SpecimenCard from './SpecimenCard'
 

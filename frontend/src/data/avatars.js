@@ -1,4 +1,4 @@
-// Avatar presets: a Lucide icon on a flat colour from the app palette, with a
+// Avatar presets: an icon from src/icons.jsx on a flat colour from the app palette, with a
 // contrasting icon colour. No gradients or gloss.
 //
 // Keep `key` strings in lockstep with _ALLOWED_AVATAR_ICONS / _ALLOWED_AVATAR_COLORS
@@ -7,7 +7,7 @@
 import {
   Flame, Snowflake, Mountain, Zap, Crown, Star,
   Compass, Anchor, Triangle, Tent, Sun, Moon,
-} from 'lucide-react'
+} from '../icons'
 
 // Kept so callers that compose `boxShadow` still get a valid value.
 const HIGHLIGHT = 'none'

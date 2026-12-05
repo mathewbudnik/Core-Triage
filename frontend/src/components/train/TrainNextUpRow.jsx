@@ -1,4 +1,4 @@
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight } from '../../icons'
 import { sessionForDay, dayStatusFor } from '../../lib/trainSessions'
 import { getSessionTypeLabel, getSessionTypeColor } from '../../lib/sessionType'
 

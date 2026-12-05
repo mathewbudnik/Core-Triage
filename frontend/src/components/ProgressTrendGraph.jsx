@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Loader2 } from 'lucide-react'
+import { Loader2 } from '../icons'
 import { getTrainingLogs } from '../api'
 import { vGradeToTier, TIER_TOKENS, V_TIERS } from '../lib/tier'
 import SectionHeading from './ui/SectionHeading'

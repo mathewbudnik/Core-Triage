@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Check } from 'lucide-react'
+import { Check } from '../icons'
 import { setAvatar as apiSetAvatar, getMe } from '../api'
 import { AVATAR_PRESETS, AVATAR_COLORS, resolveAvatar } from '../data/avatars'
 import AvatarChip from './AvatarChip'

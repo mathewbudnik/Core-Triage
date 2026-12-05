@@ -1,4 +1,4 @@
-import { AlertOctagon, RefreshCw, MessageSquare } from 'lucide-react'
+import { AlertOctagon, RefreshCw, MessageSquare } from '../icons'
 import * as Sentry from '@sentry/react'
 import Surface from './ui/Surface'
 

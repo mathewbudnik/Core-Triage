@@ -1,4 +1,4 @@
-import { ArrowLeft, Inbox } from 'lucide-react'
+import { ArrowLeft, Inbox } from '../icons'
 import CoachInbox from './CoachInbox'
 
 /**

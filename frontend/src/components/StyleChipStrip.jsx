@@ -1,4 +1,4 @@
-import { Zap, Grip, Wind, Compass, StretchHorizontal } from 'lucide-react'
+import { Zap, Grip, Wind, Compass, StretchHorizontal } from '../icons'
 import { STYLE_ORDER, getStyleLabel } from '../lib/styleColors'
 import { skillColor } from '../lib/skills'
 

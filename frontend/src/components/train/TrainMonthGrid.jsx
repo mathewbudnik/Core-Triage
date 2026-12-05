@@ -1,4 +1,4 @@
-import { Check } from 'lucide-react'
+import { Check } from '../../icons'
 import { sessionForDay } from '../../lib/trainSessions'
 import { getSessionTypeColor } from '../../lib/sessionType'
 import { localTodayIso } from '../../lib/localDate'

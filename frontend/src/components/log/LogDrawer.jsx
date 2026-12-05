@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { Drawer } from 'vaul'
 import { AnimatePresence, motion } from 'framer-motion'
-import { X } from 'lucide-react'
+import { X } from '../../icons'
 import { useIsDesktop } from '../../hooks/useIsDesktop'
 import LogDrawerContent from './LogDrawerContent'
 

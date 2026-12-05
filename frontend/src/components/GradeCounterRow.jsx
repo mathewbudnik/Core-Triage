@@ -1,4 +1,4 @@
-import { Minus, Plus } from 'lucide-react'
+import { Minus, Plus } from '../icons'
 import { STYLE_ORDER } from '../lib/styleColors'
 
 const EMPTY_STYLES = { power: 0, dynamic: 0, technical: 0, endurance: 0 }

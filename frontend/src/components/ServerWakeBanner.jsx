@@ -1,4 +1,4 @@
-import { Loader2 } from 'lucide-react'
+import { Loader2 } from '../icons'
 
 /**
  * Shown while the backend is cold-starting. The free hosting tier puts the

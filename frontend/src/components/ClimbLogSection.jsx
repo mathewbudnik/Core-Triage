@@ -1,6 +1,6 @@
 import { useState, useMemo } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { ChevronDown, ChevronUp } from 'lucide-react'
+import { ChevronDown, ChevronUp } from '../icons'
 import GradeCounterRow from './GradeCounterRow'
 import StyleChipStrip from './StyleChipStrip'
 import { STYLE_ORDER } from '../lib/styleColors'

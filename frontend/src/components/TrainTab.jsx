@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Dumbbell, LogIn, Loader2, RefreshCw } from 'lucide-react'
+import { Dumbbell, LogIn, Loader2, RefreshCw } from '../icons'
 import { getProfile, getActivePlan, generatePlan } from '../api'
 import { getCached, setCached, invalidatePrefix } from '../lib/dataCache'
 import { useHubData } from '../hooks/useHubData'

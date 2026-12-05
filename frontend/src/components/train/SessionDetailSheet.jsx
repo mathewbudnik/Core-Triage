@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { X, ArrowRight, Flame, Timer, Snowflake, PlayCircle, ExternalLink } from 'lucide-react'
+import { X, ArrowRight, Flame, Timer, Snowflake, PlayCircle, ExternalLink } from '../../icons'
 import ExerciseTimer from './ExerciseTimer'
 import Surface from '../ui/Surface'
 import Eyebrow from '../ui/Eyebrow'

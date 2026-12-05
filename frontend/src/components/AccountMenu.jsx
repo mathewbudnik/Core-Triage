@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import {
   ChevronDown, LogOut, Pencil, Shield, Mail, Clock, Settings,
-} from 'lucide-react'
+} from '../icons'
 import { useNavigate } from 'react-router-dom'
 import { getMe } from '../api'
 import AvatarChip from './AvatarChip'

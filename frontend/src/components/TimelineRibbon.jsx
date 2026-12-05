@@ -1,4 +1,4 @@
-import { MapPin } from 'lucide-react'
+import { MapPin } from '../icons'
 
 /**
  * Timeline ribbon — colored markers per finding instance, plus a
@@ -7,7 +7,7 @@ import { MapPin } from 'lucide-react'
  *
  * Per the locked report spec (feature-spec.md §4):
  *   • Severity color codes match the finding cards (red / terracotta /
- *     cream — implemented via lucide circle, not emoji).
+ *     cream — implemented via the Circle icon, not emoji).
  *   • Fall moment gets a distinct icon (MapPin), positioned on top of
  *     the lane so it reads as a separate annotation.
  *   • Markers within ~2% of each other visually overlap — that's fine,

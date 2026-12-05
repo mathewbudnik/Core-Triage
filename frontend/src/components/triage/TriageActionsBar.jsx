@@ -1,4 +1,4 @@
-import { Loader2, Download } from 'lucide-react'
+import { Loader2, Download } from '../../icons'
 
 // Haptic helper — silent no-op if vibration API unavailable.
 function submitHaptic() {

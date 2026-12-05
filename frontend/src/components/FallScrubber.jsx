@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { Pin } from 'lucide-react'
+import { Pin } from '../icons'
 
 /**
  * Frame-precise scrubber for marking the moment of a fall in the just-

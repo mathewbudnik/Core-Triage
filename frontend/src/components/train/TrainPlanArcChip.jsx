@@ -1,4 +1,4 @@
-import { ChevronRight } from 'lucide-react'
+import { ChevronRight } from '../../icons'
 
 /**
  * Compact "Week N of M · phase" chip rendered above the Train header.

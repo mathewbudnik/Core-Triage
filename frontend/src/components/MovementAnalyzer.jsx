@@ -4,7 +4,7 @@ import {
   Upload, X, Loader2, AlertTriangle, RefreshCw, CheckCircle2, XCircle,
   SlidersHorizontal, Video, ChevronDown, Compass, User, Smartphone, Sun,
   Ruler, Lock, Camera, Circle, Scissors,
-} from 'lucide-react'
+} from '../icons'
 import { createPoseClient } from '../lib/poseWorkerClient'
 import { isAdvancedGrade } from '../lib/gradeTier'
 import { drawPose } from '../lib/poseDrawing'

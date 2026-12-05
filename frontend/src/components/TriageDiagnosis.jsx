@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { ChevronDown, CheckCircle2, XCircle, Hand, AlertTriangle, Activity } from 'lucide-react'
+import { ChevronDown, CheckCircle2, XCircle, Hand, AlertTriangle, Activity } from '../icons'
 import BucketSources from './triage/BucketSources'
 import QualifierChip from './triage/QualifierChip'
 import { splitBucketTitle } from '../lib/qualifierGlossary'

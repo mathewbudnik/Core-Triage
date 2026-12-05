@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ChevronRight, Activity, AlertTriangle, Circle, ChevronDown, CheckCircle2, Layers, ThumbsDown } from 'lucide-react'
+import { ChevronRight, Activity, AlertTriangle, Circle, ChevronDown, CheckCircle2, Layers, ThumbsDown } from '../icons'
 import TopTakeaway, { rankFindings } from './TopTakeaway'
 import MovementScoreCard from './MovementScoreCard'
 import { findCompoundMoments, bodyRegionLabel } from '../lib/compoundFindings'
@@ -25,7 +25,7 @@ import {
  *
  * Per the locked report spec (docs/movement-analyzer/feature-spec.md §4):
  *   • Single card per finding, all timestamps listed inside
- *   • Severity color codes (lucide Circle, no emojis)
+ *   • Severity color codes (Circle icon, no emojis)
  *   • Tap a timestamp → video jumps to that frame
  *   • Fall-proximal findings show a "Near fall" pill
  */

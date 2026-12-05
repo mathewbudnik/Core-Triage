@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ChevronDown, BookOpen, ExternalLink, FlaskConical, UserCheck } from 'lucide-react'
+import { ChevronDown, BookOpen, ExternalLink, FlaskConical, UserCheck } from '../../icons'
 import { motion, AnimatePresence } from 'framer-motion'
 
 /**

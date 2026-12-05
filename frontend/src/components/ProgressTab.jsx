@@ -1,6 +1,6 @@
 import { useEffect, useState, useCallback } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { TrendingUp, LogIn, Loader2, Dumbbell } from 'lucide-react'
+import { TrendingUp, LogIn, Loader2, Dumbbell } from '../icons'
 import { getProfile, getMe, getPyramid } from '../api'
 import GradePyramidCard from './GradePyramidCard'
 import ProgressTrendGraph from './ProgressTrendGraph'

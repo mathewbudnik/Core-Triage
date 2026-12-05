@@ -1,4 +1,4 @@
-import { Menu, Plus } from 'lucide-react'
+import { Menu, Plus } from '../../icons'
 
 /**
  * Top bar: page title on the left; the log button and account menu on the

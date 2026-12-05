@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useLocation } from 'react-router-dom'
-import { Loader2 } from 'lucide-react'
+import { Loader2 } from '../icons'
 import { getSessions, getRehabPlan } from '../api'
 import { useRehabProgress } from '../hooks/useRehabProgress'
 import { REHAB_REGIONS } from '../lib/pickFeatured'

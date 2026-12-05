@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ChevronDown, Check, AlertCircle, Stethoscope } from 'lucide-react'
+import { ChevronDown, Check, AlertCircle, Stethoscope } from '../../icons'
 import { AnimatePresence, motion } from 'framer-motion'
 import BucketSources from './BucketSources'
 import QualifierChip from './QualifierChip'

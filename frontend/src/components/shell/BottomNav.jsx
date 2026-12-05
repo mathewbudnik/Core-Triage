@@ -1,5 +1,5 @@
 import { NavLink } from 'react-router-dom'
-import { Home, Dumbbell, TrendingUp, MessageCircle, Stethoscope } from 'lucide-react'
+import { Home, Dumbbell, TrendingUp, MessageCircle, Stethoscope } from '../../icons'
 
 /**
  * BottomNav — the Almanac shell's mobile-only bottom tab bar (md:hidden).

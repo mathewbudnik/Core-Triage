@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from 'react'
-import { Info } from 'lucide-react'
+import { Info } from '../../icons'
 import { QUALIFIER_GLOSSARY } from '../../lib/qualifierGlossary'
 
 /**
