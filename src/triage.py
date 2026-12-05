@@ -1626,7 +1626,7 @@ CLIMBING_SITUATIONS: dict[str, tuple[str, ...]] = {
     "heavy_lockoff": ("distal_bicep", "medial_epicondylitis", "cubital_tunnel"),
     "undercling": ("medial_epicondylitis", "tfcc", "lateral_epicondylitis"),
     "dyno_catch": ("slap_tear", "shoulder_instability", "ac_joint"),
-    "heel_hook": ("patellar_tendinopathy", "biceps_femoris", "meniscus"),
+    "heel_hook": ("lcl_heel_hook", "biceps_femoris", "meniscus"),
     "drop_knee": ("it_band", "meniscus", "mcl_sprain"),
     "boulder_landing": ("ankle_sprain", "patellar_tendinopathy", "calcaneus"),
     "wide_stemming": ("lumbar_strain", "hip_flexor", "si_joint"),
