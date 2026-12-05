@@ -32,6 +32,8 @@ Ankle and foot injuries occur in climbers most commonly from bouldering falls, a
 
 - Bone tenderness at the posterior edge or tip of the lateral malleolus (fibula)
 - Bone tenderness at the posterior edge or tip of the medial malleolus
+- Bone tenderness at the base of the 5th metatarsal (outer edge of the midfoot)
+- Bone tenderness over the navicular (inner midfoot)
 - Inability to take 4 steps immediately after the injury and in the ER/clinic
 - If any Ottawa criteria are met, seek urgent evaluation before climbing
 
@@ -56,7 +58,7 @@ Ankle and foot injuries occur in climbers most commonly from bouldering falls, a
 **Clinical name:** Plantar fasciitis / plantar fasciopathy
 **Mechanism:** Aggressive shoe downsizing (toes forced into extreme plantarflexion), edging on small footholds for extended periods, high-mileage approaches
 
-**Climbing-specific cause:** Wearing climbing shoes that are too small or too aggressively downturned for prolonged periods is the primary climbing-specific contributor. The plantar fascia is kept in sustained stretch for the duration of the session.
+**Climbing-specific cause:** Wearing climbing shoes that are too small or too aggressively downturned for prolonged periods is the primary climbing-specific contributor. Hours of cramped, loaded forefoot and small-edge standing irritate the fascia where it attaches at the heel. The link is plausible but not well studied.
 
 **Symptoms:**
 - Heel pain worst with the first steps in the morning or after prolonged sitting
@@ -66,7 +68,7 @@ Ankle and foot injuries occur in climbers most commonly from bouldering falls, a
 **Recovery:** 6–18 months for full resolution (notoriously stubborn). Early intervention dramatically improves prognosis.
 
 **Rehab:**
-- Calf raises with Alfredson heavy slow resistance protocol adapted for the plantar fascia
+- High-load single-leg calf raises with a towel rolled under the toes (Rathleff protocol)
 - Plantar fascia stretching: pull toes back toward shin before first steps in the morning
 - Night splinting for significant morning pain
 - Soft-tissue work: frozen water bottle or golf ball rolling on the arch
