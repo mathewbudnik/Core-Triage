@@ -724,8 +724,8 @@ BUCKET_CONTENT: dict[str, dict] = {
             "SLAP (Superior Labrum Anterior to Posterior) tears are labral "
             "injuries at the biceps anchor on the glenoid. Climbers most often "
             "get them from dynamic catches with the arm overhead and externally "
-            "rotated — a lock-off campus, a dyno-catch with the elbow extending "
-            "under high tension. Symptoms include deep shoulder pain, clicking "
+            "rotated: catching a dyno, catching a fall on an outstretched arm, "
+            "or hard overhead pulling. Symptoms include deep shoulder pain, clicking "
             "or popping with overhead motion, and weakness with biceps-loaded "
             "tests (O'Brien's, Speed's). Conservative rehab focused on "
             "scapular stability + posterior cuff is first-line; persistent "
@@ -842,8 +842,8 @@ BUCKET_CONTENT: dict[str, dict] = {
         ],
         "quick_test": "Stand on the sore leg and do slow small knee bends, or step down off a low step. Burning on the outer knee early in the bend that fades as you straighten fits IT band irritation.",
         "reasoning_basis": (
-            "IT band friction syndrome presents as lateral knee pain at ~30° "
-            "of flexion — the friction point as the IT band rolls over the "
+            "IT band syndrome presents as lateral knee pain at ~30° of "
+            "flexion, where the band compresses the sensitive tissue over the "
             "lateral femoral epicondyle. In climbers, drop-knee positions and "
             "repetitive high-stepping load this exact range repeatedly. Hip "
             "abductor weakness + tight TFL are the proximal drivers. Rehab: "
@@ -884,7 +884,7 @@ BUCKET_CONTENT: dict[str, dict] = {
     },
     "patellar_tendinopathy": {
         "base_title": "Patellar tendinopathy",
-        "why": "Below-kneecap pain; worse the day after climbing than during. Heel hooks are primary mechanism.",
+        "why": "Below-kneecap pain; worse the day after climbing than during. High steps, rock-overs and hard landings load it most.",
         "matches_if": [
             "Pain just below the kneecap, at the top of the tendon",
             "It is worse the day after climbing than during the session",
@@ -899,13 +899,13 @@ BUCKET_CONTENT: dict[str, dict] = {
         "quick_test": "Stand on the sore leg and slowly bend the knee to a half squat, ideally facing down a slight slope. Pain at the bottom tip of the kneecap that gets worse as you go deeper fits patellar tendinopathy.",
         "reasoning_basis": (
             "Patellar tendinopathy (\"jumper's knee\") in climbers most commonly "
-            "follows volume spikes in heel-hook-heavy bouldering. The tendon is "
-            "loaded eccentrically every time you pull yourself into the wall on "
-            "a heel hook. Tendinopathy management has shifted away from rest "
+            "follows volume spikes in high steps, rock-overs and boulder "
+            "landings. The quads load the tendon whenever they straighten a "
+            "deeply bent knee under body weight. Tendinopathy management has shifted away from rest "
             "toward progressive loading: isometric holds (Spanish squat, leg "
             "extension iso) in the irritable phase, then heavy slow resistance "
             "(HSR) or eccentric decline-squat protocols once pain is below 3/10. "
-            "Volume reduction from heel-hook positions is necessary during the "
+            "Cut back high steps, rock-overs and jumping down during the "
             "rebuild."
         ),
         "sources": [
@@ -988,7 +988,7 @@ BUCKET_CONTENT: dict[str, dict] = {
             "Femoroacetabular impingement (FAI) is bony overgrowth (cam or "
             "pincer) at the femoral neck or acetabular rim that pinches at "
             "end-range flexion + internal rotation — exactly the position "
-            "demanded by drop knees, frogs, and high heel hooks. Climbers "
+            "demanded by high steps, rock-overs and drop knees. Climbers "
             "with FAI anatomy often discover it via deep groin pain that "
             "doesn't resolve with standard hip-flexor rehab. FADIR test is "
             "the typical clinical screen; MRI arthrogram confirms labral "
@@ -1115,7 +1115,7 @@ BUCKET_CONTENT: dict[str, dict] = {
     },
     "posterior_elbow_impingement": {
         "base_title": "Posterior elbow impingement",
-        "why": "Pinching at the back of the elbow at full extension — more common with hyperextension on lock-offs and mantling.",
+        "why": "Pinching at the back of the elbow at full extension, common with mantles, dead hangs and locking out at the top of a press.",
         "matches_if": [
             "A pinch or sharp pain at the back of the elbow when the arm is fully straight",
             "The middle of the range is pain free",
@@ -1132,7 +1132,7 @@ BUCKET_CONTENT: dict[str, dict] = {
             "Posterior elbow impingement (\"boxer's elbow\") is pinching of "
             "soft tissue or osteophytes in the olecranon fossa during forced "
             "elbow extension. In climbers it surfaces with repeated mantles "
-            "or hyperextended lock-offs — anyone who climbs into lots of "
+            "or locking the arm out at the top of a press — anyone who climbs into lots of "
             "deep press positions over time. Conservative care includes "
             "modifying terminal extension load and addressing scapular "
             "stability + triceps balance; persistent mechanical symptoms or "
@@ -2132,10 +2132,10 @@ BUCKET_CONTENT: dict[str, dict] = {
             "presenting as posterior calf/heel pain that's worst with "
             "loading after rest (morning stiffness, first steps). In "
             "climbers, the trigger is usually a hiking volume spike "
-            "(approaches on climbing trips). Heavy slow resistance (Alfredson "
-            "eccentric heel-drop protocol) is the well-validated rehab — "
-            "two sets of 15 reps, knee straight + bent, twice daily for "
-            "12 weeks. Volume reduction during the early irritable phase, "
+            "(approaches on climbing trips). Progressive loading is the "
+            "well-validated rehab: either the Alfredson eccentric heel-drop "
+            "protocol (3 sets of 15, knee straight and bent, twice daily for "
+            "12 weeks) or heavy slow resistance calf raises. Volume reduction during the early irritable phase, "
             "then graded reintroduction."
         ),
         "sources": [
