@@ -1473,14 +1473,15 @@ BUCKET_CONTENT: dict[str, dict] = {
         "reasoning_basis": (
             "Femoroacetabular impingement (FAI) is bony overgrowth (cam or "
             "pincer) at the femoral neck or acetabular rim that pinches at "
-            "end-range flexion + internal rotation — exactly the position "
-            "demanded by drop knees, frogs, and high heel hooks. Climbers "
-            "with FAI anatomy often discover it via deep groin pain that "
-            "doesn't resolve with standard hip-flexor rehab. FADIR test is "
-            "the typical clinical screen; MRI arthrogram confirms labral "
-            "involvement. Management ranges from rehab + activity modification "
-            "to arthroscopic osteoplasty depending on severity and symptom "
-            "burden."
+            "end-range flexion with internal rotation. That is the position "
+            "demanded by drop knees, deep high steps and rockovers. Frog "
+            "positions turn the hip outward instead, so they are a less likely "
+            "trigger. Climbers with FAI anatomy often discover it via deep "
+            "groin pain that doesn't resolve with standard hip-flexor rehab. "
+            "FADIR test is the typical clinical screen; MRI arthrogram confirms "
+            "labral involvement. Management ranges from rehab and activity "
+            "modification to arthroscopic osteoplasty depending on severity and "
+            "symptom burden."
         ),
         "sources": [
             {"type": "paper", "title": "Femoroacetabular impingement: a review of current concepts",
@@ -1566,10 +1567,10 @@ BUCKET_CONTENT: dict[str, dict] = {
     # ── Tricep ─────────────────────────────────────────────────────────────
     "triceps_tendinopathy_elbow": {
         "base_title": "Triceps tendinopathy at the elbow",
-        "why": "Aching at the back of the elbow where the triceps insert — overuse from heavy lock-offs, mantling, and campus board.",
+        "why": "Aching at the back of the elbow where the triceps insert, from overuse on mantles, pressing moves and campus board.",
         "matches_if": [
             "An ache at the back of the elbow, on the bony point where the triceps attaches",
-            "It built up with mantles, campus board work, heavy lock-offs and pressing moves",
+            "It built up with mantles, press-outs on steep moves, straight-arm compression or campus board work",
             "Straightening the elbow against resistance hurts at that point",
             "The tendon just above the bony point is tender to press",
         ],
@@ -1581,13 +1582,15 @@ BUCKET_CONTENT: dict[str, dict] = {
         "quick_test": "Press on the tendon just above the bony point at the back of the elbow, then push down on a table with the elbow bent to 90 degrees and hold. Tenderness at that point plus the same ache in the hold fits triceps tendinopathy.",
         "reasoning_basis": (
             "Triceps insertional tendinopathy at the olecranon is an overuse "
-            "pattern from repeated heavy extension loading — lock-offs, "
-            "mantling, campus board work. The posterior elbow is loaded "
-            "eccentrically as you decelerate into a deep lock-off. Standard "
-            "tendinopathy progression applies: isometric press / extension "
-            "holds in the irritable phase, then HSR-style loading. Volume "
-            "reduction in pressing/locking movements is necessary while "
-            "rebuilding."
+            "pattern from repeated heavy elbow-straightening load: mantles, "
+            "press-outs on steep moves, straight-arm compression and campus "
+            "board work. The tendon takes the most load as you press out of a "
+            "deep mantle from a bent elbow. A lock-off holds the elbow bent "
+            "with the biceps and brachialis doing the work, so it loads the "
+            "triceps far less. Standard tendinopathy progression applies: "
+            "isometric press or extension holds in the irritable phase, then "
+            "HSR-style loading. Cutting back on mantles and pressing moves is "
+            "necessary while rebuilding."
         ),
         "sources": [
             {"type": "paper", "title": "Triceps tendon disorders: a literature review",
@@ -1636,7 +1639,7 @@ BUCKET_CONTENT: dict[str, dict] = {
     },
     "posterior_elbow_impingement": {
         "base_title": "Posterior elbow impingement",
-        "why": "Pinching at the back of the elbow at full extension — more common with hyperextension on lock-offs and mantling.",
+        "why": "Pinching at the back of the elbow at full extension, more common with repeated mantles, dead hangs and locking the arm out straight.",
         "matches_if": [
             "A pinch or sharp pain at the back of the elbow when the arm is fully straight",
             "The middle of the range is pain free",
@@ -1650,14 +1653,15 @@ BUCKET_CONTENT: dict[str, dict] = {
         ],
         "quick_test": "Straighten the elbow fully and give it a gentle extra push at the end with your other hand. A pinch at the back of the elbow only at that end point fits posterior impingement.",
         "reasoning_basis": (
-            "Posterior elbow impingement (\"boxer's elbow\") is pinching of "
-            "soft tissue or osteophytes in the olecranon fossa during forced "
-            "elbow extension. In climbers it surfaces with repeated mantles "
-            "or hyperextended lock-offs — anyone who climbs into lots of "
-            "deep press positions over time. Conservative care includes "
-            "modifying terminal extension load and addressing scapular "
-            "stability + triceps balance; persistent mechanical symptoms or "
-            "loose bodies on imaging may warrant arthroscopic debridement."
+            "Posterior elbow impingement (\"boxer's elbow\") is pinching of soft "
+            "tissue or bone spurs at the back of the elbow when it is forced "
+            "fully straight. In climbers it surfaces with repeated mantles, "
+            "dead hangs and straight-arm moves that snap the elbow fully "
+            "straight, such as locking out at the top of a mantle press. "
+            "Conservative care includes modifying end-range extension load and "
+            "addressing scapular stability and triceps balance; persistent "
+            "mechanical symptoms or loose bodies on imaging may warrant "
+            "arthroscopic debridement."
         ),
         "sources": [
             {"type": "paper", "title": "Posterior elbow impingement: an overview",

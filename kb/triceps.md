@@ -4,7 +4,7 @@
 
 ## Overview
 
-Triceps injuries in climbing come almost entirely from heavy lock-offs, mantling, and campus board work. The triceps extend the elbow against load — every hard lock-off held in cross-body or overhead positions, every mantle press at the top of a boulder, every campus board push-and-pull cycle is a triceps workout, whether the climber realizes it or not.
+Triceps injuries in climbing come mostly from mantling, pressing moves and campus board work. The triceps straighten the elbow against load: every mantle press at the top of a boulder, every press-out on a steep move, every campus board push-and-pull cycle loads them. Lock-offs are often blamed, but a lock-off holds the elbow bent with the biceps and brachialis doing the work, so it loads the triceps far less.
 
 Most triceps complaints in climbers are insertional tendinopathy at the back of the elbow rather than mid-belly muscle strain. They overlap heavily with elbow tendinopathy and often warrant the same treatment approach. `needs_review`
 
@@ -14,8 +14,8 @@ Most triceps complaints in climbers are insertional tendinopathy at the back of 
 
 ### Triceps Tendinopathy at the Olecranon (Back of Elbow)
 - **Location:** Back of the elbow, at the bony point (olecranon) where the triceps tendon inserts
-- **Common in:** Heavy lock-offs, mantling drills, campus board, boulderers with lots of explosive pulling
-- **Presentation:** Aching at the back of the elbow during and after climbing. Tender to press directly on the triceps tendon insertion. Worse with resisted elbow extension and at the top of a hard lock-off.
+- **Common in:** Mantling drills, press-outs on steep moves, campus board, boulderers with lots of explosive moves
+- **Presentation:** Aching at the back of the elbow during and after climbing. Tender to press directly on the triceps tendon insertion. Worse with resisted elbow extension and when pressing out of a mantle.
 - **Note:** Often paired with medial or lateral epicondylitis — the elbow as a whole is overloaded. Treat the whole elbow, not just the triceps. `needs_review`
 
 ### Long Head Triceps Strain
@@ -26,7 +26,7 @@ Most triceps complaints in climbers are insertional tendinopathy at the back of 
 
 ### Posterior Elbow Impingement
 - **Location:** Back of the elbow at full extension
-- **Common in:** Climbers who hyperextend at the top of lock-offs or during mantles
+- **Common in:** Climbers who snap the elbow fully straight at the top of a mantle press, on dead hangs or on straight-arm compression moves
 - **Presentation:** Pinching or sharp pain at the back of the elbow at full extension. Often pain-free in the middle of the range. May develop a small amount of swelling at the back of the elbow.
 - **Note:** Often a structural issue (bone spur or thickened soft tissue) but begins as a load-management problem. Avoiding hyperextension and strengthening through controlled range usually resolves it. `needs_review`
 
@@ -57,7 +57,7 @@ Most triceps complaints in climbers are insertional tendinopathy at the back of 
 ## Conservative Load Management
 
 **Acute phase (first 1–2 weeks):**
-- Drop heavy lock-offs, mantling, and campus board entirely
+- Drop mantling, pressing moves and campus board entirely
 - Easy slab and vertical climbing — focus on bent-arm pulling, not extended-arm load
 - Antagonist work: face pulls, band pull-aparts, scapular control
 - Heat before activity, ice after if symptomatic
@@ -65,12 +65,12 @@ Most triceps complaints in climbers are insertional tendinopathy at the back of 
 **Subacute phase (2–6 weeks):**
 - Start isometric triceps loading: hold a 90-degree elbow position against resistance for 30s × 5 reps, daily
 - Progress to slow eccentric tricep extensions (2–3 second lowering on a cable or band)
-- Reintroduce moderate lock-offs at low intensity — bent-arm first, full lock-off later
+- Reintroduce pressing moves at low intensity, from a partly bent elbow first, full press-outs later
 - Continue antagonist work indefinitely
 
 **Return to full climbing:**
-- Lock-offs return in stages: bent-arm → moderate angle → full extension → loaded full extension
-- Mantling and campus moves return only after pain-free moderate lock-offs are restored
+- Pressing returns in stages: partial range → moderate angle → full extension → loaded full extension
+- Mantling and campus moves return only after pain-free moderate presses are restored
 - Tendinopathy is slow — expect 8–16 weeks before full intensity is safe
 - Triceps issues often pair with medial or lateral epicondylitis — assess and address the whole elbow
 
