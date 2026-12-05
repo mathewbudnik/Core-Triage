@@ -34,7 +34,7 @@ const AXIS_ANGLES = [-90, -18, 54, 126, 198].map((d) => (d * Math.PI) / 180)
 const LABEL_ANCHORS = ['middle', 'start', 'middle', 'middle', 'end']
 
 const INK = '#1c1a16'
-const CARD = '#f7f2e6'
+const CARD = '#fffcf6'
 const ACCENT = '#2747a8'
 const MUTED = '#6b6455'
 
@@ -203,7 +203,7 @@ export default function Pentagon({
                 x={x.toFixed(1)}
                 y={(labelY + (showLabels ? (top ? 11 : 12) * k : 4 * k)).toFixed(1)}
                 textAnchor={anchor}
-                fontFamily="'Fraunces Variable', Fraunces, serif"
+                fontFamily="'Inter Variable', Inter, sans-serif"
                 fontSize={(13 * k).toFixed(1)}
                 fontWeight="600"
                 fill={INK}

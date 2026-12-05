@@ -40,7 +40,7 @@ function SampleResult() {
     <figure className="bg-card border border-line-strong rounded-lg p-6 md:p-7 text-ink">
       <figcaption className="text-[13px] text-ink-muted">Sample result</figcaption>
       <p className="mt-3 text-[15px] text-ink-soft">Ring finger, sharp pain at the base after a hard crimp.</p>
-      <p className="mt-4 font-serif text-[26px] font-semibold leading-tight">Likely an A2 pulley strain</p>
+      <p className="mt-4 text-[26px] font-bold leading-tight">Likely an A2 pulley strain</p>
 
       <div className="mt-5 pt-4 border-t border-line">
         <p className="text-[14px] font-semibold text-danger">See a hand specialist if</p>
@@ -69,7 +69,7 @@ export default function Landing({ onEnter }) {
       <nav className="px-5 md:px-12 h-16 flex items-center justify-between border-b border-line-strong">
         <div className="flex items-center gap-2">
           <Logo size={28} dark />
-          <span className="font-serif text-[19px] font-semibold">CoreTriage</span>
+          <span className="text-[19px] font-bold">CoreTriage</span>
         </div>
         <button type="button" onClick={() => onEnter()} className="btn-secondary">Open the app</button>
       </nav>
@@ -77,7 +77,7 @@ export default function Landing({ onEnter }) {
       <main className="flex-1 px-5 md:px-12">
         <section className="max-w-6xl mx-auto py-14 md:py-24 grid lg:grid-cols-[1.1fr,1fr] gap-12 lg:gap-16 items-center">
           <div>
-            <h1 className="font-serif font-semibold text-[44px] sm:text-[56px] md:text-[68px] leading-[1.02] tracking-[-0.03em]"
+            <h1 className="font-bold text-[44px] sm:text-[56px] md:text-[68px] leading-[1.02] tracking-[-0.03em]"
                 style={{ fontVariationSettings: "'opsz' 144" }}>
               Something hurt on the wall. Find out what it is.
             </h1>
@@ -98,7 +98,7 @@ export default function Landing({ onEnter }) {
         </section>
 
         <section className="max-w-6xl mx-auto border-t border-line-strong py-12 md:py-16">
-          <h2 className="font-serif text-[28px] font-semibold">What&apos;s in the app</h2>
+          <h2 className="text-[28px] font-bold">What&apos;s in the app</h2>
           <ul className="mt-6 grid md:grid-cols-3 gap-x-10">
             {TOOLS.map((t) => (
               <li key={t.title} className="py-5 border-t border-line">
@@ -118,7 +118,7 @@ export default function Landing({ onEnter }) {
 
         <section className="max-w-6xl mx-auto border-t border-line-strong py-12 md:py-16 grid md:grid-cols-[1fr,1.2fr] gap-10">
           <div>
-            <h2 className="font-serif text-[28px] font-semibold">Coaching with me</h2>
+            <h2 className="text-[28px] font-bold">Coaching with me</h2>
             <p className="text-[15px] text-ink-muted mt-1">One on one, by email</p>
           </div>
           <div>

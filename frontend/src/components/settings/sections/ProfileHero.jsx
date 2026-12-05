@@ -81,7 +81,7 @@ export default function ProfileHero({ user, onUserChange, onToast }) {
           </button>
 
           <div className="flex-1 min-w-0">
-            <h2 className="font-serif text-[28px] font-semibold m-0 flex items-center gap-3 flex-wrap text-ink">
+            <h2 className="text-[28px] font-bold m-0 flex items-center gap-3 flex-wrap text-ink">
               <span className="truncate">{user?.display_name || 'No display name'}</span>
               {tier && (
                 <span
@@ -160,7 +160,7 @@ function Stat({ value, label }) {
   return (
     <div className="border-t border-line-strong pt-2">
       <div className="text-[13px] text-ink-muted">{label}</div>
-      <div className="font-serif text-[24px] font-semibold text-ink mt-0.5 ct-tnum">{value}</div>
+      <div className="text-[24px] font-bold text-ink mt-0.5 ct-tnum">{value}</div>
     </div>
   )
 }

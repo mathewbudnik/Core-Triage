@@ -44,11 +44,11 @@ export default function IdentityLabel({
 
   return (
     <div data-variant={variant} aria-label={`You are ${ariaParts}`}>
-      <p className={`font-serif ${mainSize} leading-tight tracking-tight m-0`} style={{ color: 'var(--ct-ink, #1a2620)' }}>
+      <p className={`${mainSize} leading-tight tracking-tight m-0`} style={{ color: 'var(--ct-ink, #1a2620)' }}>
         {title}.
       </p>
       {gap && (
-        <p className={`font-serif ${subSize} m-0 mt-1`} style={{ color: 'var(--ct-ink-soft, #48433a)' }}>
+        <p className={`${subSize} m-0 mt-1`} style={{ color: 'var(--ct-ink-soft, #48433a)' }}>
           {gap}.
         </p>
       )}

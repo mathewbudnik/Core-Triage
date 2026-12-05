@@ -127,7 +127,7 @@ export default function AnalysisReport({ findings, thumbnails, onJumpTo, onFocus
       {rankedFlags.length > 0 && (
         <div className="flex flex-col gap-3">
           <div className="flex items-center justify-between">
-            <h3 className="text-sm font-serif font-semibold text-ink">
+            <h3 className="text-sm font-bold text-ink">
               {showTakeaway ? 'Other findings' : 'Findings'}{' '}
               <span className="text-ink-muted font-normal">
                 ({showTakeaway ? restFlags.length : rankedFlags.length})

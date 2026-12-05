@@ -28,7 +28,7 @@ export default function MovementScoreCard({ findings }) {
     <div className="ct-surface rounded-2xl p-4 md:p-5">
       <p className="text-[12px] font-bold text-accent-deep">Movement read</p>
       <div className="flex items-center justify-between gap-3 mt-1">
-        <div className="font-serif font-semibold text-[44px] leading-none text-ink">
+        <div className="font-bold text-[44px] leading-none text-ink">
           {overall}<span className="text-[15px] font-sans font-semibold text-ink-muted"> / 100</span>
         </div>
         <svg width="62" height="62" viewBox="0 0 62 62" aria-hidden="true">

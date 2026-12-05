@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { X } from '../icons'
+import { SPRING } from '../lib/motion'
 import { STYLE_ORDER, STYLE_COLOR, getStyleLabel } from '../lib/styleColors'
 import { useIsDesktop } from '../hooks/useIsDesktop'
 
@@ -28,9 +29,9 @@ export default function StyleMixSheet({ open, profile, onClose }) {
   const sheetClass = isDesktop
     ? `fixed top-[6vh] left-1/2 -translate-x-1/2 z-50
        w-full max-w-md max-h-[88vh] flex flex-col overflow-hidden
-       bg-card border border-line-strong rounded-lg px-4 pt-3`
+       ct-glass-sheet rounded-3xl px-4 pt-3`
     : `fixed bottom-0 inset-x-0 z-50
-       bg-card border-t border-line-strong
+       ct-glass-sheet border-b-0
        rounded-t-3xl px-4 pt-3 flex flex-col max-h-[88vh]`
   const enter = isDesktop ? { opacity: 1, scale: 1 } : { y: 0 }
   const exit  = isDesktop ? { opacity: 0, scale: 0.96 } : { y: '100%' }
@@ -45,7 +46,7 @@ export default function StyleMixSheet({ open, profile, onClose }) {
         <>
           <motion.div
             key="backdrop"
-            className="fixed inset-0 z-40 bg-ink/40"
+            className="fixed inset-0 z-40 ct-scrim"
             initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
             transition={{ duration: REDUCE_MOTION ? 0 : 0.18 }}
             onClick={onClose}
@@ -54,7 +55,7 @@ export default function StyleMixSheet({ open, profile, onClose }) {
             key="sheet"
             className={sheetClass}
             initial={init} animate={enter} exit={exit}
-            transition={{ duration: REDUCE_MOTION ? 0 : 0.22, ease: [0, 0, 0.2, 1] }}
+            transition={REDUCE_MOTION ? { duration: 0 } : SPRING.sheet}
             drag={enableDrag ? 'y' : false}
             dragConstraints={{ top: 0, bottom: 0 }}
             dragElastic={{ top: 0, bottom: 0.4 }}
@@ -63,7 +64,7 @@ export default function StyleMixSheet({ open, profile, onClose }) {
           >
             {!isDesktop && (
               <div className="flex justify-center pb-2">
-                <div className="w-10 h-1 rounded-full bg-white/15" />
+                <div className="w-10 h-1 rounded-full bg-ink/20" />
               </div>
             )}
             <div className="flex items-start justify-between gap-3 mb-3 px-1">

@@ -46,7 +46,7 @@ export default function LogDrawer({ open, onOpenChange, prefill, user, onLogged 
           <>
             <motion.div
               key="backdrop"
-              className="fixed inset-0 z-40 bg-ink/40"
+              className="fixed inset-0 z-40 ct-scrim"
               initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
               transition={{ duration: REDUCE_MOTION ? 0 : 0.16 }}
               onClick={close}
@@ -54,7 +54,7 @@ export default function LogDrawer({ open, onOpenChange, prefill, user, onLogged 
             <motion.div
               key="modal"
               className="fixed top-[6vh] left-1/2 -translate-x-1/2 z-50 w-full max-w-md max-h-[88vh]
-                         flex flex-col overflow-hidden bg-card border border-line-strong rounded-3xl pt-2"
+                         flex flex-col overflow-hidden ct-glass-sheet rounded-3xl pt-2"
               initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.96 }}
               transition={REDUCE_MOTION ? { duration: 0 } : { type: 'spring', stiffness: 420, damping: 34 }}
               role="dialog" aria-modal="true" aria-label="Log a session"
@@ -75,10 +75,10 @@ export default function LogDrawer({ open, onOpenChange, prefill, user, onLogged 
   return (
     <Drawer.Root open={open} onOpenChange={onOpenChange} repositionInputs>
       <Drawer.Portal>
-        <Drawer.Overlay className="fixed inset-0 z-40 bg-ink/40" />
+        <Drawer.Overlay className="fixed inset-0 z-40 ct-scrim" />
         <Drawer.Content
           className="fixed bottom-0 inset-x-0 z-50 mx-auto max-w-md max-h-[92vh]
-                     flex flex-col rounded-t-3xl bg-card border-t border-line-strong outline-none"
+                     flex flex-col rounded-t-3xl ct-glass-sheet border-b-0 outline-none"
         >
           <Drawer.Handle className="mx-auto my-2 shrink-0 !w-10 !h-1 !rounded-full !bg-ink/20" />
           <Drawer.Title className="sr-only">Log a climb or session</Drawer.Title>

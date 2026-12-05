@@ -1,9 +1,9 @@
-/* Guidebook design tokens in CSS-var form. Keep in sync with tailwind.config.js.
-   Parchment paper, near-black ink, one topo-blue accent. */
+/* Frosted paper design tokens in CSS-var form. Keep in sync with tailwind.config.js.
+   Warm off-white page, frosted cards, near-black ink, one topo-blue accent. */
 :root {
   /* Paper world palette */
-  --ct-paper-base: #ebe3d0;
-  --ct-paper-mid:  #e3d9c2;
+  --ct-paper-base: #f2ede2;
+  --ct-paper-mid:  #ebe5d8;
   --ct-paper-deep: #d3c7aa;
 
   /* Ink (warm charcoal) */
@@ -13,7 +13,7 @@
   --ct-ink-faint:  rgba(28, 26, 22, 0.30);
 
   /* Cream (inverse text — used ON colored fills) */
-  --ct-cream:       #fbf8f1;
+  --ct-cream:       #fffdf8;
   --ct-cream-mute:  rgba(251, 248, 241, 0.65);
   --ct-cream-quiet: rgba(251, 248, 241, 0.40);
 
@@ -25,7 +25,7 @@
   --ct-mint:       #3c7a4e;
 
   /* Typography */
-  --ct-font-serif:  "Fraunces Variable", "Fraunces", Georgia, serif;
+  --ct-font-serif:  "Inter Variable", "Inter", -apple-system, sans-serif;
   --ct-font-mono:   "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace;
   --ct-font-sans:   "Inter Variable", "Inter", -apple-system, sans-serif;
 

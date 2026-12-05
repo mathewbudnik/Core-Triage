@@ -139,7 +139,7 @@ export default function LogDrawerContent({ user, prefill, onClose, onRequestFull
       <div className="px-4 pb-2 flex items-start justify-between gap-3 shrink-0">
         <div>
           <p className="ct-eyebrow">{climb ? 'Log a climb' : 'Log session'}</p>
-          <h3 className="font-serif text-[19px] font-semibold -tracking-[0.02em] text-ink mt-0.5">
+          <h3 className="text-[19px] font-bold -tracking-[0.02em] text-ink mt-0.5">
             {cap(log.form.session_type)} session
           </h3>
         </div>

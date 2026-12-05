@@ -23,7 +23,7 @@ export default function SettingsSection({ id, title, sub, children, tone = 'defa
       style={{ scrollMarginTop: SCROLL_MARGIN }}
     >
       <div className="mb-5">
-        <h2 className={`font-serif text-[21px] font-semibold leading-tight m-0 ${isDanger ? 'text-danger' : 'text-ink'}`}>
+        <h2 className={`text-[21px] font-bold leading-tight m-0 ${isDanger ? 'text-danger' : 'text-ink'}`}>
           {title}
         </h2>
         {sub && <p className="ct-body-soft mt-1">{sub}</p>}

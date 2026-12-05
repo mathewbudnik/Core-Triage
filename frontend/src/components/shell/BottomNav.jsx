@@ -1,12 +1,13 @@
 import { NavLink } from 'react-router-dom'
+import { motion } from 'framer-motion'
 import { Home, Dumbbell, TrendingUp, MessageCircle, Stethoscope } from '../../icons'
+import { SPRING } from '../../lib/motion'
 
 /**
- * BottomNav — the Almanac shell's mobile-only bottom tab bar (md:hidden).
+ * BottomNav — the mobile-only tab bar (md:hidden).
  *
- * Same 5 tabs as the sidebar nav (icon + label). The active tab gets a clay
- * stamp; inactive tabs are ink-soft. Fixed to the bottom with a safe-area
- * inset so tap targets clear the iPhone home indicator.
+ * A frosted glass capsule floating above the home indicator. The active tab
+ * sits in a tinted lens that springs between tabs (shared layoutId).
  */
 const NAV = [
   { to: '/home', icon: Home, label: 'Home' },
@@ -18,28 +19,33 @@ const NAV = [
 
 export default function BottomNav() {
   return (
-    <nav className="fixed bottom-0 left-0 right-0 z-20 md:hidden bg-[rgba(224,212,182,0.82)] backdrop-blur-lg border-t border-line-strong pb-[env(safe-area-inset-bottom)]">
-      <div className="flex">
+    <nav
+      className="fixed left-3 right-3 z-20 md:hidden bottom-[calc(0.5rem+env(safe-area-inset-bottom))]
+                 ct-glass shadow-float rounded-[30px] border border-white/70"
+    >
+      <div className="flex p-1.5">
         {NAV.map(({ to, icon: Icon, label }) => (
           <NavLink
             key={to}
             to={to}
             className={({ isActive }) =>
-              `flex-1 min-w-0 flex flex-col items-center gap-1 pt-2 pb-2.5 text-[12px] font-medium leading-tight transition-colors duration-100 ${
-                isActive ? 'text-accent font-semibold' : 'text-ink-soft'
+              `relative flex-1 min-w-0 flex flex-col items-center gap-0.5 pt-1.5 pb-1.5 rounded-[24px] text-[12px] font-medium leading-tight transition-colors duration-150 ${
+                isActive ? 'text-accent-deep font-semibold' : 'text-ink-soft'
               }`
             }
           >
             {({ isActive }) => (
               <>
-                <span
-                  className={`flex items-center justify-center w-9 h-7 rounded-full ${
-                    isActive ? 'bg-accent text-cream' : ''
-                  }`}
-                >
-                  <Icon size={18} strokeWidth={isActive ? 2.25 : 2} />
-                </span>
-                <span className="truncate max-w-full px-0.5">{label}</span>
+                {isActive && (
+                  <motion.span
+                    layoutId="bottom-nav-lens"
+                    transition={SPRING.tab}
+                    className="absolute inset-0 rounded-[24px] bg-accent-tint"
+                    aria-hidden="true"
+                  />
+                )}
+                <Icon size={22} weight={isActive ? 'fill' : 'regular'} className="relative" />
+                <span className="relative truncate max-w-full px-0.5">{label}</span>
               </>
             )}
           </NavLink>

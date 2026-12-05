@@ -4,24 +4,27 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        serif: ['"Fraunces Variable"', 'Fraunces', 'Georgia', 'serif'],
+        // One family: Inter everywhere. `serif` is kept as an alias so older
+        // `font-serif` headings pick up Inter too.
+        serif: ['"Inter Variable"', 'Inter', '-apple-system', 'sans-serif'],
         sans:  ['"Inter Variable"', 'Inter', '-apple-system', 'sans-serif'],
         mono:  ['"JetBrains Mono Variable"', '"JetBrains Mono"', 'ui-monospace', 'monospace'],
       },
-      // Guidebook palette: parchment paper, near-black ink, and one
-      // topo-blue overprint accent. Keep in sync with styles/brand-tokens.css.
+      // Frosted paper palette: a warm off-white page, milky frosted cards,
+      // near-black ink, one topo-blue accent. Keep in sync with
+      // styles/brand-tokens.css.
       colors: {
-        paper:  '#ebe3d0',  bg: '#ebe3d0',
-        side:   '#e3d9c2',
-        card:   '#f7f2e6',  panel: '#f7f2e6',
-        panel2: '#f0e9d9',
+        paper:  '#f2ede2',  bg: '#f2ede2',
+        side:   '#ebe5d8',          // recessed fill (chips, wells)
+        card:   '#fffcf6',  panel: '#fffcf6',
+        panel2: '#f6f1e6',
         ink:    '#1c1a16',  text: '#1c1a16',
         'ink-soft':  '#48433a',
         'ink-muted': '#6b6455',  muted: '#6b6455',
-        cream:  '#fbf8f1',          // text on coloured fills
-        line:   'rgba(28,26,22,0.14)',
-        'line-strong': 'rgba(28,26,22,0.26)',
-        accent: '#2747a8',  'accent-deep': '#1b347f',  'accent-tint': 'rgba(39,71,168,0.09)',
+        cream:  '#fffdf8',          // text on coloured fills
+        line:   'rgba(28,26,22,0.10)',
+        'line-strong': 'rgba(28,26,22,0.18)',
+        accent: '#2747a8',  'accent-deep': '#1b347f',  'accent-tint': 'rgba(39,71,168,0.10)',
         sage:   '#3c7a4e',  'sage-deep': '#2c5e3b',  accent2: '#3c7a4e',
         ochre:  '#c98a12',  accent3: '#c98a12',
         danger: '#b8321f',
@@ -31,8 +34,22 @@ export default {
           technique: '#4f7f3a', mobility: '#8e4f86',
         },
       },
+      // Softer, rounder corners across the app.
+      borderRadius: {
+        md:   '10px',
+        lg:   '16px',
+        xl:   '20px',
+        '2xl': '24px',
+        '3xl': '28px',
+      },
+      boxShadow: {
+        // Frosted card: bright top edge, a hairline, a soft warm lift.
+        frost: 'inset 0 1px 0 rgba(255,255,255,0.9), 0 1px 2px rgba(60,45,20,0.06), 0 10px 28px rgba(60,45,20,0.07)',
+        // Floating chrome and sheets.
+        float: 'inset 0 1px 0 rgba(255,255,255,0.9), 0 12px 36px rgba(60,45,20,0.16)',
+      },
       borderColor: {
-        outline: 'rgba(28,26,22,0.14)',
+        outline: 'rgba(28,26,22,0.10)',
       },
       animation: {
         'pulse-slow':  'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',

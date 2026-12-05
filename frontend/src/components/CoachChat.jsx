@@ -93,7 +93,7 @@ export default function CoachChat({ user, onLoginClick }) {
       <div className="flex flex-col items-center justify-center h-full text-center px-8 py-16 space-y-5">
         <img src="/logo.png" alt="Coach" className="w-16 h-16 rounded-2xl" />
         <div>
-          <p className="font-serif font-semibold text-lg text-ink">Chat with your coach</p>
+          <p className="font-bold text-lg text-ink">Chat with your coach</p>
           <p className="text-sm text-ink-soft mt-1 max-w-xs">
             Sign in to send a message directly to Budnik for a personalised training plan or coaching advice.
           </p>
@@ -129,7 +129,7 @@ export default function CoachChat({ user, onLoginClick }) {
           <div className="flex flex-col items-center justify-center h-full text-center space-y-4 py-16">
             <img src="/logo.png" alt="Coach" className="w-14 h-14 rounded-2xl opacity-80" />
             <div>
-              <p className="font-serif font-semibold text-lg text-ink">Start a conversation</p>
+              <p className="font-bold text-lg text-ink">Start a conversation</p>
               <p className="text-sm text-ink-soft mt-1 max-w-sm">
                 Tell Budnik about your climbing background, goals, and what you're working on.
                 He'll write you a hyper-specific plan tailored to you.

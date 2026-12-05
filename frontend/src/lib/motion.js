@@ -20,7 +20,15 @@ export const TRANSITIONS = {
   chip_tap:     { duration: DURATIONS.snap,  ease: EASE.out },
   celebrate:    { duration: DURATIONS.celebrate, ease: EASE.spring },
   route:        { duration: DURATIONS.glide, ease: EASE.decel },
-  dialog_in:    { duration: DURATIONS.glide, ease: EASE.out },
+  dialog_in:    { type: 'spring', stiffness: 420, damping: 36, mass: 0.9 },
+}
+
+// Spring presets for the glass UI. `sheet` settles sheets and modals with a
+// little give, `tab` moves the active tab lens, `page` brings a route in.
+export const SPRING = {
+  sheet: { type: 'spring', stiffness: 420, damping: 36, mass: 0.9 },
+  tab:   { type: 'spring', stiffness: 520, damping: 38 },
+  page:  { type: 'spring', stiffness: 360, damping: 34 },
 }
 
 const INSTANT = { duration: 0 }

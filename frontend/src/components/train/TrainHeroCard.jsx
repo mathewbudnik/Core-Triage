@@ -46,7 +46,7 @@ export default function TrainHeroCard({
   if (noPlan) {
     return (
       <div className="ct-section">
-        <h2 className="font-serif text-[24px] font-semibold tracking-[-0.02em] leading-tight text-ink">
+        <h2 className="text-[24px] font-bold tracking-[-0.02em] leading-tight text-ink">
           No plan yet
         </h2>
         <p className="ct-body-soft mt-2 mb-5 max-w-sm">
@@ -96,7 +96,7 @@ export default function TrainHeroCard({
         </Eyebrow>
       </div>
 
-      <h2 className="font-serif text-[28px] font-semibold -tracking-[0.025em] leading-[1.05] mb-2.5 text-ink">
+      <h2 className="text-[28px] font-bold -tracking-[0.025em] leading-[1.05] mb-2.5 text-ink">
         {title}
       </h2>
       <p className="text-[12.5px] font-semibold text-ink-soft leading-snug mb-5">

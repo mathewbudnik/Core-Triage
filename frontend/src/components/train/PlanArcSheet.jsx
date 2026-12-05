@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
+import { SPRING } from '../../lib/motion'
 import { Check, Circle, X } from '../../icons'
 import { useIsDesktop } from '../../hooks/useIsDesktop'
 import { toLocalIso, localTodayIso } from '../../lib/localDate'
@@ -51,10 +52,10 @@ export default function PlanArcSheet({ open, plan, onClose, onSelectWeek }) {
   const sheetClass = isDesktop
     ? `fixed top-[6vh] left-1/2 -translate-x-1/2 z-50
        w-full max-w-md max-h-[88vh] overflow-auto overscroll-contain
-       bg-card border-[0.5px] border-line-strong
+       ct-glass-sheet
        rounded-3xl px-4 pt-3 pb-5`
     : `fixed bottom-0 inset-x-0 z-50
-       bg-card border-t-[0.5px] border-line-strong
+       ct-glass-sheet border-b-0
        rounded-t-3xl px-4 pt-3
        pb-[calc(1.5rem+env(safe-area-inset-bottom))]
        max-h-[88vh] overflow-auto`
@@ -69,7 +70,7 @@ export default function PlanArcSheet({ open, plan, onClose, onSelectWeek }) {
         <>
           <motion.div
             key="backdrop"
-            className="fixed inset-0 z-40 bg-ink/40"
+            className="fixed inset-0 z-40 ct-scrim"
             initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
             transition={{ duration: REDUCE_MOTION ? 0 : 0.16 }}
             onClick={onClose}
@@ -80,9 +81,7 @@ export default function PlanArcSheet({ open, plan, onClose, onSelectWeek }) {
             initial={init}
             animate={enter}
             exit={exit}
-            transition={isDesktop
-              ? { type: 'spring', stiffness: 420, damping: 34 }
-              : { duration: REDUCE_MOTION ? 0 : 0.16, ease: [0.2, 0.7, 0.2, 1] }}
+            transition={REDUCE_MOTION ? { duration: 0 } : SPRING.sheet}
             drag={enableDrag ? 'y' : false}
             dragConstraints={{ top: 0, bottom: 0 }}
             dragElastic={{ top: 0, bottom: 0.4 }}

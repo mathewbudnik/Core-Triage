@@ -3,7 +3,7 @@ import Header from './Header'
 import BottomNav from './BottomNav'
 
 /**
- * AppShell — the Almanac responsive frame.
+ * AppShell — the responsive frame.
  *
  * Composes the Sidebar (desktop: a ~204px sticky column; mobile: an off-canvas
  * drawer toggled by `sidebarOpen`), the Header, a <main> for the
@@ -42,7 +42,7 @@ export default function AppShell({
       {/* Mobile drawer scrim */}
       {sidebarOpen && (
         <div
-          className="fixed inset-0 z-30 bg-ink/40 md:hidden"
+          className="fixed inset-0 z-30 ct-scrim md:hidden"
           onClick={closeDrawer}
           aria-hidden="true"
         />
@@ -53,7 +53,7 @@ export default function AppShell({
         className={`
           fixed md:sticky md:top-0 inset-y-0 md:inset-y-auto left-0 z-40
           md:h-screen w-[224px] shrink-0
-          transition-transform duration-150 ease-out
+          transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)]
           ${sidebarOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'}
         `}
       >
@@ -66,7 +66,7 @@ export default function AppShell({
       </aside>
 
       {/* Main column */}
-      <div className="flex-1 min-w-0 flex flex-col pb-[calc(4rem+env(safe-area-inset-bottom))] md:pb-0">
+      <div className="flex-1 min-w-0 flex flex-col pb-[calc(5.75rem+env(safe-area-inset-bottom))] md:pb-0">
         <Header
           title={pageTitle}
           onLogClick={onLogClick}

@@ -85,7 +85,7 @@ export default function TopTakeaway({ finding, thumbnail, onJumpTo, onFocusFindi
           </button>
         )}
         <div className="flex-1 min-w-0">
-          <h3 className="text-base font-bold font-serif text-ink">{finding.name}</h3>
+          <h3 className="text-base font-bold text-ink">{finding.name}</h3>
           <p className="text-sm text-ink-soft mt-1 leading-snug">{finding.cue}</p>
           <p className="text-[13px] text-ink-soft ct-tnum mt-2">
             {instancesStr}, first at {formatTime(firstTs)}

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
+import { SPRING } from '../../lib/motion'
 import { X, ArrowRight, Flame, Timer, Snowflake, PlayCircle, ExternalLink } from '../../icons'
 import ExerciseTimer from './ExerciseTimer'
 import Surface from '../ui/Surface'
@@ -158,14 +159,14 @@ export default function SessionDetailSheet({ open, session, onClose, onLog }) {
   const sheetClass = isDesktop
     ? `fixed top-[6vh] left-1/2 -translate-x-1/2 z-50
        w-full max-w-md max-h-[88vh] flex flex-col overflow-hidden
-       bg-card border border-line-strong
+       ct-glass-sheet
        rounded-3xl px-4 pt-3`
-    // Mobile: bottom edge sits ABOVE the h-16 bottom nav + safe-area inset,
-    // so the sticky CTA inside the sheet is never hidden behind the nav bar.
-    : `fixed bottom-[calc(4rem+env(safe-area-inset-bottom))] inset-x-0 z-50
-       bg-card border-t border-line-strong
-       rounded-t-3xl px-4 pt-3 flex flex-col
-       max-h-[calc(88vh-4rem-env(safe-area-inset-bottom))]`
+    // Mobile: a floating card whose bottom edge sits ABOVE the floating tab
+    // bar + safe-area inset, so the sticky CTA inside is never hidden.
+    : `fixed bottom-[calc(5.25rem+env(safe-area-inset-bottom))] inset-x-2 z-50
+       ct-glass-sheet
+       rounded-3xl px-4 pt-3 flex flex-col
+       max-h-[calc(88vh-5.25rem-env(safe-area-inset-bottom))]`
   const enter = isDesktop ? { opacity: 1, scale: 1 } : { y: 0 }
   const exit  = isDesktop ? { opacity: 0, scale: 0.96 } : { y: '100%' }
   const init  = isDesktop ? { opacity: 0, scale: 0.96 } : { y: '100%' }
@@ -179,7 +180,7 @@ export default function SessionDetailSheet({ open, session, onClose, onLog }) {
         <>
           <motion.div
             key="backdrop"
-            className="fixed inset-0 z-40 bg-ink/40"
+            className="fixed inset-0 z-40 ct-scrim"
             initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
             transition={{ duration: REDUCE_MOTION ? 0 : 0.16 }}
             onClick={onClose}
@@ -190,9 +191,7 @@ export default function SessionDetailSheet({ open, session, onClose, onLog }) {
             initial={init}
             animate={enter}
             exit={exit}
-            transition={isDesktop
-              ? { type: 'spring', stiffness: 420, damping: 34 }
-              : { duration: REDUCE_MOTION ? 0 : 0.16, ease: [0.2, 0.7, 0.2, 1] }}
+            transition={REDUCE_MOTION ? { duration: 0 } : SPRING.sheet}
             drag={enableDrag ? 'y' : false}
             dragConstraints={{ top: 0, bottom: 0 }}
             dragElastic={{ top: 0, bottom: 0.4 }}
@@ -209,7 +208,7 @@ export default function SessionDetailSheet({ open, session, onClose, onLog }) {
                 <p className="ct-eyebrow" style={{ color: '#1b347f' }}>
                   {typeLabel}
                 </p>
-                <h3 className="font-serif text-[19px] font-semibold -tracking-[0.02em] mt-0.5 text-ink">
+                <h3 className="text-[19px] font-bold -tracking-[0.02em] mt-0.5 text-ink">
                   {typeLabel} session
                 </h3>
                 {dur && (
@@ -263,8 +262,8 @@ export default function SessionDetailSheet({ open, session, onClose, onLog }) {
             </div>
 
             <div className="sticky bottom-0 inset-x-0 -mx-4 px-4 pt-3
-                            pb-[calc(0.75rem+env(safe-area-inset-bottom))]
-                            bg-card/95 backdrop-blur-md
+                            pb-3
+                            bg-card/90
                             border-t border-line-strong">
               <motion.button
                 type="button"

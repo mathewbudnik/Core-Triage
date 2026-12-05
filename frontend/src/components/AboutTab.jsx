@@ -24,7 +24,7 @@ export default function AboutTab() {
       </p>
 
       <section className="ct-section mt-10">
-        <h2 className="font-serif text-[21px] font-semibold mb-2">What&apos;s in it</h2>
+        <h2 className="text-[21px] font-bold mb-2">What&apos;s in it</h2>
         <dl>
           {TOOLS.map(([title, body]) => (
             <div key={title} className="grid sm:grid-cols-[180px,1fr] gap-1 sm:gap-6 py-3 border-b border-line last:border-b-0">
@@ -36,12 +36,12 @@ export default function AboutTab() {
       </section>
 
       <section className="ct-section mt-10">
-        <h2 className="font-serif text-[21px] font-semibold mb-2">Areas the injury check covers</h2>
+        <h2 className="text-[21px] font-bold mb-2">Areas the injury check covers</h2>
         <p className="ct-body-soft">{AREAS}</p>
       </section>
 
       <section className="ct-section mt-10">
-        <h2 className="font-serif text-[21px] font-semibold mb-2">About me</h2>
+        <h2 className="text-[21px] font-bold mb-2">About me</h2>
         <div className="space-y-3 ct-body-soft max-w-2xl">
           <p>
             I&apos;m Mathew. I climb V13 outside and have climbed for over ten years across bouldering, sport, and
@@ -59,7 +59,7 @@ export default function AboutTab() {
 
       {SUPPORT_URL && (
         <section className="ct-section mt-10">
-          <h2 className="font-serif text-[21px] font-semibold mb-2">Keeping it free</h2>
+          <h2 className="text-[21px] font-bold mb-2">Keeping it free</h2>
           <div className="space-y-3 ct-body-soft max-w-2xl">
             <p>
               CoreTriage is free, with no ads and no paid tier, and I want to keep it that way. I build it on my own,

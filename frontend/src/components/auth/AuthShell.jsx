@@ -28,7 +28,7 @@ export default function AuthShell({ eyebrow, title, subtitle, children, helper }
         {/* Brand row */}
         <div className="relative flex items-center gap-2.5 mb-7">
           <Logo size={28} dark />
-          <span className="font-serif font-semibold text-[19px]">CoreTriage</span>
+          <span className="font-bold text-[19px]">CoreTriage</span>
         </div>
 
         <div className="relative">

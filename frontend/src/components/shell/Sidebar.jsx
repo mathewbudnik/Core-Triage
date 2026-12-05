@@ -23,8 +23,8 @@ export default function Sidebar({
   onFooterClick,
 }) {
   return (
-    <div className="h-full flex flex-col bg-side border-r border-line px-3 py-5 overflow-y-auto">
-      <div className="font-serif font-semibold text-[21px] tracking-[-0.02em] text-ink px-1.5 mb-4">
+    <div className="h-full flex flex-col ct-glass border-r border-white/60 md:border-line px-3 py-5 overflow-y-auto">
+      <div className="font-bold text-[20px] tracking-[-0.03em] text-ink px-1.5 mb-4">
         CoreTriage
       </div>
 

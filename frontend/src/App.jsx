@@ -1,5 +1,6 @@
 import { useEffect, useState, useCallback, useMemo, useRef, lazy, Suspense } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
+import { SPRING } from './lib/motion'
 import { Routes, Route, useNavigate, useLocation, Navigate } from 'react-router-dom'
 import { X, LogIn, Loader2 } from './icons'
 import * as Sentry from '@sentry/react'
@@ -456,10 +457,9 @@ export default function App() {
             <AnimatePresence mode="wait" initial={false}>
               <motion.div
                 key={location.pathname.split('/')[1] || 'root'}
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -4 }}
-                transition={{ duration: 0.22, ease: [0.2, 0.7, 0.2, 1] }}
+                initial={{ opacity: 0, y: 10, scale: 0.995 }}
+                animate={{ opacity: 1, y: 0, scale: 1, transition: SPRING.page }}
+                exit={{ opacity: 0, transition: { duration: 0.1 } }}
               >
                 <Routes location={location}>
                   <Route path="/home/*"        element={<HubTab user={user} onLoginClick={() => setShowAuth(true)} />} />

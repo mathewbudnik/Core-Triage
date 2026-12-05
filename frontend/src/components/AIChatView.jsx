@@ -184,7 +184,7 @@ export default function AIChatView({ k, user, onBack, onLoginClick }) {
         <div className="max-w-2xl mx-auto space-y-6">
           {messages.length === 0 && (
             <div>
-              <h2 className="font-serif text-[28px] font-semibold leading-tight text-ink">Ask about your climbing.</h2>
+              <h2 className="text-[28px] font-bold leading-tight text-ink">Ask about your climbing.</h2>
               <p className="ct-body-soft mt-3 max-w-xl">
                 Answers come from the CoreTriage guide to climbing injuries and training, and say which
                 articles they used.

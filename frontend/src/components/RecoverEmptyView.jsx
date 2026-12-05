@@ -36,7 +36,7 @@ export default function RecoverEmptyView({ pastTriage = [] }) {
           <ol>
             {STEPS.map(([title, body], i) => (
               <li key={title} className="grid grid-cols-[28px,1fr] gap-3 py-3 border-b border-line last:border-b-0">
-                <span className="font-serif text-[18px] font-semibold text-accent ct-tnum">{i + 1}</span>
+                <span className="text-[18px] font-bold text-accent ct-tnum">{i + 1}</span>
                 <span>
                   <span className="block text-[15px] font-semibold text-ink">{title}</span>
                   <span className="block ct-body-soft mt-0.5">{body}</span>

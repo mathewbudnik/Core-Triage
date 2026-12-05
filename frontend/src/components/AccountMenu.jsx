@@ -74,7 +74,7 @@ export default function AccountMenu({ user, onUserChange, onLogout, onToast }) {
             transition={{ duration: 0.18, ease: [0.2, 0.7, 0.2, 1] }}
             style={{ transformOrigin: 'top right' }}
             role="menu"
-            className="absolute right-0 top-full mt-2 w-72 max-w-[calc(100vw-1rem)] bg-card border border-line-strong rounded-xl shadow-xl z-50 overflow-hidden"
+            className="absolute right-0 top-full mt-2 w-72 max-w-[calc(100vw-1rem)] ct-glass-sheet bg-card rounded-2xl z-50 overflow-hidden"
           >
             {/* Header */}
             <div className="px-4 py-3.5 border-b border-line bg-accent-tint">

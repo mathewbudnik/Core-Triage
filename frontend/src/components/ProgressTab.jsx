@@ -11,7 +11,7 @@ function EmptyState({ icon: Icon, title, body, action }) {
     <div className="flex flex-col items-center justify-center h-full text-center px-8 py-16 space-y-5">
       <Icon size={28} className="text-accent" />
       <div>
-        <p className="font-serif text-[22px] font-semibold text-ink">{title}</p>
+        <p className="text-[22px] font-bold text-ink">{title}</p>
         <p className="ct-body-soft mt-1 max-w-xs">{body}</p>
       </div>
       {action}
@@ -109,7 +109,7 @@ export default function ProgressTab({ user, onUserChange, onLoginClick }) {
       <section className="flex flex-wrap items-end justify-between gap-6">
         <div>
           <p className="text-[13px] text-ink-muted">Hardest boulder, last 30 days</p>
-          <p className="font-serif font-semibold text-[72px] md:text-[96px] leading-[0.9] tracking-[-0.04em] ct-tnum"
+          <p className="font-bold text-[72px] md:text-[96px] leading-[0.9] tracking-[-0.04em] ct-tnum"
              style={{ fontVariationSettings: "'opsz' 144" }}>
             {hardest || 'None yet'}
           </p>

@@ -32,7 +32,7 @@ function StepHeader({ stepIndex, totalSteps, title, subtitle }) {
       <p className="ct-meta ct-tnum">
         Step {stepIndex + 1} of {totalSteps}
       </p>
-      <h2 className="font-serif mt-1.5 text-[26px] sm:text-[30px] font-semibold tracking-[-0.02em] leading-[1.1] text-ink">
+      <h2 className="mt-1.5 text-[26px] sm:text-[30px] font-bold tracking-[-0.02em] leading-[1.1] text-ink">
         {title}
       </h2>
       {subtitle && (
@@ -99,7 +99,7 @@ function GradeSlider({ value, options, onChange }) {
   return (
     <div className="px-1">
       <div className="flex items-baseline justify-between mb-4">
-        <p className="font-serif text-[44px] font-semibold leading-none ct-tnum" style={{ color }}>
+        <p className="text-[44px] font-bold leading-none ct-tnum" style={{ color }}>
           {value}
         </p>
         <p className="ct-meta ct-tnum">
@@ -154,7 +154,7 @@ function NumberSlider({ value, min, max, step = 5, unit, onChange, hint }) {
   return (
     <div className="px-1">
       <div className="flex items-baseline justify-between mb-4">
-        <p className="font-serif text-[44px] font-semibold leading-none text-ink ct-tnum">
+        <p className="text-[44px] font-bold leading-none text-ink ct-tnum">
           {value} <span className="font-sans text-[15px] font-medium text-ink-soft">{unit}</span>
         </p>
       </div>
@@ -502,7 +502,7 @@ export default function ProfileSetup({ onComplete }) {
       </div>
 
       {/* Bottom action bar: above the fixed mobile BottomNav, flush on desktop. */}
-      <div className="sticky bottom-[calc(4rem+env(safe-area-inset-bottom))] md:bottom-0 z-10 bg-paper border-t border-line mt-6 py-3
+      <div className="sticky bottom-[calc(5.25rem+env(safe-area-inset-bottom))] md:bottom-3 z-10 ct-glass-sheet rounded-2xl mt-6 py-3 px-3
                       flex items-center gap-3">
         <button
           type="button"

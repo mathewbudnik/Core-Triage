@@ -61,14 +61,14 @@ export default function PentagonMorphTimeline({ snapshots = [], onCellClick }) {
             <span className="font-mono text-[12px] tracking-widest mt-1" style={{ color: 'var(--ct-ink-quiet)' }}>
               {formatMonth(snap.capturedAt)}
             </span>
-            <span className="font-serif italic text-xs mt-1" style={{ color: 'var(--ct-ink-soft)' }}>
+            <span className="italic text-xs mt-1" style={{ color: 'var(--ct-ink-soft)' }}>
               {snapTitle(snap)}
             </span>
           </button>
         ))}
       </div>
       {caption && (
-        <p role="caption" className="font-serif italic text-center mt-4 pt-3" style={{ color: 'var(--ct-ink-soft)', borderTop: '1px dashed var(--ct-ink-quiet)' }}>
+        <p role="caption" className="italic text-center mt-4 pt-3" style={{ color: 'var(--ct-ink-soft)', borderTop: '1px dashed var(--ct-ink-quiet)' }}>
           {caption}
         </p>
       )}

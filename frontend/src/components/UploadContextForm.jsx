@@ -145,7 +145,7 @@ export default function UploadContextForm({ videoRef, durationS, maxTrimS = 60, 
   return (
     <div className="ct-surface rounded-2xl p-5 md:p-6 flex flex-col gap-5">
       <div>
-        <h3 className="text-base font-serif font-semibold text-ink">About this climb</h3>
+        <h3 className="text-base font-bold text-ink">About this climb</h3>
         <p className="text-xs text-ink-soft mt-1 leading-snug">
           A few questions before the analysis. They make the feedback much more accurate.
         </p>
