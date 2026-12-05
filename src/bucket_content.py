@@ -7,10 +7,8 @@ Each entry is keyed by a stable, snake_case bucket ID and provides:
 - not_likely_if: 1-3 bullets that argue AGAINST this bucket
 - quick_test: a single-sentence palpation or movement self-check
 
-Phase 1 of the rollout fills full content for the finger region only.
-All other region buckets ship with base_title + why and empty list/string
-fields for the new content; their cards render as non-interactive (no chevron)
-in the UI until content is authored in Phase 2.
+Every bucket carries full content: the finger region was authored in Phase 1
+and the other regions in Phase 2.
 """
 from __future__ import annotations
 
@@ -449,7 +447,18 @@ BUCKET_CONTENT: dict[str, dict] = {
     "wrist_flexor_tendinopathy": {
         "base_title": "Wrist flexor tendinopathy",
         "why": "Overuse from high-volume gripping; tender along wrist crease.",
-        "matches_if": [], "not_likely_if": [], "quick_test": "",
+        "matches_if": [
+            "An ache on the palm side of the wrist, along the crease and up into the forearm",
+            "It built up over weeks of high-volume crimping, long project sessions or hangboard blocks",
+            "It aches after sessions and feels stiff in the morning",
+            "Bending the wrist against resistance brings on the same ache",
+        ],
+        "not_likely_if": [
+            "You fell on the hand and the pain sits at the base of the thumb (check for a scaphoid fracture first)",
+            "The pain is on the pinky side of the wrist and comes on with sidepulls, gastons or twisting (see TFCC irritation)",
+            "Your fingers tingle or go numb",
+        ],
+        "quick_test": "Rest your forearm on a table, palm up, and curl the wrist up while your other hand presses down on the palm. An ache along the palm-side wrist crease that matches your climbing pain fits this pattern.",
         "reasoning_basis": (
             "Wrist flexor tendinopathy in climbers presents as palmar wrist pain "
             "that tracks along the FCR/FCU tendons at the wrist crease. It's an "
@@ -464,7 +473,18 @@ BUCKET_CONTENT: dict[str, dict] = {
     "scaphoid_fracture": {
         "base_title": "Scaphoid fracture",
         "why": "Fall on outstretched hand + radial wrist pain = scaphoid screening required before climbing.",
-        "matches_if": [], "not_likely_if": [], "quick_test": "",
+        "matches_if": [
+            "You fell onto an outstretched hand, often a bouldering landing",
+            "The pain is on the thumb side of the wrist",
+            "The hollow at the base of the thumb, on the back of the wrist, is tender to press",
+            "Bending the wrist back or pushing through the thumb hurts",
+        ],
+        "not_likely_if": [
+            "There was no fall or impact and the pain built up slowly with training",
+            "The pain is on the pinky side of the wrist",
+            "The ache is along the palm-side crease and only shows up after long sessions",
+        ],
+        "quick_test": "Stretch your thumb out sideways so a hollow appears between the two tendons at the base of the thumb on the back of the wrist, and press gently into it. If that spot is tender after a fall, treat it as a fracture: stop climbing and get seen within 24 to 48 hours, even if a first X-ray is clear.",
         "reasoning_basis": (
             "Scaphoid fracture is the most commonly missed wrist fracture — "
             "early X-rays are often negative because the fracture line is hard "
@@ -481,7 +501,18 @@ BUCKET_CONTENT: dict[str, dict] = {
     "tfcc": {
         "base_title": "TFCC irritation / tear",
         "why": "Ulnar-side wrist pain from rotation, sidepulls, or gastons.",
-        "matches_if": [], "not_likely_if": [], "quick_test": "",
+        "matches_if": [
+            "A deep ache on the pinky side of the wrist",
+            "Sidepulls, gastons, underclings or any hold that twists the wrist under load bring it on",
+            "Turning the palm up or down while gripping hurts",
+            "You may feel a click, grinding or a weak, unstable feeling in the wrist",
+        ],
+        "not_likely_if": [
+            "The pain is on the thumb side of the wrist",
+            "The sore spot is on the surface, along a tendon on the back of the wrist, rather than deep in the joint (closer to a tendon problem)",
+            "Twisting does not bother the wrist and only long gripping sessions do",
+        ],
+        "quick_test": "Make a firm fist, tilt the wrist toward the pinky side, then turn the forearm palm down and palm up a few times. A deep ache or click on the pinky side of the wrist fits a TFCC problem.",
         "reasoning_basis": (
             "The triangular fibrocartilage complex (TFCC) is a cartilage + "
             "ligament structure on the ulnar (pinky) side of the wrist that "
@@ -499,7 +530,18 @@ BUCKET_CONTENT: dict[str, dict] = {
     "de_quervain": {
         "base_title": "De Quervain's tenosynovitis",
         "why": "Base-of-thumb pain with pinch holds or sidepulls; positive Finkelstein test.",
-        "matches_if": [], "not_likely_if": [], "quick_test": "",
+        "matches_if": [
+            "Pain at the base of the thumb, on the thumb side of the wrist",
+            "Pinches, sidepulls with a thumb wrap and other thumb-heavy holds bring it on",
+            "Pinching, gripping or lifting something like a full kettle hurts",
+            "There may be swelling or a thickened feel over the bony bump on the thumb side of the wrist",
+        ],
+        "not_likely_if": [
+            "You fell on the hand and the hollow at the base of the thumb is tender (rule out a scaphoid fracture first)",
+            "The pain is on the pinky side of the wrist",
+            "The ache is along the palm-side crease rather than at the base of the thumb",
+        ],
+        "quick_test": "Tuck your thumb into your palm, close your fingers over it, then gently tilt the wrist toward the pinky. Sharp pain at the base of the thumb on the wrist fits De Quervain's.",
         "reasoning_basis": (
             "De Quervain's tenosynovitis is inflammation of the first dorsal "
             "compartment tendons (APL and EPB) at the radial wrist. In climbers "
@@ -521,7 +563,18 @@ BUCKET_CONTENT: dict[str, dict] = {
     "medial_epicondylitis": {
         "base_title": "Medial epicondylitis — Climber's Elbow",
         "why": "Overuse tendinopathy; inside elbow pain worse with gripping and wrist flexion.",
-        "matches_if": [], "not_likely_if": [], "quick_test": "",
+        "matches_if": [
+            "Pain on the bony bump on the inside of the elbow",
+            "It came on over weeks of hard crimping, board or hangboard sessions and steep pulling",
+            "Gripping hard or bending the wrist against load makes it worse, and turning the palm down can too",
+            "It is stiff in the morning and the inner bump is tender to press",
+        ],
+        "not_likely_if": [
+            "Your ring and pinky fingers tingle or go numb (think nerve irritation at the elbow)",
+            "The pain is on the outside of the elbow",
+            "The pain is at the front of the elbow and started with a pop",
+        ],
+        "quick_test": "Press the bony bump on the inside of the elbow, then hold something heavy palm up and curl the wrist against the weight. Tenderness on that bump plus the same ache when you curl fits climber's elbow.",
         "reasoning_basis": (
             "Medial epicondylitis — \"climber's elbow\" — is degenerative "
             "tendinopathy of the common flexor origin at the medial elbow. "
@@ -539,7 +592,18 @@ BUCKET_CONTENT: dict[str, dict] = {
     "lateral_epicondylitis": {
         "base_title": "Lateral epicondylitis",
         "why": "Outside elbow pain; less common in climbers but occurs with extensor overuse.",
-        "matches_if": [], "not_likely_if": [], "quick_test": "",
+        "matches_if": [
+            "Pain on the bony bump on the outside of the elbow",
+            "Gripping, shaking hands or lifting a full cup brings it on",
+            "Bending the wrist back against resistance hurts at the outer elbow",
+            "It started with more slopers, open-hand work, underclings, stemming or compression",
+        ],
+        "not_likely_if": [
+            "The pain is on the inside of the elbow",
+            "There was a single pop and the pain is at the front of the elbow",
+            "The pain sits at the back of the elbow",
+        ],
+        "quick_test": "Hold your arm straight out, palm down, and lift the back of the hand against your other hand. Pain on the outer elbow bump fits tennis elbow.",
         "reasoning_basis": (
             "Lateral epicondylitis — \"tennis elbow\" — is tendinopathy of the "
             "common extensor origin. Less common than medial epicondylitis in "
@@ -556,7 +620,18 @@ BUCKET_CONTENT: dict[str, dict] = {
     "cubital_tunnel": {
         "base_title": "Cubital tunnel syndrome / ulnar nerve irritation",
         "why": "Tingling in ring and pinky fingers with medial elbow pain.",
-        "matches_if": [], "not_likely_if": [], "quick_test": "",
+        "matches_if": [
+            "Tingling or numbness in the ring and pinky fingers",
+            "An ache at the inside of the elbow that can travel down the forearm",
+            "It gets worse with the elbow bent for a long time: sustained lock-offs, steep sections or sleeping with the arms bent",
+            "Tapping just behind the inner elbow bump sends tingling into the ring and pinky",
+        ],
+        "not_likely_if": [
+            "There is no tingling or numbness, only pain on the inner elbow bump (closer to climber's elbow)",
+            "The tingling is in the thumb and index finger rather than the ring and pinky",
+            "The tingling started with neck pain and changes when you move your neck (possible nerve root in the neck)",
+        ],
+        "quick_test": "Bend the elbow fully and hold it for about a minute, then tap gently in the groove just behind the inner elbow bump. Tingling into the ring and pinky fingers points to the ulnar nerve. Weakness, or a hollow look between the bones on the back of the hand, needs a doctor urgently.",
         "reasoning_basis": (
             "Cubital tunnel syndrome is ulnar nerve compression as it passes "
             "behind the medial epicondyle. Symptoms are paresthesias in the "
@@ -573,7 +648,18 @@ BUCKET_CONTENT: dict[str, dict] = {
     "distal_biceps": {
         "base_title": "Distal biceps injury",
         "why": "Anterior elbow pain with supination weakness — rule out complete rupture if pop occurred.",
-        "matches_if": [], "not_likely_if": [], "quick_test": "",
+        "matches_if": [
+            "Pain at the front of the elbow, in the crease",
+            "It hurt during a heavy lock-off, a hard dyno or campus catch, or a missed rung",
+            "Turning the palm up against resistance is weak or painful",
+            "If you felt a pop, the biceps may have bunched up toward the shoulder",
+        ],
+        "not_likely_if": [
+            "The pain is on the inner elbow bump and built up slowly (closer to climber's elbow)",
+            "The pain is on the outside of the elbow",
+            "Turning the palm up is strong and pain free",
+        ],
+        "quick_test": "Bend both elbows to 90 degrees and compare them as you turn each palm up against your other hand. If there was a pop and that side is clearly weaker, or the biceps sits higher than on the other arm, treat it as an emergency and get seen today: a full tear repairs best within 2 to 3 weeks.",
         "reasoning_basis": (
             "Distal biceps tendinopathy or rupture in climbers usually follows "
             "a forceful eccentric load — a heavy lock-off, a dyno-catch with "
@@ -593,7 +679,18 @@ BUCKET_CONTENT: dict[str, dict] = {
     "rotator_cuff_impingement": {
         "base_title": "Rotator cuff tendinopathy / impingement",
         "why": "Painful arc, overhead discomfort — often related to muscle imbalance in climbers.",
-        "matches_if": [], "not_likely_if": [], "quick_test": "",
+        "matches_if": [
+            "Pain at the front or outside of the shoulder",
+            "Raising the arm out to the side hurts partway up, around shoulder height, and eases near the top",
+            "Reaching overhead or behind your back, and steep or overhead moves, bring it on",
+            "It aches at night when you lie on that shoulder",
+        ],
+        "not_likely_if": [
+            "The shoulder feels like it slips or might pop out (closer to instability)",
+            "You cannot lift the arm at all, or it went weak after a fall (needs prompt assessment)",
+            "The pain is on top of the shoulder over the collarbone joint after a fall",
+        ],
+        "quick_test": "Face a mirror and slowly raise the arm out to the side, thumb up, all the way overhead, then lower it. Pain in the middle of the lift that eases near the top is the painful arc pattern.",
         "reasoning_basis": (
             "Rotator cuff tendinopathy / subacromial impingement is the most "
             "common climbing shoulder problem. The painful arc (~60–120° of "
@@ -611,7 +708,18 @@ BUCKET_CONTENT: dict[str, dict] = {
     "slap_tear": {
         "base_title": "SLAP tear",
         "why": "Deep shoulder clicking with overhead pain after a dynamic load.",
-        "matches_if": [], "not_likely_if": [], "quick_test": "",
+        "matches_if": [
+            "A deep pain inside the shoulder that is hard to point to",
+            "It started with a dynamic load: a dyno catch, catching a fall on an outstretched arm or a hard overhead pull",
+            "Clicking, popping or catching when you move the arm overhead",
+            "Overhead moves, and lifting with the elbow bent and palm up, make it worse",
+        ],
+        "not_likely_if": [
+            "The pain is at the front or outside of the shoulder only partway through a raise (closer to rotator cuff irritation)",
+            "It came on slowly with no dynamic event and no clicking",
+            "The shoulder actually slipped out or feels loose (closer to instability)",
+        ],
+        "quick_test": "Raise the straight arm forward to shoulder height, then reach slowly overhead and lower it a few times. A deep click or catch with pain inside the joint fits a labral problem. Confirming it needs a clinician's exam, so book one within a week.",
         "reasoning_basis": (
             "SLAP (Superior Labrum Anterior to Posterior) tears are labral "
             "injuries at the biceps anchor on the glenoid. Climbers most often "
@@ -634,7 +742,18 @@ BUCKET_CONTENT: dict[str, dict] = {
     "shoulder_instability_bankart": {
         "base_title": "Shoulder instability / Bankart lesion",
         "why": "Slipping sensation, especially with arm abducted and externally rotated.",
-        "matches_if": [], "not_likely_if": [], "quick_test": "",
+        "matches_if": [
+            "The shoulder feels like it slips, shifts or is about to pop out",
+            "It happens with the arm out to the side and rotated back, like a wide high reach or a swing off a high step",
+            "You have dislocated or partly dislocated this shoulder before",
+            "You hold back from moves that put the arm in that position",
+        ],
+        "not_likely_if": [
+            "There is no slipping feeling, only pain partway through raising the arm (closer to rotator cuff)",
+            "The pain is on top of the shoulder over the collarbone joint",
+            "The pain came on slowly with volume and there was no event",
+        ],
+        "quick_test": "Do not test this by pushing the arm back into a throwing position. Ask yourself whether the shoulder has slipped out, or felt like it would, on a wide reach with the arm rotated back. If yes, stop climbing until a clinician assesses it, within 24 to 48 hours if it came out of joint. An arm that is cold, numb or pale after a dislocation is an emergency.",
         "reasoning_basis": (
             "Anterior shoulder instability / Bankart lesion is anterior labral "
             "detachment from the glenoid rim, typically after a traumatic "
@@ -652,7 +771,18 @@ BUCKET_CONTENT: dict[str, dict] = {
     "ac_joint": {
         "base_title": "AC joint sprain / separation",
         "why": "Top-of-shoulder pain after a fall onto the shoulder or outstretched arm.",
-        "matches_if": [], "not_likely_if": [], "quick_test": "",
+        "matches_if": [
+            "Pain on top of the shoulder where the collarbone meets the point of the shoulder",
+            "It started with a fall onto the shoulder or onto an outstretched arm",
+            "Reaching across your chest hurts at that spot",
+            "There may be a bump or step at the end of the collarbone compared to the other side",
+        ],
+        "not_likely_if": [
+            "There was no fall or impact",
+            "The pain is deep in the joint with clicking on overhead moves",
+            "The shoulder feels like it slips out",
+        ],
+        "quick_test": "Press gently along the collarbone out to where it meets the point of the shoulder, then reach the arm across your chest toward the other shoulder. Pain right at that joint fits an AC sprain. A visible step at the end of the collarbone needs an orthopedic check within 24 to 48 hours.",
         "reasoning_basis": (
             "AC joint injuries are graded I–VI by Rockwood. Grade I–II "
             "(sprain / partial AC ligament tear) are managed conservatively "
@@ -672,7 +802,18 @@ BUCKET_CONTENT: dict[str, dict] = {
     "lcl_heel_hook": {
         "base_title": "LCL sprain — Heel hook injury",
         "why": "Outer knee pain from rotational load during heel hook. The most common acute knee injury in boulderers.",
-        "matches_if": [], "not_likely_if": [], "quick_test": "",
+        "matches_if": [
+            "Pain on the outside of the knee during or right after a heel hook",
+            "It started while pulling hard through the heel with the knee bent and the lower leg turned out",
+            "The outer knee is tender to press, and there may be some swelling",
+            "Turning the foot and shin outward against resistance hurts",
+        ],
+        "not_likely_if": [
+            "The pain is on the inside of the knee",
+            "The pain sits just below the kneecap and builds the day after sessions",
+            "The knee locks, gives way, or swelled fast after a pop (that points past a simple sprain and needs imaging)",
+        ],
+        "quick_test": "Sit and press along the outside of the knee joint, then rest that ankle on the other knee in a figure-four and let the knee drop gently. Pain on the outer knee in both fits an LCL sprain.",
         "reasoning_basis": (
             "Heel-hook knee injuries are the signature acute knee injury in "
             "bouldering — the rotational load applied through a flexed knee in "
@@ -688,7 +829,18 @@ BUCKET_CONTENT: dict[str, dict] = {
     "it_band": {
         "base_title": "IT band syndrome",
         "why": "Lateral knee pain at 30 degrees flexion; worsens with repeated drop knee.",
-        "matches_if": [], "not_likely_if": [], "quick_test": "",
+        "matches_if": [
+            "Sharp or burning pain on the outside of the knee, just above the joint",
+            "It builds as the session goes on, especially with drop knees, high steps or long approaches",
+            "It is worst with the knee slightly bent and eases with rest",
+            "The outer knee is tender to press, and it may click or snap",
+        ],
+        "not_likely_if": [
+            "The pain started at one heel hook moment rather than building over a session",
+            "The pain is right on the joint line, with swelling, locking or catching",
+            "The pain is below the kneecap",
+        ],
+        "quick_test": "Stand on the sore leg and do slow small knee bends, or step down off a low step. Burning on the outer knee early in the bend that fades as you straighten fits IT band irritation.",
         "reasoning_basis": (
             "IT band friction syndrome presents as lateral knee pain at ~30° "
             "of flexion — the friction point as the IT band rolls over the "
@@ -704,7 +856,18 @@ BUCKET_CONTENT: dict[str, dict] = {
     "meniscus_tear": {
         "base_title": "Meniscus tear",
         "why": "Joint line pain with twisting under load — requires evaluation if significant swelling.",
-        "matches_if": [], "not_likely_if": [], "quick_test": "",
+        "matches_if": [
+            "Pain on the inner or outer joint line of the knee",
+            "It started with a twist under load: a drop knee, a heel hook with the shin rotated or turning on a planted foot",
+            "The knee swelled over the following hours",
+            "It clicks, catches or locks, and deep bending hurts",
+        ],
+        "not_likely_if": [
+            "There was no swelling, catching or locking, and the pain is above the joint on the outer side",
+            "The pain is below the kneecap and builds the day after sessions",
+            "The outer knee is tender off the joint line after a heel hook, with no swelling (closer to an LCL sprain)",
+        ],
+        "quick_test": "Run a finger along the gap between the thigh bone and shin bone on both sides of the knee. A tender spot right in that gap, plus pain on a slow deep squat, fits a meniscus problem. If the knee locks and will not fully straighten, get seen within 24 to 48 hours.",
         "reasoning_basis": (
             "Meniscus tears in climbers usually follow rotational loading — "
             "heel hooks gone wrong, twisting falls, or a planted foot under a "
@@ -722,7 +885,18 @@ BUCKET_CONTENT: dict[str, dict] = {
     "patellar_tendinopathy": {
         "base_title": "Patellar tendinopathy",
         "why": "Below-kneecap pain; worse the day after climbing than during. Heel hooks are primary mechanism.",
-        "matches_if": [], "not_likely_if": [], "quick_test": "",
+        "matches_if": [
+            "Pain just below the kneecap, at the top of the tendon",
+            "It is worse the day after climbing than during the session",
+            "Squats, stairs, rocking over a high foot or pressing up out of a deep knee bend bring it on",
+            "It is stiff and tender below the kneecap in the morning",
+        ],
+        "not_likely_if": [
+            "The pain is on the outside of the knee",
+            "The ache is behind or around the kneecap and comes on with long sitting (closer to kneecap pain)",
+            "It started with a twist, a pop and swelling",
+        ],
+        "quick_test": "Stand on the sore leg and slowly bend the knee to a half squat, ideally facing down a slight slope. Pain at the bottom tip of the kneecap that gets worse as you go deeper fits patellar tendinopathy.",
         "reasoning_basis": (
             "Patellar tendinopathy (\"jumper's knee\") in climbers most commonly "
             "follows volume spikes in heel-hook-heavy bouldering. The tendon is "
@@ -740,7 +914,18 @@ BUCKET_CONTENT: dict[str, dict] = {
     "acute_knee_ligament_meniscus": {
         "base_title": "Acute ligament or meniscus injury",
         "why": "Sudden high-pain knee injury warrants evaluation to rule out structural damage.",
-        "matches_if": [], "not_likely_if": [], "quick_test": "",
+        "matches_if": [
+            "You felt or heard a pop in the knee",
+            "It started with a bad landing, a heel hook blowing off or a twist on impact",
+            "The knee swelled within hours",
+            "It gives way, locks, or you cannot put full weight on it",
+        ],
+        "not_likely_if": [
+            "There was no single event and the pain built up over weeks",
+            "It is a mild ache with no swelling and the knee feels stable",
+            "It only hurts at the end of long sessions",
+        ],
+        "quick_test": "Try to take four normal steps and to straighten the knee fully. If you cannot, if it swelled fast, or if it gives way, stop climbing and get it assessed within 24 to 48 hours. Do not test it by twisting.",
         "reasoning_basis": (
             "Acute high-energy knee injuries with a pop, immediate effusion, "
             "or inability to bear weight warrant prompt evaluation to rule out "
@@ -759,7 +944,18 @@ BUCKET_CONTENT: dict[str, dict] = {
     "hip_flexor_strain": {
         "base_title": "Hip flexor strain",
         "why": "Deep groin ache from repeated high stepping and rockover moves.",
-        "matches_if": [], "not_likely_if": [], "quick_test": "",
+        "matches_if": [
+            "A deep ache at the front of the hip or in the groin",
+            "High steps, rockovers and compression moves that pull the knee up bring it on",
+            "Lifting the knee against resistance hurts",
+            "It came on gradually, often as hip fatigue before it turned into pain",
+        ],
+        "not_likely_if": [
+            "The pain is deep in the joint with a pinch, click or catch at the end of a deep hip bend (closer to impingement or the labrum)",
+            "The pain is along the inner thigh with wide stems (closer to an adductor strain)",
+            "Numbness or tingling runs down the leg",
+        ],
+        "quick_test": "Sit on a chair, lift the knee off the seat and press down on it with your hand while you resist. Pain at the front of the hip or groin fits a hip flexor strain.",
         "reasoning_basis": (
             "Hip flexor strains (iliopsoas, rectus femoris) in climbers follow "
             "repetitive end-range hip flexion under load — high-stepping, "
@@ -776,7 +972,18 @@ BUCKET_CONTENT: dict[str, dict] = {
     "hip_impingement": {
         "base_title": "Hip impingement-type irritation",
         "why": "Deep groin pain at end-range hip flexion — common with FAI anatomy.",
-        "matches_if": [], "not_likely_if": [], "quick_test": "",
+        "matches_if": [
+            "A deep pain in the groin or front of the hip",
+            "It comes at the end of a deep hip bend: high steps, rockovers and drop knees",
+            "Bringing the knee to the chest and turning it inward pinches",
+            "It is stiff after sitting, and you may feel a deep click or catch",
+        ],
+        "not_likely_if": [
+            "The pain is in the inner thigh muscle with wide stems",
+            "The pain is on the outside of the hip, over the bony point",
+            "Lifting the knee against resistance is what hurts, with no pinch at the end of the range",
+        ],
+        "quick_test": "Lie on your back, pull the knee toward the opposite shoulder, then let the foot swing outward so the thigh turns inward. A deep pinch in the groin fits impingement. This is a screen only; the bone shape can only be confirmed on imaging.",
         "reasoning_basis": (
             "Femoroacetabular impingement (FAI) is bony overgrowth (cam or "
             "pincer) at the femoral neck or acetabular rim that pinches at "
@@ -795,7 +1002,18 @@ BUCKET_CONTENT: dict[str, dict] = {
     "adductor_strain": {
         "base_title": "Adductor strain",
         "why": "Inner thigh pain from wide bridging or stemming positions.",
-        "matches_if": [], "not_likely_if": [], "quick_test": "",
+        "matches_if": [
+            "Pain along the inner thigh",
+            "Wide stems, bridging, splits-type moves or frog positions bring it on",
+            "Squeezing your knees together against resistance hurts or feels weak",
+            "The inner thigh is tender to press along the muscle",
+        ],
+        "not_likely_if": [
+            "The pain is deep in the groin with a pinch at the end of a deep hip bend",
+            "The pain is at the front of the hip when you lift the knee",
+            "The pain is low in the groin near the pubic bone and gets worse with coughing or sit-ups (needs assessment)",
+        ],
+        "quick_test": "Lie on your back with knees bent and squeeze a ball or rolled towel between your knees. Pain along the inner thigh fits an adductor strain.",
         "reasoning_basis": (
             "Adductor strains in climbers come from wide stems, frogs, and "
             "side-to-side bridging where the adductors are loaded at end-range "
@@ -811,7 +1029,18 @@ BUCKET_CONTENT: dict[str, dict] = {
     "hip_labral": {
         "base_title": "Hip labral irritation",
         "why": "Sudden groin pain with clicking or catching at end-range hip flexion.",
-        "matches_if": [], "not_likely_if": [], "quick_test": "",
+        "matches_if": [
+            "Deep groin pain, sometimes felt toward the outer hip",
+            "Clicking, catching or the hip giving way at the end of a deep hip bend",
+            "It started on a specific drop knee, heel hook or twist under load",
+            "Long walks or long sitting make it ache",
+        ],
+        "not_likely_if": [
+            "The pain is in the inner thigh muscle",
+            "The bony point on the outside of the hip is tender and lying on that side hurts",
+            "There is never any click, catch or giving way",
+        ],
+        "quick_test": "Lie on your back, pull the knee toward the opposite shoulder and let the thigh turn gently inward. Sharp groin pain with a click or catch fits labral irritation. A hip that catches hard enough to block movement needs assessment.",
         "reasoning_basis": (
             "Hip labral tears often coexist with FAI anatomy and present "
             "as deep groin pain with clicking, catching, or giving-way at "
@@ -831,7 +1060,18 @@ BUCKET_CONTENT: dict[str, dict] = {
     "triceps_tendinopathy_elbow": {
         "base_title": "Triceps tendinopathy at the elbow",
         "why": "Aching at the back of the elbow where the triceps insert — overuse from heavy lock-offs, mantling, and campus board.",
-        "matches_if": [], "not_likely_if": [], "quick_test": "",
+        "matches_if": [
+            "An ache at the back of the elbow, on the bony point where the triceps attaches",
+            "It built up with mantles, campus board work, heavy lock-offs and pressing moves",
+            "Straightening the elbow against resistance hurts at that point",
+            "The tendon just above the bony point is tender to press",
+        ],
+        "not_likely_if": [
+            "The pain is a pinch only at the very end of straightening the arm, and the middle of the range is fine",
+            "The soreness is spread across the back of the upper arm and fades in a few days",
+            "There was a sudden pop and you cannot straighten the elbow against resistance (needs urgent review)",
+        ],
+        "quick_test": "Press on the tendon just above the bony point at the back of the elbow, then push down on a table with the elbow bent to 90 degrees and hold. Tenderness at that point plus the same ache in the hold fits triceps tendinopathy.",
         "reasoning_basis": (
             "Triceps insertional tendinopathy at the olecranon is an overuse "
             "pattern from repeated heavy extension loading — lock-offs, "
@@ -848,7 +1088,18 @@ BUCKET_CONTENT: dict[str, dict] = {
     "long_head_triceps_strain": {
         "base_title": "Long head triceps strain",
         "why": "Sharp pain in the back of the upper arm during a hard lock-off or dynamic catch — felt as a pull, often in cross-body or overhead positions.",
-        "matches_if": [], "not_likely_if": [], "quick_test": "",
+        "matches_if": [
+            "A sudden sharp pull in the back of the upper arm, closer to the shoulder",
+            "It happened on a hard lock-off, a dynamic catch or a cross-body or overhead pull",
+            "The back of the upper arm is tender to press",
+            "Straightening the elbow while pushing the arm back behind you hurts",
+        ],
+        "not_likely_if": [
+            "The pain is on the bony point of the elbow and built up slowly",
+            "The soreness is in both arms and fades in a few days",
+            "The pain is deep in the shoulder joint with clicking",
+        ],
+        "quick_test": "Stand with your back to a wall, arm straight by your side, and push the arm back into the wall. Pain in the back of the upper arm near the armpit fits a long head strain.",
         "reasoning_basis": (
             "Long head of triceps strains occur when the muscle is loaded "
             "across both shoulder and elbow at end-range — the classic "
@@ -865,7 +1116,18 @@ BUCKET_CONTENT: dict[str, dict] = {
     "posterior_elbow_impingement": {
         "base_title": "Posterior elbow impingement",
         "why": "Pinching at the back of the elbow at full extension — more common with hyperextension on lock-offs and mantling.",
-        "matches_if": [], "not_likely_if": [], "quick_test": "",
+        "matches_if": [
+            "A pinch or sharp pain at the back of the elbow when the arm is fully straight",
+            "The middle of the range is pain free",
+            "Mantles, dead hangs, straight-arm compression and locking the arm out at the top of a press bring it on",
+            "It may click, or there may be slight swelling at the back of the elbow",
+        ],
+        "not_likely_if": [
+            "The ache is on the tendon at the back of the elbow through the whole movement",
+            "The pain is on the inner or outer bump of the elbow",
+            "The pain started with a fall onto the elbow",
+        ],
+        "quick_test": "Straighten the elbow fully and give it a gentle extra push at the end with your other hand. A pinch at the back of the elbow only at that end point fits posterior impingement.",
         "reasoning_basis": (
             "Posterior elbow impingement (\"boxer's elbow\") is pinching of "
             "soft tissue or osteophytes in the olecranon fossa during forced "
@@ -882,7 +1144,18 @@ BUCKET_CONTENT: dict[str, dict] = {
     "triceps_overuse_doms": {
         "base_title": "Triceps overuse / DOMS",
         "why": "Diffuse triceps soreness from a sudden volume increase on overhanging or campus-heavy training.",
-        "matches_if": [], "not_likely_if": [], "quick_test": "",
+        "matches_if": [
+            "General soreness across the back of the upper arms, often both arms",
+            "It started 1 to 2 days after a big jump in steep or campus volume",
+            "There is no single tender spot and no moment of injury",
+            "It eases over 2 to 4 days with light movement",
+        ],
+        "not_likely_if": [
+            "The pain is on one specific spot at the back of the elbow",
+            "There was a sharp pull at a specific moment",
+            "It is still there after 5 days, or getting sharper",
+        ],
+        "quick_test": "Press along the back of both upper arms and on the bony point of each elbow. Even soreness across the muscle, with no single sharp spot, fits normal post-session soreness. Check again in 5 days.",
         "reasoning_basis": (
             "Delayed-onset muscle soreness (DOMS) in the triceps after a "
             "campus / overhang volume spike is normal, not an injury — "
@@ -905,7 +1178,18 @@ BUCKET_CONTENT: dict[str, dict] = {
     "rhomboid_midtrap_strain": {
         "base_title": "Rhomboid / mid-trap strain",
         "why": "Aching pain between the shoulder blades from steep pulling and lock-offs — climber's classic.",
-        "matches_if": [], "not_likely_if": [], "quick_test": "",
+        "matches_if": [
+            "Aching between the shoulder blades, often worse on one side",
+            "Steep pulling, hard lock-offs and long overhang sessions bring it on",
+            "It feels like a knot that will not release and is tender to press",
+            "Squeezing the shoulder blades together brings on the same ache",
+        ],
+        "not_likely_if": [
+            "The pain is sharp along one rib and catches on a deep breath",
+            "The pain is central over the spine and the mid back feels stiff rather than sore to press",
+            "There is new numbness, tingling or weakness in either arm",
+        ],
+        "quick_test": "Squeeze your shoulder blades together hard and hold for 10 seconds, then lean a ball against a wall between the shoulder blade and the spine. The same ache in both fits a rhomboid or mid-trap strain.",
         "reasoning_basis": (
             "Rhomboid / mid-trap strains are the most common upper-back complaint "
             "in climbers, driven by steep-pulling volume and inadequate scapular "
@@ -920,7 +1204,18 @@ BUCKET_CONTENT: dict[str, dict] = {
     "upper_trap_overactivity": {
         "base_title": "Upper trapezius overactivity",
         "why": "Tension headaches and tight upper traps — overuse from hangboard, sustained overhead positions, and unconscious shrugging.",
-        "matches_if": [], "not_likely_if": [], "quick_test": "",
+        "matches_if": [
+            "Tight, ropey muscles on top of the shoulders and at the base of the neck",
+            "Tension headaches at the base of the skull",
+            "It gets worse after hangboard sessions, board climbing or long days at a desk",
+            "You catch yourself shrugging when you hang or pull",
+        ],
+        "not_likely_if": [
+            "Pain or tingling runs down the arm",
+            "The pain is a sharp point at the top inner corner of the shoulder blade and is worse turning your head (closer to levator scapulae)",
+            "Headaches are sudden and severe or come with vision changes (see a doctor)",
+        ],
+        "quick_test": "Hang from a bar or jug in front of a mirror for 10 seconds. If your shoulders creep up toward your ears and the tops of the shoulders feel tight and tender to press, it fits upper trap overactivity.",
         "reasoning_basis": (
             "Upper trap overactivity is a postural and movement-pattern issue, "
             "not a discrete injury — climbers compensate for weak lower traps "
@@ -937,7 +1232,18 @@ BUCKET_CONTENT: dict[str, dict] = {
     "scapular_dyskinesis": {
         "base_title": "Scapular dyskinesis",
         "why": "Poor scap control — often a strength imbalance between overdeveloped lats/pecs and weak rhomboids/serratus. Drives shoulder problems downstream.",
-        "matches_if": [], "not_likely_if": [], "quick_test": "",
+        "matches_if": [
+            "A shoulder blade that sticks out or moves unevenly when you pull or reach overhead",
+            "The two sides look or feel different",
+            "You struggle to set your back when you pull",
+            "It comes with shoulder, biceps or elbow pain that keeps coming back",
+        ],
+        "not_likely_if": [
+            "There is one specific tender spot rather than a movement problem",
+            "It started with a fall onto the shoulder",
+            "The shoulder blade started winging suddenly, with weakness and no change in training (see a doctor to check the nerve)",
+        ],
+        "quick_test": "Film yourself from behind, shirt off, doing 5 slow pull-ups or raising both arms overhead and lowering them. A shoulder blade that lifts off the ribs or moves differently from the other side fits dyskinesis.",
         "reasoning_basis": (
             "Scapular dyskinesis is altered scapular movement during arm motion "
             "— typically winging, early upper trap dominance, or loss of "
@@ -955,7 +1261,18 @@ BUCKET_CONTENT: dict[str, dict] = {
     "levator_scapulae_strain": {
         "base_title": "Levator scapulae strain",
         "why": "Pain at the neck-shoulder junction — common from sustained head extension on roofs and overhanging belays.",
-        "matches_if": [], "not_likely_if": [], "quick_test": "",
+        "matches_if": [
+            "Pain where the neck meets the shoulder, at the top inner corner of the shoulder blade",
+            "It is sharp or burning and worse when you turn your head toward that side",
+            "Belaying, looking up at roofs or long multi-pitch days with the head tipped back bring it on",
+            "It often comes with tight upper traps",
+        ],
+        "not_likely_if": [
+            "Pain or tingling runs into the arm",
+            "The pain is lower down, between the shoulder blades",
+            "It is a general ache across the tops of both shoulders with tension headaches",
+        ],
+        "quick_test": "Press into the top inner corner of the shoulder blade, then turn your head toward that side and tip your chin down. Sharp pain at that corner fits a levator scapulae strain.",
         "reasoning_basis": (
             "Levator scapulae strain produces pain at the neck-shoulder junction "
             "where the muscle attaches to the upper medial border of the scapula. "
@@ -971,7 +1288,18 @@ BUCKET_CONTENT: dict[str, dict] = {
     "thoracic_spine_hypomobility": {
         "base_title": "Thoracic spine hypomobility",
         "why": "Central mid-back stiffness and ache from poor T-spine mobility. Often improves with movement and worsens with sustained postures — the mechanical root behind many of the muscular complaints.",
-        "matches_if": [], "not_likely_if": [], "quick_test": "",
+        "matches_if": [
+            "Central stiffness and ache in the mid back",
+            "It eases when you move and gets worse with long sitting or holding one posture",
+            "Arching back or twisting through the mid back feels blocked",
+            "To reach fully overhead your lower back has to arch",
+        ],
+        "not_likely_if": [
+            "The pain is sharp along one rib and catches on a deep breath",
+            "There is one tender knot to the side of the spine between the shoulder blades",
+            "There is night pain, unexplained weight loss, or numbness in the arms or legs (see a doctor)",
+        ],
+        "quick_test": "Sit on a chair with your arms crossed on your chest and turn your upper body to each side, then lie back over a foam roller placed across the mid back. If the turn feels blocked or uneven and the stiffness eases after a few reps, it fits a stiff mid back.",
         "reasoning_basis": (
             "Thoracic spine hypomobility is the mechanical root of many "
             "climber upper-back and shoulder complaints. The T-spine should "
@@ -988,7 +1316,18 @@ BUCKET_CONTENT: dict[str, dict] = {
     "costovertebral_rib_dysfunction": {
         "base_title": "Costovertebral / rib joint dysfunction",
         "why": "Sharp localized pain that follows a rib line, often worse with deep breaths or rotating the trunk. Common from gastons and twisting moves.",
-        "matches_if": [], "not_likely_if": [], "quick_test": "",
+        "matches_if": [
+            "Sharp pain in one spot that follows a rib line, usually on one side of the back",
+            "A deep breath catches",
+            "Twisting the trunk or holding one posture makes it worse",
+            "It started on a gaston, a deep drop knee or a twisting move under load",
+        ],
+        "not_likely_if": [
+            "The pain is at the front of the chest where the ribs meet the breastbone",
+            "You are short of breath, or the pain spreads to the jaw or arm (get emergency care)",
+            "It is one very sore point on a rib that built up over a hard training block (possible stress fracture)",
+        ],
+        "quick_test": "Take a slow deep breath, then twist your upper body gently to each side. Sharp pain along one rib next to the spine that matches your symptom fits a rib joint problem.",
         "reasoning_basis": (
             "Costovertebral joint dysfunction is mobility loss or hypomobility "
             "at one of the rib-spine articulations. Sharp localized rib-line "
@@ -1005,7 +1344,18 @@ BUCKET_CONTENT: dict[str, dict] = {
     "cervicothoracic_junction_strain": {
         "base_title": "Cervicothoracic junction strain",
         "why": "Combined neck and upper-back pain at the base of the neck — common from looking up at routes while pulling hard, especially on overhang.",
-        "matches_if": [], "not_likely_if": [], "quick_test": "",
+        "matches_if": [
+            "Pain at the base of the neck where it meets the upper back",
+            "The neck and upper back hurt together",
+            "It started with looking up at the route while pulling hard, especially on overhangs",
+            "Long belays or long spells with the head tipped back make it worse",
+        ],
+        "not_likely_if": [
+            "Pain, tingling or numbness runs down the arm",
+            "The pain is only between the shoulder blades, lower down",
+            "It started after a fall or a blow to the head or neck (get it assessed)",
+        ],
+        "quick_test": "Sit tall and slowly tip your head back to look at the ceiling. Pain at the base of the neck, with nothing going into the arm, fits this pattern. If it sends tingling down the arm, stop and see the nerve root pattern instead.",
         "reasoning_basis": (
             "Cervicothoracic junction (CTJ) strain is the soft-tissue irritation "
             "where the cervical and thoracic spine meet — a frequent transition "
@@ -1023,7 +1373,18 @@ BUCKET_CONTENT: dict[str, dict] = {
     "lat_strain": {
         "base_title": "Lat strain",
         "why": "Sharp pain at the side of the back or under the armpit after a dynamic catch or full hang. May feel a pull or pop.",
-        "matches_if": [], "not_likely_if": [], "quick_test": "",
+        "matches_if": [
+            "Sharp pain at the side of the back or under the armpit",
+            "It started on a dynamic catch, a dyno or a foot cut that left you in a full hang",
+            "Pulling the arm down to your side against resistance hurts",
+            "Reaching the arm overhead stretches it and brings the pain back",
+        ],
+        "not_likely_if": [
+            "It is general soreness across the back after a big volume week",
+            "The pain is at the front of the armpit and built up slowly",
+            "The pain is deep in the shoulder joint with clicking",
+        ],
+        "quick_test": "Stand in a doorway, put your hand on the frame above your head and press down as if doing a pull-down. Pain at the side of the back or under the armpit, plus the same pain on a full overhead reach, fits a lat strain.",
         "reasoning_basis": (
             "Lat strains in climbers typically happen during dynamic catches "
             "or full-hang loads where the lat is eccentrically loaded at "
@@ -1038,7 +1399,18 @@ BUCKET_CONTENT: dict[str, dict] = {
     "teres_major_strain": {
         "base_title": "Teres major strain",
         "why": "Often grouped with the lats — pain along the posterior shoulder/armpit, common from overhead pulling.",
-        "matches_if": [], "not_likely_if": [], "quick_test": "",
+        "matches_if": [
+            "Pain just below the back of the shoulder, at the upper armpit",
+            "It started the same way a lat strain does, on overhead pulling or a catch",
+            "Pressing into the back of the armpit is tender",
+            "Pulling the arm back and turning it inward against resistance hurts",
+        ],
+        "not_likely_if": [
+            "The pain is lower down the side of the back",
+            "The pain is at the front of the shoulder when lifting the arm out to the side",
+            "It is general soreness after a big volume week",
+        ],
+        "quick_test": "Press into the back fold of the armpit, just below the outer edge of the shoulder blade, then put the back of your hand on your lower back and push it backward against a wall. Pain at that spot fits a teres major strain.",
         "reasoning_basis": (
             "Teres major shares the humeral insertion region with the lat and "
             "presents with overlapping symptoms — posterior shoulder/armpit "
@@ -1053,7 +1425,18 @@ BUCKET_CONTENT: dict[str, dict] = {
     "lat_tendinopathy_humerus": {
         "base_title": "Lat tendinopathy at humerus insertion",
         "why": "Aching at the front of the armpit where the lat inserts — overuse from high-volume steep pulling.",
-        "matches_if": [], "not_likely_if": [], "quick_test": "",
+        "matches_if": [
+            "An ache at the front of the armpit where the lat tendon attaches to the upper arm",
+            "It came on slowly with high-volume steep pulling, board sessions or campus work",
+            "It aches during and after climbing",
+            "The front of the armpit is tender to press",
+        ],
+        "not_likely_if": [
+            "There was one sharp moment of injury",
+            "The pain is lower down the side of the back",
+            "The pain is deep in the shoulder joint",
+        ],
+        "quick_test": "Press along the front edge of the armpit where it meets the upper arm, then do a slow hang or pull-down. Tenderness at that spot and the same ache during the pull fit lat tendinopathy.",
         "reasoning_basis": (
             "Lat insertional tendinopathy at the humerus is an overuse pattern "
             "from high-volume steep pulling — board climbing, campus work, "
@@ -1068,7 +1451,18 @@ BUCKET_CONTENT: dict[str, dict] = {
     "posterior_chain_overuse": {
         "base_title": "Posterior chain overuse",
         "why": "Diffuse lat soreness from sudden volume increases on steep terrain or board climbing.",
-        "matches_if": [], "not_likely_if": [], "quick_test": "",
+        "matches_if": [
+            "General soreness across the lats, upper back and back of the shoulders",
+            "It followed a jump in steep or board volume, a training camp or a multi-day trip",
+            "There is no single tender spot and no moment of injury",
+            "Climbing feels harder than usual and you are not recovering between sessions",
+        ],
+        "not_likely_if": [
+            "There was a sharp pull at a specific moment",
+            "There is one specific sore spot",
+            "It is still there after 5 days, or getting sharper",
+        ],
+        "quick_test": "Press across both lats and the upper back. Even soreness with no single sharp spot fits overuse, and it should ease over 2 to 4 days. If it narrows to one spot or sharpens, look at the strain patterns instead.",
         "reasoning_basis": (
             "Diffuse posterior chain soreness after a session is DOMS, not "
             "injury — normal adaptive response to a training stimulus that "
@@ -1090,7 +1484,18 @@ BUCKET_CONTENT: dict[str, dict] = {
     "piriformis_deep_gluteal": {
         "base_title": "Piriformis / deep gluteal syndrome",
         "why": "Deep buttock pain from repeated external hip rotation — heel hooks and wide drop knees. Can refer down the back of the leg.",
-        "matches_if": [], "not_likely_if": [], "quick_test": "",
+        "matches_if": [
+            "Deep pain in the middle of the buttock, usually on one side",
+            "Heel hooks, wide drop knees and stems that turn the hip out under load bring it on",
+            "Long sitting makes it worse",
+            "It may spread down the back of the thigh",
+        ],
+        "not_likely_if": [
+            "The pain started in your lower back, or the leg symptoms go below the knee and change with back position (closer to a nerve root problem)",
+            "The pain is on the outside of the hip over the bony point",
+            "The pain is right on the sit-bone",
+        ],
+        "quick_test": "Lie on your good side with the sore hip and knee bent, and let the top knee drop down toward the floor in front of you. Deep buttock pain in that position fits deep gluteal syndrome.",
         "reasoning_basis": (
             "Deep gluteal syndrome (including piriformis) is sciatic-like pain "
             "from compression or irritation of the sciatic nerve as it passes "
@@ -1111,7 +1516,18 @@ BUCKET_CONTENT: dict[str, dict] = {
     "glute_med_strain": {
         "base_title": "Gluteus medius strain or weakness",
         "why": "Pain on the side of the hip, often paired with poor single-leg stability. Climbers under-train this.",
-        "matches_if": [], "not_likely_if": [], "quick_test": "",
+        "matches_if": [
+            "Pain on the side of the hip, just below the top of the pelvis",
+            "Your hip drops or you wobble when you stand on that leg",
+            "Slab, high steps and long single-leg holds bring it on",
+            "It is often pain free at rest",
+        ],
+        "not_likely_if": [
+            "The bony point on the outside of the hip is very tender and lying on that side hurts at night",
+            "The pain is deep in the groin",
+            "Numbness or tingling runs down the leg",
+        ],
+        "quick_test": "Stand on the sore leg in front of a mirror for 30 seconds. If the opposite hip drops or you have to lean over the standing leg, it fits glute med weakness.",
         "reasoning_basis": (
             "Gluteus medius weakness is endemic in climbers — the sport "
             "doesn't drive frontal-plane hip stability so the muscle "
@@ -1128,7 +1544,18 @@ BUCKET_CONTENT: dict[str, dict] = {
     "gtps": {
         "base_title": "Greater trochanteric pain syndrome / GTPS",
         "why": "Outer hip ache, tender to press on the bony point. Worse with side sleeping or crossed-leg sitting.",
-        "matches_if": [], "not_likely_if": [], "quick_test": "",
+        "matches_if": [
+            "An ache on the outside of the hip",
+            "The bony point on the outer hip is tender to press",
+            "Lying on that side, crossing your legs or sitting cross-legged makes it worse",
+            "Climbing with repeated hip drop in sidepull positions brings it on",
+        ],
+        "not_likely_if": [
+            "The pain is deep in the groin",
+            "The pain is in the middle of the buttock and spreads down the leg",
+            "The pain is on the outer knee rather than the hip",
+        ],
+        "quick_test": "Press firmly on the bony point on the outside of the hip, then stand on that leg for 30 seconds. Sharp tenderness on the bone and an ache during the stand fit GTPS.",
         "reasoning_basis": (
             "Greater trochanteric pain syndrome (GTPS) covers gluteal "
             "tendinopathy and trochanteric bursitis — historically called "
@@ -1145,7 +1572,18 @@ BUCKET_CONTENT: dict[str, dict] = {
     "si_joint_dysfunction": {
         "base_title": "SI joint dysfunction",
         "why": "Sharp or dull pain at the dimple above the buttock — driven by asymmetric loading like stems and drop knees.",
-        "matches_if": [], "not_likely_if": [], "quick_test": "",
+        "matches_if": [
+            "Pain at the dimple just above one buttock",
+            "It may spread into the buttock or the back of the thigh",
+            "Standing on that leg, getting out of a car or twisting makes it worse",
+            "Stems, drop knees and one-sided training bring it on",
+        ],
+        "not_likely_if": [
+            "The pain is central across the lower back",
+            "Numbness or tingling runs below the knee",
+            "The pain is on the outside of the hip over the bony point",
+        ],
+        "quick_test": "Put a thumb on the dimple above the sore buttock, then stand on that leg and step up onto a low step. Pain right under your thumb fits SI joint irritation. Only a clinician's set of tests can firm it up.",
         "reasoning_basis": (
             "SI joint dysfunction presents as localized pain at the PSIS "
             "dimples, sometimes referring into the buttock or proximal "
@@ -1165,7 +1603,18 @@ BUCKET_CONTENT: dict[str, dict] = {
     "proximal_hamstring_tendinopathy": {
         "base_title": "Proximal hamstring tendinopathy",
         "why": "Pain at the sit-bone where the hamstrings attach — the classic climbing hamstring injury, almost always from heel hooking.",
-        "matches_if": [], "not_likely_if": [], "quick_test": "",
+        "matches_if": [
+            "A deep ache right on the sit-bone",
+            "Heel hooks, especially hard pulling ones, bring it on",
+            "Long sitting (driving, desk work, sitting on a pad at the crag) makes it worse",
+            "It came on gradually and may spread down the back of the thigh",
+        ],
+        "not_likely_if": [
+            "There was a sudden sharp pain in the outer back of the thigh during one heel hook",
+            "The pain is in the middle of the back of the thigh",
+            "Burning or tingling travels below the knee or changes with back position (closer to a nerve problem)",
+        ],
+        "quick_test": "Put the sore foot up on a chair with the leg straight and lean forward from the hips, then sit on a hard surface for a few minutes. A deep ache on the sit-bone in both fits proximal hamstring tendinopathy.",
         "reasoning_basis": (
             "Proximal hamstring tendinopathy is the most common climbing-specific "
             "hamstring injury, driven by repetitive eccentric pulling on heel "
@@ -1187,7 +1636,18 @@ BUCKET_CONTENT: dict[str, dict] = {
     "biceps_femoris_strain": {
         "base_title": "Biceps femoris (outer hamstring) strain",
         "why": "Sudden sharp pain on the outer back of the thigh during a heavy heel hook — the muscle most loaded by heel hook pulling.",
-        "matches_if": [], "not_likely_if": [], "quick_test": "",
+        "matches_if": [
+            "Sudden sharp pain on the outer back of the thigh",
+            "It happened during one heavy heel hook, often when the foot slipped or you pulled all out",
+            "The outer hamstring is tender to press",
+            "Bending the knee against resistance or driving the hip back hurts",
+        ],
+        "not_likely_if": [
+            "The pain is on the sit-bone and built up slowly",
+            "The pain is on the outer side of the knee joint",
+            "There was a pop with large bruising and you can barely walk (needs imaging)",
+        ],
+        "quick_test": "Lie face down and bend the sore knee while your other foot presses down on the heel. Pain on the outer back of the thigh fits a biceps femoris strain.",
         "reasoning_basis": (
             "Biceps femoris (lateral hamstring) is the most-loaded hamstring "
             "during heel hooking — sudden sharp pain on the outer posterior "
@@ -1204,7 +1664,18 @@ BUCKET_CONTENT: dict[str, dict] = {
     "hamstring_midbelly": {
         "base_title": "Hamstring strain — mid-belly",
         "why": "Diffuse aching in the back of the thigh from overload or a sudden eccentric load.",
-        "matches_if": [], "not_likely_if": [], "quick_test": "",
+        "matches_if": [
+            "Pain in the middle of the back of the thigh",
+            "It started on a sudden stretch under load: a heel hook slip, a foot cut, an unexpected swing or a sprint",
+            "Bending the knee against resistance hurts",
+            "Stairs and walking are uncomfortable, and bruising may show up a few days later",
+        ],
+        "not_likely_if": [
+            "The pain is right on the sit-bone",
+            "The pain is on the outer back of the thigh after a heel hook",
+            "Burning or tingling travels below the knee",
+        ],
+        "quick_test": "Lie face down and bend the knee while your other foot presses down on the heel, then press along the middle of the back of the thigh. Pain mid thigh in both fits a mid-belly strain.",
         "reasoning_basis": (
             "Mid-belly hamstring strains are common after a sudden eccentric "
             "load — a heel hook slip, a stretched leg taking unexpected weight. "
@@ -1220,7 +1691,18 @@ BUCKET_CONTENT: dict[str, dict] = {
     "high_hamstring_tendinopathy": {
         "base_title": "High hamstring tendinopathy / sit-bone irritation",
         "why": "Deep ache at the sit-bone, worse with prolonged sitting and heavy heel hook loading.",
-        "matches_if": [], "not_likely_if": [], "quick_test": "",
+        "matches_if": [
+            "A deep ache just below the sit-bone",
+            "Long sitting makes it worse, sometimes like sitting on a bruise",
+            "Heavy heel hooks bring it on",
+            "It came on gradually",
+        ],
+        "not_likely_if": [
+            "The pain is in the middle of the back of the thigh after one sudden moment",
+            "Burning or tingling travels below the knee",
+            "The pain is in the middle of the buttock and spreads down the leg",
+        ],
+        "quick_test": "Sit on a hard chair for a few minutes, then press just below the sit-bone. A deep ache at that spot fits high hamstring tendinopathy, which is managed the same way as the sit-bone version.",
         "reasoning_basis": (
             "High hamstring tendinopathy overlaps clinically with proximal "
             "hamstring tendinopathy — the same insertional irritation at the "
@@ -1242,7 +1724,18 @@ BUCKET_CONTENT: dict[str, dict] = {
     "calf_strain_gastroc": {
         "base_title": "Calf strain — gastrocnemius",
         "why": "Sudden sharp pain in the upper calf from a forceful push-off, often during approach hiking or aggressive smearing.",
-        "matches_if": [], "not_likely_if": [], "quick_test": "",
+        "matches_if": [
+            "Sudden sharp pain in the upper calf, often on the inner side",
+            "It happened on a hard push-off: a steep approach step, an aggressive smear or jumping off a boulder",
+            "You may have felt a pop or a kick from behind",
+            "Pushing off the toes or walking uphill hurts, and the upper calf is tender to press",
+        ],
+        "not_likely_if": [
+            "The pain is low, just above the heel, and you cannot push up on tiptoe (possible Achilles rupture, get seen the same day)",
+            "The calf is swollen, hot, red or tight after a long flight, a long drive or time immobilized (possible blood clot, get seen promptly)",
+            "It is a general ache or cramp in both calves with no moment of injury",
+        ],
+        "quick_test": "Rise onto your toes on both feet, then try it on the sore leg alone. Pain in the upper calf with weaker push-off fits a gastrocnemius strain. If you cannot rise at all and the pain is near the heel, get the Achilles checked the same day.",
         "reasoning_basis": (
             "Gastrocnemius strain is a forceful push-off mechanism — a hard "
             "step on slab, an aggressive smear, a sudden uphill push on "
@@ -1263,7 +1756,18 @@ BUCKET_CONTENT: dict[str, dict] = {
     "plantaris_rupture": {
         "base_title": "Plantaris rupture",
         "why": "Sudden snap behind the knee or upper calf — feels like Achilles rupture but is benign and resolves on its own.",
-        "matches_if": [], "not_likely_if": [], "quick_test": "",
+        "matches_if": [
+            "A sudden snap behind the knee or in the upper calf",
+            "It happened on a forceful push-off",
+            "Bruising spread down the calf over the next 1 to 2 days",
+            "You can still push up onto your toes",
+        ],
+        "not_likely_if": [
+            "You cannot push up on tiptoe, or you can feel a gap above the heel (possible Achilles rupture)",
+            "The calf is swollen, hot and red, especially after a flight or a long drive (possible blood clot)",
+            "There is a clear sore spot in the inner calf muscle (closer to a calf strain)",
+        ],
+        "quick_test": "Stand on the sore leg and rise onto your toes. If you can, push-off is working and an Achilles rupture is less likely. If you cannot, or you can feel a gap above the heel, get seen the same day. Only a scan can tell a plantaris tear from a calf muscle tear.",
         "reasoning_basis": (
             "Plantaris rupture is a small muscle injury that mimics calf "
             "strain or Achilles rupture but is essentially benign. The "
@@ -1279,7 +1783,18 @@ BUCKET_CONTENT: dict[str, dict] = {
     "soleus_strain": {
         "base_title": "Soleus strain",
         "why": "Deep, lower calf ache from chronic loading — often worse when standing or walking with the knee bent (smearing, slab, multi-pitch belays).",
-        "matches_if": [], "not_likely_if": [], "quick_test": "",
+        "matches_if": [
+            "A deep ache low in the calf",
+            "It came on gradually rather than at one moment",
+            "Long approaches, long smearing on slab or multi-pitch days bring it on",
+            "Long walking or standing, and pushing up with the knee bent, make it worse",
+        ],
+        "not_likely_if": [
+            "There was a sudden sharp pain high in the calf on a push-off",
+            "The pain is in the tendon just above the heel and is stiff with the first steps",
+            "The calf is swollen, hot and red (get it checked for a blood clot)",
+        ],
+        "quick_test": "Do a calf raise on the sore leg with the knee straight, then again with the knee bent. Deep lower calf pain that is worse with the knee bent fits a soleus strain.",
         "reasoning_basis": (
             "Soleus strains differ from gastrocnemius strains in being more "
             "insidious and load-related rather than acute. The soleus crosses "
@@ -1296,7 +1811,18 @@ BUCKET_CONTENT: dict[str, dict] = {
     "calf_overuse_cramp": {
         "base_title": "Calf overuse / cramping",
         "why": "Diffuse soreness or transient cramping from new climbing trip volume — long approaches, multi-pitch, or hours on the wall. Distinct from a true strain — resolves with rest and electrolytes.",
-        "matches_if": [], "not_likely_if": [], "quick_test": "",
+        "matches_if": [
+            "General soreness or cramping across the calves, often both legs",
+            "It followed a jump in volume: a climbing trip, long approaches, multi-pitch days or coming back from a break",
+            "There is no single tender spot and no moment of injury",
+            "It eases with rest, fluids and electrolytes",
+        ],
+        "not_likely_if": [
+            "One calf is swollen, hot, red or tender, especially after a flight or a long drive (possible blood clot, get seen promptly)",
+            "There was a sudden sharp pain or snap at one moment",
+            "It is still there after 5 days, or has narrowed to one spot",
+        ],
+        "quick_test": "Press along both calves and compare them. Even soreness with no single sharp spot, and no swelling or heat in one leg, fits overuse. Check again if it lasts past 5 days.",
         "reasoning_basis": (
             "Exercise-associated calf cramping and DOMS are common when "
             "climbers ramp volume on trips — long approaches, multi-pitch "
@@ -1313,7 +1839,18 @@ BUCKET_CONTENT: dict[str, dict] = {
     "tennis_leg": {
         "base_title": "Tennis leg — medial gastroc tear at the musculotendinous junction",
         "why": "Sudden sharp pain mid-calf during a push-off or heel hook — a tear where the gastroc joins the Achilles. Often felt as a snap or sting at the inner calf.",
-        "matches_if": [], "not_likely_if": [], "quick_test": "",
+        "matches_if": [
+            "Sudden sharp pain in the middle of the inner calf",
+            "You felt a snap or sting during a push-off, a hard heel hook or a dyno take-off",
+            "Walking and pushing off the toes hurt",
+            "The inner calf is tender at one spot, and bruising may show up over the next days",
+        ],
+        "not_likely_if": [
+            "The pain is just above the heel and you cannot push up on tiptoe (possible Achilles rupture)",
+            "The calf is swollen, hot and red with no clear moment of injury (possible blood clot)",
+            "It is a general ache in both calves after a big volume week",
+        ],
+        "quick_test": "Press along the inner half of the calf, then try a calf raise on the sore leg. A sore spot in the middle of the inner calf, with push-off that hurts but works, fits tennis leg. No push-off at all needs an Achilles check the same day.",
         "reasoning_basis": (
             "\"Tennis leg\" is a medial gastrocnemius tear at the "
             "musculotendinous junction — sudden sharp inner-calf pain with "
@@ -1330,7 +1867,18 @@ BUCKET_CONTENT: dict[str, dict] = {
     "posterior_tibial_tendinopathy": {
         "base_title": "Posterior tibial tendinopathy",
         "why": "Medial calf and inner-ankle ache from heavy approach hiking — pain along the inside of the ankle and lower calf, worse with loaded downhill carries.",
-        "matches_if": [], "not_likely_if": [], "quick_test": "",
+        "matches_if": [
+            "An ache along the inside of the ankle and the lower inner calf",
+            "It came on with long approaches, especially downhill with a heavy pack",
+            "Loaded downhill hiking makes it worse",
+            "Rising onto your toes on that leg hurts on the inside of the ankle",
+        ],
+        "not_likely_if": [
+            "The pain is on the outside of the ankle",
+            "The pain is under the heel and worst with the first steps in the morning",
+            "The pain is at the back of the heel or in the tendon just above it",
+        ],
+        "quick_test": "Stand on the sore leg and do 10 slow calf raises. Pain on the inside of the ankle, or the heel not turning inward as you rise, fits posterior tibial tendinopathy. An arch that is flatter than on the other foot needs a clinician's look.",
         "reasoning_basis": (
             "Posterior tibial tendinopathy is overuse of the tendon that "
             "supports the medial arch. In climbers it's almost always "
@@ -1349,7 +1897,18 @@ BUCKET_CONTENT: dict[str, dict] = {
     "nonspecific_lower_back": {
         "base_title": "Non-specific lower back pain",
         "why": "Load-related — driven by volume on steep terrain or sudden training spikes.",
-        "matches_if": [], "not_likely_if": [], "quick_test": "",
+        "matches_if": [
+            "A dull ache across the lower back",
+            "It followed a spike in steep climbing, board volume or heavy pack approaches",
+            "It is stiff in the morning and eases as you move",
+            "It may spread into the buttocks but not below the knee",
+        ],
+        "not_likely_if": [
+            "Pain, numbness or tingling travels below the knee",
+            "You have numbness in the groin or inner thighs, or new bladder or bowel changes (call 911)",
+            "It began after a fall from height, or comes with night pain or unexplained weight loss",
+        ],
+        "quick_test": "Walk for 5 minutes, then bend gently forward and back. If the stiffness eases with movement and nothing travels down the leg, it fits non-specific back pain.",
         "reasoning_basis": (
             "Non-specific lower back pain accounts for the vast majority of "
             "LBP — no clear anatomical source on imaging or exam, often "
@@ -1371,7 +1930,18 @@ BUCKET_CONTENT: dict[str, dict] = {
     "lumbar_strain_facet": {
         "base_title": "Lumbar muscle / facet strain",
         "why": "Awkward loaded positions strain paraspinal muscles and facet joints.",
-        "matches_if": [], "not_likely_if": [], "quick_test": "",
+        "matches_if": [
+            "Pain in one area of the lower back, often on one side",
+            "It started after an awkward loaded position: a twisting move, a wide stem or a hard catch with the trunk rotated",
+            "Arching back and twisting make it worse",
+            "The muscles may spasm, and at first it is hard to get comfortable",
+        ],
+        "not_likely_if": [
+            "Pain, numbness or tingling travels below the knee",
+            "Sitting and bending forward are worse, and coughing or sneezing hurts (closer to a disc)",
+            "You are under 20 and pain on arching back has built up over months (needs imaging to check for a stress fracture in the spine)",
+        ],
+        "quick_test": "Stand and gently lean back, then lean back while turning toward the sore side. Local pain on that side of the lower back, with nothing going down the leg, fits a muscle or facet strain.",
         "reasoning_basis": (
             "Lumbar muscle / facet strain presents with localized low-back "
             "pain after an awkward loaded position — twisting moves on "
@@ -1387,7 +1957,18 @@ BUCKET_CONTENT: dict[str, dict] = {
     "lumbar_disc": {
         "base_title": "Lumbar disc irritation",
         "why": "Sudden back pain from a loaded movement may involve disc irritation.",
-        "matches_if": [], "not_likely_if": [], "quick_test": "",
+        "matches_if": [
+            "Back pain that started with a sudden loaded move, or after long roof and overhang sessions with the back rounded under load",
+            "Sitting and bending forward make it worse",
+            "Coughing, sneezing or straining hurts",
+            "It may spread down one leg",
+        ],
+        "not_likely_if": [
+            "The pain comes only with arching back and twisting, and nothing goes into the leg",
+            "It eases a lot once you start moving, and sitting and coughing do not bother it",
+            "The pain sits only at the dimple above one buttock (closer to the SI joint)",
+        ],
+        "quick_test": "Sit slumped for a minute, then cough. If either brings on your back pain or sends pain down one leg, it fits disc irritation. Any numbness in the groin, symptoms in both legs, or a bladder or bowel change means call 911.",
         "reasoning_basis": (
             "Lumbar disc irritation/herniation presents with back pain often "
             "with leg referral, worse with flexion + loading. The McKenzie "
@@ -1404,7 +1985,18 @@ BUCKET_CONTENT: dict[str, dict] = {
     "radiculopathy": {
         "base_title": "Nerve root irritation / radiculopathy",
         "why": "Numbness or tingling travelling down the leg warrants evaluation — especially if following a dermatomal pattern.",
-        "matches_if": [], "not_likely_if": [], "quick_test": "",
+        "matches_if": [
+            "Numbness, tingling or shooting pain down one leg, below the knee",
+            "It follows a strip, for example the outer calf and top of the foot, or the heel and outer edge of the foot",
+            "It often follows a back flare-up from loaded moves on roofs and overhangs",
+            "Sitting, bending forward or coughing can make the leg symptoms worse",
+        ],
+        "not_likely_if": [
+            "The pain stays in the buttock or back of the thigh and does not go below the knee",
+            "The symptoms start in the buttock, with no back pain, and get worse with hip rotation (deep gluteal syndrome can mimic this)",
+            "Pressing one spot in the back of the thigh brings on the exact pain (closer to a hamstring problem)",
+        ],
+        "quick_test": "Lie on your back and slowly raise the straight leg with your hands behind the thigh. If it sends pain or tingling below the knee, that fits nerve root irritation. See a doctor or physio within a week, sooner if the leg is getting weaker. Numbness in the groin, symptoms in both legs, or a bladder or bowel change means call 911.",
         "reasoning_basis": (
             "Radicular pain — numbness, tingling, or sharp shooting pain "
             "following a dermatomal pattern down the leg — suggests nerve "
@@ -1424,7 +2016,18 @@ BUCKET_CONTENT: dict[str, dict] = {
     "ankle_sprain_atfl": {
         "base_title": "Lateral ankle sprain — ATFL",
         "why": "Outer ankle pain after rolling the ankle. Ottawa Rules should be applied to rule out fracture.",
-        "matches_if": [], "not_likely_if": [], "quick_test": "",
+        "matches_if": [
+            "Pain on the outside of the ankle after rolling it",
+            "It happened landing off a boulder, slipping off a foothold or on the approach",
+            "Swelling and bruising on the outer ankle",
+            "The soft spot just in front of the outer ankle bone is tender",
+        ],
+        "not_likely_if": [
+            "The pain is behind the outer ankle bone and comes with snapping (closer to the peroneal tendons)",
+            "The pain is on the inside of the ankle (a less common sprain that should be imaged)",
+            "You cannot take 4 steps, or the back edge or tip of either ankle bone is tender (get an X-ray)",
+        ],
+        "quick_test": "Press on the back edge and tip of each ankle bone, then try to take 4 steps. If the bone is tender or you cannot walk 4 steps, get an X-ray before climbing. Tenderness only in the soft spot in front of the outer ankle bone fits an ATFL sprain.",
         "reasoning_basis": (
             "Lateral ankle sprain (ATFL) is the most common ankle injury, "
             "typically from inversion (rolling the foot inward). Apply the "
@@ -1450,7 +2053,18 @@ BUCKET_CONTENT: dict[str, dict] = {
     "peroneal_strain": {
         "base_title": "Peroneal tendon strain",
         "why": "Pain behind the lateral ankle — worsens with foot eversion and smearing.",
-        "matches_if": [], "not_likely_if": [], "quick_test": "",
+        "matches_if": [
+            "Pain behind and below the outer ankle bone",
+            "Pushing the sole of the foot outward against resistance hurts",
+            "Smearing and other outside-edge footwork bring it on",
+            "It often follows an old ankle sprain, and something may snap behind the ankle bone",
+        ],
+        "not_likely_if": [
+            "The tender spot is in front of the outer ankle bone after a recent roll",
+            "The pain is on the inside of the ankle",
+            "The bone itself is tender after a fall (get an X-ray)",
+        ],
+        "quick_test": "Sit, rest the sore ankle on the other knee and push the outside edge of the foot up and out against your hand. Pain behind the outer ankle bone fits peroneal irritation. A tendon that visibly snaps over the bone needs assessment.",
         "reasoning_basis": (
             "Peroneal tendon strain or tendinopathy presents with pain "
             "behind the lateral malleolus, worse with resisted eversion. "
@@ -1467,7 +2081,18 @@ BUCKET_CONTENT: dict[str, dict] = {
     "plantar_fasciitis": {
         "base_title": "Plantar fasciitis",
         "why": "Heel pain worst with first steps in the morning — common from aggressive shoe downsizing or high approach mileage.",
-        "matches_if": [], "not_likely_if": [], "quick_test": "",
+        "matches_if": [
+            "Sharp heel pain, worst with the first steps in the morning or after sitting",
+            "It eases once you warm up, then comes back after long spells on your feet",
+            "The inside of the heel, on the bottom of the foot, is tender to press",
+            "It followed long sessions in tight downturned shoes or a lot of approach mileage",
+        ],
+        "not_likely_if": [
+            "The pain is at the back of the heel or in the tendon above it",
+            "There is numbness, tingling or burning in the sole",
+            "The pain started with a fall or a hard landing on the heel (rule out a bone injury)",
+        ],
+        "quick_test": "Pull your toes back toward your shin with one hand and press the inside of the heel, on the bottom of the foot, with the other thumb. Sharp pain at that spot fits plantar fasciitis.",
         "reasoning_basis": (
             "Plantar fasciitis is degenerative thickening + irritation of "
             "the plantar fascia at its calcaneal origin. Classic presentation: "
@@ -1490,7 +2115,18 @@ BUCKET_CONTENT: dict[str, dict] = {
     "achilles_tendinopathy": {
         "base_title": "Achilles tendinopathy",
         "why": "Posterior heel/calf pain — associated with high-mileage hiking on climbing trips.",
-        "matches_if": [], "not_likely_if": [], "quick_test": "",
+        "matches_if": [
+            "Pain at the back of the heel or in the tendon just above it",
+            "It is stiff with the first steps in the morning and warms up",
+            "It followed a jump in approach hiking, especially uphill, or trail running on a trip",
+            "Calf raises bring it on, and the tendon may feel thicker than on the other leg",
+        ],
+        "not_likely_if": [
+            "There was a sudden snap and you cannot push up on tiptoe (possible rupture, get seen the same day)",
+            "The pain is under the heel on the bottom of the foot",
+            "The pain is high in the calf muscle after a push-off",
+        ],
+        "quick_test": "Pinch the tendon gently between finger and thumb from the heel upward, then do 10 single-leg calf raises. Tenderness or thickening in the tendon plus pain on the raises fits Achilles tendinopathy.",
         "reasoning_basis": (
             "Achilles tendinopathy is overuse of the Achilles tendon, "
             "presenting as posterior calf/heel pain that's worst with "
@@ -1514,7 +2150,18 @@ BUCKET_CONTENT: dict[str, dict] = {
     "pec_minor_costochondral": {
         "base_title": "Pectoralis minor / costochondral strain",
         "why": "Overuse from high volume pulling, steep climbing, or a sudden dynamic catch.",
-        "matches_if": [], "not_likely_if": [], "quick_test": "",
+        "matches_if": [
+            "A tight, tender spot just below the collarbone toward the front of the shoulder, or at the front of the chest",
+            "It followed a block of high-volume pulling or steep climbing, or a hard catch",
+            "Your shoulders roll forward and reaching overhead feels restricted",
+            "Pressing on the spot brings on the same pain",
+        ],
+        "not_likely_if": [
+            "You are short of breath or sweating, or the pain spreads to the jaw or left arm (call 911)",
+            "There was a pop, with bruising and weakness squeezing the arm in (closer to a pec major tear)",
+            "There is numbness, tingling or a change in pulse in the arm (get assessed)",
+        ],
+        "quick_test": "Press under the collarbone just inside the front of the shoulder, then stand in a doorway with your forearm on the frame and lean through gently. Pain you can bring on by pressing, matching the climbing pain, fits a muscle problem. Chest pain you cannot bring on by pressing needs a doctor.",
         "reasoning_basis": (
             "Pectoralis minor overuse and costochondral strain produce "
             "anterior chest wall pain from high-volume pulling on steep "
@@ -1532,7 +2179,18 @@ BUCKET_CONTENT: dict[str, dict] = {
     "pec_major_tear": {
         "base_title": "Pectoralis major strain or tear",
         "why": "Sudden pop or sharp pain during a powerful cross-body or dynamic move warrants evaluation.",
-        "matches_if": [], "not_likely_if": [], "quick_test": "",
+        "matches_if": [
+            "A sudden pop or sharp pain in the chest or at the front of the armpit",
+            "It happened on a powerful cross-body move, a hard dynamic catch or a compression squeeze",
+            "Bruising appeared over 1 to 3 days along the lower chest or the front of the upper arm",
+            "Squeezing the arm in across the chest is weak or painful",
+        ],
+        "not_likely_if": [
+            "It came on slowly with volume and there was no single moment",
+            "The pain is at the joints where the ribs meet the breastbone and gets worse with deep breaths",
+            "Squeezing the arm in is strong and the front of the armpit looks the same as on the other side",
+        ],
+        "quick_test": "Look in a mirror at the front fold of both armpits, then press your palms together hard in front of your chest. A missing or changed fold, bruising, or clear weakness on one side after a pop needs to be seen within 24 to 48 hours: a full tear repairs best within 2 to 3 weeks.",
         "reasoning_basis": (
             "Pec major tears occur with a sudden eccentric load with the "
             "arm abducted and externally rotated — for climbers, typically "
@@ -1550,7 +2208,18 @@ BUCKET_CONTENT: dict[str, dict] = {
     "rib_costochondritis": {
         "base_title": "Rib stress / costochondritis",
         "why": "Localised rib pain that worsens with breathing, coughing, or twisting. Can result from repeated rib cage loading on overhangs.",
-        "matches_if": [], "not_likely_if": [], "quick_test": "",
+        "matches_if": [
+            "Sharp pain at one spot on a rib, often where the ribs meet the breastbone",
+            "Deep breaths, coughing or twisting make it worse",
+            "Pressing on the spot brings on the same pain",
+            "It followed a block of steep climbing, hangboarding or a training spike",
+        ],
+        "not_likely_if": [
+            "You are short of breath or sweating, or the pain spreads to the jaw, arm or back (call 911)",
+            "Pressing on the chest does not bring on the pain (see a doctor)",
+            "The pain followed a fall onto the chest",
+        ],
+        "quick_test": "Press along the joints where the ribs meet the breastbone, one at a time, and along any rib that hurts. Pain you can bring on at one spot fits costochondritis or a rib problem. One very sore point on the side of a rib after a hard training block may be a stress fracture and needs imaging.",
         "reasoning_basis": (
             "Costochondritis is inflammation at the costochondral junctions "
             "where the ribs meet the sternum — localized sharp pain reproduced "
@@ -1567,7 +2236,18 @@ BUCKET_CONTENT: dict[str, dict] = {
     "serratus_intercostal_overuse": {
         "base_title": "Serratus anterior / intercostal overuse",
         "why": "Dull ache along the ribcage from sustained isometric loading on steep terrain.",
-        "matches_if": [], "not_likely_if": [], "quick_test": "",
+        "matches_if": [
+            "A dull ache along the side of the ribcage",
+            "It came on gradually with long sessions on steep terrain",
+            "It is tender along the ribs on the side of the chest, under the armpit",
+            "Long overhead reaches and pressing moves make it worse",
+        ],
+        "not_likely_if": [
+            "There is one very sore point on a single rib (possible stress fracture)",
+            "You are short of breath, or the pain spreads to the jaw or arm (call 911)",
+            "The pain is at the front, where the ribs meet the breastbone",
+        ],
+        "quick_test": "Press along the ribs on the side of your chest below the armpit, then reach the arm overhead and push into a wall. A spread-out ache across several ribs fits overuse; one sharp point on one rib needs imaging.",
         "reasoning_basis": (
             "Serratus anterior and intercostal overuse produces a diffuse "
             "lateral ribcage ache from sustained isometric trunk loading "
@@ -1586,7 +2266,18 @@ BUCKET_CONTENT: dict[str, dict] = {
     "cervical_muscle_strain": {
         "base_title": "Cervical muscle strain",
         "why": "Neck stiffness and pain from sustained overhead positions or awkward body positions on the wall.",
-        "matches_if": [], "not_likely_if": [], "quick_test": "",
+        "matches_if": [
+            "Neck stiffness and ache, often worse the day after a session",
+            "Belaying, looking up at overhead lines or awkward head positions on the wall bring it on",
+            "Turning or tipping the head back to the end of its range hurts",
+            "The neck muscles are tender to press",
+        ],
+        "not_likely_if": [
+            "Pain, tingling, numbness or weakness runs into the arm",
+            "It started after a fall or a blow to the head or neck",
+            "There is dizziness, clumsy hands or trouble walking (get seen urgently)",
+        ],
+        "quick_test": "Turn your head slowly to each side, then look up and down. Pain and stiffness at the end of the range, with nothing going into the arm, fits a neck muscle strain.",
         "reasoning_basis": (
             "Cervical muscle strain in climbers is typically driven by "
             "sustained head extension while belaying or projecting overhead "
@@ -1601,7 +2292,18 @@ BUCKET_CONTENT: dict[str, dict] = {
     "cervical_radiculopathy": {
         "base_title": "Cervical radiculopathy",
         "why": "Numbness or tingling radiating into the arm from a compressed nerve root in the neck — warrants evaluation.",
-        "matches_if": [], "not_likely_if": [], "quick_test": "",
+        "matches_if": [
+            "Sharp, shooting or electric pain from the neck into one arm",
+            "Numbness or tingling in a strip of the arm or hand",
+            "Weakness in the arm or grip",
+            "Looking up at roofs, or turning toward the sore side, can bring on the arm symptoms",
+        ],
+        "not_likely_if": [
+            "The tingling is only in the ring and pinky fingers and changes with how long the elbow stays bent (closer to the ulnar nerve at the elbow)",
+            "Both arms or both legs are affected, or your hands feel clumsy (get seen urgently)",
+            "There are no arm symptoms at all",
+        ],
+        "quick_test": "Do not test this by moving your neck into the position that brings on the arm symptoms. Instead, squeeze a rolled towel hard with each hand and compare, and note where the numbness sits. Arm symptoms from the neck need a professional assessment; weakness that is getting worse, symptoms in both arms, or clumsy hands mean get seen urgently.",
         "reasoning_basis": (
             "Cervical radiculopathy is nerve root compression in the neck, "
             "producing dermatomal arm symptoms (numbness, tingling, weakness) "
@@ -1619,7 +2321,18 @@ BUCKET_CONTENT: dict[str, dict] = {
     "acute_cervical_disc": {
         "base_title": "Acute cervical disc injury",
         "why": "Sudden high-intensity neck pain may involve disc irritation — imaging recommended.",
-        "matches_if": [], "not_likely_if": [], "quick_test": "",
+        "matches_if": [
+            "Sudden severe neck pain",
+            "It started with a fall, a whiplash-type jolt or a hard catch with the head thrown back",
+            "Pain spreads between the shoulder blades or into an arm",
+            "Bending or tipping the neck makes it much worse",
+        ],
+        "not_likely_if": [
+            "It came on gradually over weeks",
+            "It is a mild ache that loosens with gentle movement",
+            "The pain is on one side and only at the end of looking up or turning (closer to facet irritation)",
+        ],
+        "quick_test": "Do not test this by moving your neck. Check your arms and legs instead: if either arm is numb, tingling or weak, if both sides are affected, or if your balance or walking feels off, get emergency care. Otherwise, get the neck assessed before you climb again.",
         "reasoning_basis": (
             "Acute cervical disc injury presents as sudden severe neck pain "
             "often with arm or interscapular referral. Mechanism in climbers "
@@ -1637,7 +2350,18 @@ BUCKET_CONTENT: dict[str, dict] = {
     "cervical_facet": {
         "base_title": "Cervical facet irritation",
         "why": "Gradually worsening neck stiffness from repeated sustained positions — common in roof climbers.",
-        "matches_if": [], "not_likely_if": [], "quick_test": "",
+        "matches_if": [
+            "A deep ache on one side of the neck that built up over weeks of roofs and overhangs with the head tipped back",
+            "It is stiffest in the morning",
+            "Looking up and turning toward the sore side hurt the most",
+            "It may spread to the shoulder or upper back",
+        ],
+        "not_likely_if": [
+            "Pain, tingling or numbness runs into the arm",
+            "It started suddenly after a fall or an impact",
+            "It is general soreness across the neck the day after one long belay",
+        ],
+        "quick_test": "Look up toward the ceiling and turn your head toward the sore side. One-sided neck pain in that position, with nothing going into the arm, fits facet irritation.",
         "reasoning_basis": (
             "Cervical facet irritation produces gradually worsening neck "
             "pain, often unilateral, with reduced ROM in extension + "
