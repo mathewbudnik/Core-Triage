@@ -343,6 +343,9 @@ class OutputGatingTests(unittest.TestCase):
 class ClimbingSituationTests(unittest.TestCase):
     def test_weight_2x_when_in_map(self):
         self.assertEqual(situation_weight("heel_hook", "lcl_heel_hook"), 2.0)
+
+    def test_heel_hook_does_not_weight_patellar_tendinopathy(self):
+        # Heel hooks pull through the hamstrings, not the patellar tendon.
         self.assertEqual(situation_weight("heel_hook", "patellar_tendinopathy"), 1.0)
 
     def test_weight_1x_when_not_in_map(self):
