@@ -47,7 +47,7 @@ export default function Sidebar({
         <span className="block text-[12px] text-ink-soft mt-0.5 leading-snug">
           Video review and a plan from a V13 boulderer.
         </span>
-        <span className="block text-[12px] font-semibold text-accent mt-1 group-hover:underline underline-offset-4">Apply</span>
+        <span className="block text-[12px] font-semibold text-accent mt-1 group-hover:underline underline-offset-4">Get in touch</span>
       </button>
 
       <div className="flex items-start gap-1.5 px-1.5 mt-4">

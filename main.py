@@ -14,6 +14,7 @@ import logging
 import os
 import re
 import secrets
+from html import escape as html_escape
 
 # ── Sentry init ────────────────────────────────────────────────────────────
 # Must run BEFORE `app = FastAPI()` so the integration patches FastAPI on
@@ -119,7 +120,7 @@ from database import (
 )
 from src import billing, demo, llm
 from src.auth_email import send_password_reset_email
-from src.email import send_verification_email
+from src.email import send_email, send_verification_email
 from src.prescriptions import AXIS_TO_DRILLS, compute_gap_axis, drills_for_keys, select_block
 from src.rehab import rehab_last7, rehab_phase, rehab_streak
 from src.render import build_query, format_citations, passages_answer
@@ -528,6 +529,13 @@ class PrescriptionCheckRequest(BaseModel):
 
 class CoachMessageRequest(BaseModel):
     content: str
+
+
+class CoachingInquiryRequest(BaseModel):
+    name: str
+    email: str
+    message: str
+    honeypot: str = ""  # bots fill this; humans leave it empty
 
 
 class CoachReplyRequest(BaseModel):
@@ -2168,6 +2176,48 @@ def user_get_thread(request: Request, user: dict = Depends(get_current_user)):
         return {"messages": [], "thread": None}
     messages = get_thread_messages(thread["id"])
     return {"messages": messages, "thread": thread}
+
+
+_INQUIRY_EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
+
+
+@app.post("/api/coaching/inquiry")
+@limiter.limit("3/hour")
+def coaching_inquiry(request: Request, req: CoachingInquiryRequest):
+    """A climber asking about 1:1 coaching. Emailed to the coach; replying answers the climber."""
+    if req.honeypot:
+        return {"ok": True}
+    name = " ".join(req.name.split())
+    email = req.email.strip()
+    message = req.message.strip()
+    if not name or len(name) > 80:
+        raise HTTPException(status_code=400, detail="Add your name (80 characters at most).")
+    if len(email) > 254 or not _INQUIRY_EMAIL_RE.match(email):
+        raise HTTPException(status_code=400, detail="That email address doesn't look right.")
+    if not message:
+        raise HTTPException(status_code=400, detail="Add a short note about what you want help with.")
+    if len(message) > 3000:
+        raise HTTPException(status_code=400, detail="Keep the note under 3,000 characters.")
+
+    opt_user = _optional_user(request)
+    account = f"Signed in as {opt_user['email']}" if opt_user else "Not signed in"
+    text = f"From: {name} <{email}>\n{account}\n\n{message}\n\nReply to this email to answer them."
+    html = (
+        f"<p><strong>{html_escape(name)}</strong> &lt;{html_escape(email)}&gt;<br>{html_escape(account)}</p>"
+        f"<p style=\"white-space:pre-wrap\">{html_escape(message)}</p>"
+        "<p style=\"color:#6b6455\">Reply to this email to answer them.</p>"
+    )
+    sent = send_email(
+        to=COACH_EMAIL,
+        subject=f"Coaching inquiry from {name}",
+        html=html,
+        text=text,
+        reply_to=email,
+    )
+    if not sent:
+        logger.error("Coaching inquiry from %s could not be emailed", email)
+        raise HTTPException(status_code=502, detail="Your note didn't send.")
+    return {"ok": True}
 
 
 @app.get("/api/admin/coach/threads")

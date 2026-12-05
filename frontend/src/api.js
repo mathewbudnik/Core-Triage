@@ -138,6 +138,7 @@ export const setLeaderboardPrivate = (isPrivate) =>
 // Coach messaging (user)
 export const sendCoachMessage = (content) => request('POST', '/api/coach/message', { content })
 export const getCoachThread = () => request('GET', '/api/coach/thread')
+export const sendCoachingInquiry = (payload) => request('POST', '/api/coaching/inquiry', payload)
 
 // Coach inbox (admin)
 export const adminGetThreads = () => request('GET', '/api/admin/coach/threads')

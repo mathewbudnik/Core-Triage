@@ -43,15 +43,11 @@ export default function CoachTab({ k, user, onLoginClick }) {
   const handleBack = useCallback(() => persistView('picker'), [persistView])
 
   const handleSelectCoach = useCallback(() => {
-    if (!user) {
-      onLoginClick && onLoginClick()
-      return
-    }
     if (isCoachingSub || isCoach) {
       persistView('coach')
       return
     }
-    // Everyone else → coaching pitch (applying opens an email)
+    // Everyone else, signed in or not: the coaching note form
     setShowUpgrade(true)
   }, [user, isCoach, isCoachingSub, onLoginClick, persistView])
 
@@ -92,7 +88,7 @@ export default function CoachTab({ k, user, onLoginClick }) {
 
       <AnimatePresence>
         {showUpgrade && (
-          <CoachingModal onClose={() => setShowUpgrade(false)} />
+          <CoachingModal user={user} onClose={() => setShowUpgrade(false)} />
         )}
       </AnimatePresence>
     </>
