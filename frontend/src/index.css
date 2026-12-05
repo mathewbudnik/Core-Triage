@@ -171,6 +171,15 @@
   }
 }
 
+/* Touch devices (mostly phones): smaller blur radii. Blur cost grows with
+   radius and with the area under it, and low-end Android GPUs drop frames
+   when blur sits over scrolling content. The full-screen scrim only dims. */
+@media (hover: none) {
+  .ct-glass       { -webkit-backdrop-filter: blur(14px) saturate(160%); backdrop-filter: blur(14px) saturate(160%); }
+  .ct-glass-sheet { -webkit-backdrop-filter: blur(16px) saturate(170%); backdrop-filter: blur(16px) saturate(170%); }
+  .ct-scrim       { background-color: rgba(28,26,22,0.32); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+
 /* Reduced transparency: glass becomes solid paper, no blur. Text contrast
    then matches a plain card. */
 @media (prefers-reduced-transparency: reduce) {
