@@ -175,5 +175,16 @@ class AllRegionsContentQualityTests(unittest.TestCase):
                 self.assertNotIn("–", line, f"{bid}: en dash in {line!r}")
 
 
+class TricepRoutingTests(unittest.TestCase):
+    def test_hard_lock_off_does_not_route_to_triceps_tendinopathy(self):
+        for onset in ("Sudden", "Gradual"):
+            ids = [b.id for b in bucket_possibilities(_intake("Tricep", "Hard lock-off", onset, 3))]
+            self.assertNotIn("triceps_tendinopathy_elbow", ids)
+
+    def test_campusing_still_routes_to_triceps_tendinopathy(self):
+        ids = [b.id for b in bucket_possibilities(_intake("Tricep", "Campusing", "Gradual", 3))]
+        self.assertIn("triceps_tendinopathy_elbow", ids)
+
+
 if __name__ == "__main__":
     unittest.main()
