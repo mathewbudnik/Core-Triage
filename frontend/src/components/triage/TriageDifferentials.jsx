@@ -26,7 +26,7 @@ export default function TriageDifferentials({ items = [], severity = 'moderate' 
 
   return (
     <section className="mb-8">
-      <h3 className="font-serif text-[21px] font-semibold mb-2">Other possibilities</h3>
+      <h3 className="text-[21px] font-bold mb-2">Other possibilities</h3>
       <ul className="border-t border-line-strong">
         {items.map((item, i) => {
           const isOpen = openIdx === i

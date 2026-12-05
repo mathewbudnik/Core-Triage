@@ -90,15 +90,15 @@ function BodyDiagram({ selected, onSelect }) {
 
   return (
     <div className="flex flex-col items-center w-full">
-      <div className="inline-flex rounded-md border border-line-strong bg-card p-0.5" role="group" aria-label="Body view">
+      <div className="inline-flex rounded-full bg-ink/[0.06] p-[3px]" role="group" aria-label="Body view">
         {['front', 'back'].map((v) => (
           <button
             key={v}
             type="button"
             onClick={() => { setView(v); setHoveredId(null) }}
             aria-pressed={view === v}
-            className={`px-4 py-1.5 text-[14px] font-medium rounded-[5px] transition-colors ${
-              view === v ? 'bg-ink text-paper' : 'text-ink-soft hover:text-ink'
+            className={`px-5 py-1.5 text-[14px] font-medium rounded-full transition-[background-color,color,box-shadow] duration-200 ${
+              view === v ? 'bg-card text-ink font-semibold shadow-[0_1px_4px_rgba(28,26,22,0.12)]' : 'text-ink-soft hover:text-ink'
             }`}
           >
             {v === 'front' ? 'Front' : 'Back'}
@@ -172,7 +172,7 @@ function BodyDiagram({ selected, onSelect }) {
               exit={{ opacity: 0 }}
               transition={{ duration: 0.15 }}
               onClick={(e) => { if (e.target === e.currentTarget) setPending(null) }}
-              className="fixed inset-0 z-[150] flex items-end sm:items-center justify-center bg-ink/30"
+              className="fixed inset-0 z-[150] flex items-end sm:items-center justify-center ct-scrim"
             >
               <motion.div
                 key="sheet-panel"
@@ -183,7 +183,7 @@ function BodyDiagram({ selected, onSelect }) {
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby="body-sheet-title"
-                className="relative w-full sm:max-w-sm bg-card border border-line-strong rounded-t-xl sm:rounded-lg shadow-[0_12px_40px_rgba(28,26,22,0.18)] px-6 pt-5 pb-8 sm:p-7 space-y-5 select-text"
+                className="relative w-full sm:max-w-sm ct-glass-sheet border-b-0 sm:border-b rounded-t-3xl sm:rounded-3xl px-6 pt-5 pb-[calc(2rem+env(safe-area-inset-bottom))] sm:p-7 space-y-5 select-text"
               >
                 <button
                   type="button"
@@ -197,7 +197,7 @@ function BodyDiagram({ selected, onSelect }) {
 
                 <div className="text-center space-y-1.5">
                   <p className="text-[13px] text-ink-muted">You picked</p>
-                  <h3 id="body-sheet-title" className="font-serif text-[30px] font-semibold text-ink leading-tight">
+                  <h3 id="body-sheet-title" className="text-[30px] font-bold text-ink leading-tight">
                     {pending.label}
                   </h3>
                   <p className="text-sm text-ink-soft">

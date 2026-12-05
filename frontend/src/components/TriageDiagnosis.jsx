@@ -162,7 +162,7 @@ export function ResultsHero({ result, form }) {
       {(() => {
         const { baseTitle, qualifier } = splitBucketTitle(title)
         return (
-          <h3 className="font-serif text-[24px] font-semibold text-ink leading-tight mt-1 flex items-baseline flex-wrap gap-x-2 gap-y-1">
+          <h3 className="text-[24px] font-bold text-ink leading-tight mt-1 flex items-baseline flex-wrap gap-x-2 gap-y-1">
             <span>{baseTitle}</span>
             {qualifier && <QualifierChip qualifier={qualifier} />}
           </h3>
@@ -231,7 +231,7 @@ export function OtherPossibilities({ buckets }) {
   }
   return (
     <div className="pt-4 border-t border-line-strong">
-      <h4 className="font-serif text-[19px] font-semibold mb-1">Also possible</h4>
+      <h4 className="text-[19px] font-bold mb-1">Also possible</h4>
       <div>
         {others.map((b, i) => {
           const hasDetail = (b.matches_if && b.matches_if.length > 0)
@@ -308,7 +308,7 @@ export function ActionPlan({ plan }) {
   if (entries.length === 0) return null
   return (
     <div className="pt-4 border-t border-line-strong">
-      <h4 className="font-serif text-[19px] font-semibold mb-3">What to do</h4>
+      <h4 className="text-[19px] font-bold mb-3">What to do</h4>
       <div className="space-y-5">
         {entries.map(([section, items]) => {
           const theme = PLAN_SECTION_THEMES[section] ?? PLAN_SECTION_THEMES.default

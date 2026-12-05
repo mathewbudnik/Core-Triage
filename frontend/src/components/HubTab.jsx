@@ -40,7 +40,7 @@ function Stat({ label, value, unit }) {
   return (
     <div className="py-3 pr-4">
       <dt className="text-[13px] text-ink-muted">{label}</dt>
-      <dd className="mt-1 text-[26px] leading-none text-ink ct-tnum">
+      <dd className="mt-1 text-[26px] font-semibold tracking-[-0.02em] leading-none text-ink ct-tnum">
         {value}
         {unit && <span className="ml-1 font-sans text-[13px] text-ink-muted">{unit}</span>}
       </dd>
