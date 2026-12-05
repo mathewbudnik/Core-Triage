@@ -115,6 +115,17 @@ _NEG_WORDS = frozenset({
 })
 
 
+_FALSE_HITS = {
+    "pop": ("popular", "population"),
+    "crack": ("cracker",),
+    "pip": ("pipe",),
+}
+
+
+def _common_false_hit(word: str, kw: str) -> bool:
+    return any(word.startswith(bad) for bad in _FALSE_HITS.get(kw, ()))
+
+
 def _keyword_affirmed(text: str, keywords: list) -> bool:
     """True only when a keyword appears without a negation in the four preceding words.
 
@@ -125,19 +136,22 @@ def _keyword_affirmed(text: str, keywords: list) -> bool:
 
     A four-word window handles 'no X or Y' patterns (e.g. 'no bladder or bowel issues').
     False positives (over-flagging) are preferred over false negatives for safety flags."""
-    words = text.split()
+    # Strip punctuation so "no," still counts as a negation and "pop." as "pop".
+    words = [w.strip(".,;:!?()\"'") or w for w in text.split()]
     for i, word in enumerate(words):
         for kw in keywords:
             kw_tokens = kw.split()
             if len(kw_tokens) == 1:
-                if kw_tokens[0] in word:
+                # Match at the start of a word ("pop" hits "popped" but not "popular"
+                # words that merely contain it, like "tore" inside "store").
+                if word.startswith(kw_tokens[0]) and not _common_false_hit(word, kw_tokens[0]):
                     context = words[max(0, i - 4):i]
                     if not any(n in context for n in _NEG_WORDS):
                         return True
             else:
                 if i + len(kw_tokens) > len(words):
                     continue
-                if kw_tokens[0] not in word:
+                if not word.startswith(kw_tokens[0]):
                     continue
                 # Allow trailing punctuation in subsequent tokens (e.g. "shortened,").
                 tail = words[i + 1: i + len(kw_tokens)]
@@ -188,10 +202,9 @@ def get_urgent_flags(i: Intake) -> list[str]:
         "boutonniere", "boutonnière", "joint won't",
     ]):
         flags.append(
-            "A finger joint that cannot actively straighten (PIP joint stuck bent) may "
-            "indicate a central slip rupture / Boutonnière deformity. There is roughly a "
-            "72-hour splinting window before this becomes permanent — see a hand "
-            "specialist or urgent care today."
+            "A middle finger joint (PIP) you can't actively straighten after an injury may "
+            "be a central slip rupture (boutonnière). It does far better when splinted "
+            "straight early, so see a hand specialist or urgent care within a few days."
         )
 
     # Distal bicep tendon rupture — Popeye look after a campus / hard lockoff pop
@@ -219,7 +232,8 @@ def get_urgent_flags(i: Intake) -> list[str]:
         )
 
     # Achilles tendon rupture — common on climbing-trip approach hikes
-    if ("ankle" in region or "foot" in region) and i.weakness == "Significant":
+    if ("ankle" in region or "foot" in region or "calf" in region or "calves" in region) \
+            and i.weakness == "Significant":
         if _keyword_affirmed(text, ["snap", "pop", "tiptoe", "plantarflex"]):
             flags.append(
                 "Inability to push up on tiptoe after a snap at the back of the ankle "
@@ -277,16 +291,6 @@ def red_flags(i: Intake) -> list[str]:
             "Sudden wrist injury — if there is tenderness at the base of the thumb (anatomical snuffbox), "
             "treat as a scaphoid fracture until imaging clears it, regardless of an initial negative X-ray. "
             "An undetected scaphoid fracture can lead to avascular necrosis. CT or MRI may be required."
-        )
-
-    # Finger — PIP extension block (Boutonnière / central slip)
-    if "finger" in region and _keyword_affirmed(text, [
-        "can't straighten", "cannot straighten", "won't extend", "stuck bent",
-        "pip", "won't straighten", "unable to straighten",
-    ]):
-        flags.append(
-            "A PIP joint that cannot be passively extended to neutral may indicate a central slip rupture "
-            "(Boutonnière deformity) — requires splinting within 72 hours to prevent permanent deformity."
         )
 
     # Ankle — Ottawa criteria prompt
@@ -1259,6 +1263,11 @@ def bucket_possibilities(i: Intake) -> list[Bucket]:
             out.append(Bucket.from_id("rib_costochondritis", qualifier="possible"))
         if i.onset == "Gradual":
             out.append(Bucket.from_id("serratus_intercostal_overuse", qualifier="possible"))
+
+    elif "abs" in region or "abdomin" in region or "core" in region:
+        out.append(Bucket.from_id("abdominal_wall_strain", qualifier="common"))
+        if i.onset == "Gradual":
+            out.append(Bucket.from_id("overuse_load_spike", qualifier="possible"))
 
     elif "neck" in region or "cervical" in region:
         out.append(Bucket.from_id("cervical_muscle_strain", qualifier="common"))
