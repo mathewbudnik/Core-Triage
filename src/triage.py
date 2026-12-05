@@ -1171,7 +1171,9 @@ def bucket_possibilities(i: Intake) -> list[Bucket]:
             out.append(Bucket.from_id("hip_labral", qualifier="possible"))
 
     elif "tricep" in region:
-        if i.mechanism in {"Hard lock-off", "Campusing", "Steep climbing/board"}:
+        # A lock-off holds the elbow bent, so it loads the triceps far less
+        # than mantles and presses; it does not route here.
+        if i.mechanism in {"Campusing", "Steep climbing/board"}:
             out.append(Bucket.from_id("triceps_tendinopathy_elbow", qualifier="most common"))
         if i.onset == "Sudden" and i.mechanism in {"Hard lock-off", "Dynamic catch", "Campusing"}:
             out.append(Bucket.from_id("long_head_triceps_strain", qualifier="likely"))
