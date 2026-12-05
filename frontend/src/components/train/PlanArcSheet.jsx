@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Check, Circle, X } from 'lucide-react'
 import { useIsDesktop } from '../../hooks/useIsDesktop'
+import { toLocalIso, localTodayIso } from '../../lib/localDate'
 
 const REDUCE_MOTION = typeof window !== 'undefined'
   && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
@@ -9,7 +10,7 @@ const REDUCE_MOTION = typeof window !== 'undefined'
 function isoFromWeekStart(startIso, weekIndex0) {
   const d = new Date(startIso + 'T00:00:00')
   d.setDate(d.getDate() + weekIndex0 * 7)
-  return d.toISOString().slice(0, 10)
+  return toLocalIso(d)
 }
 
 function weekStatus(plan, weekIndex0, todayIso) {
@@ -42,7 +43,7 @@ export default function PlanArcSheet({ open, plan, onClose, onSelectWeek }) {
   }, [open, onClose])
 
   const totalWeeks = plan?.duration_weeks || 0
-  const todayIso = new Date().toISOString().slice(0, 10)
+  const todayIso = localTodayIso()
 
   // Mobile = bottom-anchored sheet that slides up. Desktop = top-aligned
   // modal card (sits ~6vh from top so it lands in the natural reading area

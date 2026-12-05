@@ -325,7 +325,6 @@ export default function HistoryTab({ dbReady, user, onLoginClick }) {
                   </div>
                   <div className="flex items-center gap-3 mt-1.5">
                     <span className="text-xs text-muted">{s.pain_type}</span>
-                    <span className="text-xs text-muted/50">·</span>
                     <span className="text-xs text-muted">{s.formattedDate}</span>
                   </div>
                 </motion.button>
@@ -401,8 +400,8 @@ export default function HistoryTab({ dbReady, user, onLoginClick }) {
                           </p>
                           <ul className="space-y-1">
                             {selected.diagnosis.buckets.slice(1).map((b, i) => (
-                              <li key={i} className="text-xs text-muted leading-snug">
-                                · {b.title}
+                              <li key={i} className="text-xs text-muted leading-snug list-disc ml-4">
+                                {b.title}
                               </li>
                             ))}
                           </ul>
@@ -474,11 +473,9 @@ export default function HistoryTab({ dbReady, user, onLoginClick }) {
                       {l.grades_sent && (
                         <>
                           <span className="text-xs text-muted">Grades: {l.grades_sent}</span>
-                          <span className="text-xs text-muted/50">·</span>
                         </>
                       )}
                       <span className="text-xs text-muted">{l.date}</span>
-                      <span className="text-xs text-muted/50">·</span>
                       <span className="text-xs text-muted">{l.formattedDate}</span>
                     </div>
                   </motion.button>

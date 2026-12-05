@@ -370,7 +370,7 @@ function buildGuidanceText(form, result) {
 
   const L = []
   const stamp = new Date().toLocaleString()
-  L.push(`CoreTriage — Guidance summary`)
+  L.push(`CoreTriage guidance summary`)
   L.push(`Generated: ${stamp}`)
   L.push('')
   L.push(`Region: ${form.region || '—'}`)
@@ -448,7 +448,7 @@ function buildGuidanceText(form, result) {
     L.push('')
   }
 
-  L.push('—')
+  L.push('')
   L.push('CoreTriage guidance is informational and not a substitute for in-person medical care.')
   return L.join('\n')
 }

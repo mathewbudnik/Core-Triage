@@ -1,12 +1,10 @@
 import { useState, useEffect, useRef, useCallback, useMemo, memo } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
-import { Send, Loader2, Bot, User, AlertTriangle, Lock, ArrowLeft, Sparkle } from 'lucide-react'
+import { Loader2, ArrowLeft } from 'lucide-react'
 import ReactMarkdown from 'react-markdown'
 import { sendChat, getChatContext } from '../api'
-import Surface from './ui/Surface'
 
 // Format the structured context dict from /api/chat/context into a single
-// short summary line for the transparency chip. Returns '' when the user
+// short summary line shown under the chat heading. Returns '' when the user
 // has no usable data yet (brand-new account).
 function summarizeContext(ctx) {
   if (!ctx) return ''
@@ -33,52 +31,43 @@ function incrementLocalChatUsed() {
   return n
 }
 
-// ── Memoized message item — skips re-render on every input keystroke ──────────
-
+// One turn of the conversation. Questions sit in a quiet box on the right;
+// answers read as plain text across the column, like a page of the guide.
 const MessageItem = memo(function MessageItem({ msg }) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 10 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.2 }}
-      className={`flex gap-3 ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}
-    >
-      {msg.role === 'assistant' && (
-        <div className="w-7 h-7 rounded-lg bg-accent/10 border border-accent/30 flex items-center justify-center shrink-0 mt-1">
-          <Bot size={14} className="text-accent-deep" />
-        </div>
-      )}
-      <div className={`max-w-[75%] rounded-2xl px-4 py-3 text-sm leading-relaxed shadow-[0_2px_8px_rgba(28,26,22,0.08)] ${
-        msg.role === 'user'
-          ? 'bg-accent/15 border border-accent/25 text-ink rounded-tr-sm'
-          : 'ct-surface text-ink-soft rounded-tl-sm'
-      }`}>
-        {msg.role === 'assistant' ? (
-          <ReactMarkdown
-            className="prose prose-sm max-w-none"
-            allowedElements={['p', 'strong', 'em', 'code', 'pre', 'a', 'ul', 'ol', 'li', 'br', 'h3', 'h4', 'blockquote']}
-            unwrapDisallowed
-            skipHtml
-            components={{
-              a: ({ node, ...props }) => (
-                <a {...props} target="_blank" rel="noopener noreferrer" />
-              ),
-            }}
-          >
-            {msg.content}
-          </ReactMarkdown>
-        ) : (
-          msg.content
-        )}
+  if (msg.role === 'user') {
+    return (
+      <div className="flex justify-end">
+        <p className="max-w-[80%] bg-card border border-line rounded-md px-4 py-2.5 text-[15px] text-ink">
+          {msg.content}
+        </p>
       </div>
-      {msg.role === 'user' && (
-        <div className="w-7 h-7 rounded-lg bg-accent/15 border border-accent/25 flex items-center justify-center shrink-0 mt-1">
-          <User size={14} className="text-accent-deep" />
-        </div>
-      )}
-    </motion.div>
+    )
+  }
+  return (
+    <div className={`border-b border-line pb-6 ${msg.isError ? 'text-danger' : 'text-ink-soft'}`}>
+      <ReactMarkdown
+        className="ct-answer text-[15px] leading-relaxed"
+        allowedElements={['p', 'strong', 'em', 'code', 'pre', 'a', 'ul', 'ol', 'li', 'br', 'h3', 'h4', 'blockquote']}
+        unwrapDisallowed
+        skipHtml
+        components={{
+          a: ({ node, ...props }) => (
+            <a {...props} target="_blank" rel="noopener noreferrer" />
+          ),
+        }}
+      >
+        {msg.content}
+      </ReactMarkdown>
+    </div>
   )
 })
+
+const STARTER_QUESTIONS = [
+  'Why does my foot keep cutting on overhangs?',
+  'How do I get better at slopers?',
+  'What does an A2 pulley injury feel like?',
+  'How should I structure a hangboard session?',
+]
 
 // ── Main view ─────────────────────────────────────────────────────────────────
 
@@ -152,7 +141,7 @@ export default function AIChatView({ k, user, onBack, onLoginClick }) {
           ...updated,
           {
             role: 'assistant',
-            content: "Sorry, I couldn't get a response right now. Please try again in a moment.",
+            content: "The answer didn't come through. Check your connection and ask again.",
             isError: true,
           },
         ])
@@ -171,174 +160,108 @@ export default function AIChatView({ k, user, onBack, onLoginClick }) {
 
   const sendDisabled = loading || !hasInput || limitExceeded
 
+  const freeLeft = Math.max(0, FREE_CHAT_LIMIT - chatUsed)
+
   return (
     <div className="h-full flex flex-col">
-      {/* Header bar — back link + free-tier counter */}
-      <div className="border-b border-line px-4 md:px-6 py-3 flex items-center gap-3 flex-wrap bg-paper">
+      <div className="border-b border-line px-4 md:px-6 py-3 flex items-center gap-3 bg-paper">
         <button
           onClick={onBack}
-          className="flex items-center gap-1 text-[13px] font-medium text-ink-soft hover:text-ink transition-colors"
-          aria-label="Back to picker"
+          className="flex items-center gap-1 text-[14px] font-medium text-ink-soft hover:text-ink transition-colors"
+          aria-label="Back to the coach page"
         >
-          <ArrowLeft size={13} />
+          <ArrowLeft size={14} />
           Back
         </button>
-
-        {/* Right side: counter (logged out) or "Unlimited" (signed in) */}
-        <div className="ml-auto text-[13px] font-medium flex items-center gap-1.5">
-          {chatUnlimited ? (
-            <span className="text-accent-deep">Unlimited</span>
-          ) : (
-            <span className={chatUsed >= FREE_CHAT_LIMIT - 1 ? 'text-accent-deep font-semibold' : 'text-ink-soft'}>
-              {Math.min(chatUsed, FREE_CHAT_LIMIT)} / {FREE_CHAT_LIMIT} used
-            </span>
-          )}
-        </div>
+        {!chatUnlimited && (
+          <span className="ml-auto text-[13px] text-ink-muted ct-tnum">
+            {freeLeft} of {FREE_CHAT_LIMIT} free answers left
+          </span>
+        )}
       </div>
 
-      {/* Transparency chip — surfaces the personalization context the
-          assistant is using. Hidden for anonymous users and accounts
-          with no usable data yet. */}
-      {ctxSummary && (
-        <div className="px-4 md:px-6 pt-3">
-          <div
-            className="inline-flex items-center gap-1.5 text-[13px] font-semibold
-                       bg-accent/10 border border-accent/25
-                       rounded-full px-2.5 py-1 text-accent-deep"
-            title="The assistant is personalizing answers using this context."
-          >
-            <Sparkle size={10} strokeWidth={2.4} />
-            Answering as your {ctxSummary}
-          </div>
-        </div>
-      )}
-
-      {/* Messages */}
-      <div className="flex-1 overflow-y-auto px-4 md:px-6 py-6 space-y-4">
-        {messages.length === 0 && (
-          <div className="flex flex-col items-center justify-center h-full text-center py-16 space-y-4">
-            <div className="w-16 h-16 rounded-2xl bg-accent/10 border border-accent/30 flex items-center justify-center">
-              <Bot size={28} className="text-accent-deep" />
-            </div>
+      <div className="flex-1 overflow-y-auto px-4 md:px-6 py-8">
+        <div className="max-w-2xl mx-auto space-y-6">
+          {messages.length === 0 && (
             <div>
-              <p className="text-ink font-serif font-semibold text-lg">CoreTriage Assistant</p>
-              <p className="text-sm text-ink-soft mt-1 max-w-sm">
-                Ask about technique, training, movement, strategy, or injury. General guidance, not a diagnosis.
+              <h2 className="font-serif text-[28px] font-semibold leading-tight text-ink">Ask about your climbing.</h2>
+              <p className="ct-body-soft mt-3 max-w-xl">
+                Answers come from the CoreTriage guide to climbing injuries and training, and say which
+                articles they used.
               </p>
+              {ctxSummary && (
+                <p className="ct-meta mt-2">Your profile is included: {ctxSummary}.</p>
+              )}
+              <p className="text-[14px] font-semibold text-ink mt-8">Things people ask</p>
+              <ul className="mt-2 border-t border-line">
+                {STARTER_QUESTIONS.map((q) => (
+                  <li key={q} className="border-b border-line">
+                    <button
+                      type="button"
+                      onClick={() => setInput(q)}
+                      className="w-full text-left py-3 text-[15px] text-ink-soft hover:text-accent-deep transition-colors"
+                    >
+                      {q}
+                    </button>
+                  </li>
+                ))}
+              </ul>
             </div>
-            <div className="flex flex-wrap gap-2 justify-center max-w-md">
-              {[
-                'Why does my foot keep cutting on overhangs?',
-                'How do I get better at slopers?',
-                'What does an A2 pulley injury feel like?',
-                'How should I structure a hangboard session?',
-              ].map((q) => (
-                <button
-                  key={q}
-                  onClick={() => setInput(q)}
-                  className="text-xs ct-surface rounded-full px-3 py-1.5 text-ink-soft hover:text-accent-deep hover:border-accent/40 transition-colors"
-                >
-                  {q}
-                </button>
-              ))}
-            </div>
-          </div>
-        )}
+          )}
 
-        <AnimatePresence initial={false}>
           {messages.map((msg, i) => (
             <MessageItem key={i} msg={msg} />
           ))}
-        </AnimatePresence>
 
-        {loading && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            className="flex gap-3 justify-start"
-          >
-            <div className="w-7 h-7 rounded-lg bg-accent/10 border border-accent/30 flex items-center justify-center shrink-0">
-              <Bot size={14} className="text-accent-deep" />
-            </div>
-            <div className="ct-surface rounded-2xl rounded-tl-sm px-4 py-3 shadow-[0_2px_8px_rgba(28,26,22,0.08)]">
-              <Loader2 size={16} className="animate-spin text-accent" />
-            </div>
-          </motion.div>
-        )}
+          {loading && (
+            <p className="flex items-center gap-2 text-[14px] text-ink-muted">
+              <Loader2 size={14} className="animate-spin" />
+              Reading the guide
+            </p>
+          )}
 
-        <div ref={bottomRef} />
-      </div>
-
-      {/* Warning banner */}
-      <div className="px-4 md:px-6 pt-3 pb-0">
-        <div className="flex items-center gap-2 bg-accent/10 border border-accent/25 rounded-lg px-3 py-2">
-          <AlertTriangle size={12} className="text-accent-deep shrink-0" />
-          <p className="text-[13px] text-ink-soft">
-            General guidance, not medical advice. Emergencies: call <strong className="text-ink">911</strong>.
-          </p>
+          <div ref={bottomRef} />
         </div>
       </div>
 
-      {/* Input */}
-      <div className="border-t border-line p-4 bg-paper mt-3">
-        {/* Free-limit banner — only when approaching/at limit */}
-        {!chatUnlimited && chatUsed >= FREE_CHAT_LIMIT - 1 && (
-          <div className="mb-3 flex items-center justify-between ct-surface rounded-xl px-3 py-2.5 gap-3">
-            <div className="flex items-center gap-2">
-              <Lock size={12} className="text-accent-deep shrink-0" />
-              {limitExceeded ? (
-                <p className="text-xs text-ink-soft">
-                  You have used your free answers. Log in to keep asking. Accounts are free.
-                </p>
-              ) : (
-                <p className="text-xs text-ink-soft">
-                  {FREE_CHAT_LIMIT - chatUsed} free answer{FREE_CHAT_LIMIT - chatUsed !== 1 ? 's' : ''} remaining.
-                </p>
-              )}
-            </div>
-            <button
-              onClick={() => onLoginClick?.()}
-              className="text-xs btn-secondary shrink-0"
-            >
-              Log in
+      <div className="border-t border-line px-4 md:px-6 py-4 bg-paper">
+        <div className="max-w-2xl mx-auto">
+          {limitExceeded && (
+            <p className="mb-3 text-[14px] text-ink-soft">
+              That was your last free answer.{' '}
+              <button type="button" onClick={() => onLoginClick?.()} className="text-accent underline underline-offset-4">
+                Log in
+              </button>{' '}
+              to keep asking. Accounts are free.
+            </p>
+          )}
+
+          <form onSubmit={handleSend} className="flex gap-3">
+            <input
+              type="text"
+              value={input}
+              onChange={handleInputChange}
+              placeholder={limitExceeded ? 'Log in to keep asking' : 'Ask about technique, training, or an injury'}
+              aria-label="Your question"
+              className="flex-1 bg-card border border-line-strong rounded-md px-3 py-2 text-ink text-base sm:text-[15px] placeholder:text-ink-muted focus:outline-none focus:ring-1 focus:ring-accent focus:border-accent"
+              disabled={loading || limitExceeded}
+              maxLength={MAX_CHARS + 50}
+            />
+            <button type="submit" disabled={sendDisabled} className="btn-primary shrink-0 disabled:opacity-40 disabled:cursor-not-allowed">
+              Ask
             </button>
+          </form>
+          <div className="flex items-start justify-between gap-3 mt-2">
+            <p className="text-[13px] text-ink-muted">
+              General guidance, not a diagnosis. For severe pain, numbness, or a pop, see a professional. In an emergency, call 911.
+            </p>
+            {charCount > MAX_CHARS * 0.8 && (
+              <span className={`text-[13px] shrink-0 ct-tnum ${overLimit ? 'text-danger font-semibold' : 'text-ink-muted'}`}>
+                {charCount}/{MAX_CHARS}
+              </span>
+            )}
           </div>
-        )}
-
-        <form onSubmit={handleSend} className="flex gap-3">
-          <input
-            type="text"
-            value={input}
-            onChange={handleInputChange}
-            placeholder={
-              limitExceeded
-                ? 'Log in to keep asking questions…'
-                : 'Ask about technique, training, movement, or injury…'
-            }
-            className="flex-1 bg-card border border-line-strong rounded-lg px-3 py-2 text-ink text-base sm:text-sm placeholder:text-ink-muted focus:outline-none focus:ring-1 focus:ring-accent focus:border-accent transition-colors duration-200"
-            disabled={loading || limitExceeded}
-            maxLength={MAX_CHARS + 50}
-          />
-          <button
-            type="submit"
-            disabled={sendDisabled}
-            className="flex items-center gap-2 shrink-0 px-5 py-2.5 rounded-lg font-semibold text-sm bg-accent text-cream hover:brightness-105 active:brightness-95 transition-all duration-200 disabled:opacity-40 disabled:cursor-not-allowed"
-          >
-            {loading ? <Loader2 size={15} className="animate-spin" /> : <Send size={15} />}
-            Send
-          </button>
-        </form>
-        <div className="flex items-center justify-between mt-1.5">
-          <p className="text-xs text-ink-soft">
-            General guidance, not a diagnosis. If pain is severe or getting worse, see a professional.
-          </p>
-          <span className={`text-[13px] shrink-0 ml-3 tabular-nums ${overLimit ? 'text-accent-deep font-semibold' : 'text-ink-muted'}`}>
-            {charCount}/{MAX_CHARS}
-          </span>
         </div>
-        {overLimit && (
-          <p className="text-xs text-accent-deep mt-1">Message too long. Shorten it before sending.</p>
-        )}
       </div>
     </div>
   )

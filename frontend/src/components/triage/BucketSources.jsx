@@ -46,7 +46,7 @@ export default function BucketSources({ reasoningBasis = '', sources = [], defau
           <span>Sources &amp; reasoning</span>
           {hasSources && (
             <span className="ml-1 text-[12px] font-bold text-ink-muted tabular-nums">
-              · {sourceCount}
+              ({sourceCount})
             </span>
           )}
         </div>

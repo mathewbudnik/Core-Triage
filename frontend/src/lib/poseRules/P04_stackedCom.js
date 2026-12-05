@@ -55,7 +55,7 @@ function stackedScore(landmarks, scale) {
 export const P04 = {
   id: 'P04',
   name: 'Stacked over your feet',
-  cue: 'Hips over feet — that\'s a balanced position.',
+  cue: 'Hips over feet. That\'s a balanced position.',
   kind: 'win',
   bodyRegion: 'hips-core',
   minDurationMs: MIN_DURATION_MS,

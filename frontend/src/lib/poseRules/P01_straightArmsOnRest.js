@@ -22,7 +22,7 @@ const MAX_GAP_MS = 250
 export const P01 = {
   id: 'P01',
   name: 'Straight arms on rest',
-  cue: 'You hung from bone — your forearms thank you.',
+  cue: 'You hung from bone. Your forearms thank you.',
   kind: 'win',
   bodyRegion: 'shoulders-arms',
   minDurationMs: MIN_DURATION_MS,

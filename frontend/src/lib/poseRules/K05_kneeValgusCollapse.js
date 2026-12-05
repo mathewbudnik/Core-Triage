@@ -104,16 +104,16 @@ export const K05 = {
   whyItMatters:
     "When your knee caves in toward your other leg under load, two bad " +
     "things happen at once. First, the foot rotates off whatever you've " +
-    "got it on — the rubber loses contact and you skate off. Second, " +
-    "loading the knee in that position is what physios call valgus stress " +
-    "— repeated over enough sessions it shows up as front-of-knee pain. " +
+    "got it on, the rubber loses contact and you skate off. Second, " +
+    "loading the knee in that position is what physios call valgus stress, " +
+    "repeated over enough sessions it shows up as front-of-knee pain. " +
     "Climbing-specifically: it's a friction killer on slab smears and " +
     "small footholds.",
   howToFix:
-    "The mental cue is 'knee over toe' — when you bend the knee to stand " +
+    "The mental cue is 'knee over toe', when you bend the knee to stand " +
     "up on a foot, deliberately push the kneecap to track over the second " +
     "or third toe, not toward your other leg. Off-the-wall, single-leg " +
-    "step-downs in front of a mirror build the awareness fast — you can " +
+    "step-downs in front of a mirror build the awareness fast, you can " +
     "literally see the knee cave and learn to correct it. Strong glutes " +
     "(side-lying clamshells, banded crab walks) help hold the knee in line " +
     "under load.",

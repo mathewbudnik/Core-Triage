@@ -36,7 +36,7 @@ export default function HubRecentSends() {
               </span>
               <span className="text-ink truncate">
                 {s.outcome === 'flash' ? 'flash' : s.outcome === 'project' ? 'project' : 'redpoint'}
-                {' · '}
+                {', '}
                 {s.stylePrimary}
               </span>
             </span>

@@ -72,7 +72,7 @@ function feetLedScore(frame, state, scale) {
 export const P07 = {
   id: 'P07',
   name: 'Feet led the hands',
-  cue: 'Feet up first, then reach — that\'s efficient climbing.',
+  cue: 'Feet up first, then reach. That\'s efficient climbing.',
   kind: 'win',
   bodyRegion: 'knees-feet',
   minDurationMs: MIN_DURATION_MS,

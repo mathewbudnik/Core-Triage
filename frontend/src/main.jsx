@@ -68,13 +68,13 @@ if (dsn) {
       // User-feedback widget. autoInject:false means no floating button —
       // we render our own trigger in the sidebar via Sentry.getFeedback().
       Sentry.feedbackIntegration({
-        colorScheme: 'dark',
+        colorScheme: 'light',
         autoInject: false,
         showBranding: false,
         formTitle: 'Report a bug',
         submitButtonLabel: 'Send report',
         messagePlaceholder: "What were you trying to do, and what went wrong?",
-        successMessageText: 'Thanks — we got it. We may follow up at the email you provided.',
+        successMessageText: 'Thanks, I got it. I may follow up at the email you gave.',
       }),
     ],
   })

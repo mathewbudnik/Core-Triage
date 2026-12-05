@@ -61,7 +61,7 @@ function silentFeetScore(frame, state, scale) {
 export const P09 = {
   id: 'P09',
   name: 'Silent feet',
-  cue: 'Controlled placement — no slap, no shuffle.',
+  cue: 'Controlled placement. No slap, no shuffle.',
   kind: 'win',
   bodyRegion: 'knees-feet',
   minDurationMs: MIN_DURATION_MS,

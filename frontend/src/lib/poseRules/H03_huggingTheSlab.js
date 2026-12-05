@@ -81,9 +81,9 @@ function huggingScore(landmarks) {
 export const H03 = {
   id: 'H03',
   name: 'Hugging the slab',
-  cue: 'Butt out — nose over toes.',
+  cue: 'Butt out. Nose over toes.',
   whyItMatters:
-    "On slab, your feet ARE your contact with the wall — the more body " +
+    "On slab, your feet ARE your contact with the wall, the more body " +
     "weight you press onto them, the more friction they generate. " +
     "Hugging the slab does the opposite: pressing your hips toward the " +
     "wall lifts weight off your feet and onto your arms (and into thin " +
@@ -96,14 +96,14 @@ export const H03 = {
     "line goes from feet (on the wall) to head (over your feet), with " +
     "the hips behind the foot line. Counterintuitive but it's where the " +
     "friction lives. Drill: easy slab problems with the deliberate cue " +
-    "'butt back' on every foot placement — the body learns the new " +
+    "'butt back' on every foot placement, the body learns the new " +
     "default position over a few sessions.",
   whenYouSeeIt:
     "Almost universal in newer slab climbers, and a regression even " +
     "experienced climbers fall back into when they're scared (high off " +
     "the deck, runout, etc.). If H03 fires repeatedly in a clip and " +
     "feet pop a lot, the body position is the root cause, not the " +
-    "rubber. Knee valgus (K05) is often a downstream symptom — fixing " +
+    "rubber. Knee valgus (K05) is often a downstream symptom, fixing " +
     "the hip position fixes both at once.",
   severity: 'important',
   bodyRegion: 'hips-core',

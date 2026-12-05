@@ -71,7 +71,7 @@ function handsBeforeFeetScore(frame, state, scale) {
   const ankleRiseRatio = (past.ankleY - ankleY) / scale.torsoLength
 
   if (wristRiseRatio < WRIST_RISE_RATIO) return null
-  if (ankleRiseRatio > ANKLE_FOLLOW_RATIO) return null   // feet ARE following — not stuck
+  if (ankleRiseRatio > ANKLE_FOLLOW_RATIO) return null   // feet ARE following, not stuck
 
   // The bigger the wrist-vs-ankle gap, the more committed the over-reach.
   const lag = wristRiseRatio - Math.max(0, ankleRiseRatio)
@@ -81,18 +81,18 @@ function handsBeforeFeetScore(frame, state, scale) {
 export const K07 = {
   id: 'K07',
   name: 'Hands moved before feet',
-  cue: 'Bring your feet up first — then reach.',
+  cue: 'Bring your feet up first. Then reach.',
   whyItMatters:
-    "Climbing efficiently means letting your legs do most of the work — " +
+    "Climbing efficiently means letting your legs do most of the work, " +
     "your legs have far more endurance than your arms. When you over-reach " +
     "with your arms first and drag your feet up afterward, you're using " +
     "the wrong muscles for what should be a leg-powered move. The forearm " +
     "pump comes fast, and the climbing feels much harder than it needs to. " +
-    "It's the single most common pattern in newer climbers — and the most " +
+    "It's the single most common pattern in newer climbers, and the most " +
     "fixable.",
   howToFix:
     "Cue: 'feet first, then hands.' Before reaching a hand to a new hold, " +
-    "step a foot up onto a higher foothold. Stand UP through that foot — " +
+    "step a foot up onto a higher foothold. Stand UP through that foot, " +
     "your hand reaches the next hold from a stood-up position, not by " +
     "pulling. Drill: silent climbing on an easy route, deliberately moving " +
     "ONE limb at a time and prioritizing feet. It feels slow at first; " +
@@ -100,7 +100,7 @@ export const K07 = {
   whenYouSeeIt:
     "Almost universal in climbers who came from a pull-up-strong background " +
     "(gymnasts, rope climbers) or who learned in a gym focused on jugs. " +
-    "Also reappears under fatigue or fear — the body defaults to arm-pulling " +
+    "Also reappears under fatigue or fear, the body defaults to arm-pulling " +
     "when scared. If K07 fires often in a clip, footwork drills are the " +
     "biggest leverage point you have.",
   severity: 'important',

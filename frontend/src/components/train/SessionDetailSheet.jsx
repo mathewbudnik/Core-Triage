@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { X, ArrowRight, Sparkles, Timer, Snowflake, PlayCircle, ExternalLink } from 'lucide-react'
+import { X, ArrowRight, Flame, Timer, Snowflake, PlayCircle, ExternalLink } from 'lucide-react'
 import ExerciseTimer from './ExerciseTimer'
 import Surface from '../ui/Surface'
 import Eyebrow from '../ui/Eyebrow'
@@ -112,11 +112,10 @@ function PhaseList({ title, items, icon: Icon }) {
         {Icon && <Icon size={12} strokeWidth={2.4} className="text-ink-muted" />}
         <Eyebrow className="px-0">{title}</Eyebrow>
       </div>
-      <ul className="space-y-1 px-1 mb-1">
+      <ul className="space-y-1 pl-5 mb-1 list-disc">
         {items.map((line, i) => (
-          <li key={i} className="text-[13px] font-semibold text-ink-soft leading-snug flex gap-2">
-            <span className="text-ink-muted shrink-0">·</span>
-            <span>{line}</span>
+          <li key={i} className="text-[13px] font-semibold text-ink-soft leading-snug">
+            {line}
           </li>
         ))}
       </ul>
@@ -229,8 +228,7 @@ export default function SessionDetailSheet({ open, session, onClose, onLog }) {
               <div className="space-y-5">
                 {coachNote && (
                     <Surface tier="default" padding="sm" rounded="rounded-2xl" className="px-3.5 py-3">
-                      <div className="flex items-center gap-1.5 mb-1">
-                        <Sparkles size={11} strokeWidth={2.4} className="text-accent-deep" />
+                      <div className="mb-1">
                         <Eyebrow>Coach note</Eyebrow>
                       </div>
                       <p className="text-[12px] font-semibold text-ink-soft leading-snug">
@@ -239,7 +237,7 @@ export default function SessionDetailSheet({ open, session, onClose, onLog }) {
                     </Surface>
                   )}
 
-                  <PhaseList title="Warm-up" items={warmUp} icon={Sparkles} />
+                  <PhaseList title="Warm-up" items={warmUp} icon={Flame} />
 
                   {main.length > 0 && (
                     <div>

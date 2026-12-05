@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ChevronRight, Activity, AlertTriangle, Circle, ChevronDown, Sparkles, CheckCircle2, Layers, ThumbsDown } from 'lucide-react'
+import { ChevronRight, Activity, AlertTriangle, Circle, ChevronDown, CheckCircle2, Layers, ThumbsDown } from 'lucide-react'
 import TopTakeaway, { rankFindings } from './TopTakeaway'
 import MovementScoreCard from './MovementScoreCard'
 import { findCompoundMoments, bodyRegionLabel } from '../lib/compoundFindings'
@@ -269,7 +269,7 @@ function CompoundMomentRow({ moment, onJumpTo }) {
           <span className="text-[12px] font-bold text-ink-soft">
             {regions}
           </span>
-          <span className="text-[12px] text-ink-muted">·</span>
+          <span className="text-[12px] text-ink-muted">at</span>
           <span className="text-[12px] text-ink-soft ct-tnum">
             {formatTime(moment.ts)}
           </span>
@@ -314,7 +314,7 @@ function WhatWorked({ wins, onJumpTo }) {
   return (
     <div className="ct-surface rounded-2xl border-sage/40 bg-sage/10 p-4 flex flex-col gap-3">
       <div className="flex items-center gap-2">
-        <Sparkles size={14} className="text-sage-deep" />
+        <CheckCircle2 size={14} className="text-sage-deep" />
         <span className="text-[13px] font-bold text-sage-deep">
           What worked
         </span>
@@ -339,8 +339,8 @@ function WinRow({ win, onJumpTo }) {
       <CheckCircle2 size={14} className="text-sage-deep flex-shrink-0 mt-0.5" strokeWidth={2.2} />
       <div className="flex-1 min-w-0 flex flex-col gap-0.5">
         <p className="text-sm text-ink leading-snug">
-          <span className="font-semibold">{win.name}</span>
-          <span className="text-ink-soft"> — {win.cue}</span>
+          <span className="font-semibold">{win.name}.</span>
+          <span className="text-ink-soft"> {win.cue}</span>
         </p>
         {firstTs != null && (
           <button
@@ -348,7 +348,7 @@ function WinRow({ win, onJumpTo }) {
             onClick={() => onJumpTo(firstTs)}
             className="self-start flex items-center gap-1 text-[12px] font-semibold text-sage-deep hover:text-accent-deep transition-colors ct-tnum"
           >
-            {count > 1 ? `${count}× · first at ` : ''}{formatTime(firstTs)}
+            {count > 1 ? `${count} times, first at ` : ''}{formatTime(firstTs)}
             <ChevronRight size={10} />
           </button>
         )}

@@ -6,13 +6,15 @@
  * which calendar day a session belongs to.
  */
 
+import { toLocalIso, localTodayIso } from './localDate'
+
 // Lowercase day names mapped to JS Date.getDay() ordinals (0 = Sun, 1 = Mon, ...)
 const WEEKDAY_INDEX = {
   sunday: 0, monday: 1, tuesday: 2, wednesday: 3, thursday: 4, friday: 5, saturday: 6,
 }
 
 function todayIso() {
-  return new Date().toISOString().slice(0, 10)
+  return localTodayIso()
 }
 
 // Monday-start week-day index (0 = Mon, 6 = Sun) from a JS Date.getDay() value.
@@ -113,7 +115,7 @@ export function currentWeekDates(isoDate) {
   d.setDate(d.getDate() - dow)
   const out = []
   for (let i = 0; i < 7; i++) {
-    out.push(d.toISOString().slice(0, 10))
+    out.push(toLocalIso(d))
     d.setDate(d.getDate() + 1)
   }
   return out

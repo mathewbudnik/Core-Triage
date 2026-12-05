@@ -1,4 +1,5 @@
 import SettingsSection from '../SettingsSection'
+import { SUPPORT_URL } from '../../../lib/support'
 
 const VERSION = import.meta.env.VITE_APP_VERSION || 'dev'
 const COMMIT = (import.meta.env.VITE_APP_COMMIT_SHA || 'dev').slice(0, 7)
@@ -21,6 +22,15 @@ export default function AboutSection() {
             <a href={`mailto:${SUPPORT_EMAIL}?subject=CoreTriage%20feedback`} className={LINK}>Send feedback</a>
           </dd>
         </div>
+        {SUPPORT_URL && (
+          <div className="grid grid-cols-[130px,1fr] sm:grid-cols-[160px,1fr] gap-4 py-2.5 border-b border-line">
+            <dt className="text-[14px] text-ink-muted">Support</dt>
+            <dd className="text-[14px] text-ink-soft">
+              Free, no ads. If it helped,{' '}
+              <a href={SUPPORT_URL} target="_blank" rel="noopener noreferrer" className={LINK}>leave a tip</a>.
+            </dd>
+          </div>
+        )}
       </dl>
     </SettingsSection>
   )

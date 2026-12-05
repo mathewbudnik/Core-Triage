@@ -84,8 +84,8 @@ export const H02 = {
   cue: 'Turn a hip in toward the wall before you reach.',
   whyItMatters:
     "When your hips stay parallel to the wall through a reach, your " +
-    "arm has to do all the extra work. A hip turn — where you rotate " +
-    "the same-side hip into the wall — adds inches of reach for free " +
+    "arm has to do all the extra work. A hip turn, where you rotate " +
+    "the same-side hip into the wall, adds inches of reach for free " +
     "AND lets you lock off statically instead of dynamically. People " +
     "who climb 'like a ladder' burn through arm endurance fast, plateau " +
     "early, and find every move feeling longer than it needs to.",
@@ -96,12 +96,12 @@ export const H02 = {
     "stronger lockoff position. Drill: silent feet + slow climbing on " +
     "an easy route, focusing on rotating into every reach instead of " +
     "facing the wall. It feels weird at first because square hips are " +
-    "the body's default — but it's the single biggest movement upgrade " +
+    "the body's default, but it's the single biggest movement upgrade " +
     "most new climbers can make.",
   whenYouSeeIt:
     "Almost universal in newer climbers and people transitioning from " +
     "vertical gym walls to anything overhung. The instinct under load " +
-    "is to face the wall — but climbing rewards rotation. If H02 fires " +
+    "is to face the wall, but climbing rewards rotation. If H02 fires " +
     "on most reaches in a clip, hip turn drills are the priority.",
   severity: 'important',
   bodyRegion: 'hips-core',

@@ -31,7 +31,7 @@ import { allVisible, bodyScale, comSpeed, elbowAngle, hipMidpoint, visibilityWei
  */
 
 const SUPPORT_MARGIN_RATIO = 0.17    // hip outside polygon by ≥ 17% of shoulder width
-const LOADED_ELBOW_MAX     = 160     // at least one elbow bent — climber loaded
+const LOADED_ELBOW_MAX     = 160     // at least one elbow bent, climber loaded
 const REST_SPEED           = 0.20    // CoM speed below this = position is held, not transitioning
 const MIN_DURATION_MS = 600
 const MAX_GAP_MS = 200
@@ -76,8 +76,8 @@ export const H04 = {
   name: 'Body weight off-balance (barn door risk)',
   cue: 'Stack your hips over your feet.',
   whyItMatters:
-    "When your hips are sideways of your feet — instead of stacked over " +
-    "them — your body becomes a barn door on a hinge. The instant you lift " +
+    "When your hips are sideways of your feet, instead of stacked over " +
+    "them, your body becomes a barn door on a hinge. The instant you lift " +
     "one hand or one foot, you swing out from the wall. Even if you don't " +
     "actually barn-door off, your arms are doing constant work to fight " +
     "that pull, which burns through your endurance and makes every reach " +

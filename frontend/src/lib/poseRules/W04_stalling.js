@@ -49,16 +49,16 @@ function stallingScore(frame, prev) {
 export const W04 = {
   id: 'W04',
   name: 'Stalling on the wall',
-  cue: 'Commit — long pauses under load burn the forearms faster than moving does.',
+  cue: 'Commit. Long pauses under load burn the forearms faster than moving does.',
   whyItMatters:
     "Standing still on a climb is more expensive than climbing it. Every " +
     "second your forearms are gripping holds, they're using anaerobic " +
-    "energy that burns out fast — and you can't unload that pump without " +
+    "energy that burns out fast, and you can't unload that pump without " +
     "letting go. A 5-second hesitation often costs more energy than the " +
     "next 3 moves would have. Climbers who can't commit to sequences " +
     "freeze in place, pump out, and fall before they ever tried the move.",
   howToFix:
-    "Route-read from the ground before you leave — know your sequence " +
+    "Route-read from the ground before you leave, know your sequence " +
     "before committing. Once on the wall, the rule is: move OR rest " +
     "on straight arms. Static hangs on bent arms are the worst of both " +
     "worlds. When you find yourself stuck, either drop to straight arms " +
@@ -67,7 +67,7 @@ export const W04 = {
   whenYouSeeIt:
     "Common when climbers face a long reach they don't trust, a hold " +
     "they can't read, or simple fear at height. If W04 fires near a " +
-    "marked fall, the stall WAS the fall mechanism — forearm pump from " +
+    "marked fall, the stall WAS the fall mechanism, forearm pump from " +
     "the freeze killed the climb. Pairs poorly with shrugged shoulders " +
     "(S05) and bent-arms rest (S01); together they paint a clear " +
     "endurance picture.",

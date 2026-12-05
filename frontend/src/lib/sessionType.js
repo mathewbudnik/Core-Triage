@@ -9,12 +9,12 @@
  * respectively so the splash stays inside the established palette.
  */
 export const SESSION_TYPE_COLOR = {
-  Power:     { c: '#c0442b', light: '#d08a72', deep: '#7e3a28' },   // skill power — clay-red
+  Power:     { c: '#c0442b', light: '#d08a72', deep: '#7e3a28' },   // skill power. Clay-red
   Limit:     { c: '#1b347f', light: '#2747a8', deep: '#7e4632' },   // Almanac clay-deep ember
   Endurance: { c: '#3c7a4e', light: '#bcc9ad', deep: '#2c5e3b' },   // Almanac sage (fallback)
-  Hangboard: { c: '#c58a14', light: '#dcbb6f', deep: '#8a6921' },   // skill crimp — ochre-gold
+  Hangboard: { c: '#c58a14', light: '#dcbb6f', deep: '#8a6921' },   // skill crimp. Ochre-gold
   Strength:  { c: '#c98a12', light: '#e6c886', deep: '#9a7a32' },   // Almanac ochre halo
-  Mobility:  { c: '#8e4f86', light: '#c19bb0', deep: '#6c4a5e' },   // skill mobility — plum veil
+  Mobility:  { c: '#8e4f86', light: '#c19bb0', deep: '#6c4a5e' },   // skill mobility. Plum veil
   Rest:      { c: 'transparent', light: 'transparent', deep: 'transparent' },
 }
 

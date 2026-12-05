@@ -58,8 +58,7 @@ function RecentSends({ sends }) {
         <li key={`${s.sentAt}-${i}`} className="flex items-center gap-3 py-2.5 border-b border-line last:border-b-0">
           <span className="w-2.5 h-5 rounded-[2px] shrink-0" style={{ background: gradeColor(s.grade) }} aria-hidden="true" />
           <span className="font-serif text-[18px] font-semibold text-ink w-14 ct-tnum">{s.grade}</span>
-          <span className="text-[14px] text-ink-soft flex-1">Sent</span>
-          <span className="text-[13px] text-ink-muted ct-tnum">{shortDate(s.sentAt)}</span>
+          <span className="ml-auto text-[13px] text-ink-muted ct-tnum">{shortDate(s.sentAt)}</span>
         </li>
       ))}
     </ul>
@@ -98,7 +97,10 @@ export default function HubTab({ user, onLoginClick }) {
         setRx(r)
         setStats(st)
       })
-      .catch((err) => console.error('[HubTab] state fetch failed', err))
+      .catch((err) => {
+        console.error('[HubTab] state fetch failed', err)
+        if (!cancelled) setState({})
+      })
     return () => { cancelled = true }
   }, [user, today, reloadKey])
 
@@ -152,8 +154,10 @@ export default function HubTab({ user, onLoginClick }) {
                style={{ fontVariationSettings: "'opsz' 144" }}>
               {apex}
             </p>
-          ) : (
+          ) : state ? (
             <p className="font-serif font-semibold text-[32px] md:text-[40px] leading-tight mt-1">Nothing logged yet</p>
+          ) : (
+            <p className="font-serif font-semibold text-[32px] md:text-[40px] leading-tight mt-1 text-ink-muted" aria-busy="true">&nbsp;</p>
           )}
           <div className="mt-3">
             <IdentityLabel axes={state?.pentagon} recentSends={state?.recent_sends} variant="inline" />

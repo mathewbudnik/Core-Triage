@@ -1453,8 +1453,9 @@ def chat(request: Request, req: ChatRequest):
         logger.exception("AI chat request failed (provider=%s); answering from passages", llm.provider())
         return {"response": passages_answer(hits), "citations": citations}
 
-    if citations:
-        text = text.strip() + "\n\nSources used: " + ", ".join([c.split(" (")[0] for c in citations[:5]])
+    titles = list(dict.fromkeys(chunk.title for chunk, score in hits if score > 0))[:3]
+    if titles:
+        text = text.strip() + "\n\n*From the guide: " + "; ".join(titles) + ".*"
 
     return {"response": text, "citations": citations}
 

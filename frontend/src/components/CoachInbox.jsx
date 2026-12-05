@@ -212,9 +212,9 @@ export default function CoachInbox() {
                   <p className="ct-eyebrow text-ink-muted">Skill prescription</p>
                   {clientRx.prescription ? (
                     <p className="text-[13px] text-ink mt-1">
-                      <span className="font-semibold">{skillLabel(clientRx.prescription.axis)}</span> block ·{' '}
+                      <span className="font-semibold">{skillLabel(clientRx.prescription.axis)}</span> block,{' '}
                       {clientRx.prescription.progress.current}/{clientRx.prescription.progress.total} done
-                      {clientRx.prescription.source === 'coach' ? ' · assigned' : ''}
+                      {clientRx.prescription.source === 'coach' ? ', assigned by you' : ''}
                     </p>
                   ) : (
                     <p className="text-[13px] text-ink-soft mt-1">

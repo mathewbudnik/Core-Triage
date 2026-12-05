@@ -17,9 +17,10 @@ import TrainNextUpRow from './train/TrainNextUpRow'
 import PlanArcSheet from './train/PlanArcSheet'
 import SessionDetailSheet from './train/SessionDetailSheet'
 import LogDrawer from './log/LogDrawer'
+import { localTodayIso } from '../lib/localDate'
 
 function todayIso() {
-  return new Date().toISOString().slice(0, 10)
+  return localTodayIso()
 }
 
 function currentWeekNumber(plan, todayDate = new Date()) {

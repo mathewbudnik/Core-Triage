@@ -56,27 +56,27 @@ function coreSagScore(landmarks, scale) {
 export const H07 = {
   id: 'H07',
   name: 'Core sag on roof',
-  cue: 'Squeeze the box — hips up to the ceiling.',
+  cue: 'Squeeze the box. Hips up to the ceiling.',
   whyItMatters:
     "On a roof, you climb from a hanging position. If your core fires, " +
-    "the body stays tight as a unit — hips at the ceiling, force routed " +
+    "the body stays tight as a unit, hips at the ceiling, force routed " +
     "from hands through the body to feet. If the core gives out, the " +
     "hips droop and you're now hanging only by the hands. The arms " +
     "carry full body weight; the feet are barely loaded. Forearms pump " +
     "in seconds and the climber comes off.",
   howToFix:
-    "Cue: 'squeeze the box' — imagine a box shape from your hands to " +
+    "Cue: 'squeeze the box', imagine a box shape from your hands to " +
     "your feet, and keep your hips at the top of that box (toward the " +
     "ceiling). Off-the-wall conditioning: front lever progressions, " +
     "knees-to-chest, hanging windshield wipers. Pure core endurance is " +
-    "the limiting factor on most roof climbing — the technique cue " +
+    "the limiting factor on most roof climbing, the technique cue " +
     "only works if the muscles can hold it.",
   whenYouSeeIt:
     "Universal on roof terrain as the climber fatigues. If H07 fires " +
     "near a marked fall, the sag was almost certainly what blew the " +
-    "climb — once hips drop, recovery on roof is nearly impossible " +
+    "climb, once hips drop, recovery on roof is nearly impossible " +
     "without coming off and shaking out. Pairs with S01 (bent arms " +
-    "at rest) — both reflect the same core+forearm failure pattern.",
+    "at rest), both reflect the same core+forearm failure pattern.",
   severity: 'important',
   bodyRegion: 'hips-core',
   minDurationMs: MIN_DURATION_MS,

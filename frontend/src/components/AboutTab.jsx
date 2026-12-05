@@ -1,4 +1,5 @@
 import Logo from './Logo'
+import { SUPPORT_URL } from '../lib/support'
 
 const TOOLS = [
   ['Injury check', 'Point to where it hurts, answer five questions, and get warning signs, the likely injury, and a plan to get back on the wall. It is tuned to climbing loads like crimping, heel hooks, and catching a dyno.'],
@@ -55,6 +56,24 @@ export default function AboutTab() {
           </p>
         </div>
       </section>
+
+      {SUPPORT_URL && (
+        <section className="ct-section mt-10">
+          <h2 className="font-serif text-[21px] font-semibold mb-2">Keeping it free</h2>
+          <div className="space-y-3 ct-body-soft max-w-2xl">
+            <p>
+              CoreTriage is free, with no ads and no paid tier, and I want to keep it that way. I build it on my own,
+              and the servers and the assistant&apos;s answers cost me a bit each month.
+            </p>
+            <p>
+              If it helped you through an injury or a training block, you can{' '}
+              <a href={SUPPORT_URL} target="_blank" rel="noopener noreferrer"
+                 className="text-accent underline underline-offset-4 hover:text-accent-deep">leave a tip</a>.
+              It goes straight into running the app. If not, no worries. Use it as much as you like.
+            </p>
+          </div>
+        </section>
+      )}
 
       <section className="mt-10 pl-4 border-l-4 border-danger">
         <p className="text-[15px] font-semibold text-danger">This is not medical care</p>

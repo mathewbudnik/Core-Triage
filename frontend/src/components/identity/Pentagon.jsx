@@ -1,13 +1,11 @@
 import { motion } from 'framer-motion'
 import { TRANSITIONS, useReducedTransition } from '../../lib/motion'
-import { SKILL_KEYS, skillColor } from '../../lib/skills'
+import { SKILL_KEYS } from '../../lib/skills'
 
 /**
- * Pentagon — the climber's 5-axis skill radar, FIFA stat-card style.
- *
- * A filled radar: a skill-tinted fill (leaning to the climber's strongest
- * skill), crisp ink outline, skill-colored vertex dots, and the stat value
- * sitting on each axis (skill-colored label + bold ink number). The shape is
+ * Pentagon: the climber's 5-axis skill radar, drawn like a figure in the
+ * guide. Ink grid, one accent-blue shape, ink dots, and the value printed on
+ * each axis. The shape is
  * grade-anchored upstream — small for beginners, near-maxed only at the top
  * grades — and empty (no sends) renders just the grid so it reads as "room to
  * grow", never a pre-filled card.
@@ -37,6 +35,8 @@ const LABEL_ANCHORS = ['middle', 'start', 'middle', 'middle', 'end']
 
 const INK = '#1c1a16'
 const CARD = '#f7f2e6'
+const ACCENT = '#2747a8'
+const MUTED = '#6b6455'
 
 function pointAt(value, angle, cx, cy, radius) {
   const r = radius * (value / 10)
@@ -67,11 +67,6 @@ function normalizeAxes(raw) {
   return out
 }
 
-function hexToRgba(hex, a) {
-  const n = parseInt(hex.slice(1), 16)
-  return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${a})`
-}
-
 export default function Pentagon({
   axes,
   stats,
@@ -100,20 +95,14 @@ export default function Pentagon({
     return acc
   }, {})
 
-  // Strongest axis drives the skill-tinted fill (FIFA "leans to your identity").
-  const strongestAxis = AXES.reduce(
-    (max, a) => (renderValues[a] > renderValues[max] ? a : max),
-    AXES[0],
-  )
-
   const transition = useReducedTransition(TRANSITIONS.surface_rise)
 
   // Scale stroke / dot / text with the viewport (tuned at size 200 → radius 80).
   const k = size / 200
   const spokeWidth = 1 * k
   const ringWidth = 1 * k
-  const dataStrokeWidth = 2.5 * k
-  const dotR = 4.5 * k
+  const dataStrokeWidth = 1.75 * k
+  const dotR = 3 * k
 
   return (
     <svg
@@ -133,7 +122,7 @@ export default function Pentagon({
         <polygon points={ringPoints(3.3, cx, cy, radius)} strokeWidth={ringWidth} opacity="0.08" />
       </g>
 
-      {/* Skill-colored spokes */}
+      {/* Spokes */}
       <g>
         {AXES.map((axis, i) => {
           const [x, y] = pointAt(10, AXIS_ANGLES[i], cx, cy, radius)
@@ -144,22 +133,21 @@ export default function Pentagon({
               y1={cy}
               x2={x}
               y2={y}
-              stroke={skillColor(axis)}
+              stroke={INK}
               strokeWidth={spokeWidth}
-              opacity={isEmpty ? 0.3 : 0.4}
+              opacity={0.14}
             />
           )
         })}
       </g>
 
-      {/* Filled data polygon (FIFA) — skill-tinted fill + ink outline. Hidden
-          when empty so the radar reads as "room to grow". */}
+      {/* The climber's shape. Hidden when empty so the grid reads as room to grow. */}
       {!isEmpty && (
         <motion.polygon
           points={polygonPoints(renderValues, cx, cy, radius)}
-          fill={hexToRgba(skillColor(strongestAxis), 0.3)}
-          stroke={INK}
-          strokeOpacity={0.62}
+          fill={ACCENT}
+          fillOpacity={0.12}
+          stroke={ACCENT}
           strokeWidth={dataStrokeWidth}
           strokeLinejoin="round"
           initial={animate ? { opacity: 0, scale: 0.92 } : false}
@@ -169,7 +157,7 @@ export default function Pentagon({
         />
       )}
 
-      {/* Skill-colored vertex dots */}
+      {/* Vertex dots */}
       {!isEmpty && (
         <g>
           {AXES.map((axis, i) => {
@@ -180,7 +168,7 @@ export default function Pentagon({
                 cx={x}
                 cy={y}
                 r={dotR}
-                fill={skillColor(axis)}
+                fill={ACCENT}
                 stroke={CARD}
                 strokeWidth={1.2 * k}
               />
@@ -189,8 +177,7 @@ export default function Pentagon({
         </g>
       )}
 
-      {/* Outer stat blocks (FIFA) — skill-colored label + bold value on each
-          axis. Full variant only. */}
+      {/* Axis label and value. Full variant only. */}
       {!mini && (showLabels || showValues) && AXES.map((axis, i) => {
         const [x, y] = pointAt(11.7, AXIS_ANGLES[i], cx, cy, radius)
         const top = y < cy - 1
@@ -205,8 +192,8 @@ export default function Pentagon({
                 textAnchor={anchor}
                 fontFamily="'Inter Variable', Inter, sans-serif"
                 fontSize={(9.5 * k).toFixed(1)}
-                fontWeight="600"
-                fill={skillColor(axis)}
+                fontWeight="500"
+                fill={MUTED}
               >
                 {AXIS_LABELS[i]}
               </text>

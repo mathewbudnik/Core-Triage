@@ -109,6 +109,16 @@
   .ct-body      { font-size: 15px; color: #1c1a16; line-height: 1.55; }
   .ct-body-soft { font-size: 14px; color: #48433a; line-height: 1.55; }
   .ct-meta      { font-size: 13px; color: #6b6455; }
+
+  /* Assistant answers (markdown). No typography plugin, so the basics live here. */
+  .ct-answer > * + * { margin-top: 0.75em; }
+  .ct-answer ul { list-style: disc; padding-left: 1.25em; }
+  .ct-answer ol { list-style: decimal; padding-left: 1.25em; }
+  .ct-answer li + li { margin-top: 0.3em; }
+  .ct-answer strong { color: #1c1a16; font-weight: 600; }
+  .ct-answer em { color: #6b6455; }
+  .ct-answer h3, .ct-answer h4 { font-family: Fraunces, serif; font-weight: 600; color: #1c1a16; font-size: 17px; margin-top: 1.1em; }
+  .ct-answer a { color: #2747a8; text-decoration: underline; text-underline-offset: 3px; }
   .ct-tnum      { font-variant-numeric: tabular-nums; }
 
   /* Surfaces: a sheet of paper laid on the page. One hairline, no shadow. */

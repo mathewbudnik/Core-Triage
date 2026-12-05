@@ -66,8 +66,8 @@ function buttOutScore(landmarks) {
 
 export const P06 = {
   id: 'P06',
-  name: 'Butt out — nose over toes',
-  cue: 'Body weight on your feet — exactly where slab needs it.',
+  name: 'Butt out, nose over toes',
+  cue: 'Body weight on your feet. Exactly where slab needs it.',
   kind: 'win',
   bodyRegion: 'hips-core',
   minDurationMs: MIN_DURATION_MS,

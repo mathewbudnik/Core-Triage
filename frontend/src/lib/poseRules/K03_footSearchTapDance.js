@@ -88,13 +88,13 @@ function tapDanceScore(frame, state, scale) {
 export const K03 = {
   id: 'K03',
   name: 'Tap-dancing on a foothold',
-  cue: 'First placement is final — commit to the foot, don\'t shuffle.',
+  cue: 'First placement is final. Commit to the foot, don\'t shuffle.',
   whyItMatters:
     "Every time you lift and replace a foot, your arms carry the full " +
     "load instead of sharing it with the leg. Three shuffles on the " +
     "same foothold is roughly the same energy cost as climbing two " +
     "extra moves. Beyond the energy cost, tap-dancing trains tentative " +
-    "footwork — the climber learns to second-guess every placement, " +
+    "footwork, the climber learns to second-guess every placement, " +
     "which compounds over time into general lack of trust in their feet.",
   howToFix:
     "Cue: 'first placement is final.' Before you commit a foot, look " +

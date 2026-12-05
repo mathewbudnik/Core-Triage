@@ -44,12 +44,12 @@ function headDownScore(landmarks, scale) {
 
 export const G01 = {
   id: 'G01',
-  name: 'Head down — eyes locked low',
+  name: 'Head down, eyes locked low',
   cue: 'Eyes up the wall.',
   whyItMatters:
     "Climbing is largely a vision-driven task. When your gaze is locked on " +
     "your feet or the ground, you stop scanning for next holds, intermediate " +
-    "feet, and rest opportunities. It also signals fear-response posture — " +
+    "feet, and rest opportunities. It also signals fear-response posture, " +
     "neck tight, shoulders bunched, body bracing for a fall instead of " +
     "actively climbing. Even when the head IS down for a legit reason " +
     "(precision foot placement), holding the posture too long has a cost.",
@@ -57,7 +57,7 @@ export const G01 = {
     "Conscious cue: 'eyes up.' Train yourself to glance down only briefly " +
     "to confirm a foot placement, then immediately return your gaze up " +
     "the wall. Drill: route-read the section from the ground BEFORE you " +
-    "leave — you should know roughly where your hands and feet are going " +
+    "leave, you should know roughly where your hands and feet are going " +
     "without needing to look down once you're moving.",
   whenYouSeeIt:
     "Most common on slab climbs (where the gaze instinct is to watch feet) " +

@@ -370,7 +370,7 @@ export default function MovementAnalyzer() {
     }
 
     if (video.duration > MAX_RAW_DURATION_S + 0.5) {
-      setError({ kind: 'duration', message: `Clip is too long. Please upload under ${MAX_RAW_DURATION_S / 60} minutes — you can trim a longer window inside the app.` })
+      setError({ kind: 'duration', message: `Clip is too long. Please upload under ${MAX_RAW_DURATION_S / 60} minutes. You can trim a longer window inside the app.` })
       // Clean up the URL we just created
       if (objectUrlRef.current) {
         URL.revokeObjectURL(objectUrlRef.current)
@@ -990,7 +990,7 @@ export default function MovementAnalyzer() {
                 <span>
                   {contextReady && !modelReady
                     ? 'Waiting for pose model…'
-                    : <>Analyzing frame {progress.frame} of {progress.total} · {Math.round(elapsed)}s elapsed{eta != null && ` · ~${eta}s left`}</>}
+                    : <>Analyzing frame {progress.frame} of {progress.total}. {Math.round(elapsed)}s so far{eta != null && `, about ${eta}s left`}</>}
                 </span>
                 <span>{contextReady && !modelReady ? '' : `${pct}%`}</span>
               </div>
@@ -1088,7 +1088,7 @@ export default function MovementAnalyzer() {
                 </button>
               </div>
               <p className="text-[12.5px] text-cream mt-1 leading-snug">
-                <span className="font-semibold">{focusedFinding.name}</span> — {focusedFinding.cue}
+                <span className="font-semibold">{focusedFinding.name}.</span> {focusedFinding.cue}
               </p>
             </div>
           )}
@@ -1175,7 +1175,7 @@ function DropZone({ onPick, modelReady }) {
       </div>
       <p className="text-sm font-bold text-ink text-center">Drop a climbing clip here</p>
       <p className="text-xs text-ink-soft text-center max-w-[280px]">
-        MP4, WebM, or MOV. Up to 400 MB. Trim a window up to {MAX_DURATION_S} seconds inside the app — shorter clips give the cleanest reads. Processed on your device. The video never leaves it.
+        MP4, WebM, or MOV. Up to 400 MB. Trim a window up to {MAX_DURATION_S} seconds inside the app. Shorter clips give the cleanest reads. Processed on your device. The video never leaves it.
       </p>
       <button
         type="button"
@@ -1389,10 +1389,10 @@ function CalibrationPanel({
       {open && (
         <div className="border-t border-line-strong px-3 py-3 flex flex-col gap-4">
           <p className="text-[13px] text-ink-soft leading-snug">
-            The analyzer measures your technique relative to YOUR body —
-            knee position vs. ankle, hip position vs. shoulder, etc.
-            Calibrating gives those measurements a stable, accurate
-            baseline. Optional: every analysis clip already refines it.
+            The analyzer measures your technique against your own body:
+            knee against ankle, hip against shoulder. Calibrating gives
+            those measurements a steady baseline. It's optional, since
+            every clip you analyze refines it too.
           </p>
 
           {/* Unit toggle — applies to both inputs below. Stored values
@@ -1900,7 +1900,7 @@ function ContextSummary({ context }) {
         <div className="flex items-center gap-1.5 text-[12px] text-ink-muted leading-snug">
           <SlidersHorizontal size={10} className="text-accent-deep/80 flex-shrink-0" />
           <span>
-            Calibrated for {calibrationParts.join(' + ')} — only sustained, high-confidence flags surface.
+            Calibrated for {calibrationParts.join(' and ')}. Only sustained, high-confidence flags show up.
           </span>
         </div>
       )}

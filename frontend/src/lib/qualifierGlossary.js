@@ -12,7 +12,7 @@ export const QUALIFIER_GLOSSARY = {
   },
   'likely': {
     label:   'Likely',
-    summary: 'Strong match, even if not the top pick — worth keeping in mind.',
+    summary: 'Strong match, even if not the top pick. Worth keeping in mind.',
     tone:    'teal',
   },
   'possible': {
@@ -27,7 +27,7 @@ export const QUALIFIER_GLOSSARY = {
   },
   'most common': {
     label:   'Most common',
-    summary: 'The single most frequent injury for this body region in climbers — included as a baseline differential.',
+    summary: 'The single most frequent injury for this body region in climbers. Included as a baseline differential.',
     tone:    'muted',
   },
   'consider evaluation': {
@@ -37,7 +37,7 @@ export const QUALIFIER_GLOSSARY = {
   },
   'urgent': {
     label:   'Urgent',
-    summary: 'Time-sensitive. See a clinician promptly — ideally within 24 to 72 hours.',
+    summary: 'Time-sensitive. See a clinician promptly. Ideally within 24 to 72 hours.',
     tone:    'coral',
   },
   'must rule out': {
@@ -52,7 +52,7 @@ export const QUALIFIER_GLOSSARY = {
 // whole title as baseTitle and null qualifier.
 export function splitBucketTitle(title) {
   if (typeof title !== 'string') return { baseTitle: title, qualifier: null }
-  const idx = title.lastIndexOf(' — ')
+  const idx = title.lastIndexOf(', ')
   if (idx === -1) return { baseTitle: title, qualifier: null }
   const tail = title.slice(idx + 3).trim().toLowerCase()
   if (!QUALIFIER_GLOSSARY[tail]) return { baseTitle: title, qualifier: null }

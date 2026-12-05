@@ -1,6 +1,7 @@
 import { Check } from 'lucide-react'
 import { sessionForDay } from '../../lib/trainSessions'
 import { getSessionTypeColor } from '../../lib/sessionType'
+import { localTodayIso } from '../../lib/localDate'
 
 // hex → rgba with the given alpha, for subtle per-session tile tinting.
 function tint(hex, a) {
@@ -13,7 +14,7 @@ function tint(hex, a) {
 
 const DAY_LETTER = ['M','T','W','T','F','S','S']
 
-function todayIso() { return new Date().toISOString().slice(0, 10) }
+function todayIso() { return localTodayIso() }
 
 function toIso(y, m, d) {
   const yy = String(y)

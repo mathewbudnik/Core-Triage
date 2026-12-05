@@ -94,8 +94,8 @@ export default function TimelineRibbon({ findings, durationS, startMs = 0, endMs
             key={i}
             type="button"
             onClick={() => onJumpTo(m.ts)}
-            title={`${m.name} · ${formatTime(m.ts)}`}
-            aria-label={`${m.name} at ${formatTime(m.ts)} — jump`}
+            title={`${m.name} at ${formatTime(m.ts)}`}
+            aria-label={`Jump to ${m.name} at ${formatTime(m.ts)}`}
             className={`absolute top-1/2 w-3 h-3 rounded-full border ${SEVERITY_DOT[m.severity]} cursor-pointer hover:scale-125 transition-transform`}
             style={{
               left: `${((m.ts - laneStart) / laneSpan) * 100}%`,
@@ -113,8 +113,8 @@ function FallMarker({ leftPct, ts, onJumpTo }) {
     <button
       type="button"
       onClick={() => onJumpTo(ts)}
-      title={`Fall at ${formatTime(ts)} — jump`}
-      aria-label={`Fall at ${formatTime(ts)} — jump`}
+      title={`Jump to the fall at ${formatTime(ts)}`}
+      aria-label={`Jump to the fall at ${formatTime(ts)}`}
       className="absolute top-0 bottom-0 flex flex-col items-center cursor-pointer group"
       style={{ left: `${leftPct}%`, transform: 'translateX(-50%)' }}
     >

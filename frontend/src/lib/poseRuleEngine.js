@@ -39,8 +39,8 @@ import { computeStableScale, asScale } from './bodyCalibration'
 
 const SEVERITY_ORDER = ['polish', 'important', 'critical']
 const FALL_WINDOW_MS = 2000              // locked: ±2s around the fall
-const WARM_UP_MS = 500                    // skip first 500ms of frames — pose can be unstable on fresh clip
-const MIN_FRAMES_PER_RUN = 3              // a "match" needs ≥ 3 consecutive frames — rejects single-frame spikes
+const WARM_UP_MS = 500                    // skip first 500ms of frames. Pose can be unstable on fresh clip
+const MIN_FRAMES_PER_RUN = 3              // a "match" needs ≥ 3 consecutive frames. Rejects single-frame spikes
 const MIN_AVG_CONFIDENCE = 0.55           // average confidence below this = discard the instance
 
 /**

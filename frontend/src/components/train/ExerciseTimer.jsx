@@ -254,7 +254,7 @@ export default function ExerciseTimer({ block, onClose }) {
 
   // Subtitle line: "Set 2 / 4" plus optional "Rep 3 / 6" if mid-set
   const repMeta = step.repsPerSet && step.repsPerSet > 1 && (isWork || step.kind === 'innerRest')
-    ? <> · Rep <span className="text-ink font-extrabold">{step.rep}</span><span className="opacity-60">/{step.repsPerSet}</span></>
+    ? <>, rep <span className="text-ink font-extrabold">{step.rep}</span><span className="opacity-60">/{step.repsPerSet}</span></>
     : null
 
   const playIcon = isDone

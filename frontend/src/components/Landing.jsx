@@ -6,7 +6,7 @@ import CoachingModal from './CoachingModal'
 const TOOLS = [
   {
     title: 'Injury check',
-    body: 'Point to where it hurts on a body map covering 16 areas, from fingers to ankles. Answer five questions. You get warning signs, the likely injury, and a rehab plan in three phases with exercises to check off each day.',
+    body: 'Point to where it hurts on a body map of 17 areas, neck to calves. Answer five questions. You get warning signs, the likely injury, and a rehab plan in three phases with exercises to check off each day.',
     tab: 'triage',
     cta: 'Start an injury check',
   },

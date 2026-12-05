@@ -24,9 +24,7 @@ export default function TrainPlanArcChip({ currentWeek, totalWeeks, phase, onOpe
                  bg-card border border-line-strong
                  text-accent-deep hover:text-ink transition-colors"
     >
-      <span>Week {currentWeek} of {totalWeeks}</span>
-      {phaseLabel && <span className="text-ink-muted">·</span>}
-      {phaseLabel && <span>{phaseLabel}</span>}
+      <span>Week {currentWeek} of {totalWeeks}{phaseLabel ? `, ${phaseLabel}` : ''}</span>
       <ChevronRight size={12} strokeWidth={2.4} className="opacity-70" />
     </button>
   )

@@ -27,7 +27,7 @@ import { allVisible, bodyScale, LM } from '../posePrimitives'
 
 const HIGH_VELOCITY_RATIO = 1.2   // foot moved ≥ 1.2 × torso per second pre-contact
 const MIN_DURATION_MS = 400         // sustained kicked-foot moments
-const MAX_GAP_MS = 800              // wider gap — slap events can be sparse within a clip
+const MAX_GAP_MS = 800              // wider gap, slap events can be sparse within a clip
 
 function ankleVelocityRatio(prev, now, dtMs, torsoLength) {
   if (dtMs <= 0 || torsoLength <= 0) return 0
@@ -71,17 +71,17 @@ function slapScore(frame, state, scale) {
 export const K04 = {
   id: 'K04',
   name: 'Slapping feet onto holds',
-  cue: 'Silent feet — place, don\'t slap.',
+  cue: 'Silent feet. Place, don\'t slap.',
   whyItMatters:
     "When you swing your foot into a hold with momentum, the shoe " +
     "rebounds off the rubber instead of settling onto it. On large " +
     "feet it costs you a beat to re-establish; on small feet, smears, " +
     "or marginal holds, it just pops. 'Silent feet' is shorthand for " +
-    "deliberate placement — you should hear nothing when the toe " +
+    "deliberate placement, you should hear nothing when the toe " +
     "lands, and the foot should not need correction.",
   howToFix:
     "Slow your feet down BEFORE contact. Climb an easy route deliberately " +
-    "trying to make zero sound when each foot lands — most climbers find " +
+    "trying to make zero sound when each foot lands, most climbers find " +
     "they can place silently if they focus on it. Then drill: target a " +
     "tiny spot on each foothold, land precisely there, and don't move. " +
     "Once silent-feet is the default, your footwork is dramatically " +

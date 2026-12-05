@@ -2,7 +2,7 @@ import { useNavigate } from 'react-router-dom'
 import SectionHeading from './ui/SectionHeading'
 
 const STEPS = [
-  ['Point to it', 'Tap the spot on a body map: fingers, elbow, shoulder, and 13 more areas.'],
+  ['Point to it', 'Tap the spot on a body map: fingers, elbow, shoulder, and 14 more areas.'],
   ['Answer five questions', 'How it started, what you were doing, how bad it is, and what makes it worse.'],
   ['Get a plan', 'Warning signs to watch for, the likely injuries, and a rehab plan in three phases.'],
 ]

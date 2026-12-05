@@ -46,7 +46,7 @@ function goodHighStepScore(landmarks, scale) {
 export const P02 = {
   id: 'P02',
   name: 'Hip over a high foot',
-  cue: 'Clean weight transfer onto a high foot — that\'s the move.',
+  cue: 'Clean weight transfer onto a high foot. That\'s the move.',
   kind: 'win',
   bodyRegion: 'knees-feet',
   minDurationMs: MIN_DURATION_MS,

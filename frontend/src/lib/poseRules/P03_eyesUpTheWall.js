@@ -21,7 +21,7 @@ import { allVisible, bodyScale, LM } from '../posePrimitives'
  */
 
 const HEAD_UP_MIN_RATIO = 0.32      // nose ≥ 32% of torso above shoulder midline = clearly raised
-const MIN_DURATION_MS = 1500        // 1.5s sustained — match G01's threshold
+const MIN_DURATION_MS = 1500        // 1.5s sustained, match G01's threshold
 const MAX_GAP_MS = 250
 
 function eyesUpScore(landmarks, scale) {

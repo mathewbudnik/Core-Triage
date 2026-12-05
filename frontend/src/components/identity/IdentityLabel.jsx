@@ -14,6 +14,16 @@ import { computePhase } from '../../lib/identity/labelRules'
  *   - 'card'      — Climber Card surface (larger)
  *   - 'shareable' — Sharable Card export
  */
+// The phase as a sentence someone would actually say, not a tag.
+const PHASE_SENTENCES = {
+  'on rest': 'No sends in the last week.',
+  'patience rewarded': 'Your last send took five or more tries.',
+  'on a heater': 'Three new grades in the last month.',
+  'promoted': 'New grade in the last day.',
+  'cave phase': 'Most of your recent sends were steep. Call it a cave phase.',
+  'slab phase': 'Most of your recent sends were slab or vertical. Call it a slab phase.',
+}
+
 export default function IdentityLabel({
   axes,
   recentSends = [],
@@ -42,12 +52,8 @@ export default function IdentityLabel({
           {gap}.
         </p>
       )}
-      {phase && (
-        <p className={`text-[14px] font-medium m-0 mt-1.5`} style={{ color: 'var(--ct-terra-deep, #a44a2a)' }}>
-          {phase.startsWith('on ') || phase === 'patience rewarded' || phase === 'promoted' || phase === 'grinding'
-            ? phase
-            : `in the ${phase}`}
-        </p>
+      {phase && PHASE_SENTENCES[phase] && (
+        <p className="text-[14px] text-ink-muted m-0 mt-2">{PHASE_SENTENCES[phase]}</p>
       )}
     </div>
   )

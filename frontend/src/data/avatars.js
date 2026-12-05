@@ -6,7 +6,7 @@
 
 import {
   Flame, Snowflake, Mountain, Zap, Crown, Star,
-  Compass, Anchor, Triangle, Sparkles, Sun, Moon,
+  Compass, Anchor, Triangle, Tent, Sun, Moon,
 } from 'lucide-react'
 
 // Kept so callers that compose `boxShadow` still get a valid value.
@@ -40,7 +40,7 @@ export const AVATAR_PRESETS = [
   { key: 'triangle',  Icon: Triangle,  label: 'Triangle',
     bg: '#3a566a',
     border: 'rgba(39,71,168,0.55)', iconColor: '#fbf8f1', boxShadow: HIGHLIGHT },
-  { key: 'sparkles',  Icon: Sparkles,  label: 'Sparkles',
+  { key: 'sparkles',  Icon: Tent,      label: 'Tent',
     bg: '#b5583a',
     border: 'rgba(160,111,138,0.55)', iconColor: '#fbf8f1', boxShadow: HIGHLIGHT },
   { key: 'sun',       Icon: Sun,       label: 'Sun',

@@ -30,7 +30,7 @@ import { allVisible, LM } from '../posePrimitives'
  */
 
 const DEVIATION_THRESHOLD = 0.35   // hip offset from SA line ≥ 35% of torso length
-const MIN_DURATION_MS = 1200       // sustained 1.2s — quick reposition doesn't count
+const MIN_DURATION_MS = 1200       // sustained 1.2s, quick reposition doesn't count
 const MAX_GAP_MS = 250
 
 function midpoint(a, b) {
@@ -60,7 +60,7 @@ function bananaSagScore(landmarks) {
   const W = midpoint(landmarks[LM.LEFT_WRIST],    landmarks[LM.RIGHT_WRIST])
 
   const torsoLen = Math.hypot(S.x - H.x, S.y - H.y)
-  if (torsoLen < 0.05) return null                 // body too small / collapsed — bail
+  if (torsoLen < 0.05) return null                 // body too small / collapsed, bail
 
   const saLen = Math.hypot(A.x - S.x, A.y - S.y)
   if (saLen < 0.05) return null                    // shoulders-to-ankles too short
@@ -71,7 +71,7 @@ function bananaSagScore(landmarks) {
   // Wrists give us the wall side. If H is on the same side as W, the
   // climber is pressing hips toward the wall — opposite of banana sag.
   if (Math.sign(crossH) === Math.sign(crossW)) return null
-  if (crossW === 0) return null                    // wrists straddle the line — ambiguous
+  if (crossW === 0) return null                    // wrists straddle the line, ambiguous
 
   // Perpendicular distance from H to line SA (always positive).
   const perpDist = Math.abs(crossH) / saLen
@@ -84,20 +84,20 @@ function bananaSagScore(landmarks) {
 
 export const H01 = {
   id: 'H01',
-  name: 'Banana sag — hips off the wall',
+  name: 'Banana sag, hips off the wall',
   cue: 'Drive your hips in toward the wall.',
   whyItMatters:
     "On overhang, the closer your hips are to the wall the more body " +
     "weight loads onto your feet instead of dangling off your fingers. " +
-    "Bananaing the body opens a long lever from your hands to your feet " +
-    "— forearms cook, feet skate, and you fall before you've made the " +
+    "Bananaing the body opens a long lever from your hands to your feet, " +
+    "forearms cook, feet skate, and you fall before you've made the " +
     "move you came to make.",
   howToFix:
     "Engage your core and push your hips toward the wall so your body " +
     "shape is closer to a straight line (or even slightly convex INTO " +
-    "the wall). Active toes — flex your feet, don't let them dangle. " +
+    "the wall). Active toes, flex your feet, don't let them dangle. " +
     "Drill: foot-on, foot-on, foot-on with a deliberate 'hips in' pulse " +
-    "between each. If your core can't hold it, that's the limiter — " +
+    "between each. If your core can't hold it, that's the limiter, " +
     "front lever progressions and tucks build the strength to.",
   whenYouSeeIt:
     "Almost universal on overhang as climbers fatigue: the core gives " +

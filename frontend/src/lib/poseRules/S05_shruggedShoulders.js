@@ -52,7 +52,7 @@ export const S05 = {
   cue: 'Pull your shoulders down and away from your ears.',
   whyItMatters:
     "When your shoulders creep up toward your ears under load, the small " +
-    "muscles at the base of your neck end up holding your body weight — " +
+    "muscles at the base of your neck end up holding your body weight, " +
     "muscles that are way too small for the job. The big muscles in your " +
     "back and shoulders should be doing the work. The wrong-muscle version " +
     "burns through your endurance fast and over time builds the kind of " +
@@ -62,12 +62,12 @@ export const S05 = {
     "WITHOUT bending your elbows, pull your shoulders DOWN and AWAY from " +
     "your ears. You'll feel it engage your upper back. That's the position " +
     "your shoulders should be in any time you're loaded on a hold. The " +
-    "mental cue while climbing is 'long neck' — make the space between " +
+    "mental cue while climbing is 'long neck', make the space between " +
     "your earlobes and shoulders as long as you can.",
   whenYouSeeIt:
     "Most common on hard pulls, static hangs, and when you're pumped near " +
-    "the end of a route. Often shows up alongside chicken-wing elbows (S04) " +
-    "— if both fire on the same move, your upper body is leaking force in " +
+    "the end of a route. Often shows up alongside chicken-wing elbows (S04), " +
+    "if both fire on the same move, your upper body is leaking force in " +
     "two places at once and that's a big training priority.",
   severity: 'important',
   bodyRegion: 'shoulders-arms',

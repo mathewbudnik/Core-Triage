@@ -21,7 +21,7 @@ import { elbowAngle, allVisible, LM } from '../posePrimitives'
 
 const LOAD_ANGLE_MIN = 60      // arm too straight = no chicken-wing concern
 const LOAD_ANGLE_MAX = 140     // arm too bent past 140 is a different position
-const ELBOW_LIFT = 0.04        // normalized — elbow y is ~4% of frame above wrist
+const ELBOW_LIFT = 0.04        // normalized, elbow y is ~4% of frame above wrist
 const MIN_DURATION_MS = 500
 const MAX_GAP_MS = 200
 
@@ -56,14 +56,14 @@ export const S04 = {
   whyItMatters:
     "When the elbow lifts above the wrist on a pull, the load shifts off the " +
     "lats and into the rotator cuff at a bad angle. This is one of the most " +
-    "common shoulder-injury patterns in climbing — and even when it doesn't " +
+    "common shoulder-injury patterns in climbing, and even when it doesn't " +
     "cause injury, it wastes pulling power because the bigger lat muscles " +
     "stop contributing.",
   howToFix:
-    "Drill 'elbow path' — when you pull on a hold, visualize the elbow drawing " +
-    "a straight line down past your ribs. Cue: 'tennis balls in the armpits' — " +
+    "Drill 'elbow path', when you pull on a hold, visualize the elbow drawing " +
+    "a straight line down past your ribs. Cue: 'tennis balls in the armpits', " +
     "keep elbows tucked. If the elbow wants to lift, that usually means the " +
-    "reach is too long for a static pull — switch to a deadpoint instead of " +
+    "reach is too long for a static pull, switch to a deadpoint instead of " +
     "grinding it.",
   whenYouSeeIt:
     "Most common on slow static reaches that are at the limit of the climber's " +

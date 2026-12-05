@@ -59,7 +59,7 @@ function pullingScore(frame, state, scale) {
   const ankleRiseRatio = (past.ankleY - ankleY)  / scale.torsoLength
 
   if (hipRiseRatio < HIP_RISE_RATIO) return null
-  if (ankleRiseRatio > ANKLE_RISE_RATIO) return null   // legs DID push — not pulling
+  if (ankleRiseRatio > ANKLE_RISE_RATIO) return null   // legs DID push, not pulling
 
   const lag = hipRiseRatio - Math.max(0, ankleRiseRatio)
   return Math.min(1, 0.55 + (lag - HIP_RISE_RATIO) * 1.5)
@@ -68,9 +68,9 @@ function pullingScore(frame, state, scale) {
 export const W01 = {
   id: 'W01',
   name: 'Arms doing the lifting',
-  cue: 'Drive through the legs — push, don\'t pull.',
+  cue: 'Drive through the legs. Push, don\'t pull.',
   whyItMatters:
-    "Legs have far more endurance than arms — a climber who pushes " +
+    "Legs have far more endurance than arms, a climber who pushes " +
     "through the legs can climb all day; a climber who pulls with their " +
     "arms gets pumped in three moves. When your hips move up but your " +
     "feet stay where they are, you're using your arms as the upward " +
@@ -78,7 +78,7 @@ export const W01 = {
     "burn comes fast.",
   howToFix:
     "Cue: 'push, don't pull.' Before every move, find a foot to push " +
-    "off — your hip should rise BECAUSE your leg extended, not because " +
+    "off, your hip should rise BECAUSE your leg extended, not because " +
     "your arm pulled. Drill: easy climbing on big feet, where you " +
     "deliberately straighten the standing leg through every move. The " +
     "arms become steering, not propulsion. Counterintuitive at first " +
@@ -86,7 +86,7 @@ export const W01 = {
   whenYouSeeIt:
     "The most common inefficiency pattern in newer climbers and people " +
     "with strong upper bodies. Often pairs with K07 (hands move before " +
-    "feet) — they're symptoms of the same underlying habit. If W01 " +
+    "feet), they're symptoms of the same underlying habit. If W01 " +
     "fires repeatedly, the highest-leverage drill is silent low-grade " +
     "climbing focused on leg push.",
   severity: 'important',

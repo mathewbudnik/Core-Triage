@@ -50,7 +50,7 @@ export const K02 = {
   name: 'Heels up on a smear',
   cue: 'Drop the heel.',
   whyItMatters:
-    "On a slab, your foot grip IS your friction grip — the more shoe rubber " +
+    "On a slab, your foot grip IS your friction grip, the more shoe rubber " +
     "you press against the wall, the more friction you generate. A raised " +
     "heel turns your foot into a single contact point at the toe, which is " +
     "great on a positive edge but a disaster on a smear. The shoe rolls off " +
@@ -58,10 +58,10 @@ export const K02 = {
   howToFix:
     "Conscious cue: 'drop the heel.' On every smear placement, deliberately " +
     "press the heel DOWN until you feel the whole sole engage the wall. Drill: " +
-    "'silent slab' — climb an easy slab problem while listening for any sound " +
+    "'silent slab', climb an easy slab problem while listening for any sound " +
     "of the foot popping. Foot pops are almost always a heel-up moment.",
   whenYouSeeIt:
-    "Most common when the climber is tentative or scared on slab — instinct " +
+    "Most common when the climber is tentative or scared on slab, instinct " +
     "is to grip with the toes, which means the heel rides up. Also appears " +
     "when transitioning a foot from an edge to a smear; the climber stays in " +
     "edge-foot mode instead of relaxing onto the smear.",

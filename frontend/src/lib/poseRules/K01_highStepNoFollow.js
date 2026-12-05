@@ -71,20 +71,20 @@ export const K01 = {
   cue: 'Drive the hip over the high foot.',
   whyItMatters:
     "A high foot only generates power once your center of mass is over it. " +
-    "If the pelvis stays back, the foot is just dead weight — you can't push " +
+    "If the pelvis stays back, the foot is just dead weight, you can't push " +
     "off it, and you end up pulling with the arms to compensate. The work " +
     "shifts off the legs (big muscles, lots of endurance) and onto the arms " +
     "(small, pumps fast).",
   howToFix:
     "Once the foot is set, deliberately drive the same-side hip toward the " +
-    "wall AND over the foot — knee turning in, hip turning out (the 'frog' " +
+    "wall AND over the foot, knee turning in, hip turning out (the 'frog' " +
     "position). Cue: 'hip on the foot.' Drill: with a partner watching, " +
     "step high, then count one full breath in the high position before " +
-    "moving — forces you to commit weight to the foot, not just plant it.",
+    "moving, forces you to commit weight to the foot, not just plant it.",
   whenYouSeeIt:
     "Common when the climber relies on flexibility to get a foot up but " +
     "doesn't have the hip mobility or trust to transfer onto it. Often appears " +
-    "right before a hand reach that ends up feeling short — because the body " +
+    "right before a hand reach that ends up feeling short, because the body " +
     "wasn't actually over the foot, the reach starts from a low position.",
   severity: 'important',
   bodyRegion: 'knees-feet',

@@ -29,7 +29,7 @@ import { allVisible, bodyScale, elbowAngle, visibilityWeight, LM } from '../pose
 
 const KNEE_ANKLE_ALIGNED_RATIO = 0.33  // knee within 33% of shoulder width of ankle = "not frogged"
 const LOADED_ELBOW_MAX = 160            // at least one elbow ≤ 160° = climber under load
-const MIN_DURATION_MS = 1500            // 1.5s held stance — transient knees-forward doesn't count
+const MIN_DURATION_MS = 1500            // 1.5s held stance. Transient knees-forward doesn't count
 const MAX_GAP_MS = 250
 
 function noFrogScore(landmarks, scale) {
@@ -67,18 +67,18 @@ function noFrogScore(landmarks, scale) {
 
 export const H08 = {
   id: 'H08',
-  name: 'Knees forward — missing the frog',
-  cue: 'Knees out, hips in — splay the legs to drop the pelvis to the wall.',
+  name: 'Knees forward, missing the frog',
+  cue: 'Knees out, hips in. Splay the legs to drop the pelvis to the wall.',
   whyItMatters:
     "On steep terrain, the cheapest rest position is the frog: both feet " +
     "on, knees out wide to the sides, hips dropped flush against the wall. " +
     "In that position the wall takes most of your body weight and the arms " +
-    "can finally relax. If your knees stay pointed forward — even when both " +
-    "feet are placed — the pelvis floats off the wall and the arms keep " +
+    "can finally relax. If your knees stay pointed forward, even when both " +
+    "feet are placed, the pelvis floats off the wall and the arms keep " +
     "carrying you, so you never actually get a rest.",
   howToFix:
     "When both feet are on and you want to recover, deliberately push your " +
-    "knees out to the sides (external hip rotation) — your hips will sink " +
+    "knees out to the sides (external hip rotation), your hips will sink " +
     "toward the wall. Some climbers describe it as 'sit in your hips.' " +
     "Hip mobility matters: if the position feels impossible, drills like " +
     "deep squats with elbows pushing knees out, and 90/90 hip rotations, " +
@@ -87,7 +87,7 @@ export const H08 = {
     "Climbers who skip mobility work, or who learned on vertical gym walls " +
     "where frog rarely matters, default to knees-forward even on overhang. " +
     "If H08 fires repeatedly, every 'rest' position the climber tries is " +
-    "actually still loading the arms — frog drills are the priority.",
+    "actually still loading the arms, frog drills are the priority.",
   severity: 'important',
   bodyRegion: 'hips-core',
   minDurationMs: MIN_DURATION_MS,

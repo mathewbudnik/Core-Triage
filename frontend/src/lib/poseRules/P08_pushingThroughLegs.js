@@ -59,7 +59,7 @@ function pushingScore(frame, state, scale) {
 export const P08 = {
   id: 'P08',
   name: 'Pushed through the legs',
-  cue: 'The legs did the lifting — efficient climbing.',
+  cue: 'The legs did the lifting. Efficient climbing.',
   kind: 'win',
   bodyRegion: 'hips-core',
   minDurationMs: MIN_DURATION_MS,
