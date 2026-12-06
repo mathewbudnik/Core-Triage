@@ -1,4 +1,5 @@
-"""Production startup must refuse to run with missing/placeholder secrets."""
+"""Startup must refuse to run with a missing or placeholder SECRET_KEY
+anywhere that isn't explicitly local development or tests."""
 from __future__ import annotations
 
 import os
@@ -8,6 +9,8 @@ from unittest import mock
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
+PLACEHOLDER = "dev-secret-change-in-prod"
+
 
 class StartupChecksTests(unittest.TestCase):
     def _reload_main(self):
@@ -16,23 +19,33 @@ class StartupChecksTests(unittest.TestCase):
             del sys.modules["main"]
         import main  # noqa: F401
 
-    def test_missing_stripe_webhook_secret_in_prod_raises(self):
-        with mock.patch.dict(os.environ, {
-            "ENVIRONMENT": "production",
-            "SECRET_KEY": "a" * 64,
-            "STRIPE_WEBHOOK_SECRET": "",
-        }, clear=False):
+    def _assert_refuses(self, env):
+        with mock.patch.dict(os.environ, env, clear=False):
             with self.assertRaises(RuntimeError) as cm:
                 self._reload_main()
-            self.assertIn("STRIPE_WEBHOOK_SECRET", str(cm.exception))
+        self.assertIn("SECRET_KEY", str(cm.exception))
 
-    def test_dev_env_does_not_require_stripe(self):
-        with mock.patch.dict(os.environ, {
-            "ENVIRONMENT": "development",
-            "STRIPE_WEBHOOK_SECRET": "",
-        }, clear=False):
-            try:
-                self._reload_main()
-            except RuntimeError as e:
-                if "STRIPE_WEBHOOK_SECRET" in str(e):
-                    self.fail("Dev env should not require STRIPE_WEBHOOK_SECRET")
+    def test_placeholder_in_production_raises(self):
+        self._assert_refuses({"ENVIRONMENT": "production", "SECRET_KEY": PLACEHOLDER})
+
+    def test_placeholder_in_unknown_environment_raises(self):
+        self._assert_refuses({"ENVIRONMENT": "staging", "SECRET_KEY": PLACEHOLDER})
+
+    def test_placeholder_on_render_raises_even_if_environment_says_development(self):
+        self._assert_refuses({"ENVIRONMENT": "development", "RENDER": "true", "SECRET_KEY": PLACEHOLDER})
+
+    def test_short_secret_in_production_raises(self):
+        self._assert_refuses({"ENVIRONMENT": "production", "SECRET_KEY": "short"})
+
+    def test_strong_secret_in_production_starts(self):
+        with mock.patch.dict(os.environ, {"ENVIRONMENT": "production", "SECRET_KEY": "a" * 64}, clear=False):
+            self._reload_main()
+
+    def test_development_allows_placeholder(self):
+        with mock.patch.dict(os.environ, {"ENVIRONMENT": "development", "SECRET_KEY": PLACEHOLDER}, clear=False):
+            os.environ.pop("RENDER", None)
+            self._reload_main()
+
+
+if __name__ == "__main__":
+    unittest.main()

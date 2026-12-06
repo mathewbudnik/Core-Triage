@@ -131,6 +131,10 @@ def init_db() -> None:
                 "TIMESTAMPTZ NULL")
             _add_column_if_missing(cur, "users", "last_login",
                 "TIMESTAMPTZ NULL")
+            # Bumped to revoke every token issued before (password reset,
+            # "sign out everywhere"). Tokens carry it as the `tv` claim.
+            _add_column_if_missing(cur, "users", "token_version",
+                "INT NOT NULL DEFAULT 0")
             _add_column_if_missing(cur, "users", "tier",
                 "TEXT DEFAULT 'free'")
             _add_column_if_missing(cur, "users", "role",
@@ -519,6 +523,16 @@ def init_db() -> None:
                 );
                 """
             )
+            # App-wide count of LLM calls per UTC day, so no mix of users
+            # (or demo accounts) can drain the provider's free quota.
+            cur.execute(
+                """
+                CREATE TABLE IF NOT EXISTS llm_daily_usage (
+                    day   DATE PRIMARY KEY,
+                    calls INT NOT NULL DEFAULT 0
+                );
+                """
+            )
         conn.commit()
 
 
@@ -552,9 +566,10 @@ def get_user_by_email(email: str) -> tuple[Any, ...] | None:
                        COALESCE(failed_login_attempts, 0),
                        locked_until,
                        COALESCE(disclaimer_accepted, FALSE)
-                FROM users WHERE email = %s;
+                FROM users WHERE lower(email) = lower(%s)
+                ORDER BY id LIMIT 1;
                 """,
-            (email,),
+            (email.strip(),),
         )
         return cur.fetchone()
 
@@ -573,20 +588,38 @@ def get_user_by_id(user_id: int) -> tuple[Any, ...] | None:
         return cur.fetchone()
 
 
+def get_token_version(user_id: int) -> int | None:
+    """The user's current token version, or None if the user no longer exists."""
+    with _connect() as conn, conn.cursor() as cur:
+        cur.execute(
+            "SELECT COALESCE(token_version, 0) FROM users WHERE id = %s;",
+            (int(user_id),),
+        )
+        row = cur.fetchone()
+    return int(row[0]) if row else None
+
+
+def bump_token_version(user_id: int) -> None:
+    """Invalidate every token issued to this user so far."""
+    with _connect() as conn:
+        with conn.cursor() as cur:
+            cur.execute(
+                "UPDATE users SET token_version = COALESCE(token_version, 0) + 1 WHERE id = %s;",
+                (int(user_id),),
+            )
+        conn.commit()
+
+
 def increment_failed_login(email: str) -> None:
-    """Bump failed_login_attempts. Lock account for 15 min after 5 consecutive failures."""
+    """Bump failed_login_attempts (kept for monitoring). Accounts are no longer
+    locked: the per-email throttle in main.py limits guessing instead."""
     with _connect() as conn:
         with conn.cursor() as cur:
             cur.execute(
                 """
                 UPDATE users
-                SET failed_login_attempts = COALESCE(failed_login_attempts, 0) + 1,
-                    locked_until = CASE
-                        WHEN COALESCE(failed_login_attempts, 0) + 1 >= 5
-                        THEN NOW() + INTERVAL '15 minutes'
-                        ELSE locked_until
-                    END
-                WHERE email = %s;
+                SET failed_login_attempts = COALESCE(failed_login_attempts, 0) + 1
+                WHERE lower(email) = lower(%s);
                 """,
                 (email,),
             )
@@ -645,6 +678,13 @@ def delete_user(user_id: int) -> bool:
     Returns True if a row was deleted, False if user_id didn't exist."""
     with _connect() as conn:
         with conn.cursor() as cur:
+            # security_log has no FK to users: scrub the address there too,
+            # so deleting an account removes the email everywhere.
+            cur.execute(
+                "UPDATE security_log SET email_attempted = NULL "
+                "WHERE lower(email_attempted) = (SELECT lower(email) FROM users WHERE id = %s);",
+                (user_id,),
+            )
             cur.execute("DELETE FROM users WHERE id = %s;", (user_id,))
             deleted = cur.rowcount
         conn.commit()
@@ -708,11 +748,15 @@ def get_user_role(user_id: int) -> str:
 
 def set_user_role_by_email(email: str, role: str) -> bool:
     """Set a user's role by email. Returns True if a row was updated.
-    Used for the one-time COACH_EMAIL → role='coach' seed on startup."""
+    Used for the COACH_EMAIL → role='coach' seed on startup. Only a verified
+    address is promoted: otherwise anyone who registered the coach's email
+    (say, after the real account was deleted) would become coach."""
     with _connect() as conn:
         with conn.cursor() as cur:
             cur.execute(
-                "UPDATE users SET role = %s WHERE email = %s AND role IS DISTINCT FROM %s;",
+                "UPDATE users SET role = %s "
+                "WHERE lower(email) = lower(%s) AND COALESCE(email_verified, FALSE) = TRUE "
+                "AND role IS DISTINCT FROM %s;",
                 (role, email, role),
             )
             updated = cur.rowcount > 0
@@ -722,21 +766,26 @@ def set_user_role_by_email(email: str, role: str) -> bool:
 
 # ── Email verification ─────────────────────────────────────────────────────
 
+def _sha256(value: str) -> str:
+    import hashlib
+    return hashlib.sha256(value.encode()).hexdigest()
+
+
 def set_email_verification_token(user_id: int, token: str) -> None:
-    """Store a verification token + timestamp for the user. Token is a random secret."""
+    """Store a verification token's SHA-256 + timestamp for the user. Only the
+    emailed link holds the token itself, so a database leak can't verify."""
     with _connect() as conn:
         with conn.cursor() as cur:
             cur.execute(
                 "UPDATE users SET email_verification_token = %s, email_verification_sent_at = NOW() WHERE id = %s;",
-                (token, int(user_id)),
+                (_sha256(token), int(user_id)),
             )
         conn.commit()
 
 
 def verify_email_with_token(token: str) -> int | None:
     """If the token matches an unverified user, mark them verified and return user_id.
-    Returns None if no match or already verified. Tokens never expire (kept simple);
-    if you want expiration, add an `email_verification_sent_at < NOW() - INTERVAL '24 hours'` clause."""
+    Returns None if no match, already verified, or the link is over 48 hours old."""
     if not token:
         return None
     with _connect() as conn:
@@ -748,9 +797,10 @@ def verify_email_with_token(token: str) -> int | None:
                     email_verification_token = NULL
                 WHERE email_verification_token = %s
                   AND email_verified = FALSE
+                  AND email_verification_sent_at > NOW() - INTERVAL '48 hours'
                 RETURNING id;
                 """,
-                (token,),
+                (_sha256(token),),
             )
             row = cur.fetchone()
         conn.commit()
@@ -770,16 +820,15 @@ def is_email_verified(user_id: int) -> bool:
 # ── Password reset ──────────────────────────────────────────────────────────
 
 def set_password_reset_token(user_id: int, ttl_minutes: int = 60) -> tuple[str, str]:
-    """Generate a fresh password-reset token. Returns (bcrypt_hash, plaintext).
+    """Generate a fresh password-reset token. Returns (sha256_hex, plaintext).
 
-    Plaintext is what we email; bcrypt hash is what we persist."""
+    Plaintext is what we email; its SHA-256 is what we persist. The token is
+    256 random bits, so a fast hash is enough (bcrypt only slowed lookups)."""
     import secrets
     from datetime import datetime, timedelta
 
-    import bcrypt
-
     plaintext = secrets.token_urlsafe(32)
-    token_hash = bcrypt.hashpw(plaintext.encode(), bcrypt.gensalt(rounds=10)).decode()
+    token_hash = _sha256(plaintext)
     expires_at = datetime.now(UTC) + timedelta(minutes=ttl_minutes)
     with _connect() as conn:
         with conn.cursor() as cur:
@@ -795,15 +844,15 @@ def set_password_reset_token(user_id: int, ttl_minutes: int = 60) -> tuple[str, 
 def consume_password_reset_token(plaintext: str, new_password_hash: str) -> int | None:
     """Validate a reset token and update the password. Returns user_id on success,
     None on any failure (wrong token, expired, or already used)."""
+    import hmac
     from datetime import datetime
-
-    import bcrypt
 
     if not plaintext or len(plaintext) < 16 or len(plaintext) > 200:
         return None
+    wanted = _sha256(plaintext)
 
-    # Token is bcrypt-hashed so we can't index by it — scan rows with a non-null
-    # reset hash. In practice this set is tiny (a few rows at any time).
+    # Scan rows with a pending reset. In practice this set is tiny. Links
+    # issued before the switch from bcrypt simply stop matching.
     with _connect() as conn:
         with conn.cursor() as cur:
             cur.execute(
@@ -816,11 +865,15 @@ def consume_password_reset_token(plaintext: str, new_password_hash: str) -> int 
                     continue
                 if expires_at < datetime.now(UTC):
                     continue
-                if bcrypt.checkpw(plaintext.encode(), token_hash.encode()):
+                if hmac.compare_digest(wanted, token_hash):
+                    # Also revoke every existing sign-in and clear any
+                    # lockout: whoever held the old password is out.
                     cur.execute(
                         "UPDATE users SET password_hash = %s, "
                         "password_reset_token_hash = NULL, "
-                        "password_reset_expires_at = NULL "
+                        "password_reset_expires_at = NULL, "
+                        "token_version = COALESCE(token_version, 0) + 1, "
+                        "failed_login_attempts = 0, locked_until = NULL "
                         "WHERE id = %s;",
                         (new_password_hash, uid),
                     )
@@ -842,7 +895,7 @@ def consume_openai_tokens(user_id: int, tokens: int, daily_cap: int) -> tuple[bo
     with _connect() as conn:
         with conn.cursor() as cur:
             cur.execute(
-                "SELECT openai_tokens_today, openai_tokens_reset_date FROM users WHERE id = %s;",
+                "SELECT openai_tokens_today, openai_tokens_reset_date FROM users WHERE id = %s FOR UPDATE;",
                 (user_id,),
             )
             row = cur.fetchone()
@@ -862,89 +915,26 @@ def consume_openai_tokens(user_id: int, tokens: int, daily_cap: int) -> tuple[bo
     return (True, daily_cap - new_total)
 
 
-def get_stripe_customer_id(user_id: int) -> str | None:
-    with _connect() as conn, conn.cursor() as cur:
-        cur.execute(
-            "SELECT stripe_customer_id FROM users WHERE id = %s;",
-            (int(user_id),),
-        )
-        row = cur.fetchone()
-    return row[0] if row and row[0] else None
+def consume_global_llm_call(daily_cap: int) -> bool:
+    """Atomically count one LLM call against today's app-wide cap.
 
-
-def set_stripe_customer_id(user_id: int, customer_id: str) -> None:
-    with _connect() as conn:
-        with conn.cursor() as cur:
-            cur.execute(
-                "UPDATE users SET stripe_customer_id = %s WHERE id = %s;",
-                (customer_id, int(user_id)),
-            )
-        conn.commit()
-
-
-def record_webhook_event(event_id: str, event_type: str) -> bool:
-    """Insert a Stripe webhook event_id into the dedup table.
-
-    Returns True if the event is new (we should process it), False if it's
-    already been recorded (duplicate delivery — silently ignore). The PK
-    constraint on event_id is what makes this race-safe across workers.
-    """
-    if not event_id:
-        # Defensive: real Stripe events always have an id. If we get here
-        # with no id, fall through and process — better to risk a duplicate
-        # than to silently swallow a real event.
-        return True
+    Returns False (without counting) once `daily_cap` calls were made today."""
     with _connect() as conn:
         with conn.cursor() as cur:
             cur.execute(
                 """
-                INSERT INTO stripe_webhook_events (event_id, event_type)
-                VALUES (%s, %s)
-                ON CONFLICT (event_id) DO NOTHING;
+                INSERT INTO llm_daily_usage (day, calls)
+                VALUES ((NOW() AT TIME ZONE 'UTC')::date, 1)
+                ON CONFLICT (day) DO UPDATE
+                    SET calls = llm_daily_usage.calls + 1
+                    WHERE llm_daily_usage.calls < %s
+                RETURNING calls;
                 """,
-                (event_id, event_type),
+                (int(daily_cap),),
             )
-            inserted = cur.rowcount > 0
+            row = cur.fetchone()
         conn.commit()
-    return inserted
-
-
-def update_subscription_state(
-    customer_id: str,
-    subscription_id: str | None,
-    status: str | None,
-    product: str | None,
-    tier: str | None,
-) -> None:
-    """Webhook-driven update of subscription state for a Stripe customer.
-    Sets stripe_subscription_id, subscription_status, subscription_product, and tier
-    in one transaction. Pass tier=None to leave tier unchanged."""
-    with _connect() as conn:
-        with conn.cursor() as cur:
-            if tier is not None:
-                cur.execute(
-                    """
-                    UPDATE users
-                    SET stripe_subscription_id = %s,
-                        subscription_status = %s,
-                        subscription_product = %s,
-                        tier = %s
-                    WHERE stripe_customer_id = %s;
-                    """,
-                    (subscription_id, status, product, tier, customer_id),
-                )
-            else:
-                cur.execute(
-                    """
-                    UPDATE users
-                    SET stripe_subscription_id = %s,
-                        subscription_status = %s,
-                        subscription_product = %s
-                    WHERE stripe_customer_id = %s;
-                    """,
-                    (subscription_id, status, product, customer_id),
-                )
-        conn.commit()
+    return row is not None
 
 
 def get_user_email(user_id: int) -> str | None:
@@ -955,30 +945,6 @@ def get_user_email(user_id: int) -> str | None:
         )
         row = cur.fetchone()
     return row[0] if row else None
-
-
-def get_chat_used(user_id: int) -> int:
-    """Return how many free AI chat messages this user has sent."""
-    with _connect() as conn, conn.cursor() as cur:
-        cur.execute(
-            "SELECT COALESCE(free_chat_used, 0) FROM users WHERE id = %s;",
-            (int(user_id),),
-        )
-        row = cur.fetchone()
-    return int(row[0]) if row else 0
-
-
-def increment_chat_used(user_id: int) -> int:
-    """Increment free_chat_used and return the new count."""
-    with _connect() as conn:
-        with conn.cursor() as cur:
-            cur.execute(
-                "UPDATE users SET free_chat_used = COALESCE(free_chat_used, 0) + 1 WHERE id = %s RETURNING free_chat_used;",
-                (int(user_id),),
-            )
-            row = cur.fetchone()
-        conn.commit()
-    return int(row[0]) if row else 1
 
 
 def get_session_count(user_id: int) -> int:
@@ -2222,7 +2188,9 @@ def get_leaderboard(
         top = [
             {
                 "rank":         i + 1,
-                "user_id":      int(r[0]),
+                # No id for private climbers: a stable id would let anyone
+                # match "Private climber" rows across boards.
+                "user_id":      None if r[2] and int(r[0]) != int(viewer_user_id) else int(r[0]),
                 "display_name": "Private climber" if r[2] else r[1],
                 "is_private":   bool(r[2]),
                 "sends":        int(r[3]),
@@ -2485,10 +2453,11 @@ def create_or_reuse_rehab_plan(
                     "WHERE user_id = %s AND status = 'active';",
                     (int(user_id),),
                 )
+                # Link the triage session only if it's the caller's own.
                 cur.execute(
                     "INSERT INTO rehab_plans (user_id, session_id, region) "
-                    "VALUES (%s, %s, %s);",
-                    (int(user_id), int(session_id) if session_id is not None else None, region),
+                    "VALUES (%s, (SELECT id FROM sessions WHERE id = %s AND user_id = %s), %s);",
+                    (int(user_id), int(session_id) if session_id is not None else None, int(user_id), region),
                 )
         conn.commit()
     return get_active_rehab_plan(user_id)

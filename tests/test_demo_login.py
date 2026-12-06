@@ -44,6 +44,13 @@ class DemoLoginTests(unittest.TestCase):
         self.assertEqual(body["user"]["email"], DEMO_EMAIL)
         self.assertFalse(body["user"]["disclaimer_accepted"])
 
+    def test_demo_at_capacity_returns_503(self):
+        from src import demo
+        self.create_demo_user.side_effect = demo.DemoCapacityError("full")
+        with mock.patch.dict(os.environ, {"DEMO_MODE": "true"}):
+            r = self.client.post("/api/auth/demo")
+        self.assertEqual(r.status_code, 503)
+
     def test_demo_user_cannot_message_coach(self):
         token = self.create_token(42, DEMO_EMAIL)
         send = mock.patch("main.send_coach_message").start()

@@ -20,6 +20,14 @@ from src.seed_climbers import SEED_PERSONAS, generate_initial_history
 
 DEMO_EMAIL_DOMAIN = "demo.coretriage.local"
 DEMO_TTL_HOURS = 24
+# Cap on demo accounts alive at once, so a script can't fill the database.
+DEMO_MAX_LIVE = int(os.getenv("DEMO_MAX_LIVE", "200"))
+# Security-log retention promised by the privacy policy.
+SECURITY_LOG_RETENTION_DAYS = 90
+
+
+class DemoCapacityError(RuntimeError):
+    """Too many live demo accounts right now."""
 
 # Style mix for the demo climber's sends, so the pentagon has a real shape:
 # strong on power and crimps, with technique and mobility as the gaps.
@@ -54,10 +62,26 @@ def is_demo_email(email: str) -> bool:
     return email.lower().endswith("@" + DEMO_EMAIL_DOMAIN)
 
 
+def cleanup_expired() -> None:
+    """Delete expired demo accounts and security-log rows past retention.
+    Runs at startup and before each new demo account."""
+    with _connect() as conn:
+        with conn.cursor() as cur:
+            cur.execute(
+                "DELETE FROM users WHERE email LIKE %s AND created_at < NOW() - make_interval(hours => %s);",
+                (f"%@{DEMO_EMAIL_DOMAIN}", DEMO_TTL_HOURS),
+            )
+            cur.execute(
+                "DELETE FROM security_log WHERE created_at < NOW() - make_interval(days => %s);",
+                (SECURITY_LOG_RETENTION_DAYS,),
+            )
+        conn.commit()
+
+
 def create_demo_user() -> tuple[int, str]:
     """Delete expired demo accounts, then create and seed a fresh one.
 
-    Returns (user_id, email).
+    Returns (user_id, email). Raises DemoCapacityError past DEMO_MAX_LIVE.
     """
     persona = next(p for p in SEED_PERSONAS if p.cohort == "intermediate")
     suffix = secrets.token_hex(6)
@@ -68,12 +92,12 @@ def create_demo_user() -> tuple[int, str]:
     # Nobody can log in with this password; access is only via /api/auth/demo.
     pw_hash = bcrypt.hashpw(secrets.token_bytes(32), bcrypt.gensalt(rounds=4)).decode()
 
+    cleanup_expired()
     with _connect() as conn:
         with conn.cursor() as cur:
-            cur.execute(
-                "DELETE FROM users WHERE email LIKE %s AND created_at < NOW() - make_interval(hours => %s);",
-                (f"%@{DEMO_EMAIL_DOMAIN}", DEMO_TTL_HOURS),
-            )
+            cur.execute("SELECT COUNT(*) FROM users WHERE email LIKE %s;", (f"%@{DEMO_EMAIL_DOMAIN}",))
+            if cur.fetchone()[0] >= DEMO_MAX_LIVE:
+                raise DemoCapacityError("Too many live demo accounts")
             cur.execute(
                 """
                 INSERT INTO users (

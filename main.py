@@ -38,21 +38,20 @@ from datetime import UTC, datetime, timedelta
 from typing import Any, Literal
 
 import bcrypt
-from fastapi import Depends, FastAPI, HTTPException, Request
+import jwt
+from fastapi import BackgroundTasks, Depends, FastAPI, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
-from jose import JWTError, jwt
 from pydantic import BaseModel, Field
 from slowapi import Limiter, _rate_limit_exceeded_handler
 from slowapi.errors import RateLimitExceeded
-from slowapi.util import get_remote_address
-from starlette.middleware.base import BaseHTTPMiddleware
 
 from database import (
     _connect,
     _current_streak_days,
     accept_disclaimer,
+    bump_token_version,
     check_prescription_drill,
     check_rehab_exercise,
     complete_prescription,
@@ -67,7 +66,6 @@ from database import (
     get_active_prescription,
     get_active_rehab_plan,
     get_avatar,
-    get_chat_used,
     get_display_name,
     get_leaderboard,
     get_leaderboard_private,
@@ -78,10 +76,10 @@ from database import (
     get_rehab_checkoff_dates,
     get_rehab_progress,
     get_session,
-    get_stripe_customer_id,
     get_subscription_state,
     get_thread_by_user,
     get_thread_messages,
+    get_token_version,
     get_training_logs,
     get_training_stats,
     get_user_by_email,
@@ -90,7 +88,6 @@ from database import (
     get_user_hardest,
     get_user_role,
     get_user_tier,
-    increment_chat_used,
     increment_failed_login,
     init_db,
     is_email_verified,
@@ -98,7 +95,6 @@ from database import (
     list_sessions,
     log_security_event,
     log_training,
-    record_webhook_event,
     reset_failed_login,
     save_body_measurements,
     save_pentagon_snapshot,
@@ -111,16 +107,14 @@ from database import (
     set_email_verification_token,
     set_leaderboard_private,
     set_password_reset_token,
-    set_stripe_customer_id,
     set_user_role_by_email,
     uncheck_rehab_exercise,
     update_last_login,
-    update_subscription_state,
     verify_email_with_token,
 )
-from src import billing, demo, llm
+from src import demo, llm
 from src.auth_email import send_password_reset_email
-from src.email import send_email, send_verification_email
+from src.email import mask_email, send_email, send_verification_email
 from src.prescriptions import AXIS_TO_DRILLS, compute_gap_axis, drills_for_keys, select_block
 from src.rehab import rehab_last7, rehab_phase, rehab_streak
 from src.render import build_query, format_citations, passages_answer
@@ -150,22 +144,21 @@ logger = logging.getLogger("coretriage")
 # Auth config
 # ---------------------------------------------------------------------------
 
-# In production (ENVIRONMENT=production), refuse to start if SECRET_KEY is
-# unset or still the dev placeholder — issuing tokens with a known secret
-# would let anyone forge sessions.
-SECRET_KEY = os.getenv("SECRET_KEY", "dev-secret-change-in-prod")
-if os.getenv("ENVIRONMENT", "development").lower() == "production" and (
-    not os.getenv("SECRET_KEY") or SECRET_KEY == "dev-secret-change-in-prod"
-):
+# Fail closed: issuing tokens with a known secret would let anyone forge
+# sessions, so refuse to start with a missing, placeholder or short
+# SECRET_KEY anywhere except explicit local development / tests. Render sets
+# RENDER=true on every service, so a deploy counts as non-local even if
+# ENVIRONMENT was never set there.
+_DEV_SECRET = "dev-secret-change-in-prod"
+SECRET_KEY = os.getenv("SECRET_KEY") or _DEV_SECRET
+_is_local = (
+    os.getenv("ENVIRONMENT", "development").lower() in {"development", "test"}
+    and not os.getenv("RENDER")
+)
+if not _is_local and (SECRET_KEY == _DEV_SECRET or len(SECRET_KEY) < 32):
     raise RuntimeError(
-        "SECRET_KEY must be set to a strong random value in production. "
+        "SECRET_KEY must be set to a strong random value (32+ characters) outside local development. "
         "Generate one with: python -c 'import secrets; print(secrets.token_urlsafe(64))'"
-    )
-STRIPE_WEBHOOK_SECRET = os.getenv("STRIPE_WEBHOOK_SECRET", "")
-if os.getenv("ENVIRONMENT", "development").lower() == "production" and not STRIPE_WEBHOOK_SECRET:
-    raise RuntimeError(
-        "STRIPE_WEBHOOK_SECRET must be set in production. Without it, Stripe "
-        "webhook signatures cannot be verified and subscription state will not update."
     )
 ALGORITHM = "HS256"
 TOKEN_EXPIRE_HOURS = 24
@@ -182,7 +175,6 @@ _INJECTION_PATTERNS = [
     "ignore previous instructions",
     "you are now",
     "disregard your",
-    "act as",
     "jailbreak",
     "system prompt",
 ]
@@ -210,7 +202,55 @@ MAX_BODY_BYTES = 10 * 1024  # 10 KB
 # Rate limiter
 # ---------------------------------------------------------------------------
 
-limiter = Limiter(key_func=get_remote_address)
+def _get_client_ip(request: Request) -> str:
+    """The visitor's IP, from a header the client can't forge.
+
+    The API sits behind Cloudflare (Render's edge), which overwrites
+    CF-Connecting-IP with the real client address. The leftmost
+    X-Forwarded-For entry is client-controlled, so it's never used. Without
+    the header (local dev), fall back to the socket peer."""
+    value = (request.headers.get("CF-Connecting-IP") or "").strip()
+    if value:
+        return value
+    return request.client.host if request.client else "unknown"
+
+
+limiter = Limiter(key_func=_get_client_ip)
+
+# Login throttle per (email, IP): failed attempts only. Keyed on the pair so
+# an attacker's failures never block the real owner signing in from their
+# own network (a per-email lock let anyone keep an owner out). In memory is
+# enough for a single Render instance; a restart only resets the window.
+LOGIN_FAILURES_PER_EMAIL_IP = 10
+LOGIN_WINDOW_SECONDS = 15 * 60
+_login_failures: dict[str, list[float]] = {}
+
+
+def _login_key(email: str, ip: str) -> str:
+    return f"{email}|{ip}"
+
+
+def _recent_login_failures(key: str) -> list[float]:
+    import time
+    now = time.monotonic()
+    recent = [t for t in _login_failures.get(key, []) if now - t < LOGIN_WINDOW_SECONDS]
+    if recent:
+        _login_failures[key] = recent
+    else:
+        _login_failures.pop(key, None)
+    return recent
+
+
+def _login_throttled(key: str) -> bool:
+    return len(_recent_login_failures(key)) >= LOGIN_FAILURES_PER_EMAIL_IP
+
+
+def _record_login_failure(key: str) -> None:
+    import time
+    _login_failures.setdefault(key, []).append(time.monotonic())
+    if len(_login_failures) > 10_000:  # bound memory under a spray of emails
+        for k in list(_login_failures):
+            _recent_login_failures(k)
 
 
 # ---------------------------------------------------------------------------
@@ -239,21 +279,73 @@ def check_injection(text: str) -> None:
 # Auth helpers
 # ---------------------------------------------------------------------------
 
+# bcrypt only reads the first 72 bytes, and bcrypt 5 raises on longer input.
+PASSWORD_MAX_BYTES = 72
+_PASSWORD_SYMBOLS = "!@#$%^&*()_+-=[]{}|;:,.<>?"
+_EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
+
+
 def hash_password(password: str) -> str:
     return bcrypt.hashpw(password.encode(), bcrypt.gensalt(rounds=12)).decode()
 
 
 def verify_password(password: str, hashed: str) -> bool:
-    return bcrypt.checkpw(password.encode(), hashed.encode())
+    # Truncate rather than reject: older bcrypt versions truncated silently,
+    # so an existing long password still matches its stored hash.
+    return bcrypt.checkpw(password.encode()[:PASSWORD_MAX_BYTES], hashed.encode())
 
 
-def create_token(user_id: int, email: str) -> str:
+# Checked when the email has no account, so a miss costs the same bcrypt
+# time as a wrong password and response timing doesn't reveal accounts.
+_DUMMY_HASH = hash_password("timing-equaliser-not-a-real-password")
+
+
+def password_problem(password: str) -> str | None:
+    """Why a new password is unacceptable, or None if it's fine."""
+    if len(password) < 8:
+        return "Password must be at least 8 characters"
+    if len(password.encode()) > PASSWORD_MAX_BYTES:
+        return f"Password must be at most {PASSWORD_MAX_BYTES} bytes (about {PASSWORD_MAX_BYTES} letters)"
+    if not any(c.isdigit() for c in password):
+        return "Password must include at least one number"
+    if not any(c in _PASSWORD_SYMBOLS for c in password):
+        return "Password must include at least one symbol"
+    return None
+
+
+def normalize_email(email: str) -> str:
+    """Canonical form used for every account lookup: trimmed, lowercased."""
+    return (email or "").strip().lower()
+
+
+def create_token(user_id: int, email: str, token_version: int | None = None) -> str:
+    if token_version is None:
+        token_version = get_token_version(user_id) or 0
     payload = {
         "sub": str(user_id),
         "email": email,
+        "tv": token_version,
         "exp": datetime.now(UTC) + timedelta(hours=TOKEN_EXPIRE_HOURS),
     }
     return jwt.encode(payload, SECRET_KEY, algorithm=ALGORITHM)
+
+
+def _user_from_token(token: str) -> dict[str, Any] | None:
+    """Decode a token and check it hasn't been revoked. None if invalid.
+
+    A token is revoked when its user is gone or the user's token_version
+    has moved past the token's `tv` claim. Tokens issued before `tv`
+    existed count as version 0, so they keep working until a bump."""
+    try:
+        payload = jwt.decode(token, SECRET_KEY, algorithms=[ALGORITHM])
+        user_id = int(payload["sub"])
+        email = payload["email"]
+    except (jwt.PyJWTError, KeyError, ValueError, TypeError):
+        return None
+    current = get_token_version(user_id)
+    if current is None or int(payload.get("tv", 0)) != current:
+        return None
+    return {"id": user_id, "email": email}
 
 
 def get_current_user(
@@ -261,11 +353,10 @@ def get_current_user(
 ) -> dict[str, Any]:
     if not credentials:
         raise HTTPException(status_code=401, detail="Not authenticated")
-    try:
-        payload = jwt.decode(credentials.credentials, SECRET_KEY, algorithms=[ALGORITHM])
-        return {"id": int(payload["sub"]), "email": payload["email"]}
-    except JWTError:
+    user = _user_from_token(credentials.credentials)
+    if user is None:
         raise HTTPException(status_code=401, detail="Invalid or expired token")
+    return user
 
 
 def _optional_user(request: Request) -> dict[str, Any] | None:
@@ -273,23 +364,14 @@ def _optional_user(request: Request) -> dict[str, Any] | None:
     auth = request.headers.get("Authorization", "")
     if not auth.startswith("Bearer "):
         return None
-    try:
-        payload = jwt.decode(auth[7:], SECRET_KEY, algorithms=[ALGORITHM])
-        return {"id": int(payload["sub"]), "email": payload["email"]}
-    except JWTError:
-        return None
+    return _user_from_token(auth[7:])
 
 
-FREE_CHAT_LIMIT = 5
+CHAT_PREFLIGHT_TOKENS = 1500
+DEMO_CHAT_DAILY_LIMIT = 5
+CHAT_HISTORY_TURNS = 10
 OPENAI_DAILY_TOKEN_CAP = int(os.getenv("OPENAI_DAILY_TOKEN_CAP", "20000"))
 OPENAI_KILL_SWITCH = os.getenv("OPENAI_KILL_SWITCH", "false").lower() == "true"
-
-
-def _get_client_ip(request: Request) -> str:
-    forwarded = request.headers.get("X-Forwarded-For")
-    if forwarded:
-        return forwarded.split(",")[0].strip()
-    return request.client.host if request.client else "unknown"
 
 
 # ---------------------------------------------------------------------------
@@ -321,6 +403,10 @@ async def lifespan(app: FastAPI):
             set_user_role_by_email(COACH_EMAIL, "coach")
         except Exception:
             pass
+        try:
+            demo.cleanup_expired()
+        except Exception:
+            logger.exception("Startup cleanup of demo accounts / security log failed")
     except Exception as e:
         db_error = str(e)
     _kb = load_kb("kb")
@@ -382,16 +468,66 @@ async def add_security_headers(request: Request, call_next):
     return response
 
 
-# Request body size limit — reject anything over 10 KB
-class _RequestSizeLimit(BaseHTTPMiddleware):
-    async def dispatch(self, request: Request, call_next):
-        cl = request.headers.get("content-length")
-        if cl and int(cl) > MAX_BODY_BYTES:
-            return JSONResponse(
-                status_code=413,
-                content={"detail": "Request body too large. Maximum 10 KB."},
-            )
-        return await call_next(request)
+# Request body size limit — reject anything over 10 KB. Plain ASGI so the
+# bytes are counted as they arrive: a chunked request has no Content-Length
+# to check up front.
+class _RequestSizeLimit:
+    def __init__(self, app):
+        self.app = app
+
+    async def __call__(self, scope, receive, send):
+        if scope["type"] != "http":
+            await self.app(scope, receive, send)
+            return
+        declared = dict(scope.get("headers") or []).get(b"content-length")
+        if declared is not None:
+            try:
+                too_big = int(declared) > MAX_BODY_BYTES
+            except ValueError:
+                await JSONResponse(status_code=400, content={"detail": "Invalid Content-Length."})(scope, receive, send)
+                return
+            if too_big:
+                await self._reject(scope, receive, send)
+                return
+
+        received = 0
+        started = False
+        rejected = False
+
+        async def counting_receive():
+            nonlocal received, rejected
+            message = await receive()
+            if message["type"] == "http.request" and not rejected:
+                received += len(message.get("body", b""))
+                if received > MAX_BODY_BYTES:
+                    # Answer 413 now, then tell the app the client went away
+                    # so it stops reading; anything it tries to send is dropped.
+                    rejected = True
+                    if not started:
+                        await self._reject(scope, receive, send)
+                    return {"type": "http.disconnect"}
+            return message
+
+        async def guarded_send(message):
+            nonlocal started
+            if rejected:
+                return
+            if message["type"] == "http.response.start":
+                started = True
+            await send(message)
+
+        try:
+            await self.app(scope, counting_receive, guarded_send)
+        except Exception:
+            if not rejected:
+                raise
+
+    @staticmethod
+    async def _reject(scope, receive, send):
+        await JSONResponse(
+            status_code=413,
+            content={"detail": "Request body too large. Maximum 10 KB."},
+        )(scope, receive, send)
 
 
 app.add_middleware(_RequestSizeLimit)
@@ -586,30 +722,31 @@ def register(request: Request, req: RegisterRequest):
     if req.honeypot:
         return {"ok": True}
 
+    email = normalize_email(req.email)
+    if len(email) > 254 or not _EMAIL_RE.match(email):
+        raise HTTPException(status_code=400, detail="That email address doesn't look right.")
+
     # Server-side password requirements
-    if len(req.password) < 8:
-        raise HTTPException(status_code=400, detail="Password must be at least 8 characters")
-    if not any(c.isdigit() for c in req.password):
-        raise HTTPException(status_code=400, detail="Password must include at least one number")
-    if not any(c in "!@#$%^&*()_+-=[]{}|;:,.<>?" for c in req.password):
-        raise HTTPException(status_code=400, detail="Password must include at least one symbol")
+    problem = password_problem(req.password)
+    if problem:
+        raise HTTPException(status_code=400, detail=problem)
 
     # Generic error to prevent email enumeration
-    if get_user_by_email(req.email):
+    if get_user_by_email(email):
         raise HTTPException(
             status_code=400,
             detail="Unable to create account. If this email is already registered, please log in instead.",
         )
 
     password_hash = hash_password(req.password)
-    user_id = create_user(req.email, password_hash)
+    user_id = create_user(email, password_hash)
 
     # Issue email verification token + send the verification email.
     # Failure to send is logged but does not block registration; the user can
     # request a resend from the verification banner.
-    _issue_verification_email(user_id, req.email)
+    _issue_verification_email(user_id, email)
 
-    token = create_token(user_id, req.email)
+    token = create_token(user_id, email)
     # Role is set during DB seed (COACH_EMAIL → coach) or via admin tool;
     # at the moment of registration the user is always a regular 'user'.
     is_coach = get_user_role(user_id) == "coach"
@@ -619,7 +756,7 @@ def register(request: Request, req: RegisterRequest):
         "token": token,
         "user": {
             "id": user_id,
-            "email": req.email,
+            "email": email,
             "disclaimer_accepted": False,
             "tier": get_user_tier(user_id),
             "is_coach": is_coach,
@@ -645,41 +782,45 @@ def _issue_verification_email(user_id: int, email: str) -> None:
 @limiter.limit("5/minute")
 def login(request: Request, req: LoginRequest):
     ip = _get_client_ip(request)
-    user = get_user_by_email(req.email)
+    email = normalize_email(req.email)
+
+    # Throttle failures per email+IP instead of locking the account. Counted
+    # for unknown emails too, so the response doesn't reveal the account.
+    throttle_key = _login_key(email, ip)
+    if _login_throttled(throttle_key):
+        log_security_event("login_throttled", ip, email)
+        raise HTTPException(
+            status_code=429,
+            detail="Too many sign-in attempts for this email. Try again in 15 minutes.",
+        )
+
+    user = get_user_by_email(email)
 
     # Defense in depth: seed climbers have unguessable random password_hashes
     # but we add an explicit reject in case anyone resets one.
     if user:
         from database import _connect  # local import to avoid cycle on cold start
         with _connect() as conn, conn.cursor() as cur:
-            cur.execute("SELECT is_seed FROM users WHERE email = %s;", (req.email,))
+            cur.execute("SELECT is_seed FROM users WHERE id = %s;", (int(user[0]),))
             row = cur.fetchone()
             if row and row[0] is True:
-                log_security_event("login_failed_seed", ip, req.email)
+                log_security_event("login_failed_seed", ip, email)
                 raise HTTPException(status_code=401, detail="Invalid email or password")
 
-    # user = (id, email, password_hash, failed_login_attempts, locked_until, disclaimer_accepted)
-    if user:
-        locked_until = user[4]
-        if locked_until and datetime.now(UTC) < locked_until:
-            log_security_event("login_locked", ip, req.email)
-            raise HTTPException(
-                status_code=429,
-                detail="Account temporarily locked due to too many failed attempts. Try again in 15 minutes.",
-            )
-
-    # Always run verify_password to prevent timing attacks, even if user not found
-    password_ok = user is not None and verify_password(req.password, user[2])
+    # Always run bcrypt, against a dummy hash when there's no account, so a
+    # miss takes as long as a wrong password.
+    password_ok = verify_password(req.password, user[2] if user else _DUMMY_HASH) and user is not None
 
     if not password_ok:
+        _record_login_failure(throttle_key)
         if user:
-            increment_failed_login(req.email)
-        log_security_event("login_failed", ip, req.email)
+            increment_failed_login(user[1])
+        log_security_event("login_failed", ip, email)
         raise HTTPException(status_code=401, detail="Invalid email or password")
 
     reset_failed_login(user[0])
     update_last_login(user[0])
-    log_security_event("login_success", ip, req.email)
+    log_security_event("login_success", ip, email)
     return _session_response(user[0], user[1], bool(user[5]))
 
 
@@ -708,7 +849,10 @@ def demo_login(request: Request):
     """Create a throwaway, pre-filled demo account and sign the visitor into it."""
     if not demo.is_enabled():
         raise HTTPException(status_code=404, detail="Not Found")
-    user_id, email = demo.create_demo_user()
+    try:
+        user_id, email = demo.create_demo_user()
+    except demo.DemoCapacityError:
+        raise HTTPException(status_code=503, detail="The demo is busy right now. Try again later, or create a free account.")
     log_security_event("demo_login", _get_client_ip(request), email)
     return _session_response(user_id, email, False)
 
@@ -1170,7 +1314,7 @@ def _backfill_pentagon_snapshots(user_id: int) -> int:
 @limiter.limit("60/minute")
 def list_pentagon_snapshots(
     request: Request,
-    limit: int = 6,
+    limit: int = Query(6, ge=1, le=24),
     user: dict = Depends(get_current_user),
 ):
     """Return the user's last N monthly pentagon snapshots.
@@ -1206,6 +1350,15 @@ def accept_disclaimer_endpoint(request: Request, user: dict = Depends(get_curren
     return {"ok": True}
 
 
+@app.post("/api/auth/logout-everywhere")
+@limiter.limit("5/minute")
+def logout_everywhere(request: Request, user: dict = Depends(get_current_user)):
+    """Revoke every token issued to this user, including the caller's."""
+    bump_token_version(user["id"])
+    log_security_event("logout_everywhere", _get_client_ip(request), user["email"])
+    return {"ok": True}
+
+
 # ── Email verification ──────────────────────────────────────────────────────
 
 class VerifyEmailRequest(BaseModel):
@@ -1233,7 +1386,7 @@ def verify_email_endpoint(request: Request, req: VerifyEmailRequest):
         raise HTTPException(status_code=400, detail="Invalid verification token.")
     user_id = verify_email_with_token(req.token)
     if not user_id:
-        raise HTTPException(status_code=400, detail="This verification link is invalid or has already been used.")
+        raise HTTPException(status_code=400, detail="This verification link is invalid, expired, or already used. Request a new one from the banner.")
     return {"ok": True}
 
 
@@ -1264,21 +1417,28 @@ def delete_account(
         log_security_event("account_delete_wrong_password", _get_client_ip(request), user["email"])
         raise HTTPException(status_code=401, detail="Password is incorrect.")
     delete_user(user["id"])
-    log_security_event("account_deleted", _get_client_ip(request), user["email"])
+    # No email: the account and every trace of its address are gone.
+    log_security_event("account_deleted", _get_client_ip(request), "")
     return {"ok": True}
 
 
 @app.post("/api/auth/forgot-password")
 @limiter.limit("5/minute")
-def forgot_password(request: Request, req: ForgotPasswordRequest):
+def forgot_password(request: Request, req: ForgotPasswordRequest, background: BackgroundTasks):
     """Always returns 200 to avoid email enumeration. If the email exists,
-    we generate a single-use token (1h TTL) and email a reset link."""
-    user = get_user_by_email(req.email)
-    if user:
-        _, plaintext = set_password_reset_token(user[0], ttl_minutes=60)
-        reset_url = f"{FRONTEND_BASE_URL}/reset-password?token={plaintext}"
-        send_password_reset_email(to=req.email, reset_url=reset_url)
+    we generate a single-use token (1h TTL) and email a reset link. Both
+    happen after the response, so its timing doesn't reveal the account."""
+    background.add_task(_send_password_reset, normalize_email(req.email))
     return {"ok": True}
+
+
+def _send_password_reset(email: str) -> None:
+    user = get_user_by_email(email)
+    if not user:
+        return
+    _, plaintext = set_password_reset_token(user[0], ttl_minutes=60)
+    reset_url = f"{FRONTEND_BASE_URL}/reset-password?token={plaintext}"
+    send_password_reset_email(to=user[1], reset_url=reset_url)
 
 
 @app.post("/api/auth/reset-password")
@@ -1286,12 +1446,9 @@ def forgot_password(request: Request, req: ForgotPasswordRequest):
 def reset_password(request: Request, req: ResetPasswordRequest):
     """Consume a reset token and set a new password. Token is single-use and
     expires after 60 minutes."""
-    if len(req.new_password) < 8:
-        raise HTTPException(status_code=400, detail="Password must be at least 8 characters")
-    if not any(c.isdigit() for c in req.new_password):
-        raise HTTPException(status_code=400, detail="Password must include at least one number")
-    if not any(c in "!@#$%^&*()_+-=[]{}|;:,.<>?" for c in req.new_password):
-        raise HTTPException(status_code=400, detail="Password must include at least one symbol")
+    problem = password_problem(req.new_password)
+    if problem:
+        raise HTTPException(status_code=400, detail=problem)
 
     new_hash = hash_password(req.new_password)
     user_id = consume_password_reset_token(req.token, new_password_hash=new_hash)
@@ -1376,48 +1533,35 @@ def triage(request: Request, req: IntakeRequest):
 
 @app.post("/api/chat")
 @limiter.limit("20/minute;100/hour")
-def chat(request: Request, req: ChatRequest):
+def chat(request: Request, req: ChatRequest, user: dict = Depends(get_current_user)):
     if OPENAI_KILL_SWITCH:
         raise HTTPException(status_code=503, detail="Chat is temporarily unavailable. Please try again later.")
 
-    # Pre-flight per-user budget (auth only — anonymous users are bounded by
-    # the IP rate limit and the FREE_CHAT_LIMIT counter further down).
-    # The real usage will be reconciled post-call in Plan B Task 5.
-    PREFLIGHT_TOKENS = 1500
-    opt_user = _optional_user(request)
-    if opt_user:
-        allowed, _remaining = consume_openai_tokens(
-            opt_user["id"], tokens=PREFLIGHT_TOKENS, daily_cap=OPENAI_DAILY_TOKEN_CAP,
-        )
-        if not allowed:
-            raise HTTPException(
-                status_code=429,
-                detail=f"You've reached today's chat limit ({OPENAI_DAILY_TOKEN_CAP} tokens). It resets at midnight UTC.",
-            )
-
-    # Optional auth — enforce per-user chat limits for free accounts.
-    # Every chat is now AI-synthesized (KB chunks still feed it as RAG
-    # context, but there's no longer a separate "Lookup" mode).
-    if opt_user:
-        is_coach = get_user_role(opt_user["id"]) == "coach"
-        tier = get_user_tier(opt_user["id"])
-        if not is_coach and tier == "free":
-            used = get_chat_used(opt_user["id"])
-            if used >= FREE_CHAT_LIMIT:
-                raise HTTPException(
-                    status_code=402,
-                    detail=f"chat_limit_reached:{used}",
-                )
-            increment_chat_used(opt_user["id"])
-
-    # Input validation
+    # Input validation first, so a rejected message doesn't spend budget.
     clean = sanitize_input(req.message)
+    if not clean:
+        raise HTTPException(status_code=400, detail="Message cannot be empty.")
     if len(clean) > MAX_MESSAGE_CHARS:
         raise HTTPException(
             status_code=400,
             detail=f"Input too long. Maximum {MAX_MESSAGE_CHARS} characters.",
         )
     check_injection(clean)
+
+    # Per-user daily budget. Demo accounts are free to create, so they get a
+    # few messages a day rather than a full allowance each.
+    is_demo = demo.is_demo_email(user["email"])
+    daily_cap = DEMO_CHAT_DAILY_LIMIT * CHAT_PREFLIGHT_TOKENS if is_demo else OPENAI_DAILY_TOKEN_CAP
+    allowed, _remaining = consume_openai_tokens(
+        user["id"], tokens=CHAT_PREFLIGHT_TOKENS, daily_cap=daily_cap,
+    )
+    if not allowed:
+        detail = (
+            f"The demo includes {DEMO_CHAT_DAILY_LIMIT} chat messages a day. Create a free account to keep going."
+            if is_demo
+            else "You've reached today's chat limit. It resets at midnight UTC."
+        )
+        raise HTTPException(status_code=429, detail=detail)
 
     hits = _retriever.query(clean, k=req.k)
     citations = format_citations(hits)
@@ -1427,15 +1571,11 @@ def chat(request: Request, req: ChatRequest):
     ]
     ctx = "\n\n---\n\n".join(ctx_parts)
 
-    # Personalize the system prompt with the asker's climbing context when
-    # we know who they are. Anonymous chats get the unpersonalized prompt.
-    user_block = ""
-    if opt_user:
-        try:
-            user_ctx = build_user_context(opt_user["id"])
-            user_block = format_for_prompt(user_ctx)
-        except Exception:  # noqa: BLE001 — context is a personalization layer,
-            user_block = ""  # never block a chat on it failing
+    # Personalize the system prompt with the asker's climbing context.
+    try:
+        user_block = format_for_prompt(build_user_context(user["id"]))
+    except Exception:  # noqa: BLE001 — context is a personalization layer,
+        user_block = ""  # never block a chat on it failing
 
     system_prompt = _chat_system_prompt
     if user_block:
@@ -1445,8 +1585,20 @@ def chat(request: Request, req: ChatRequest):
     # copies the shape of whatever it read last, so restate the format here.
     system_prompt += _FORMAT_REMINDER
 
-    messages = [{"role": m.role, "content": m.content} for m in req.history]
+    # History comes from the browser, so only the user's own earlier
+    # questions are kept: client-supplied "assistant" turns could put words
+    # in the model's mouth and steer it.
+    messages = [
+        {"role": "user", "content": sanitize_input(m.content)[:MAX_MESSAGE_CHARS]}
+        for m in req.history[-CHAT_HISTORY_TURNS:]
+        if m.role == "user" and sanitize_input(m.content)
+    ]
     messages.append({"role": "user", "content": clean})
+
+    # The app-wide daily ceiling protects the provider's free quota; once
+    # it's hit, answer from the retrieved passages like an outage would.
+    if _openai_client and not llm.allow_call():
+        return {"response": passages_answer(hits), "citations": citations, "ai_resting": True}
 
     # No model configured, or the provider is down / rate-limited: answer
     # with the retrieved passages themselves rather than an error.
@@ -1504,9 +1656,9 @@ def chat_context(request: Request):
 
 @app.get("/api/sessions")
 @limiter.limit("60/minute")
-def get_sessions(request: Request, limit: int = 50, user: dict = Depends(get_current_user)):
+def get_sessions(request: Request, limit: int = Query(50, ge=1, le=100), user: dict = Depends(get_current_user)):
     if not db_ready:
-        raise HTTPException(status_code=503, detail=db_error or "Database not ready")
+        raise HTTPException(status_code=503, detail="Database not ready")
     rows = list_sessions(user["id"], limit)
     return [
         {
@@ -1525,10 +1677,10 @@ def get_sessions(request: Request, limit: int = 50, user: dict = Depends(get_cur
 @limiter.limit("60/minute")
 def create_session(request: Request, req: SaveSessionRequest, user: dict = Depends(get_current_user)):
     if not db_ready:
-        raise HTTPException(status_code=503, detail=db_error or "Database not ready")
+        raise HTTPException(status_code=503, detail="Database not ready")
     # No tier gating — saved sessions are now how Body remembers a triage,
     # not a premium feature. Premium gating lives on real cost centers
-    # (PDF reports, AI chat beyond FREE_CHAT_LIMIT, Phase 2/3 rehab, coaching).
+    # (PDF reports, Phase 2/3 rehab, coaching).
     sid = save_session(
         {
             "user_id": user["id"],
@@ -1740,9 +1892,13 @@ def generate_plan_endpoint(request: Request, req: GeneratePlanRequest, user: dic
     existing_logs = get_training_logs(user["id"], limit=60)
 
     try:
-        plan = generate_plan(profile, injury_flags, openai_client=_openai_client, existing_logs=existing_logs)
+        # Demo accounts get the static coach notes, so throwaway accounts
+        # don't spend the shared AI budget.
+        client = None if demo.is_demo_email(user["email"]) else _openai_client
+        plan = generate_plan(profile, injury_flags, openai_client=client, existing_logs=existing_logs)
     except Exception as exc:
-        raise HTTPException(status_code=500, detail=f"Plan generation error: {exc}") from exc
+        logger.exception("Plan generation failed")
+        raise HTTPException(status_code=500, detail="Couldn't build a plan right now. Please try again.") from exc
 
     plan_id = save_plan(user["id"], plan)
     return {"id": plan_id, "plan": plan}
@@ -1848,7 +2004,7 @@ def log_session(request: Request, req: TrainingLogRequest, user: dict = Depends(
 
 @app.get("/api/training")
 @limiter.limit("60/minute")
-def fetch_training_logs(request: Request, limit: int = 30, user: dict = Depends(get_current_user)):
+def fetch_training_logs(request: Request, limit: int = Query(30, ge=1, le=365), user: dict = Depends(get_current_user)):
     return get_training_logs(user["id"], limit)
 
 
@@ -2215,7 +2371,7 @@ def coaching_inquiry(request: Request, req: CoachingInquiryRequest):
         reply_to=email,
     )
     if not sent:
-        logger.error("Coaching inquiry from %s could not be emailed", email)
+        logger.error("Coaching inquiry from %s could not be emailed", mask_email(email))
         raise HTTPException(status_code=502, detail="Your note didn't send.")
     return {"ok": True}
 
@@ -2266,168 +2422,3 @@ def admin_reply(request: Request, req: CoachReplyRequest, _coach: dict = Depends
         raise HTTPException(status_code=400, detail="Reply cannot be empty")
     msg_id = send_coach_message(req.thread_id, "coach", clean)
     return {"id": msg_id}
-
-
-# ---------------------------------------------------------------------------
-# Billing endpoints (Stripe)
-# ---------------------------------------------------------------------------
-
-
-_VALID_BILLING_PRODUCTS = {"pro", "coaching"}
-
-
-class CheckoutSessionRequest(BaseModel):
-    product: str  # "pro" | "coaching"
-
-
-@app.post("/api/billing/checkout-session")
-@limiter.limit("10/minute")
-def create_checkout_session_endpoint(
-    request: Request,
-    req: CheckoutSessionRequest,
-    user: dict = Depends(get_current_user),
-):
-    """Create a Stripe Checkout session and return its URL for client redirect."""
-    _reject_demo_user(user)
-    if not billing.is_configured():
-        raise HTTPException(status_code=503, detail="Billing is not configured.")
-    if req.product not in _VALID_BILLING_PRODUCTS:
-        raise HTTPException(status_code=400, detail=f"Unknown product: {req.product}")
-    if not is_email_verified(user["id"]):
-        raise HTTPException(
-            status_code=403,
-            detail="Please verify your email before subscribing.",
-        )
-
-    email = get_user_email(user["id"])
-    if not email:
-        raise HTTPException(status_code=404, detail="User not found")
-
-    existing_customer = get_stripe_customer_id(user["id"])
-    try:
-        customer_id = billing.get_or_create_customer(email, existing_customer)
-        if customer_id != existing_customer:
-            set_stripe_customer_id(user["id"], customer_id)
-        url = billing.create_checkout_session(
-            customer_id=customer_id,
-            product=req.product,
-            success_url=f"{FRONTEND_BASE_URL}/billing/success?session_id={{CHECKOUT_SESSION_ID}}",
-            cancel_url=f"{FRONTEND_BASE_URL}/billing/cancel",
-            user_id=user["id"],
-        )
-    except RuntimeError as exc:
-        raise HTTPException(status_code=503, detail=str(exc)) from exc
-    except Exception as exc:
-        logger.exception("Checkout session creation failed")
-        raise HTTPException(status_code=500, detail="Could not start checkout. Please try again.") from exc
-    return {"url": url}
-
-
-@app.post("/api/billing/portal")
-@limiter.limit("10/minute")
-def create_portal_session_endpoint(request: Request, user: dict = Depends(get_current_user)):
-    """Open the Stripe Customer Portal so the user can update card / cancel / view invoices."""
-    if not billing.is_configured():
-        raise HTTPException(status_code=503, detail="Billing is not configured.")
-    customer_id = get_stripe_customer_id(user["id"])
-    if not customer_id:
-        raise HTTPException(status_code=400, detail="No active subscription to manage.")
-    try:
-        url = billing.create_portal_session(
-            customer_id=customer_id,
-            return_url=f"{FRONTEND_BASE_URL}/",
-        )
-    except Exception as exc:
-        raise HTTPException(status_code=500, detail=f"Could not open portal: {exc}") from exc
-    return {"url": url}
-
-
-@app.post("/api/billing/webhook")
-async def stripe_webhook_endpoint(request: Request):
-    """Handle Stripe subscription lifecycle webhooks. Signature is verified;
-    any unverifiable event is rejected with 400 (Stripe will retry, then give up).
-
-    Idempotent: each event_id is recorded in stripe_webhook_events; duplicate
-    deliveries (Stripe retries on 5xx, sometimes on 2xx) are silently ignored
-    so a single state change never gets applied twice.
-    """
-    payload = await request.body()
-    signature = request.headers.get("stripe-signature", "")
-    event = billing.parse_webhook_event(payload, signature)
-    if event is None:
-        raise HTTPException(status_code=400, detail="Invalid webhook signature")
-
-    event_id = event.get("id") if hasattr(event, "get") else event["id"]
-    event_type = event["type"]
-
-    # Idempotency check FIRST — before any side effects. If this event has
-    # already been recorded, return 200 immediately so Stripe stops retrying.
-    try:
-        is_new = record_webhook_event(event_id, event_type)
-    except Exception:
-        # If the dedup table is unreachable, fall through and process the
-        # event — better to risk a duplicate than to silently drop a real
-        # subscription change.
-        logger.exception("Webhook dedup table write failed for event %s", event_id)
-        is_new = True
-    if not is_new:
-        logger.info("Duplicate Stripe webhook event %s ignored", event_id)
-        return {"ok": True, "duplicate": True}
-
-    # Stripe v15+ removed dict-style methods on StripeObject — convert to a
-    # plain dict so .get() works downstream.
-    obj = billing.to_plain_dict(event["data"]["object"])
-
-    if event_type in {
-        "checkout.session.completed",
-        "customer.subscription.created",
-        "customer.subscription.updated",
-        "customer.subscription.deleted",
-    }:
-        customer_id = obj.get("customer")
-        if not customer_id:
-            return {"ok": True}
-
-        # checkout.session.completed gives us a session, not a subscription —
-        # we need to fetch the subscription to read its status + price.
-        if event_type == "checkout.session.completed":
-            subscription_id = obj.get("subscription")
-            if not subscription_id:
-                return {"ok": True}
-            try:
-                subscription = billing.to_plain_dict(billing.retrieve_subscription(subscription_id))
-            except Exception:
-                logger.exception("Could not retrieve subscription %s for checkout.session.completed", subscription_id)
-                return {"ok": True}
-        else:
-            subscription = obj
-
-        status, product, tier = billing.extract_subscription_state(subscription)
-
-        # On final cancellation, force back to free regardless of price.
-        if event_type == "customer.subscription.deleted":
-            status = "canceled"
-            tier = "free"
-        elif product is None:
-            # Subscription with a price ID we don't recognize (e.g. created
-            # via the Stripe dashboard, or for a different product). We won't
-            # promote OR demote the user based on something we can't validate
-            # — log it and bail. This closes the bypass where an out-of-band
-            # subscription could affect tier state.
-            logger.warning(
-                "Webhook %s: unrecognized price for customer %s (subscription %s); skipping tier update",
-                event_type, customer_id, subscription.get("id"),
-            )
-            return {"ok": True, "ignored": "unknown_price"}
-        elif not billing.is_active_status(status):
-            tier = "free"
-
-        update_subscription_state(
-            customer_id=customer_id,
-            subscription_id=subscription.get("id"),
-            status=status,
-            product=product,
-            tier=tier,
-        )
-
-    return {"ok": True}

@@ -287,7 +287,7 @@ def generate_tip(kind: str, context: dict[str, Any], openai_client: Any | None) 
         "color":     meta["color"],
     }
 
-    if openai_client is None:
+    if openai_client is None or not llm.allow_call():
         return out
 
     try:

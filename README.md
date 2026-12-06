@@ -66,7 +66,7 @@ Climbing-specific markdown documents covering common injury patterns, recovery t
 
 ## Auth
 
-JWT-based authentication (python-jose). Passwords hashed with bcrypt. Tokens stored in `localStorage` on the frontend and sent as `Authorization: Bearer` headers. Session history is scoped per user — users only see their own data.
+JWT-based authentication (PyJWT), revocable through a per-user token version. Passwords hashed with bcrypt. Tokens stored in `sessionStorage` on the frontend and sent as `Authorization: Bearer` headers. Session history is scoped per user — users only see their own data.
 
 ---
 

@@ -25,3 +25,4 @@ ignore = [
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 python_files = ["test_*.py"]
+markers = ["real_token_version: do not stub main.get_token_version"]

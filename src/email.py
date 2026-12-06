@@ -31,6 +31,12 @@ def _from_address() -> str:
     return os.getenv("RESEND_FROM_EMAIL", _DEFAULT_FROM)
 
 
+def mask_email(address: str) -> str:
+    """For logs: keep the first letter and the domain, e.g. m***@gmail.com."""
+    local, _, domain = (address or "").partition("@")
+    return f"{local[:1]}***@{domain}" if domain else "***"
+
+
 def send_email(
     to: str, subject: str, html: str, text: str | None = None, reply_to: str | None = None,
 ) -> bool:
@@ -40,7 +46,7 @@ def send_email(
     user-facing flow that triggered them (the user can request a resend)."""
     key = _api_key()
     if not key:
-        logger.warning("RESEND_API_KEY not set; skipping email to %s (subject: %s)", to, subject)
+        logger.warning("RESEND_API_KEY not set; skipping email to %s (subject: %s)", mask_email(to), subject)
         return False
 
     payload = {
@@ -67,12 +73,12 @@ def send_email(
         if resp.status_code >= 400:
             logger.error(
                 "Resend send failed (status=%s, to=%s, subject=%s): %s",
-                resp.status_code, to, subject, resp.text[:300],
+                resp.status_code, mask_email(to), subject, resp.text[:300],
             )
             return False
         return True
     except requests.RequestException as exc:
-        logger.error("Resend network error sending to %s: %s", to, exc)
+        logger.error("Resend network error sending to %s: %s", mask_email(to), exc)
         return False
 
 

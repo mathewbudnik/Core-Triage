@@ -36,7 +36,9 @@ async function request(method, path, body) {
     } else {
       message = typeof detail === 'string' ? detail : `Error ${res.status}: ${res.statusText}`
     }
-    throw new Error(message || 'Request failed')
+    const error = new Error(message || 'Request failed')
+    error.status = res.status
+    throw error
   }
   return res.json()
 }

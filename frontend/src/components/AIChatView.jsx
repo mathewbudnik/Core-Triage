@@ -20,16 +20,10 @@ function summarizeContext(ctx) {
   return parts.join('; ')
 }
 
-const FREE_CHAT_LIMIT = 5
-
-function getLocalChatUsed() {
-  return parseInt(localStorage.getItem('ct_chat_used') || '0', 10)
-}
-function incrementLocalChatUsed() {
-  const n = getLocalChatUsed() + 1
-  localStorage.setItem('ct_chat_used', String(n))
-  return n
-}
+// Shown under a passages-only answer when the app-wide AI budget for the
+// day is used up.
+const AI_RESTING_NOTE =
+  "\n\n*The AI is resting until tomorrow, so this answer comes straight from the guide.*"
 
 // One turn of the conversation. Questions sit in a quiet box on the right;
 // answers read as plain text across the column, like a page of the guide.
@@ -75,7 +69,6 @@ export default function AIChatView({ k, user, onBack, onLoginClick }) {
   const [messages, setMessages] = useState([])
   const [input, setInput] = useState('')
   const [loading, setLoading] = useState(false)
-  const [chatUsed, setChatUsed] = useState(() => getLocalChatUsed())
   const [userCtx, setUserCtx] = useState(null)
   const bottomRef = useRef(null)
 
@@ -93,9 +86,8 @@ export default function AIChatView({ k, user, onBack, onLoginClick }) {
 
   const ctxSummary = useMemo(() => summarizeContext(userCtx), [userCtx])
 
-  // Accounts are free and unlimited; only logged-out visitors get a few answers.
-  const chatUnlimited = Boolean(user)
-  const limitExceeded = !chatUnlimited && chatUsed >= FREE_CHAT_LIMIT
+  // Chat needs a (free) account, so the AI budget can be counted per person.
+  const needsLogin = !user
 
   const inputRef = useRef('')
   useEffect(() => { inputRef.current = input }, [input])
@@ -109,8 +101,7 @@ export default function AIChatView({ k, user, onBack, onLoginClick }) {
     const text = inputRef.current.trim()
     if (!text || loading) return
 
-    // Logged-out limit reached → ask them to log in, don't send
-    if (limitExceeded) {
+    if (needsLogin) {
       onLoginClick?.()
       return
     }
@@ -122,20 +113,16 @@ export default function AIChatView({ k, user, onBack, onLoginClick }) {
     setLoading(true)
 
     try {
-      const trimmedHistory = messages.slice(-20)
+      // Only the user's own earlier questions: the server ignores answers
+      // sent back from the browser, and long ones would hit the size cap.
+      const trimmedHistory = messages.filter((m) => m.role === 'user').slice(-10)
       const data = await sendChat({ message: text, history: trimmedHistory, k })
-      setMessages([...updated, { role: 'assistant', content: data.response }])
-      // Track usage locally for free / anonymous users
-      if (!chatUnlimited) {
-        const n = incrementLocalChatUsed()
-        setChatUsed(n)
-      }
+      const content = data.ai_resting ? data.response + AI_RESTING_NOTE : data.response
+      setMessages([...updated, { role: 'assistant', content }])
     } catch (err) {
-      if (err.message?.includes('chat_limit_reached')) {
-        setChatUsed(FREE_CHAT_LIMIT)
-        localStorage.setItem('ct_chat_used', String(FREE_CHAT_LIMIT))
-        setMessages(updated) // rollback optimistic user message
-        onLoginClick?.()
+      if (err.status === 429) {
+        // Daily limit reached: the server's message says when it resets.
+        setMessages([...updated, { role: 'assistant', content: err.message, isError: true }])
       } else {
         setMessages([
           ...updated,
@@ -149,7 +136,7 @@ export default function AIChatView({ k, user, onBack, onLoginClick }) {
     } finally {
       setLoading(false)
     }
-  }, [messages, loading, k, limitExceeded, chatUnlimited]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [messages, loading, k, needsLogin]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const handleInputChange = useCallback((e) => setInput(e.target.value), [])
 
@@ -158,9 +145,7 @@ export default function AIChatView({ k, user, onBack, onLoginClick }) {
   const overLimit = charCount > MAX_CHARS
   const hasInput = useMemo(() => input.trim().length > 0 && !overLimit, [input, overLimit])
 
-  const sendDisabled = loading || !hasInput || limitExceeded
-
-  const freeLeft = Math.max(0, FREE_CHAT_LIMIT - chatUsed)
+  const sendDisabled = loading || !hasInput || needsLogin
 
   return (
     <div className="h-full flex flex-col">
@@ -173,11 +158,6 @@ export default function AIChatView({ k, user, onBack, onLoginClick }) {
           <ArrowLeft size={14} />
           Back
         </button>
-        {!chatUnlimited && (
-          <span className="ml-auto text-[13px] text-ink-muted ct-tnum">
-            {freeLeft} of {FREE_CHAT_LIMIT} free answers left
-          </span>
-        )}
       </div>
 
       <div className="flex-1 overflow-y-auto px-4 md:px-6 py-8">
@@ -226,13 +206,12 @@ export default function AIChatView({ k, user, onBack, onLoginClick }) {
 
       <div className="border-t border-line px-4 md:px-6 py-4 bg-paper">
         <div className="max-w-2xl mx-auto">
-          {limitExceeded && (
+          {needsLogin && (
             <p className="mb-3 text-[14px] text-ink-soft">
-              That was your last free answer.{' '}
               <button type="button" onClick={() => onLoginClick?.()} className="text-accent underline underline-offset-4">
                 Log in
               </button>{' '}
-              to keep asking. Accounts are free.
+              to ask a question. Accounts are free, or try the demo.
             </p>
           )}
 
@@ -241,10 +220,10 @@ export default function AIChatView({ k, user, onBack, onLoginClick }) {
               type="text"
               value={input}
               onChange={handleInputChange}
-              placeholder={limitExceeded ? 'Log in to keep asking' : 'Ask about technique, training, or an injury'}
+              placeholder={needsLogin ? 'Log in to ask' : 'Ask about technique, training, or an injury'}
               aria-label="Your question"
               className="flex-1 bg-card border border-line-strong rounded-md px-3 py-2 text-ink text-base sm:text-[15px] placeholder:text-ink-muted focus:outline-none focus:ring-1 focus:ring-accent focus:border-accent"
-              disabled={loading || limitExceeded}
+              disabled={loading || needsLogin}
               maxLength={MAX_CHARS + 50}
             />
             <button type="submit" disabled={sendDisabled} className="btn-primary shrink-0 disabled:opacity-40 disabled:cursor-not-allowed">

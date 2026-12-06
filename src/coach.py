@@ -1113,6 +1113,8 @@ def _enrich_coach_notes(sessions: list[dict], profile: dict, openai_client: Any)
 
     try:
         for session in sessions[:3]:  # enrich first 3 sessions to limit tokens
+            if not llm.allow_call():
+                break  # app-wide daily ceiling hit: keep the static notes
             prompt = (
                 f"You are an expert climbing coach. Write a 2-sentence motivational coach note "
                 f"for this training session. Be specific, practical, and encouraging."

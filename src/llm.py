@@ -8,6 +8,7 @@ LLM_MODEL overrides the default model for whichever provider is active.
 """
 from __future__ import annotations
 
+import logging
 import os
 from typing import Any
 
@@ -21,6 +22,12 @@ OPENAI_LIGHT_MODEL = "gpt-4o-mini"
 # gpt-oss models reason before answering, and those tokens count against
 # max_tokens. Without headroom a short answer can come back empty.
 _REASONING_HEADROOM = 1024
+
+logger = logging.getLogger(__name__)
+
+# App-wide ceiling on LLM calls per UTC day (chat, plan coach notes, Hub
+# tips together). Keep it under the provider's free daily quota.
+GLOBAL_DAILY_CALLS = int(os.getenv("LLM_GLOBAL_DAILY_CALLS", "500"))
 
 _provider: str | None = None
 _model_override: str | None = None
@@ -63,3 +70,16 @@ def request_options(max_tokens: int, light: bool = False) -> dict[str, Any]:
         return {"model": model, "max_tokens": max_tokens}
     model = _model_override or (OPENAI_LIGHT_MODEL if light else OPENAI_DEFAULT_MODEL)
     return {"model": model, "max_tokens": max_tokens}
+
+
+def allow_call() -> bool:
+    """Count one LLM call against the app-wide daily ceiling.
+
+    False means the ceiling is reached (or the counter can't be read): the
+    caller should use its non-AI fallback instead of calling the model."""
+    from database import consume_global_llm_call  # local: database imports nothing from here
+    try:
+        return consume_global_llm_call(GLOBAL_DAILY_CALLS)
+    except Exception:
+        logger.exception("LLM daily counter unavailable; skipping the model call")
+        return False
