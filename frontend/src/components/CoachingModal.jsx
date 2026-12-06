@@ -62,7 +62,7 @@ export default function CoachingModal({ onClose, user = null }) {
       }
     >
       <p className="ct-body-soft">
-        Send video of your project and I reply with beta, technique fixes, and a training plan built around your weak spots. I climb V13 outside, set at Momentum Houston, and have spent ten years working out what works.
+        Hey, I&apos;m Mathew. I&apos;ve been climbing for nearly a decade, I&apos;ve climbed up to V13 outside, and I set routes for a living, so I spend a lot of my time thinking about why a move isn&apos;t going. I&apos;d love to help with yours.
       </p>
 
       <ul className="mt-4 border-t border-line">

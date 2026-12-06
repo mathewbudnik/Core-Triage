@@ -150,8 +150,9 @@ export default function Landing({ onEnter }) {
           </div>
           <div>
             <p className="ct-body max-w-xl">
-              I&apos;m Mathew. I climb V13 outside, set routes at Momentum Houston, and have spent ten years working out
-              what actually works on the wall. Coaching is for climbers who want a second pair of eyes on a project.
+              I&apos;m Mathew. I&apos;ve been climbing for nearly a decade, I&apos;ve climbed up to V13 outside, and I set
+              routes at Momentum Houston. Helping people work out their projects is my favourite part of climbing, so if
+              you want a second pair of eyes on yours, send it my way.
             </p>
             <ul className="mt-5 max-w-xl">
               {COACHING.map((line) => (

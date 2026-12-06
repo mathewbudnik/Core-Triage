@@ -17,7 +17,7 @@ export default function ChatPicker({ user, onSelectCoach, onSelectAI, onSelectAn
       key: 'coach',
       title: 'Work with me 1:1',
       price: 'By email',
-      body: 'Send video of your project and I reply with beta, training changes, and return-to-climbing calls after an injury. I climb V13 outside and set routes with a USAC certification. Replies within two days.',
+      body: 'I\'ve climbed for nearly a decade, up to V13 outside, and I set routes for a living. Send me a clip of your project and where you get stuck, and I\'ll write back with what I\'d try, what to train, and when it\'s safe to pull hard again if you\'re hurt. Usually within two days.',
       cta: isCoachingSub ? 'Open chat' : 'Get in touch',
       onClick: onSelectCoach,
       primary: true,

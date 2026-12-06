@@ -45,7 +45,7 @@ export default function Sidebar({
       >
         <span className="block text-[13px] font-semibold text-ink">1:1 coaching</span>
         <span className="block text-[12px] text-ink-soft mt-0.5 leading-snug">
-          Video review and a plan from a V13 boulderer.
+          Send me your project. I set routes and climb V13, and I&apos;m happy to help.
         </span>
         <span className="block text-[12px] font-semibold text-accent mt-1 group-hover:underline underline-offset-4">Get in touch</span>
       </button>
