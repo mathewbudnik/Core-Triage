@@ -8,13 +8,13 @@ const INTENSITY_LABELS = {
   7: 'Hard', 8: 'Very hard', 9: 'Maximal', 10: 'Absolute max',
 }
 
-// Severity ramp on the Almanac palette: sage (≤3) → ochre (4-6) → clay (≥7).
+// Severity ramp on the Almanac palette: sage (≤3) → ochre (4-6) → burnt orange (≥7).
 const INTENSITY_HEX = (val) => {
   if (val <= 3) return '#3c7a4e'
   if (val <= 6) return '#c98a12'
-  return '#1b347f'
+  return '#b0562f'
 }
-const INTENSITY_GRADIENT = 'linear-gradient(90deg, #3c7a4e 0%, #c98a12 50%, #1b347f 100%)'
+const INTENSITY_GRADIENT = 'linear-gradient(90deg, #3c7a4e 0%, #c98a12 50%, #b0562f 100%)'
 const SAGE_GRADIENT      = 'linear-gradient(90deg, #2c5e3b 0%, #3c7a4e 100%)'
 
 const cap = (s) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : s)

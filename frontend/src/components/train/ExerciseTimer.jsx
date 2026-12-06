@@ -240,16 +240,16 @@ export default function ExerciseTimer({ block, onClose }) {
   // Color the countdown by phase — Almanac palette accents
   const digitsColor =
     isDone                 ? '#2c5e3b' :           // sage-deep (done / positive)
-    isWork && running      ? '#2747a8' :           // clay (work)
+    isWork && running      ? '#2f7d5b' :           // clay (work)
     isResting && running   ? '#c98a12' :           // ochre during rest
-    isPrep && running      ? '#1b347f' :           // clay-deep during prep
+    isPrep && running      ? '#1f5a40' :           // clay-deep during prep
                               '#1c1a16'             // ink
 
   const phaseColor =
     isDone                 ? '#2c5e3b' :           // sage-deep
-    isWork                 ? '#2747a8' :           // clay
+    isWork                 ? '#2f7d5b' :           // clay
     isResting              ? '#c98a12' :           // ochre
-    isPrep                 ? '#1b347f' :           // clay-deep
+    isPrep                 ? '#1f5a40' :           // clay-deep
                               '#48433a'             // ink-soft
 
   // Subtitle line: "Set 2 / 4" plus optional "Rep 3 / 6" if mid-set
@@ -343,7 +343,7 @@ export default function ExerciseTimer({ block, onClose }) {
           whileTap={!isDone ? { scale: 0.94 } : undefined}
           aria-label={playAriaLabel}
           className={`w-[72px] h-[72px] rounded-full flex items-center justify-center
-                     shadow-[0_4px_16px_rgba(39,71,168,0.30)]
+                     shadow-[0_4px_16px_rgba(47,125,91,0.30)]
                      disabled:opacity-60 ${isDone ? 'bg-ink/10 text-ink-soft' : 'bg-accent text-cream'}`}
         >
           {playIcon}

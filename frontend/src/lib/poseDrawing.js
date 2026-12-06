@@ -47,8 +47,8 @@ const LEGS = [
 // visually). Bumped from the original 4/3/3 — the smaller values were
 // hard to see against textured wall backgrounds.
 const STYLES = {
-  torso:    { color: '#1b347f', lineWidth: 7 },  // clay-deep — central "spine"
-  arms:     { color: '#2747a8', lineWidth: 5 },  // clay
+  torso:    { color: '#1f5a40', lineWidth: 7 },  // clay-deep — central "spine"
+  arms:     { color: '#2f7d5b', lineWidth: 5 },  // clay
   legs:     { color: '#48433a', lineWidth: 5 },  // ink-soft
   landmark: { color: '#1c1a16', radius: 5 },     // ink
 }

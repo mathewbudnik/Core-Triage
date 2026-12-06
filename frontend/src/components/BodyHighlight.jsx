@@ -4,8 +4,8 @@ import { partOf } from '../data/exerciseRegions'
 
 const REST = '#d5cfc7'
 const REST_STROKE = '#9b958d'
-const ON = '#2747a8'
-const ON_STROKE = '#1b347f'
+const ON = '#2f7d5b'
+const ON_STROKE = '#1f5a40'
 
 function Figure({ regions, parts, label }) {
   return (

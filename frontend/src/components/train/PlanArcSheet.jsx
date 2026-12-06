@@ -112,7 +112,7 @@ export default function PlanArcSheet({ open, plan, onClose, onSelectWeek }) {
                   ? <Check size={14} strokeWidth={2.8} className="text-sage-deep" />
                   : status === 'current'
                     ? <span className="w-2.5 h-2.5 rounded-full bg-accent"
-                            style={{ boxShadow: '0 0 8px rgba(27,52,127,0.55)' }} />
+                            style={{ boxShadow: '0 0 8px rgba(31,90,64,0.55)' }} />
                     : <Circle size={12} strokeWidth={2.2} className="text-ink-muted" />
                 const isDeload = (wi + 1) === totalWeeks
                 return (

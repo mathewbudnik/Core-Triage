@@ -30,10 +30,10 @@ const VIEWS = { front: FRONT_REGIONS, back: BACK_REGIONS }
 const COLORS = {
   rest:        '#d5cfc7',
   restStroke:  '#7c7771',
-  hover:       'rgba(39,71,168,0.38)',
-  hoverStroke: '#1b347f',
-  on:          '#2747a8',
-  onStroke:    '#1b347f',
+  hover:       'rgba(47,125,91,0.38)',
+  hoverStroke: '#1f5a40',
+  on:          '#2f7d5b',
+  onStroke:    '#1f5a40',
 }
 
 function BodyDiagram({ selected, onSelect }) {

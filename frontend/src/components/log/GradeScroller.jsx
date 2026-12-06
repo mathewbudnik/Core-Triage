@@ -63,7 +63,7 @@ export default function GradeScroller({ value, onChange, grades = BOULDER_GRADES
               'snap-center shrink-0 grid place-items-center select-none',
               'w-14 h-14 rounded-2xl border text-lg font-extrabold tabular-nums',
               active
-                ? 'bg-accent/15 border-accent/50 text-accent-deep shadow-[0_2px_10px_rgba(27,52,127,0.18)]'
+                ? 'bg-accent/15 border-accent/50 text-accent-deep shadow-[0_2px_10px_rgba(31,90,64,0.18)]'
                 : 'bg-transparent border-line text-ink-muted',
             ].join(' ')}
           >

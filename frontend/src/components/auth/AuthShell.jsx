@@ -18,7 +18,7 @@ import Logo from '../Logo'
  */
 export default function AuthShell({ eyebrow, title, subtitle, children, helper }) {
   return (
-    <div className="min-h-screen flex items-center justify-center px-4 py-10 bg-paper">
+    <div className="min-h-screen flex items-center justify-center px-4 py-10">
       <motion.div
         initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}

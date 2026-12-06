@@ -35,7 +35,7 @@ const LABEL_ANCHORS = ['middle', 'start', 'middle', 'middle', 'end']
 
 const INK = '#1c1a16'
 const CARD = '#fffcf6'
-const ACCENT = '#2747a8'
+const ACCENT = '#2f7d5b'
 const MUTED = '#6b6455'
 
 function pointAt(value, angle, cx, cy, radius) {

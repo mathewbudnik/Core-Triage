@@ -65,7 +65,7 @@ export default function Landing({ onEnter }) {
   const [showCoaching, setShowCoaching] = useState(false)
 
   return (
-    <div className="min-h-screen bg-paper text-ink flex flex-col">
+    <div className="min-h-screen text-ink flex flex-col">
       <nav className="px-5 md:px-12 h-16 flex items-center justify-between border-b border-line-strong">
         <div className="flex items-center gap-2">
           <Logo size={28} dark />

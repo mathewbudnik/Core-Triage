@@ -205,7 +205,7 @@ export default function SessionDetailSheet({ open, session, onClose, onLog }) {
             )}
             <div className="flex items-start justify-between gap-3 mb-3 px-1">
               <div>
-                <p className="ct-eyebrow" style={{ color: '#1b347f' }}>
+                <p className="ct-eyebrow" style={{ color: '#1f5a40' }}>
                   {typeLabel}
                 </p>
                 <h3 className="text-[19px] font-bold -tracking-[0.02em] mt-0.5 text-ink">

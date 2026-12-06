@@ -1,7 +1,7 @@
 import { NavLink } from 'react-router-dom'
 
 /**
- * One sidebar nav row. The active row sits in a topo-blue tinted lens with a
+ * One sidebar nav row. The active row sits in a accent-tinted lens with a
  * filled icon, so the current page reads instantly; inactive rows are ink-soft.
  */
 export default function NavItem({ to, icon: Icon, label, onClick }) {

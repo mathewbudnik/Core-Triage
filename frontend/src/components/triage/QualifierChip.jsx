@@ -18,7 +18,7 @@ const TONE_STYLES = {
   teal:  { bg: 'rgba(60,122,78,0.18)', border: 'rgba(60,122,78,0.40)', text: '#2c5e3b' },
   muted: { bg: 'rgba(141,132,114,0.15)', border: 'rgba(141,132,114,0.30)', text: '#48433a' },
   amber: { bg: 'rgba(201,138,18,0.18)',  border: 'rgba(201,138,18,0.40)',  text: '#9a7820' },
-  coral: { bg: 'rgba(27,52,127,0.15)',  border: 'rgba(27,52,127,0.40)',  text: '#1b347f' },
+  coral: { bg: 'rgba(31,90,64,0.15)',  border: 'rgba(31,90,64,0.40)',  text: '#1f5a40' },
 }
 
 export default function QualifierChip({ qualifier, size = 'md' }) {

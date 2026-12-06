@@ -73,7 +73,7 @@ export default function TrainWeekStrip({ weekDates, plan, loggedDates, selectedD
         ].join(' ')
 
         const tileBg = active
-          ? { background: 'rgba(39,71,168,0.12)' }
+          ? { background: 'rgba(47,125,91,0.12)' }
           : today
             ? {}
             : (hasSess && sessColor && !isRest)
@@ -83,7 +83,7 @@ export default function TrainWeekStrip({ weekDates, plan, loggedDates, selectedD
         const dayLetterClass = (today || active)
           ? 'font-bold' : 'font-semibold'
         const dayLetterStyle = (today || active)
-          ? { color: '#1b347f' }
+          ? { color: '#1f5a40' }
           : { color: 'rgba(141,132,114,0.85)' }
 
         const typeLabel = getSessionTypeLabel(session?.type || session?.session_type)
@@ -105,7 +105,7 @@ export default function TrainWeekStrip({ weekDates, plan, loggedDates, selectedD
           }
           if (active) {
             return (
-              <span className="w-2 h-2 rounded-full" style={{ background: '#1b347f' }} />
+              <span className="w-2 h-2 rounded-full" style={{ background: '#1f5a40' }} />
             )
           }
           if (!isRest) {
@@ -113,7 +113,7 @@ export default function TrainWeekStrip({ weekDates, plan, loggedDates, selectedD
             // ring carries the session-type color.
             return (
               <span className="w-2 h-2 rounded-full border-[1.5px]"
-                    style={{ borderColor: sessColor || '#1b347f' }} />
+                    style={{ borderColor: sessColor || '#1f5a40' }} />
             )
           }
           if (past && isRest) {

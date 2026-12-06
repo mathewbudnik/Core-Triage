@@ -35,7 +35,7 @@ export default function VerifyEmailPage({ onDone }) {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-bg p-4">
+    <div className="min-h-screen flex items-center justify-center p-4">
       <div className="w-full max-w-md bg-panel2 border border-outline rounded-2xl shadow-xl p-8 text-center space-y-5">
         <div className="flex justify-center">
           <Logo />

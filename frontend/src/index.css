@@ -4,14 +4,17 @@
 
 @layer base {
   :root {
-    --color-accent: #2747a8;
+    --color-accent: #2f7d5b;
     --color-accent2: #3c7a4e;
     --color-accent3: #c98a12;
     /* Legacy tier vars, now static: one accent everywhere. */
-    --tier-c: #2747a8;
-    --tier-light: #2747a8;
-    --tier-deep: #1b347f;
-    --tier-glow: rgba(39,71,168,0.18);
+    --tier-c: #2f7d5b;
+    --tier-light: #2f7d5b;
+    --tier-deep: #1f5a40;
+    --tier-glow: rgba(47,125,91,0.18);
+    /* Accent channels for Tailwind's accent colours (logo green). */
+    --ct-accent-rgb: 47 125 91;
+    --ct-accent-deep-rgb: 31 90 64;
   }
 
   * {
@@ -35,18 +38,30 @@
     -webkit-font-smoothing: antialiased;
   }
 
+  /* Contour map behind the whole app, so the frosted glass has something to
+     blur. A fixed layer rather than background-attachment: fixed, which iOS
+     Safari ignores. The square map is sized to cover any viewport. */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: url('/topo.svg') center top / max(1400px, 100vmax) auto no-repeat;
+  }
+
   #root {
     position: relative;
     z-index: 0;
   }
 
   :focus-visible {
-    outline: 2px solid #2747a8;
+    outline: 2px solid #2f7d5b;
     outline-offset: 2px;
   }
 
   ::selection {
-    background: rgba(39,71,168,0.22);
+    background: rgba(47,125,91,0.22);
   }
 
   ::-webkit-scrollbar {
@@ -77,14 +92,21 @@
            bg-accent hover:bg-accent-deep active:scale-[0.97]
            transition-[background-color,transform] duration-150
            disabled:opacity-50 disabled:cursor-not-allowed;
-    box-shadow: inset 0 1px 0 rgba(255,255,255,0.22), 0 4px 12px rgba(39,71,168,0.22);
+    /* Solid accent, lit top edge, slightly shaded bottom edge. */
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.3), inset 0 -1px 0 rgba(0,0,0,0.16),
+                0 1px 0 rgba(31,90,64,0.35), 0 6px 16px rgba(47,125,91,0.26);
   }
 
   .btn-secondary {
     @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full font-medium text-sm text-ink
-           bg-card/70 border border-line-strong
-           hover:border-ink/40 hover:bg-card active:scale-[0.97]
+           border hover:bg-card active:scale-[0.97]
            transition-[background-color,border-color,transform] duration-150;
+    /* Frosted, like the cards. */
+    background-color: rgba(255,252,246,0.6);
+    border-color: rgba(255,255,255,0.8);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.9), 0 2px 8px rgba(28,26,22,0.08);
+    -webkit-backdrop-filter: blur(10px) saturate(160%);
+    backdrop-filter: blur(10px) saturate(160%);
   }
 
   .btn-danger {
@@ -119,22 +141,25 @@
   .ct-answer strong { color: #1c1a16; font-weight: 600; }
   .ct-answer em { color: #6b6455; }
   .ct-answer h3, .ct-answer h4 { font-weight: 650; color: #1c1a16; font-size: 17px; margin-top: 1.1em; }
-  .ct-answer a { color: #2747a8; text-decoration: underline; text-underline-offset: 3px; }
+  .ct-answer a { color: #2f7d5b; text-decoration: underline; text-underline-offset: 3px; }
   .ct-tnum      { font-variant-numeric: tabular-nums; }
 
-  /* Surfaces: milky frosted cards on the warm page. There is nothing moving
-     behind a card, so it gets the frosted fill, bright top edge and soft lift
-     without a backdrop-filter (one less compositing layer per card). */
+  /* Surfaces: milky frosted cards that blur the contour map behind them,
+     with a bright top edge and a soft lift. */
   .ct-surface {
     @apply rounded-xl shadow-frost;
-    background-color: rgba(255,252,246,0.82);
-    border: 1px solid rgba(255,255,255,0.65);
+    background-color: rgba(255,252,246,0.66);
+    border: 1px solid rgba(255,255,255,0.75);
+    -webkit-backdrop-filter: blur(12px) saturate(160%);
+    backdrop-filter: blur(12px) saturate(160%);
   }
 
   .ct-surface-hero {
     @apply rounded-xl shadow-frost;
-    background-color: rgba(255,252,246,0.92);
-    border: 1px solid rgba(255,255,255,0.75);
+    background-color: rgba(255,252,246,0.8);
+    border: 1px solid rgba(255,255,255,0.8);
+    -webkit-backdrop-filter: blur(12px) saturate(160%);
+    backdrop-filter: blur(12px) saturate(160%);
   }
 
   .ct-surface-flat {
@@ -177,6 +202,7 @@
 @media (hover: none) {
   .ct-glass       { -webkit-backdrop-filter: blur(14px) saturate(160%); backdrop-filter: blur(14px) saturate(160%); }
   .ct-glass-sheet { -webkit-backdrop-filter: blur(16px) saturate(170%); backdrop-filter: blur(16px) saturate(170%); }
+  .ct-surface, .ct-surface-hero, .btn-secondary { -webkit-backdrop-filter: blur(8px) saturate(150%); backdrop-filter: blur(8px) saturate(150%); }
   .ct-scrim       { background-color: rgba(28,26,22,0.32); -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
 
@@ -186,7 +212,8 @@
   .ct-glass       { background-color: #f7f3ea; -webkit-backdrop-filter: none; backdrop-filter: none; }
   .ct-glass-sheet { background-color: #fffcf6; -webkit-backdrop-filter: none; backdrop-filter: none; }
   .ct-scrim       { background-color: rgba(28,26,22,0.45); -webkit-backdrop-filter: none; backdrop-filter: none; }
-  .ct-surface, .ct-surface-hero { background-color: #fffcf6; }
+  .ct-surface, .ct-surface-hero { background-color: #fffcf6; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .btn-secondary { background-color: #fffcf6; -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
 
 /* Browsers without backdrop-filter get the same solid fallback. */
@@ -194,6 +221,7 @@
   .ct-glass       { background-color: #f7f3ea; }
   .ct-glass-sheet { background-color: #fffcf6; }
   .ct-scrim       { background-color: rgba(28,26,22,0.45); }
+  .ct-surface, .ct-surface-hero { background-color: rgba(255,252,246,0.9); }
 }
 
 /* Global reduced-motion guard. Pairs with <MotionConfig reducedMotion="user">

@@ -46,7 +46,7 @@ export default function SavedToHistoryBanner({ sessionId }) {
     state === 'undone' ? 'muted' :
                          'teal'
   const styles = {
-    teal:  { border: 'rgba(27,52,127,0.35)', bg: 'rgba(39,71,168,0.12)', icon: '#1b347f' },
+    teal:  { border: 'rgba(31,90,64,0.35)', bg: 'rgba(47,125,91,0.12)', icon: '#1f5a40' },
     muted: { border: 'rgba(141,132,114,0.30)', bg: 'rgba(141,132,114,0.10)', icon: '#6b6455' },
     rose:  { border: 'rgba(176,74,58,0.40)', bg: 'rgba(176,74,58,0.10)', icon: '#b0492f' },
   }[tone]

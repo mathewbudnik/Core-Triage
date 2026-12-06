@@ -38,7 +38,7 @@ export default function AppShell({
   const closeDrawer = () => onSidebarToggle?.(false)
 
   return (
-    <div className="min-h-screen bg-bg flex">
+    <div className="min-h-screen flex">
       {/* Mobile drawer scrim */}
       {sidebarOpen && (
         <div

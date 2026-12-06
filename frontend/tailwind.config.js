@@ -11,7 +11,7 @@ export default {
         mono:  ['"JetBrains Mono Variable"', '"JetBrains Mono"', 'ui-monospace', 'monospace'],
       },
       // Frosted paper palette: a warm off-white page, milky frosted cards,
-      // near-black ink, one topo-blue accent. Keep in sync with
+      // near-black ink, a logo-green accent and burnt orange. Keep in sync with
       // styles/brand-tokens.css.
       colors: {
         paper:  '#f2ede2',  bg: '#f2ede2',
@@ -24,7 +24,11 @@ export default {
         cream:  '#fffdf8',          // text on coloured fills
         line:   'rgba(28,26,22,0.10)',
         'line-strong': 'rgba(28,26,22,0.18)',
-        accent: '#2747a8',  'accent-deep': '#1b347f',  'accent-tint': 'rgba(39,71,168,0.10)',
+        // Accent channels live in index.css (:root --ct-accent-rgb) so the
+        // whole app re-themes from one place.
+        accent: 'rgb(var(--ct-accent-rgb) / <alpha-value>)',
+        'accent-deep': 'rgb(var(--ct-accent-deep-rgb) / <alpha-value>)',
+        'accent-tint': 'rgb(var(--ct-accent-rgb) / 0.10)',
         sage:   '#3c7a4e',  'sage-deep': '#2c5e3b',  accent2: '#3c7a4e',
         ochre:  '#c98a12',  accent3: '#c98a12',
         danger: '#b8321f',

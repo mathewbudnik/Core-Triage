@@ -121,7 +121,7 @@ export default function TrainMonthGrid({ year, monthIndex, plan, loggedDates, se
           ].join(' ')
 
           const tileBg = isSelected
-            ? { background: 'rgba(39,71,168,0.12)' }
+            ? { background: 'rgba(47,125,91,0.12)' }
             : (isToday && !cell.outside)
               ? undefined
               : (hasSession && sessColor && !isRest && !cell.outside)
@@ -129,7 +129,7 @@ export default function TrainMonthGrid({ year, monthIndex, plan, loggedDates, se
                 : undefined
 
           const todayStyle = (isToday && !isSelected && !cell.outside)
-            ? { color: '#1b347f' }
+            ? { color: '#1f5a40' }
             : undefined
 
           const indicator = (() => {
@@ -140,12 +140,12 @@ export default function TrainMonthGrid({ year, monthIndex, plan, loggedDates, se
               return <Check size={11} strokeWidth={3} className="text-sage-deep" />
             }
             if (isSelected) {
-              return <span className="w-2 h-2 rounded-full" style={{ background: '#1b347f' }} />
+              return <span className="w-2 h-2 rounded-full" style={{ background: '#1f5a40' }} />
             }
             if (!isRest) {
               return (
                 <span className="w-2 h-2 rounded-full border-[1.5px]"
-                      style={{ borderColor: sessColor || '#1b347f' }} />
+                      style={{ borderColor: sessColor || '#1f5a40' }} />
               )
             }
             if (past && isRest) {
