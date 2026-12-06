@@ -1,6 +1,8 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { Check, ChevronDown } from '../icons'
 import { buildExerciseVideoUrl } from '../data/exercises'
+import { exerciseParts } from '../data/exerciseRegions'
+import BodyHighlight from './BodyHighlight'
 
 /**
  * One rehab exercise as a ruled row. The checkbox marks it done for today;
@@ -9,11 +11,13 @@ import { buildExerciseVideoUrl } from '../data/exercises'
  *
  * Props:
  *   exercise: { name, area, sets, reps, frequency, feel, red_flags, progression_trigger }
+ *   region:   triage area the plan is for, used when `area` names no body part
  *   checked:  boolean
  *   onToggle: () => void
  */
-export default function RecoverExerciseCard({ exercise, checked, onToggle }) {
+export default function RecoverExerciseCard({ exercise, region, checked, onToggle }) {
   const [open, setOpen] = useState(false)
+  const parts = useMemo(() => exerciseParts(exercise, region), [exercise, region])
   const dose = `${exercise.sets} sets of ${exercise.reps}${exercise.frequency ? `, ${exercise.frequency}` : ''}`
 
   return (
@@ -52,6 +56,15 @@ export default function RecoverExerciseCard({ exercise, checked, onToggle }) {
 
       {open && (
         <dl className="pl-9 pb-4 space-y-2 text-[14px] leading-relaxed">
+          <div className="flex items-center gap-4 pb-1">
+            <BodyHighlight parts={parts} className="h-28 shrink-0" />
+            {exercise.area && (
+              <div>
+                <dt className="font-semibold text-ink">Works</dt>
+                <dd className="text-ink-soft">{exercise.area}</dd>
+              </div>
+            )}
+          </div>
           {exercise.feel && (
             <div>
               <dt className="font-semibold text-sage-deep">Should feel</dt>

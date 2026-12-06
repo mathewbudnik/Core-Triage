@@ -87,6 +87,7 @@ export default function RecoverActiveView({
                 <RecoverExerciseCard
                   key={ex._key}
                   exercise={ex}
+                  region={region}
                   checked={checked.has(ex._key)}
                   onToggle={() => onToggle(ex._key, region, phase)}
                 />
