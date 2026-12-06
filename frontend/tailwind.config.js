@@ -38,12 +38,35 @@ export default {
           technique: '#4f7f3a', mobility: '#8e4f86',
         },
       },
-      // Softer, rounder corners across the app.
+      // The type steps from docs/superpowers/specs/2026-12-06-design-language.md.
+      // xs, sm and base keep Tailwind's 12, 14 and 16 (16 stops iOS zooming
+      // into inputs); the larger names snap to the scale.
+      fontSize: {
+        lg:    ['17px', { lineHeight: '1.3' }],
+        xl:    ['21px', { lineHeight: '1.2' }],
+        '2xl': ['28px', { lineHeight: '1.1' }],
+        '3xl': ['34px', { lineHeight: '1.05' }],
+        '4xl': ['40px', { lineHeight: '1.05' }],
+      },
+      // Motion tokens, matching lib/motion.js. Plain `transition` classes
+      // get the quick timing and the ease-out curve by default.
+      transitionDuration: {
+        DEFAULT: '180ms',
+        instant: '120ms',
+        quick: '180ms',
+        standard: '240ms',
+      },
+      transitionTimingFunction: {
+        DEFAULT: 'cubic-bezier(0.22, 1, 0.36, 1)',
+        out: 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+      // Three radii by level: 12 for inner items, 20 for cards and photos,
+      // 28 for sheets. Pills use rounded-full.
       borderRadius: {
-        md:   '10px',
-        lg:   '16px',
+        md:   '12px',
+        lg:   '12px',
         xl:   '20px',
-        '2xl': '24px',
+        '2xl': '20px',
         '3xl': '28px',
       },
       boxShadow: {

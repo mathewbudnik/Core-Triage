@@ -84,13 +84,13 @@
        focused inputs. Desktop uses text-sm. */
     @apply w-full bg-card border border-line-strong rounded-md px-3 py-2 text-ink text-base sm:text-sm
            focus:outline-none focus:ring-2 focus:ring-accent/30 focus:border-accent
-           transition-colors duration-150;
+           transition-colors duration-quick;
   }
 
   .btn-primary {
     @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full font-semibold text-sm text-cream
            bg-accent hover:bg-accent-deep active:scale-[0.97]
-           transition-[background-color,transform] duration-150
+           transition-[background-color,transform] duration-quick
            disabled:opacity-50 disabled:cursor-not-allowed;
     /* Solid accent, lit top edge, slightly shaded bottom edge. */
     box-shadow: inset 0 1px 0 rgba(255,255,255,0.3), inset 0 -1px 0 rgba(0,0,0,0.16),
@@ -100,7 +100,7 @@
   .btn-secondary {
     @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full font-medium text-sm text-ink
            border hover:bg-card active:scale-[0.97]
-           transition-[background-color,border-color,transform] duration-150;
+           transition-[background-color,border-color,transform] duration-quick;
     /* Frosted, like the cards. */
     background-color: rgba(255,252,246,0.6);
     border-color: rgba(255,255,255,0.8);
@@ -113,7 +113,7 @@
     @apply px-4 py-2 rounded-full font-medium text-sm text-danger
            bg-transparent border border-danger/40
            hover:bg-danger/10
-           transition-colors duration-150;
+           transition-colors duration-quick;
   }
 
   .card {
@@ -126,11 +126,12 @@
 
   /* Type roles. Section labels are plain sentence-case text, not tracked caps. */
   .ct-eyebrow   { font-size: 13px; font-weight: 600; line-height: 1.3; color: #48433a; }
-  .ct-title     { font-size: 18px; font-weight: 650; letter-spacing: -0.015em; color: #1c1a16; }
+  .ct-title     { font-size: 17px; font-weight: 650; line-height: 1.3; letter-spacing: -0.015em; color: #1c1a16; }
   .ct-display   { font-size: 34px; font-weight: 750; letter-spacing: -0.035em; line-height: 1.05; color: #1c1a16; }
-  .ct-stat-num  { font-size: 32px; font-weight: 750; letter-spacing: -0.035em; line-height: 1; color: #1c1a16; font-variant-numeric: tabular-nums lining-nums; }
+  @media (min-width: 768px) { .ct-display { font-size: 40px; } }
+  .ct-stat-num  { font-size: 34px; font-weight: 750; letter-spacing: -0.035em; line-height: 1; color: #1c1a16; font-variant-numeric: tabular-nums lining-nums; }
   .ct-body      { font-size: 15px; color: #1c1a16; line-height: 1.55; }
-  .ct-body-soft { font-size: 14px; color: #48433a; line-height: 1.55; }
+  .ct-body-soft { font-size: 14px; color: #48433a; line-height: 1.5; }
   .ct-meta      { font-size: 13px; color: #6b6455; }
 
   /* Assistant answers (markdown). No typography plugin, so the basics live here. */

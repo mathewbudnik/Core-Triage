@@ -2,6 +2,7 @@ import { useState, useEffect, useRef, useCallback } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Send, Loader2, LogIn } from '../icons'
 import { getCoachThread, sendCoachMessage } from '../api'
+import { TIMING } from '../lib/motion'
 
 const COACH_EMAIL = 'mathewbudnik@gmail.com'
 
@@ -11,7 +12,7 @@ function Message({ msg }) {
     <motion.div
       initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.18 }}
+      transition={TIMING.quick}
       className={`flex gap-3 ${isCoach ? 'justify-start' : 'justify-end'}`}
     >
       {isCoach && (
@@ -174,13 +175,13 @@ export default function CoachChat({ user, onLoginClick }) {
             value={input}
             onChange={(e) => setInput(e.target.value)}
             placeholder="Message your coach…"
-            className="flex-1 bg-card border border-line-strong rounded-lg px-3 py-2 text-ink text-base sm:text-sm placeholder:text-ink-muted focus:outline-none focus:ring-1 focus:ring-accent focus:border-accent transition-colors duration-200"
+            className="flex-1 bg-card border border-line-strong rounded-lg px-3 py-2 text-ink text-base sm:text-sm placeholder:text-ink-muted focus:outline-none focus:ring-1 focus:ring-accent focus:border-accent transition-colors duration-quick"
             disabled={sending}
           />
           <button
             type="submit"
             disabled={sending || !input.trim()}
-            className="flex items-center gap-2 shrink-0 px-5 py-2.5 rounded-lg font-semibold text-sm bg-accent text-cream hover:brightness-105 active:brightness-95 transition-all duration-200 disabled:opacity-40 disabled:cursor-not-allowed"
+            className="flex items-center gap-2 shrink-0 px-5 py-2.5 rounded-lg font-semibold text-sm bg-accent text-cream hover:brightness-105 active:brightness-95 transition-all duration-quick disabled:opacity-40 disabled:cursor-not-allowed"
           >
             {sending ? <Loader2 size={15} className="animate-spin" /> : <Send size={15} />}
             Send

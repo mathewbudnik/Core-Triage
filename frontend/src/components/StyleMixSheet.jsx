@@ -70,7 +70,7 @@ export default function StyleMixSheet({ open, profile, onClose }) {
             <div className="flex items-start justify-between gap-3 mb-3 px-1">
               <div>
                 <p className="ct-eyebrow" style={{ color: 'var(--tier-light)' }}>Style mix</p>
-                <h3 className="text-[19px] font-extrabold -tracking-[0.02em] mt-0.5">Last 30 days</h3>
+                <h3 className="text-[21px] font-extrabold -tracking-[0.02em] mt-0.5">Last 30 days</h3>
                 <p className="text-[13px] font-bold text-muted mt-1 tabular-nums">
                   {profile?.total || 0} tagged climb{(profile?.total || 0) === 1 ? '' : 's'}
                 </p>
@@ -103,13 +103,13 @@ export default function StyleMixSheet({ open, profile, onClose }) {
                       <div className="flex items-center gap-2.5 min-w-0">
                         <span className="w-2.5 h-2.5 rounded-full shrink-0"
                               style={{ background: tone.c }} />
-                        <span className="text-[13.5px] font-extrabold leading-tight"
+                        <span className="text-[13px] font-extrabold leading-tight"
                               style={{ color: tone.light }}>
                           {getStyleLabel(s)}
                         </span>
                       </div>
                       <div className="text-right">
-                        <p className="text-[13.5px] font-extrabold tabular-nums">
+                        <p className="text-[13px] font-extrabold tabular-nums">
                           {profile?.pct[s] || 0}%
                         </p>
                         <p className="text-[12px] font-bold text-muted tabular-nums">

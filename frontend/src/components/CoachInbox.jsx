@@ -9,7 +9,7 @@ function ThreadRow({ thread, selected, onClick }) {
   return (
     <button
       onClick={onClick}
-      className={`w-full text-left px-4 py-3 border-b border-line transition-colors duration-150 ${
+      className={`w-full text-left px-4 py-3 border-b border-line transition-colors duration-quick ${
         selected ? 'bg-accent/12 border-l-2 border-l-accent' : 'hover:bg-card'
       }`}
     >
@@ -254,13 +254,13 @@ export default function CoachInbox() {
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
                   placeholder={`Reply to ${selectedThread.email}…`}
-                  className="flex-1 bg-card border border-line-strong rounded-lg px-3 py-2 text-ink text-base sm:text-sm placeholder:text-ink-muted focus:outline-none focus:ring-1 focus:ring-accent focus:border-accent transition-colors duration-200"
+                  className="flex-1 bg-card border border-line-strong rounded-lg px-3 py-2 text-ink text-base sm:text-sm placeholder:text-ink-muted focus:outline-none focus:ring-1 focus:ring-accent focus:border-accent transition-colors duration-quick"
                   disabled={sending}
                 />
                 <button
                   type="submit"
                   disabled={sending || !input.trim()}
-                  className="flex items-center gap-2 shrink-0 px-5 py-2.5 rounded-lg font-semibold text-sm bg-accent text-cream hover:brightness-105 active:brightness-95 transition-all duration-200 disabled:opacity-40 disabled:cursor-not-allowed"
+                  className="flex items-center gap-2 shrink-0 px-5 py-2.5 rounded-lg font-semibold text-sm bg-accent text-cream hover:brightness-105 active:brightness-95 transition-all duration-quick disabled:opacity-40 disabled:cursor-not-allowed"
                 >
                   {sending ? <Loader2 size={15} className="animate-spin" /> : <Send size={15} />}
                   Send

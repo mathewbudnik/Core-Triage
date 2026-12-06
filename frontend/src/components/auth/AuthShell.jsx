@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion'
 import Logo from '../Logo'
+import { TIMING } from '../../lib/motion'
 
 /**
  * Shared wrapper for /forgot-password and /reset-password.
@@ -22,13 +23,13 @@ export default function AuthShell({ eyebrow, title, subtitle, children, helper }
       <motion.div
         initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.25, ease: [0.2, 0.7, 0.2, 1] }}
+        transition={TIMING.standard}
         className="relative w-full max-w-md bg-card border border-line-strong rounded-lg p-8 sm:p-9"
       >
         {/* Brand row */}
         <div className="relative flex items-center gap-2.5 mb-7">
           <Logo size={28} dark />
-          <span className="font-bold text-[19px]">CoreTriage</span>
+          <span className="font-bold text-[21px]">CoreTriage</span>
         </div>
 
         <div className="relative">
@@ -38,7 +39,7 @@ export default function AuthShell({ eyebrow, title, subtitle, children, helper }
             </div>
           )}
           {title && (
-            <h1 className="text-[26px] font-extrabold leading-tight tracking-tight text-ink mb-2">
+            <h1 className="text-[28px] font-extrabold leading-tight tracking-tight text-ink mb-2">
               {title}
             </h1>
           )}

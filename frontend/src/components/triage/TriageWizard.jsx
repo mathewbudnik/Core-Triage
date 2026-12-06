@@ -13,6 +13,7 @@ import TriageDifferentials from './TriageDifferentials'
 import TriageAnswersStrip from './TriageAnswersStrip'
 import TriageActionsBar from './TriageActionsBar'
 import DiagnosisSkeleton from './DiagnosisSkeleton'
+import { TIMING } from '../../lib/motion'
 
 // Section order. Finger gets an extra `fingerDetails` step between mechanism
 // and pain — captures which finger, palm-side location (A2 vs A4), and grip
@@ -185,7 +186,7 @@ export default function TriageWizard({
         {states.onset === 'passed' ? (
           <motion.div key="onset-summary" layout
                       initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-                      transition={{ duration: 0.18 }}>
+                      transition={TIMING.quick}>
             <TriageSummaryPill
               label="Onset"
               value={form.onset}
@@ -208,7 +209,7 @@ export default function TriageWizard({
         {states.mechanism === 'passed' ? (
           <motion.div key="mech-summary" layout
                       initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-                      transition={{ duration: 0.18 }}>
+                      transition={TIMING.quick}>
             <TriageSummaryPill
               label="Mechanism"
               value={form.mechanism}
@@ -233,7 +234,7 @@ export default function TriageWizard({
           states.fingerDetails === 'passed' ? (
             <motion.div key="fd-summary" layout
                         initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-                        transition={{ duration: 0.18 }}>
+                        transition={TIMING.quick}>
               <TriageSummaryPill
                 label="Finger details"
                 value={fingerSummaryValue || 'Skipped'}
@@ -265,7 +266,7 @@ export default function TriageWizard({
         {states.pain === 'passed' ? (
           <motion.div key="pain-summary" layout
                       initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-                      transition={{ duration: 0.18 }}>
+                      transition={TIMING.quick}>
             <TriageSummaryPill
               label="Pain"
               value={`${form.severity}/10`}

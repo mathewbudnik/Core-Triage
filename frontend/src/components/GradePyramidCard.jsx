@@ -19,7 +19,7 @@ function PyramidRow({ grade, s, f, p, maxRowTotal }) {
       <span className="text-[15px] font-bold text-ink ct-tnum">{grade}</span>
       <div className="h-4 bg-ink/[0.06] rounded-[2px] overflow-hidden">
         {total > 0 && (
-          <div className="h-full flex transition-[width] duration-300" style={{ width: `${barPct}%` }}>
+          <div className="h-full flex transition-[width] duration-standard" style={{ width: `${barPct}%` }}>
             {f > 0 && <span className="h-full" style={{ width: `${flashPct}%`, background: '#c98a12' }} />}
             <span className="h-full flex-1" style={{ background: token.c }} />
           </div>

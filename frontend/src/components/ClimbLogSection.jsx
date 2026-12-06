@@ -5,6 +5,7 @@ import GradeCounterRow from './GradeCounterRow'
 import StyleChipStrip from './StyleChipStrip'
 import { STYLE_ORDER } from '../lib/styleColors'
 import { getActiveStyle, setActiveStyle } from '../lib/styleStore'
+import { TIMING } from '../lib/motion'
 
 const V_GRADES   = Array.from({ length: 18 }, (_, i) => `V${i}`)
 const YDS_GRADES = [
@@ -90,7 +91,7 @@ export default function ClimbLogSection({ value, onChange, defaultTab = 'boulder
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.15 }}
+            transition={TIMING.quick}
             className="overflow-hidden"
           >
             <div className="px-3 pb-3 space-y-3">

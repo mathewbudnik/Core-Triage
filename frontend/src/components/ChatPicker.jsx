@@ -1,3 +1,5 @@
+import Photo from './ui/Photo'
+
 /**
  * Coach tab landing: three ways to get help, as ruled rows.
  *
@@ -40,6 +42,7 @@ export default function ChatPicker({ user, onSelectCoach, onSelectAI, onSelectAn
 
   return (
     <div className="px-4 md:px-8 py-6 md:py-10 max-w-5xl mx-auto text-ink">
+      <Photo name="coach" className="mb-8" />
       <h1 className="ct-display">Get help with your climbing.</h1>
       <p className="ct-body mt-3 max-w-xl">Pick one. You can come back and switch any time.</p>
 

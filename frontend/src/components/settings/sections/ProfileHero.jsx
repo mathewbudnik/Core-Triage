@@ -160,7 +160,7 @@ function Stat({ value, label }) {
   return (
     <div className="border-t border-line-strong pt-2">
       <div className="text-[13px] text-ink-muted">{label}</div>
-      <div className="text-[24px] font-bold text-ink mt-0.5 ct-tnum">{value}</div>
+      <div className="text-[28px] font-bold text-ink mt-0.5 ct-tnum">{value}</div>
     </div>
   )
 }

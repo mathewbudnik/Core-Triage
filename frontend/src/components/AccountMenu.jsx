@@ -7,6 +7,7 @@ import { useNavigate } from 'react-router-dom'
 import { getMe } from '../api'
 import AvatarChip from './AvatarChip'
 import AvatarPickerModal from './AvatarPickerModal'
+import { TIMING } from '../lib/motion'
 
 // Only the coach account gets a badge; everyone else is on the same free plan.
 const COACH_BADGE = { bg: 'rgba(201,138,18,0.18)', border: 'rgba(154,123,58,0.35)', text: '#9a7b3a', label: 'Coach' }
@@ -62,7 +63,7 @@ export default function AccountMenu({ user, onUserChange, onLogout, onToast }) {
         <span className="hidden sm:inline max-w-[120px] truncate font-medium">
           {user.display_name || user.email}
         </span>
-        <ChevronDown size={12} className={`transition-transform duration-150 mr-1 ${open ? 'rotate-180' : ''}`} />
+        <ChevronDown size={12} className={`transition-transform duration-quick mr-1 ${open ? 'rotate-180' : ''}`} />
       </button>
 
       <AnimatePresence>
@@ -71,7 +72,7 @@ export default function AccountMenu({ user, onUserChange, onLogout, onToast }) {
             initial={{ opacity: 0, y: -4, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.18, ease: [0.2, 0.7, 0.2, 1] }}
+            transition={TIMING.quick}
             style={{ transformOrigin: 'top right' }}
             role="menu"
             className="absolute right-0 top-full mt-2 w-72 max-w-[calc(100vw-1rem)] ct-glass-sheet bg-card rounded-2xl z-50 overflow-hidden"

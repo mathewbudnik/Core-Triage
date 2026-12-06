@@ -6,6 +6,7 @@ import {
 import { useHubData } from '../hooks/useHubData'
 import { tokenForGrade } from '../lib/tier'
 import Pentagon from './identity/Pentagon'
+import Photo from './ui/Photo'
 import IdentityLabel from './identity/IdentityLabel'
 import PentagonMorphTimeline from './identity/PentagonMorphTimeline'
 import HubStyleStrip from './hub/HubStyleStrip'
@@ -40,7 +41,7 @@ function Stat({ label, value, unit }) {
   return (
     <div className="py-3 pr-4">
       <dt className="text-[13px] text-ink-muted">{label}</dt>
-      <dd className="mt-1 text-[26px] font-semibold tracking-[-0.02em] leading-none text-ink ct-tnum">
+      <dd className="mt-1 text-[28px] font-semibold tracking-[-0.02em] leading-none text-ink ct-tnum">
         {value}
         {unit && <span className="ml-1 font-sans text-[13px] text-ink-muted">{unit}</span>}
       </dd>
@@ -57,7 +58,7 @@ function RecentSends({ sends }) {
       {sends.map((s, i) => (
         <li key={`${s.sentAt}-${i}`} className="flex items-center gap-3 py-2.5 border-b border-line last:border-b-0">
           <span className="w-2.5 h-5 rounded-[2px] shrink-0" style={{ background: gradeColor(s.grade) }} aria-hidden="true" />
-          <span className="text-[18px] font-bold text-ink w-14 ct-tnum">{s.grade}</span>
+          <span className="text-[17px] font-bold text-ink w-14 ct-tnum">{s.grade}</span>
           <span className="ml-auto text-[13px] text-ink-muted ct-tnum">{shortDate(s.sentAt)}</span>
         </li>
       ))}
@@ -107,6 +108,7 @@ export default function HubTab({ user, onLoginClick }) {
   if (!user) {
     return (
       <div className="px-4 md:px-8 py-10 max-w-2xl mx-auto">
+        <Photo name="home" className="mb-8" />
         <h1 className="ct-display">Something hurt on the wall?</h1>
         <p className="ct-body mt-4 max-w-lg">
           Run a five-question injury screen and get a likely cause, warning signs, and a phased rehab plan.
@@ -143,6 +145,7 @@ export default function HubTab({ user, onLoginClick }) {
 
   return (
     <div className="px-4 md:px-8 py-6 md:py-10 max-w-5xl mx-auto text-ink">
+      <Photo name="home" className="mb-8" />
       <section className="grid md:grid-cols-[auto,1fr] gap-6 md:gap-12 items-center">
         <div className="mx-auto md:mx-0">
           <Pentagon axes={state?.pentagon} size={220} tier={state?.tier} showLabels showValues animate />
@@ -155,9 +158,9 @@ export default function HubTab({ user, onLoginClick }) {
               {apex}
             </p>
           ) : state ? (
-            <p className="font-bold text-[32px] md:text-[40px] leading-tight mt-1">Nothing logged yet</p>
+            <p className="font-bold text-[34px] md:text-[40px] leading-tight mt-1">Nothing logged yet</p>
           ) : (
-            <p className="font-bold text-[32px] md:text-[40px] leading-tight mt-1 text-ink-muted" aria-busy="true">&nbsp;</p>
+            <p className="font-bold text-[34px] md:text-[40px] leading-tight mt-1 text-ink-muted" aria-busy="true">&nbsp;</p>
           )}
           <div className="mt-3">
             <IdentityLabel axes={state?.pentagon} recentSends={state?.recent_sends} variant="inline" />

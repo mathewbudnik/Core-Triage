@@ -140,7 +140,7 @@ export default function TopTakeaway({ finding, thumbnail, onJumpTo, onFocusFindi
             {expanded ? 'Hide details' : 'What this means'}
             <ChevronDown
               size={12}
-              className={`transition-transform duration-200 ${expanded ? 'rotate-180' : ''}`}
+              className={`transition-transform duration-quick ${expanded ? 'rotate-180' : ''}`}
             />
           </button>
         )}

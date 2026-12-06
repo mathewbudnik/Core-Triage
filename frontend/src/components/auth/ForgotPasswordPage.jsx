@@ -4,6 +4,7 @@ import { Info, AlertTriangle, ExternalLink, Mail } from '../../icons'
 import { motion } from 'framer-motion'
 import AuthShell from './AuthShell'
 import { forgotPassword } from '../../api'
+import { TIMING } from '../../lib/motion'
 
 export default function ForgotPasswordPage() {
   const [params] = useSearchParams()
@@ -44,7 +45,7 @@ export default function ForgotPasswordPage() {
         <motion.div
           initial={{ scale: 0.92, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
-          transition={{ duration: 0.3, ease: [0.2, 0.7, 0.2, 1] }}
+          transition={TIMING.standard}
           className="mx-auto mb-5 flex items-center justify-center w-16 h-16 rounded-2xl border border-accent/40 text-accent-deep relative"
         >
           <Mail size={28} strokeWidth={2.5} />

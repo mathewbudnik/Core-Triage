@@ -4,6 +4,7 @@ import { ChevronDown, CheckCircle2, XCircle, Hand, AlertTriangle, Activity } fro
 import BucketSources from './triage/BucketSources'
 import QualifierChip from './triage/QualifierChip'
 import { splitBucketTitle } from '../lib/qualifierGlossary'
+import { TIMING } from '../lib/motion'
 
 // Section-name → icon + tone. Lets us treat the API's plan dict generically
 // while still giving each section a recognisable feel. Unknown sections fall
@@ -162,7 +163,7 @@ export function ResultsHero({ result, form }) {
       {(() => {
         const { baseTitle, qualifier } = splitBucketTitle(title)
         return (
-          <h3 className="text-[24px] font-bold text-ink leading-tight mt-1 flex items-baseline flex-wrap gap-x-2 gap-y-1">
+          <h3 className="text-[28px] font-bold text-ink leading-tight mt-1 flex items-baseline flex-wrap gap-x-2 gap-y-1">
             <span>{baseTitle}</span>
             {qualifier && <QualifierChip qualifier={qualifier} />}
           </h3>
@@ -204,7 +205,7 @@ export function ResultsHero({ result, form }) {
                 initial={{ height: 0, opacity: 0 }}
                 animate={{ height: 'auto', opacity: 1 }}
                 exit={{ height: 0, opacity: 0 }}
-                transition={{ duration: 0.18 }}
+                transition={TIMING.quick}
                 className="overflow-hidden"
               >
                 <BucketDetail bucket={topBucket} isPrimary />
@@ -231,7 +232,7 @@ export function OtherPossibilities({ buckets }) {
   }
   return (
     <div className="pt-4 border-t border-line-strong">
-      <h4 className="text-[19px] font-bold mb-1">Also possible</h4>
+      <h4 className="text-[21px] font-bold mb-1">Also possible</h4>
       <div>
         {others.map((b, i) => {
           const hasDetail = (b.matches_if && b.matches_if.length > 0)
@@ -281,7 +282,7 @@ export function OtherPossibilities({ buckets }) {
                     initial={{ height: 0, opacity: 0 }}
                     animate={{ height: 'auto', opacity: 1 }}
                     exit={{ height: 0, opacity: 0 }}
-                    transition={{ duration: 0.18 }}
+                    transition={TIMING.quick}
                     className="overflow-hidden"
                   >
                     <BucketDetail bucket={b} />
@@ -308,7 +309,7 @@ export function ActionPlan({ plan }) {
   if (entries.length === 0) return null
   return (
     <div className="pt-4 border-t border-line-strong">
-      <h4 className="text-[19px] font-bold mb-3">What to do</h4>
+      <h4 className="text-[21px] font-bold mb-3">What to do</h4>
       <div className="space-y-5">
         {entries.map(([section, items]) => {
           const theme = PLAN_SECTION_THEMES[section] ?? PLAN_SECTION_THEMES.default
@@ -368,16 +369,16 @@ export default function TriageDiagnosis({ result, form, revealMode = 'instant' }
       animate="visible"
       variants={{
         hidden:  { opacity: 1 },
-        visible: { opacity: 1, transition: { staggerChildren: 0.25, delayChildren: 0.05 } },
+        visible: { opacity: 1, transition: { staggerChildren: 0.08 } },
       }}
     >
-      <motion.div variants={{ hidden: { opacity: 0, y: 18 }, visible: { opacity: 1, y: 0, transition: { duration: 0.38, ease: [0.2, 0.7, 0.2, 1] } } }}>
+      <motion.div variants={{ hidden: { opacity: 0, y: 8 }, visible: { opacity: 1, y: 0, transition: TIMING.standard } }}>
         <ResultsHero result={result} form={form} />
       </motion.div>
-      <motion.div variants={{ hidden: { opacity: 0, y: 12 }, visible: { opacity: 1, y: 0, transition: { duration: 0.32, ease: [0.2, 0.7, 0.2, 1] } } }}>
+      <motion.div variants={{ hidden: { opacity: 0, y: 8 }, visible: { opacity: 1, y: 0, transition: TIMING.standard } }}>
         <ActionPlan plan={result.plan} />
       </motion.div>
-      <motion.div variants={{ hidden: { opacity: 0, y: 12 }, visible: { opacity: 1, y: 0, transition: { duration: 0.32, ease: [0.2, 0.7, 0.2, 1] } } }}>
+      <motion.div variants={{ hidden: { opacity: 0, y: 8 }, visible: { opacity: 1, y: 0, transition: TIMING.standard } }}>
         <OtherPossibilities buckets={result.buckets} />
       </motion.div>
     </motion.div>

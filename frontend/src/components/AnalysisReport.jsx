@@ -417,7 +417,7 @@ function FindingCard({ finding, thumbnail, onJumpTo, onFocusFinding, feedback, o
         <span className="flex-shrink-0 text-ink-muted mt-1">
           <ChevronDown
             size={16}
-            className={`transition-transform duration-200 ${expanded ? 'rotate-180' : ''}`}
+            className={`transition-transform duration-quick ${expanded ? 'rotate-180' : ''}`}
           />
         </span>
       </button>

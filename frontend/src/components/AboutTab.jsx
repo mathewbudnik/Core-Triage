@@ -11,6 +11,18 @@ const TOOLS = [
 
 const AREAS = 'Fingers, wrist, elbow, triceps, shoulder, chest, abs, upper back, lats, lower back, hip, glutes, hamstrings, knee, calves, ankle, and neck.'
 
+// [photographer, Unsplash photo id] for every photo in public/photos.
+const PHOTO_CREDITS = [
+  ['Steve Bruce', 'FQFHQMkzWG0'],
+  ['Yns Plt', 'NY1D4Zni7fc'],
+  ['Nathan Cima', 'TDhpTIK-neM'],
+  ['Vitaly Gariev', 'Km9cnXC7Jcc'],
+  ['Brook Anderson', 'E8E49136fas'],
+  ['Iori Ikeda', '-EMLyS1qQmM'],
+  ['Chaewool Kim', 'eg11e3Sf9uA'],
+  ['Madeline Liu', '8pYVLSL9c5Q'],
+]
+
 export default function AboutTab() {
   return (
     <div className="px-4 md:px-8 py-6 md:py-10 max-w-3xl mx-auto text-ink">
@@ -74,6 +86,21 @@ export default function AboutTab() {
           </div>
         </section>
       )}
+
+      <section className="ct-section mt-10">
+        <h2 className="text-[21px] font-bold mb-2">Photo credits</h2>
+        <p className="ct-body-soft max-w-2xl mb-3">
+          The photos are from Unsplash, used under the Unsplash License and printed in the app&apos;s own ink.
+        </p>
+        <ul className="ct-body-soft space-y-1">
+          {PHOTO_CREDITS.map(([name, slug]) => (
+            <li key={slug}>
+              <a href={`https://unsplash.com/photos/${slug}`} target="_blank" rel="noopener noreferrer"
+                 className="text-accent underline underline-offset-4 hover:text-accent-deep">{name}</a>
+            </li>
+          ))}
+        </ul>
+      </section>
 
       <section className="mt-10 pl-4 border-l-4 border-danger">
         <p className="text-[15px] font-semibold text-danger">This is not medical care</p>

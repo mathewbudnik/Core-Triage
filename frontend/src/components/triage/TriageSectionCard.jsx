@@ -22,7 +22,7 @@ export default function TriageSectionCard({ state, eyebrow, children, innerRef }
   return (
     <section
       ref={innerRef}
-      className={`pt-4 pb-6 border-t-2 transition-[opacity,border-color] duration-200 ${
+      className={`pt-4 pb-6 border-t-2 transition-[opacity,border-color] duration-quick ${
         isFocused ? 'border-accent' : 'border-line-strong'
       } ${state === 'dim' ? 'opacity-45' : ''}`}
     >

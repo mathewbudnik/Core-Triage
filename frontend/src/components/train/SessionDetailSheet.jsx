@@ -30,7 +30,7 @@ function MainExerciseCard({ block, index }) {
   return (
     <Surface as="li" tier="flat" padding="sm" rounded="rounded-2xl" className="px-4 py-3.5">
       <div className="flex items-baseline justify-between gap-3 mb-1">
-        <p className="text-[13.5px] font-extrabold leading-tight text-ink">
+        <p className="text-[13px] font-extrabold leading-tight text-ink">
           <span className="text-ink-muted tabular-nums mr-1.5">{index + 1}.</span>
           {block.exercise || 'Exercise'}
         </p>
@@ -208,7 +208,7 @@ export default function SessionDetailSheet({ open, session, onClose, onLog }) {
                 <p className="ct-eyebrow" style={{ color: '#1f5a40' }}>
                   {typeLabel}
                 </p>
-                <h3 className="text-[19px] font-bold -tracking-[0.02em] mt-0.5 text-ink">
+                <h3 className="text-[21px] font-bold -tracking-[0.02em] mt-0.5 text-ink">
                   {typeLabel} session
                 </h3>
                 {dur && (

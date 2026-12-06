@@ -21,7 +21,7 @@ export default function PrescriptionCard({ prescription, hasSends, onCheck, chec
   if (!hasSends) {
     return (
       <div>
-        <p className="text-[16px] font-semibold text-ink">Log a few sends to get your first focus block.</p>
+        <p className="text-[15px] font-semibold text-ink">Log a few sends to get your first focus block.</p>
         <p className="ct-body-soft mt-1">Your weakest skill becomes three drills to work on this week.</p>
       </div>
     )
@@ -30,7 +30,7 @@ export default function PrescriptionCard({ prescription, hasSends, onCheck, chec
   if (!prescription) {
     return (
       <div>
-        <p className="text-[16px] font-semibold text-ink">Well-rounded right now.</p>
+        <p className="text-[15px] font-semibold text-ink">Well-rounded right now.</p>
         <p className="ct-body-soft mt-1">
           Your five skills are even, so there&apos;s no block this week. A gap shows up as you push grades.
         </p>
@@ -44,7 +44,7 @@ export default function PrescriptionCard({ prescription, hasSends, onCheck, chec
 
   return (
     <div>
-      <p className="flex items-center gap-2 text-[16px] font-semibold text-ink">
+      <p className="flex items-center gap-2 text-[15px] font-semibold text-ink">
         <span className="w-2.5 h-2.5 rounded-[2px]" style={{ background: color }} aria-hidden="true" />
         {label} is your gap
       </p>
@@ -84,7 +84,7 @@ export default function PrescriptionCard({ prescription, hasSends, onCheck, chec
 
       <div className="mt-4 flex items-center gap-3">
         <div className="flex-1 h-1.5 rounded-full bg-ink/10 overflow-hidden">
-          <div className="h-full transition-[width] duration-200" style={{ width: `${pct}%`, background: color }} />
+          <div className="h-full transition-[width] duration-quick" style={{ width: `${pct}%`, background: color }} />
         </div>
         <span className="text-[13px] text-ink-soft ct-tnum">{current} of {total} done</span>
       </div>

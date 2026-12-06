@@ -11,6 +11,7 @@ import { currentWeekDates, dayStatusFor, sessionForDay } from '../lib/trainSessi
 import { useIsDesktop } from '../hooks/useIsDesktop'
 import ProfileSetup from './ProfileSetup'
 import TrainHeader from './train/TrainHeader'
+import Photo from './ui/Photo'
 import TrainCalendar from './train/TrainCalendar'
 import TrainHeroCard from './train/TrainHeroCard'
 import TrainNextUpRow from './train/TrainNextUpRow'
@@ -42,12 +43,12 @@ function friendlyPlanError(msg) {
 // container colors, icon size, typography, and spacing. Both pages share
 // this empty-state visual so the app reads as a single design system
 // instead of one-off-per-tab styling left over from parallel-agent work.
-function EmptyState({ icon: Icon, title, body, action }) {
+function EmptyState({ icon: Icon, photo, title, body, action }) {
   return (
     <div className="flex flex-col items-center justify-center h-full text-center px-8 py-16 space-y-5">
-      <div className="w-14 h-14 rounded-2xl bg-accent/10 border border-accent/25 flex items-center justify-center">
+      {photo ? <Photo name={photo} shape="square" className="w-32" /> : <div className="w-14 h-14 rounded-2xl bg-accent/10 border border-accent/25 flex items-center justify-center">
         <Icon size={24} className="text-accent-deep" />
-      </div>
+      </div>}
       <div>
         <p className="font-semibold text-ink">{title}</p>
         <p className="text-sm text-ink-soft mt-1 max-w-xs">{body}</p>
@@ -165,6 +166,7 @@ export default function TrainTab({ user, dbReady, onLoginClick }) {
     return (
       <EmptyState
         icon={Dumbbell}
+        photo="empty-chalk"
         title="Log in to see your training"
         body="A four-week plan built around your grades, schedule, and any injuries."
         action={
@@ -206,7 +208,7 @@ export default function TrainTab({ user, dbReady, onLoginClick }) {
           <Loader2 size={28} className="text-accent animate-spin" />
           <div>
             <p className="text-[15px] font-extrabold text-ink -tracking-[0.01em]">Building your plan…</p>
-            <p className="text-[12.5px] font-semibold text-ink-soft mt-1">
+            <p className="text-[12px] font-semibold text-ink-soft mt-1">
               Personalising sessions based on your profile and injury history.
             </p>
           </div>
@@ -287,6 +289,7 @@ export default function TrainTab({ user, dbReady, onLoginClick }) {
   return (
     <>
       <div className="relative px-4 md:px-8 py-6 md:py-10 max-w-5xl mx-auto text-ink">
+        <Photo name="train" className="mb-6" />
 
         <TrainHeader
           plan={plan}

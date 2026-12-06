@@ -53,7 +53,7 @@ export default function AppShell({
         className={`
           fixed md:sticky md:top-0 inset-y-0 md:inset-y-auto left-0 z-40
           md:h-screen w-[224px] shrink-0
-          transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)]
+          transition-transform duration-standard ease-[cubic-bezier(0.32,0.72,0,1)]
           ${sidebarOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'}
         `}
       >

@@ -10,7 +10,7 @@ export default function NavItem({ to, icon: Icon, label, onClick }) {
       to={to}
       onClick={onClick}
       className={({ isActive }) =>
-        `flex items-center gap-2.5 px-3 py-2 rounded-xl text-[14px] transition-colors duration-150 ${
+        `flex items-center gap-2.5 px-3 py-2 rounded-xl text-[14px] transition-colors duration-quick ${
           isActive
             ? 'bg-accent-tint text-accent-deep font-semibold'
             : 'text-ink-soft font-medium hover:bg-ink/5 hover:text-ink'

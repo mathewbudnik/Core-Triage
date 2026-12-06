@@ -44,7 +44,7 @@ export default function TriageHero({ severity, title, why, actions = [], redFlag
   return (
     <section className="mb-8">
       <p className="text-[14px] font-semibold" style={{ color: s.color }}>{s.label}</p>
-      <h2 className="text-[28px] md:text-[32px] font-bold leading-tight mt-1">{baseTitle}</h2>
+      <h2 className="text-[28px] md:text-[34px] font-bold leading-tight mt-1">{baseTitle}</h2>
       {qualifier && <div className="mt-2"><QualifierChip qualifier={qualifier} /></div>}
       <p className="ct-body mt-2">{why}</p>
 

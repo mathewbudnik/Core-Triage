@@ -7,6 +7,7 @@ import { getStyleLabel } from '../lib/styleColors'
 import { UnitToggle, MeasurementField, defaultUnit } from './Measurements'
 import { tokenForGrade } from '../lib/tier'
 import { EXPERIENCE_LEVELS, DISCIPLINES, EQUIPMENT, WEAKNESSES, GOALS, WEEKDAYS } from '../data/profileOptions'
+import { TIMING } from '../lib/motion'
 
 // ── Static option data ─────────────────────────────────────────────────────
 const BOULDER_GRADES = ['V0','V1','V2','V3','V4','V5','V6','V7','V8','V9','V10','V11','V12','V13','V14','V15','V16','V17']
@@ -20,7 +21,7 @@ function ProgressBar({ pct }) {
         className="h-full bg-accent"
         initial={false}
         animate={{ width: `${Math.max(0, Math.min(100, pct))}%` }}
-        transition={{ duration: 0.16, ease: [0.2, 0.7, 0.2, 1] }}
+        transition={TIMING.quick}
       />
     </div>
   )
@@ -32,7 +33,7 @@ function StepHeader({ stepIndex, totalSteps, title, subtitle }) {
       <p className="ct-meta ct-tnum">
         Step {stepIndex + 1} of {totalSteps}
       </p>
-      <h2 className="mt-1.5 text-[26px] sm:text-[30px] font-bold tracking-[-0.02em] leading-[1.1] text-ink">
+      <h2 className="mt-1.5 text-[28px] sm:text-[34px] font-bold tracking-[-0.02em] leading-[1.1] text-ink">
         {title}
       </h2>
       {subtitle && (
@@ -490,7 +491,7 @@ export default function ProfileSetup({ onComplete }) {
             initial={{ opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -4 }}
-            transition={{ duration: 0.16, ease: [0.2, 0.7, 0.2, 1] }}
+            transition={TIMING.quick}
           >
             {stepBody}
           </motion.div>

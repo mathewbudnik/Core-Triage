@@ -1,34 +1,40 @@
 import { useReducedMotion } from 'framer-motion'
 
-export const DURATIONS = {
-  snap:      0.16,
-  glide:     0.32,
-  sweep:     0.50,
-  celebrate: 0.80,
-}
+// Motion tokens from docs/superpowers/specs/2026-12-06-design-language.md.
+// Enters ease out, exits ease in and run faster, nothing overshoots except
+// the one celebration.
 
 export const EASE = {
-  out:    [0.40, 0.00, 0.20, 1.00],
-  spring: [0.34, 1.56, 0.64, 1.00],
-  decel:  [0.00, 0.00, 0.20, 1.00],
+  out: [0.22, 1, 0.36, 1],
+  in:  [0.4, 0, 1, 1],
 }
 
-export const TRANSITIONS = {
-  surface_rise: { duration: DURATIONS.glide, ease: EASE.decel },
-  number_count: { duration: DURATIONS.sweep, ease: EASE.out },
-  bar_fill:     { duration: DURATIONS.sweep, ease: EASE.out },
-  chip_tap:     { duration: DURATIONS.snap,  ease: EASE.out },
-  celebrate:    { duration: DURATIONS.celebrate, ease: EASE.spring },
-  route:        { duration: DURATIONS.glide, ease: EASE.decel },
-  dialog_in:    { type: 'spring', stiffness: 420, damping: 36, mass: 0.9 },
+export const TIMING = {
+  instant:  { duration: 0.12, ease: EASE.out },  // colour and opacity changes
+  quick:    { duration: 0.18, ease: EASE.out },  // taps, toggles, small reveals
+  standard: { duration: 0.24, ease: EASE.out },  // content entering, routes
+  exit:     { duration: 0.12, ease: EASE.in },   // anything leaving
+  fill:     { duration: 0.5,  ease: EASE.out },  // bars and counters filling to a value
 }
 
-// Spring presets for the glass UI. `sheet` settles sheets and modals with a
-// little give, `tab` moves the active tab lens, `page` brings a route in.
+// Springs without bounce settle like the iOS sheet. `celebrate` is the one
+// moment allowed a little give.
 export const SPRING = {
-  sheet: { type: 'spring', stiffness: 420, damping: 36, mass: 0.9 },
-  tab:   { type: 'spring', stiffness: 520, damping: 38 },
-  page:  { type: 'spring', stiffness: 360, damping: 34 },
+  sheet:     { type: 'spring', duration: 0.4,  bounce: 0 },
+  tab:       { type: 'spring', duration: 0.35, bounce: 0 },
+  page:      { type: 'spring', duration: 0.35, bounce: 0 },
+  celebrate: { type: 'spring', duration: 0.6,  bounce: 0.25 },
+}
+
+// Named transitions kept for existing callers.
+export const TRANSITIONS = {
+  surface_rise: TIMING.standard,
+  number_count: TIMING.fill,
+  bar_fill:     TIMING.fill,
+  chip_tap:     TIMING.quick,
+  route:        TIMING.standard,
+  dialog_in:    SPRING.sheet,
+  celebrate:    SPRING.celebrate,
 }
 
 const INSTANT = { duration: 0 }

@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { AnimatePresence } from 'framer-motion'
 import Logo from './Logo'
 import CoachingModal from './CoachingModal'
+import Photo from './ui/Photo'
 
 const TOOLS = [
   {
@@ -40,7 +41,7 @@ function SampleResult() {
     <figure className="bg-card border border-line-strong rounded-lg p-6 md:p-7 text-ink">
       <figcaption className="text-[13px] text-ink-muted">Sample result</figcaption>
       <p className="mt-3 text-[15px] text-ink-soft">Ring finger, sharp pain at the base after a hard crimp.</p>
-      <p className="mt-4 text-[26px] font-bold leading-tight">Likely an A2 pulley strain</p>
+      <p className="mt-4 text-[28px] font-bold leading-tight">Likely an A2 pulley strain</p>
 
       <div className="mt-5 pt-4 border-t border-line">
         <p className="text-[14px] font-semibold text-danger">See a hand specialist if</p>
@@ -69,7 +70,7 @@ export default function Landing({ onEnter }) {
       <nav className="px-5 md:px-12 h-16 flex items-center justify-between border-b border-line-strong">
         <div className="flex items-center gap-2">
           <Logo size={28} dark />
-          <span className="text-[19px] font-bold">CoreTriage</span>
+          <span className="text-[21px] font-bold">CoreTriage</span>
         </div>
         <button type="button" onClick={() => onEnter()} className="btn-secondary">Open the app</button>
       </nav>
@@ -94,7 +95,12 @@ export default function Landing({ onEnter }) {
               </button>
             </div>
           </div>
-          <SampleResult />
+          <div>
+            <Photo name="landing-hero" shape="hero" />
+            <div className="-mt-16 mx-4 md:mx-8 relative">
+              <SampleResult />
+            </div>
+          </div>
         </section>
 
         <section className="max-w-6xl mx-auto border-t border-line-strong py-12 md:py-16">

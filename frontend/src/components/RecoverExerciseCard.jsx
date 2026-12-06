@@ -49,7 +49,7 @@ export default function RecoverExerciseCard({ exercise, region, checked, onToggl
           </span>
           <ChevronDown
             size={16}
-            className={`mt-1 shrink-0 text-ink-muted transition-transform duration-150 ${open ? 'rotate-180' : ''}`}
+            className={`mt-1 shrink-0 text-ink-muted transition-transform duration-quick ${open ? 'rotate-180' : ''}`}
           />
         </button>
       </div>

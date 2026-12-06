@@ -310,7 +310,7 @@ export default function ExerciseTimer({ block, onClose }) {
             </p>
           </div>
         ) : isUserPaced ? (
-          <p className="text-[18px] font-extrabold text-ink-soft tracking-[0.04em]">
+          <p className="text-[17px] font-extrabold text-ink-soft tracking-[0.04em]">
             {running ? 'Tap when finished' : 'Tap Play to begin'}
           </p>
         ) : (

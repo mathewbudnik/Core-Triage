@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react'
 import { motion } from 'framer-motion'
+import { TIMING } from '../../lib/motion'
 
 // Severity → hex for the inline color of the big pain value AND the right
 // edge of the gradient track. Keeping these in lock-step is the whole point —
@@ -89,7 +90,7 @@ export default function PainSlider({ value, onChange, onCommit }) {
     <div>
       <div className="flex items-baseline justify-between mb-2">
         <p className="text-sm font-bold text-ink">Pain right now</p>
-        <p className="text-[22px] font-extrabold tabular-nums -tracking-[0.02em]"
+        <p className="text-[21px] font-extrabold tabular-nums -tracking-[0.02em]"
            style={{ color }}>
           {value}<span className="text-xs font-bold text-ink-soft">/10</span>
         </p>
@@ -115,7 +116,7 @@ export default function PainSlider({ value, onChange, onCommit }) {
           <motion.div
             className="absolute inset-y-0 left-0 rounded-full"
             animate={{ width: `${pct}%` }}
-            transition={{ duration: 0.18, ease: [0, 0, 0.2, 1] }}
+            transition={TIMING.quick}
             style={{ background: painGradient(value) }}
           />
         </div>
@@ -123,7 +124,7 @@ export default function PainSlider({ value, onChange, onCommit }) {
           className="absolute top-1/2 w-6 h-6 rounded-full bg-accent shadow-[0_2px_8px_rgba(0,0,0,0.35)]
                      border-[0.5px] border-accent-deep/40 pointer-events-none"
           animate={{ left: `${pct}%` }}
-          transition={{ duration: 0.12, ease: [0, 0, 0.2, 1] }}
+          transition={TIMING.instant}
           style={{ translateX: '-50%', translateY: '-50%' }}
         />
       </div>

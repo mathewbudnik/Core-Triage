@@ -127,7 +127,7 @@ export default function PlanArcSheet({ open, plan, onClose, onSelectWeek }) {
                       <div className="flex items-center gap-3">
                         <span className="inline-flex items-center justify-center w-6 h-6">{icon}</span>
                         <div>
-                          <p className="text-[13.5px] font-extrabold leading-tight text-ink">Week {wi + 1}</p>
+                          <p className="text-[13px] font-extrabold leading-tight text-ink">Week {wi + 1}</p>
                           <p className="text-[12px] font-bold text-ink-soft mt-0.5">
                             {isDeload ? 'Deload week' : status === 'current' ? 'This week' : status === 'past' ? 'Complete' : 'Upcoming'}
                           </p>

@@ -121,8 +121,8 @@ function Grade({ label, value }) {
   return (
     <div>
       <p className="text-[13px] text-ink-muted">{label}</p>
-      <p className="text-[30px] font-bold leading-none mt-1 ct-tnum" style={{ color: color || '#1c1a16' }}>
-        {value || <span className="text-ink-muted text-[22px]">Not set</span>}
+      <p className="text-[34px] font-bold leading-none mt-1 ct-tnum" style={{ color: color || '#1c1a16' }}>
+        {value || <span className="text-ink-muted text-[21px]">Not set</span>}
       </p>
     </div>
   )

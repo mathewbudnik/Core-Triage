@@ -80,7 +80,7 @@ export default function RecoverActiveView({
               action={<span className="text-[13px] text-ink-soft ct-tnum">{doneCount} of {exercises.length}</span>}
             />
             <div className="h-1 bg-ink/10 rounded-[1px] overflow-hidden mb-1" aria-hidden="true">
-              <div className="h-full bg-sage transition-[width] duration-200" style={{ width: `${pctDone}%` }} />
+              <div className="h-full bg-sage transition-[width] duration-quick" style={{ width: `${pctDone}%` }} />
             </div>
             <div>
               {exercises.map((ex) => (

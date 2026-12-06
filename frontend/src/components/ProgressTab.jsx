@@ -3,15 +3,16 @@ import { useNavigate } from 'react-router-dom'
 import { TrendingUp, LogIn, Loader2, Dumbbell } from '../icons'
 import { getProfile, getMe, getPyramid } from '../api'
 import GradePyramidCard from './GradePyramidCard'
+import Photo from './ui/Photo'
 import ProgressTrendGraph from './ProgressTrendGraph'
 import DisplayNamePromptModal from './DisplayNamePromptModal'
 
-function EmptyState({ icon: Icon, title, body, action }) {
+function EmptyState({ icon: Icon, photo, title, body, action }) {
   return (
     <div className="flex flex-col items-center justify-center h-full text-center px-8 py-16 space-y-5">
-      <Icon size={28} className="text-accent" />
+      {photo ? <Photo name={photo} shape="square" className="w-32" /> : <Icon size={28} className="text-accent" />}
       <div>
-        <p className="text-[22px] font-bold text-ink">{title}</p>
+        <p className="text-[21px] font-bold text-ink">{title}</p>
         <p className="ct-body-soft mt-1 max-w-xs">{body}</p>
       </div>
       {action}
@@ -56,7 +57,7 @@ export default function ProgressTab({ user, onUserChange, onLoginClick }) {
 
   if (state === 'no-auth') {
     return (
-      <EmptyState icon={TrendingUp} title="Log in to see your progress"
+      <EmptyState icon={TrendingUp} photo="empty-tape" title="Log in to see your progress"
         body="Your hardest sends, grade pyramid, and weekly volume, built from the sessions you log."
         action={<button onClick={onLoginClick} className="btn-primary flex items-center gap-2"><LogIn size={15}/>Log in or create account</button>} />
     )
@@ -66,7 +67,7 @@ export default function ProgressTab({ user, onUserChange, onLoginClick }) {
   }
   if (state === 'no-profile') {
     return (
-      <EmptyState icon={Dumbbell} title="Set up your climbing profile first"
+      <EmptyState icon={Dumbbell} photo="empty-shoes" title="Set up your climbing profile first"
         body="Add your experience level in Train. Your progress shows up here after that."
         action={<button onClick={() => navigate('/train')} className="btn-primary flex items-center gap-2"><Dumbbell size={15}/>Go to Train</button>} />
     )

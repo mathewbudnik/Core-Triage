@@ -307,7 +307,7 @@ export default function HistoryTab({ dbReady, user, onLoginClick }) {
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: i * 0.03 }}
                   onClick={() => handleSelectTriage(s.id)}
-                  className={`w-full text-left px-4 py-3 rounded-xl border transition-all duration-200 ${
+                  className={`w-full text-left px-4 py-3 rounded-xl border transition-all duration-quick ${
                     selectedId === s.id
                       ? 'border-accent/40 bg-accent/10'
                       : 'border-outline bg-panel hover:border-accent/25 hover:bg-panel/80'
@@ -451,7 +451,7 @@ export default function HistoryTab({ dbReady, user, onLoginClick }) {
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: i * 0.03 }}
                     onClick={() => handleSelectTraining(l.id)}
-                    className={`w-full text-left px-4 py-3 rounded-xl border transition-all duration-200 ${
+                    className={`w-full text-left px-4 py-3 rounded-xl border transition-all duration-quick ${
                       isSel
                         ? 'border-accent/40 bg-accent/10'
                         : 'border-outline bg-panel hover:border-accent/25 hover:bg-panel/80'

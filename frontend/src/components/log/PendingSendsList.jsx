@@ -1,6 +1,7 @@
 import { motion, AnimatePresence } from 'framer-motion'
 import { X } from '../../icons'
 import { getStyleLabel } from '../../lib/styleColors'
+import { TIMING } from '../../lib/motion'
 
 const OUTCOME_LABEL = { flash: 'flash', redpoint: 'send', project: 'project' }
 
@@ -25,7 +26,7 @@ export default function PendingSendsList({ sends, onRemove }) {
             initial={{ opacity: 0, y: -4 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, x: -8 }}
-            transition={{ duration: 0.16 }}
+            transition={TIMING.quick}
             className="flex items-center justify-between rounded-xl border border-line bg-card px-3 py-1.5"
           >
             <span className="text-[12px] font-bold text-ink">

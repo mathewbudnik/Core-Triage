@@ -21,7 +21,7 @@ export default function BottomNav() {
   return (
     <nav
       className="fixed left-3 right-3 z-20 md:hidden bottom-[calc(0.5rem+env(safe-area-inset-bottom))]
-                 ct-glass shadow-float rounded-[30px] border border-white/70"
+                 ct-glass shadow-float rounded-[28px] border border-white/70"
     >
       <div className="flex p-1.5">
         {NAV.map(({ to, icon: Icon, label }) => (
@@ -29,7 +29,7 @@ export default function BottomNav() {
             key={to}
             to={to}
             className={({ isActive }) =>
-              `relative flex-1 min-w-0 flex flex-col items-center gap-0.5 pt-1.5 pb-1.5 rounded-[24px] text-[12px] font-medium leading-tight transition-colors duration-150 ${
+              `relative flex-1 min-w-0 flex flex-col items-center gap-0.5 pt-1.5 pb-1.5 rounded-[20px] text-[12px] font-medium leading-tight transition-colors duration-quick ${
                 isActive ? 'text-accent-deep font-semibold' : 'text-ink-soft'
               }`
             }
@@ -40,7 +40,7 @@ export default function BottomNav() {
                   <motion.span
                     layoutId="bottom-nav-lens"
                     transition={SPRING.tab}
-                    className="absolute inset-0 rounded-[24px] bg-accent-tint"
+                    className="absolute inset-0 rounded-[20px] bg-accent-tint"
                     aria-hidden="true"
                   />
                 )}

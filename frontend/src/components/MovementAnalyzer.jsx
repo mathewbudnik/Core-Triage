@@ -944,7 +944,7 @@ export default function MovementAnalyzer() {
             <div className="flex flex-col gap-1.5">
               <div className="h-1.5 rounded-full bg-side overflow-hidden">
                 <div
-                  className="h-full bg-accent transition-[width] duration-150"
+                  className="h-full bg-accent transition-[width] duration-quick"
                   style={{ width: `${progress.total > 0 ? Math.round((progress.frame / progress.total) * 100) : 0}%` }}
                 />
               </div>
@@ -982,7 +982,7 @@ export default function MovementAnalyzer() {
             <div className="flex flex-col gap-1.5">
               <div className="h-1.5 rounded-full bg-side overflow-hidden">
                 <div
-                  className="h-full bg-accent transition-[width] duration-150"
+                  className="h-full bg-accent transition-[width] duration-quick"
                   style={{ width: `${pct}%` }}
                 />
               </div>
@@ -1087,7 +1087,7 @@ export default function MovementAnalyzer() {
                   <X size={13} />
                 </button>
               </div>
-              <p className="text-[12.5px] text-cream mt-1 leading-snug">
+              <p className="text-[12px] text-cream mt-1 leading-snug">
                 <span className="font-semibold">{focusedFinding.name}.</span> {focusedFinding.cue}
               </p>
             </div>
@@ -1365,7 +1365,7 @@ function CalibrationPanel({
         <span className="text-[12px] text-ink-soft mr-1">{sourceLabel}</span>
         <ChevronDown
           size={14}
-          className={`text-ink-muted transition-transform duration-200 ${open ? 'rotate-180' : ''}`}
+          className={`text-ink-muted transition-transform duration-quick ${open ? 'rotate-180' : ''}`}
         />
       </button>
       {flash && (
@@ -1810,7 +1810,7 @@ function RecordingTips() {
         </span>
         <ChevronDown
           size={14}
-          className={`text-accent-deep transition-transform duration-200 ${open ? 'rotate-180' : ''}`}
+          className={`text-accent-deep transition-transform duration-quick ${open ? 'rotate-180' : ''}`}
         />
       </button>
       {open && (
@@ -1955,7 +1955,7 @@ function ModelLoadProgress({ progress }) {
       </div>
       <div className="h-1 rounded-full bg-side overflow-hidden">
         <div
-          className="h-full bg-accent transition-[width] duration-150"
+          className="h-full bg-accent transition-[width] duration-quick"
           style={{ width: total > 0 ? `${pct}%` : '20%' }}
         />
       </div>

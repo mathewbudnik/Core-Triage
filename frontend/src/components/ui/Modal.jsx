@@ -2,7 +2,7 @@ import { useEffect, useId } from 'react'
 import { createPortal } from 'react-dom'
 import { motion } from 'framer-motion'
 import { X } from '../../icons'
-import { TRANSITIONS } from '../../lib/motion'
+import { TRANSITIONS, TIMING } from '../../lib/motion'
 
 const WIDTHS = { sm: 'max-w-sm', md: 'max-w-lg', lg: 'max-w-2xl' }
 
@@ -44,7 +44,7 @@ export default function Modal({ title, subtitle, onClose, footer, size = 'md', z
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      transition={{ duration: 0.12 }}
+      transition={TIMING.instant}
       className={`fixed inset-0 ${z} flex items-start sm:items-center justify-center ct-scrim px-3 sm:px-4
                   pt-[max(env(safe-area-inset-top),1rem)] pb-[max(env(safe-area-inset-bottom),1rem)]`}
       onMouseDown={(e) => { if (onClose && e.target === e.currentTarget) onClose() }}
@@ -62,7 +62,7 @@ export default function Modal({ title, subtitle, onClose, footer, size = 'md', z
       >
         <div className="flex items-start justify-between gap-4 px-5 sm:px-6 pt-5 pb-4 border-b border-line">
           <div className="min-w-0">
-            <h2 id={titleId} className="text-[22px] font-bold tracking-[-0.025em] leading-tight m-0">{title}</h2>
+            <h2 id={titleId} className="text-[21px] font-bold tracking-[-0.025em] leading-tight m-0">{title}</h2>
             {subtitle && <div className="ct-body-soft mt-1">{subtitle}</div>}
           </div>
           {onClose && (

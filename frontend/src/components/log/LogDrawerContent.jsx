@@ -10,6 +10,7 @@ import SessionDetailsPanel from './SessionDetailsPanel'
 import StyleChipStrip from '../StyleChipStrip'
 import ClimbLogSection from '../ClimbLogSection'
 import PlausibilityConfirmModal from '../PlausibilityConfirmModal'
+import { TIMING } from '../../lib/motion'
 
 const cap = (s) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : s)
 
@@ -94,7 +95,7 @@ function CollapsibleDetails({ form, set, open, onToggle }) {
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.2, ease: [0.2, 0.7, 0.2, 1] }}
+            transition={TIMING.standard}
             className="overflow-hidden"
           >
             <div className="px-3.5 pb-4 pt-1">
@@ -139,7 +140,7 @@ export default function LogDrawerContent({ user, prefill, onClose, onRequestFull
       <div className="px-4 pb-2 flex items-start justify-between gap-3 shrink-0">
         <div>
           <p className="ct-eyebrow">{climb ? 'Log a climb' : 'Log session'}</p>
-          <h3 className="text-[19px] font-bold -tracking-[0.02em] text-ink mt-0.5">
+          <h3 className="text-[21px] font-bold -tracking-[0.02em] text-ink mt-0.5">
             {cap(log.form.session_type)} session
           </h3>
         </div>

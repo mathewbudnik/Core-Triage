@@ -46,7 +46,7 @@ export default function TrainHeroCard({
   if (noPlan) {
     return (
       <div className="ct-section">
-        <h2 className="text-[24px] font-bold tracking-[-0.02em] leading-tight text-ink">
+        <h2 className="text-[28px] font-bold tracking-[-0.02em] leading-tight text-ink">
           No plan yet
         </h2>
         <p className="ct-body-soft mt-2 mb-5 max-w-sm">
@@ -99,7 +99,7 @@ export default function TrainHeroCard({
       <h2 className="text-[28px] font-bold -tracking-[0.025em] leading-[1.05] mb-2.5 text-ink">
         {title}
       </h2>
-      <p className="text-[12.5px] font-semibold text-ink-soft leading-snug mb-5">
+      <p className="text-[12px] font-semibold text-ink-soft leading-snug mb-5">
         {subtitle}
       </p>
 
@@ -111,7 +111,7 @@ export default function TrainHeroCard({
             whileTap={{ scale: 0.97 }}
             className={[
               'inline-flex items-center gap-2 px-5 py-3 rounded-2xl',
-              'font-bold text-[12.5px] -tracking-[0.01em] transition-all',
+              'font-bold text-[12px] -tracking-[0.01em] transition-all',
               today
                 ? 'bg-accent text-cream hover:brightness-105'
                 : 'bg-card border border-line-strong text-ink hover:border-accent/50',

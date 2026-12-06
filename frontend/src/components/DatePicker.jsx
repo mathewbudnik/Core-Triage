@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { ChevronLeft, ChevronRight, Calendar } from '../icons'
+import { TIMING } from '../lib/motion'
 
 const DAYS = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa']
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June',
@@ -108,7 +109,7 @@ export default function DatePicker({ value, onChange, className = '' }) {
             initial={{ opacity: 0, y: -6, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -6, scale: 0.97 }}
-            transition={{ duration: 0.14 }}
+            transition={TIMING.quick}
             className="absolute left-0 top-full mt-1.5 z-50 w-64 rounded-xl border border-outline bg-panel2 shadow-2xl p-3"
           >
             {/* Month nav */}
@@ -151,7 +152,7 @@ export default function DatePicker({ value, onChange, className = '' }) {
                     disabled={!d}
                     onClick={() => d && selectDay(d)}
                     className={`
-                      h-8 w-full flex items-center justify-center rounded-lg text-xs font-medium transition-all duration-100
+                      h-8 w-full flex items-center justify-center rounded-lg text-xs font-medium transition-all duration-instant
                       ${!d ? 'invisible' : ''}
                       ${sel
                         ? 'bg-accent text-bg font-bold'

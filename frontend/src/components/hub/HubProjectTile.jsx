@@ -41,7 +41,7 @@ export default function HubProjectTile({ user }) {
           </p>
         )}
       </div>
-      <p className="text-[16px] font-bold text-ink mt-2 tracking-[-0.01em]">
+      <p className="text-[15px] font-bold text-ink mt-2 tracking-[-0.01em]">
         {project.name || 'Unnamed problem'}
       </p>
       {(gradeNum !== null || project.grade) && (

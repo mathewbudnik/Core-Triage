@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { X } from '../icons'
 import { ANATOMY_VIEWBOX, FRONT_REGIONS, BACK_REGIONS } from '../data/anatomyRegions'
+import { TIMING } from '../lib/motion'
 
 // Triage areas. A tapped region (see data/anatomyRegions.js) feeds one of these.
 const ZONES = {
@@ -97,7 +98,7 @@ function BodyDiagram({ selected, onSelect }) {
             type="button"
             onClick={() => { setView(v); setHoveredId(null) }}
             aria-pressed={view === v}
-            className={`px-5 py-1.5 text-[14px] font-medium rounded-full transition-[background-color,color,box-shadow] duration-200 ${
+            className={`px-5 py-1.5 text-[14px] font-medium rounded-full transition-[background-color,color,box-shadow] duration-quick ${
               view === v ? 'bg-card text-ink font-semibold shadow-[0_1px_4px_rgba(28,26,22,0.12)]' : 'text-ink-soft hover:text-ink'
             }`}
           >
@@ -170,7 +171,7 @@ function BodyDiagram({ selected, onSelect }) {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.15 }}
+              transition={TIMING.quick}
               onClick={(e) => { if (e.target === e.currentTarget) setPending(null) }}
               className="fixed inset-0 z-[150] flex items-end sm:items-center justify-center ct-scrim"
             >
@@ -197,7 +198,7 @@ function BodyDiagram({ selected, onSelect }) {
 
                 <div className="text-center space-y-1.5">
                   <p className="text-[13px] text-ink-muted">You picked</p>
-                  <h3 id="body-sheet-title" className="text-[30px] font-bold text-ink leading-tight">
+                  <h3 id="body-sheet-title" className="text-[34px] font-bold text-ink leading-tight">
                     {pending.label}
                   </h3>
                   <p className="text-sm text-ink-soft">

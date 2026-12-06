@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { ChevronDown, BookOpen, ExternalLink, FlaskConical, UserCheck } from '../../icons'
 import { motion, AnimatePresence } from 'framer-motion'
+import { TIMING } from '../../lib/motion'
 
 /**
  * Trust + transparency panel for a single diagnosis bucket. Renders:
@@ -52,7 +53,7 @@ export default function BucketSources({ reasoningBasis = '', sources = [], defau
         </div>
         <motion.span
           animate={{ rotate: open ? 180 : 0 }}
-          transition={{ duration: 0.18, ease: [0, 0, 0.2, 1] }}
+          transition={TIMING.quick}
           className="text-ink-muted"
         >
           <ChevronDown size={12} strokeWidth={2.4} />
@@ -66,7 +67,7 @@ export default function BucketSources({ reasoningBasis = '', sources = [], defau
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.22, ease: [0, 0, 0.2, 1] }}
+            transition={TIMING.standard}
             className="overflow-hidden"
           >
             <div className="pt-3 space-y-3.5">

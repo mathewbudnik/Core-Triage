@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import BucketSources from './BucketSources'
 import QualifierChip from './QualifierChip'
 import { splitBucketTitle } from '../../lib/qualifierGlossary'
+import { TIMING } from '../../lib/motion'
 
 /**
  * Ranked list of differential diagnoses below the primary hero.
@@ -68,7 +69,7 @@ export default function TriageDifferentials({ items = [], severity = 'moderate' 
                   </div>
                   <motion.span
                     animate={{ rotate: isOpen ? 180 : 0 }}
-                    transition={{ duration: 0.18, ease: [0, 0, 0.2, 1] }}
+                    transition={TIMING.quick}
                     className="shrink-0 text-ink-muted"
                   >
                     <ChevronDown size={16} strokeWidth={2.4} />
@@ -82,7 +83,7 @@ export default function TriageDifferentials({ items = [], severity = 'moderate' 
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: 'auto', opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.22, ease: [0, 0, 0.2, 1] }}
+                      transition={TIMING.standard}
                       className="overflow-hidden"
                     >
                       <div className="pb-4 pt-1 space-y-3">

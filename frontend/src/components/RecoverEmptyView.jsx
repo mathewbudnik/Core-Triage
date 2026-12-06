@@ -1,5 +1,6 @@
 import { useNavigate } from 'react-router-dom'
 import SectionHeading from './ui/SectionHeading'
+import Photo from './ui/Photo'
 
 const STEPS = [
   ['Point to it', 'Tap the spot on a body map: fingers, elbow, shoulder, and 14 more areas.'],
@@ -19,6 +20,7 @@ export default function RecoverEmptyView({ pastTriage = [] }) {
 
   return (
     <div className="px-4 md:px-8 py-6 md:py-10 max-w-5xl mx-auto text-ink">
+      <Photo name="recover" className="mb-8" />
       <section className="max-w-2xl">
         <h1 className="ct-display">Nothing hurting right now.</h1>
         <p className="ct-body mt-4">
@@ -36,7 +38,7 @@ export default function RecoverEmptyView({ pastTriage = [] }) {
           <ol>
             {STEPS.map(([title, body], i) => (
               <li key={title} className="grid grid-cols-[28px,1fr] gap-3 py-3 border-b border-line last:border-b-0">
-                <span className="text-[18px] font-bold text-accent ct-tnum">{i + 1}</span>
+                <span className="text-[17px] font-bold text-accent ct-tnum">{i + 1}</span>
                 <span>
                   <span className="block text-[15px] font-semibold text-ink">{title}</span>
                   <span className="block ct-body-soft mt-0.5">{body}</span>

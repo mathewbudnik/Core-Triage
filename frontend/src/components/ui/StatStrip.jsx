@@ -23,7 +23,7 @@ export default function StatStrip({ stats, className = '' }) {
     <div className={['flex gap-1.5', className].filter(Boolean).join(' ')}>
       {AXES.map(({ key, skill, label }) => (
         <div key={key} className="flex-1 text-center">
-          <p className="ct-stat-num text-[16px] leading-none">{formatGrade(stats[key])}</p>
+          <p className="ct-stat-num text-[15px] leading-none">{formatGrade(stats[key])}</p>
           <p className="text-[12px] font-bold mt-1"
              style={{ color: skillColor(skill) }}>{label}</p>
         </div>
