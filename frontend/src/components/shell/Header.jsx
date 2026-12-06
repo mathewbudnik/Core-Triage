@@ -16,7 +16,7 @@ export default function Header({ title, onLogClick, accountSlot, onMenuClick }) 
         >
           <Menu size={20} />
         </button>
-        <h1 className="font-bold text-[21px] sm:text-[28px] tracking-[-0.03em] leading-none text-ink truncate">
+        <h1 className="font-bold text-[21px] sm:text-[28px] tracking-[-0.03em] leading-[1.25] text-ink truncate">
           {title}
         </h1>
       </div>
