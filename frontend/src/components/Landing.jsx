@@ -1,8 +1,9 @@
 import { useState } from 'react'
-import { AnimatePresence } from 'framer-motion'
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import Logo from './Logo'
 import CoachingModal from './CoachingModal'
 import Photo from './ui/Photo'
+import { EASE, TIMING } from '../lib/motion'
 
 const TOOLS = [
   {
@@ -64,6 +65,24 @@ function SampleResult() {
 
 export default function Landing({ onEnter }) {
   const [showCoaching, setShowCoaching] = useState(false)
+  // The landing's one moment: the headline rises in, then the photo is
+  // uncovered top to bottom and the sample result settles over it.
+  const reduce = useReducedMotion()
+  const rise = reduce ? {} : {
+    initial: { opacity: 0, y: 8 },
+    animate: { opacity: 1, y: 0, transition: TIMING.standard },
+  }
+  // The photo sits below the fold on phones, so its half plays when the
+  // (unclipped) wrapper comes into view and hands the state to its children.
+  const reveal = reduce ? {} : { initial: 'hidden', whileInView: 'shown', viewport: { once: true, amount: 0.3 } }
+  const wipe = {
+    hidden: { clipPath: 'inset(0 0 100% 0 round 20px)' },
+    shown: { clipPath: 'inset(0 0 0% 0 round 20px)', transition: { duration: 0.7, ease: EASE.out, delay: 0.15 } },
+  }
+  const settle = {
+    hidden: { opacity: 0, y: 8 },
+    shown: { opacity: 1, y: 0, transition: { ...TIMING.standard, delay: 0.45 } },
+  }
 
   return (
     <div className="min-h-screen text-ink flex flex-col">
@@ -77,7 +96,7 @@ export default function Landing({ onEnter }) {
 
       <main className="flex-1 px-5 md:px-12">
         <section className="max-w-6xl mx-auto py-14 md:py-24 grid lg:grid-cols-[1.1fr,1fr] gap-12 lg:gap-16 items-center">
-          <div>
+          <motion.div {...rise}>
             <h1 className="font-bold text-[44px] sm:text-[56px] md:text-[68px] leading-[1.02] tracking-[-0.03em]"
                 style={{ fontVariationSettings: "'opsz' 144" }}>
               Something hurt on the wall. Find out what it is.
@@ -94,13 +113,15 @@ export default function Landing({ onEnter }) {
                 Track my climbing
               </button>
             </div>
-          </div>
-          <div>
-            <Photo name="landing-hero" shape="hero" />
-            <div className="-mt-16 mx-4 md:mx-8 relative">
+          </motion.div>
+          <motion.div {...reveal}>
+            <motion.div variants={wipe}>
+              <Photo name="landing-hero" shape="hero" />
+            </motion.div>
+            <motion.div variants={settle} className="-mt-16 mx-4 md:mx-8 relative">
               <SampleResult />
-            </div>
-          </div>
+            </motion.div>
+          </motion.div>
         </section>
 
         <section className="max-w-6xl mx-auto border-t border-line-strong py-12 md:py-16">

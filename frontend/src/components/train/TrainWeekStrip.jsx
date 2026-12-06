@@ -1,4 +1,6 @@
+import { motion } from 'framer-motion'
 import { Check } from '../../icons'
+import { SPRING } from '../../lib/motion'
 import { sessionForDay } from '../../lib/trainSessions'
 import { getSessionTypeLabel, getSessionTypeColor } from '../../lib/sessionType'
 import { localTodayIso } from '../../lib/localDate'
@@ -66,14 +68,13 @@ export default function TrainWeekStrip({ weekDates, plan, loggedDates, selectedD
         const tileClass = [
           'flex flex-col items-center gap-1.5 py-2.5 rounded-md',
           'border transition-colors min-h-[56px] relative',
-          active ? 'border-accent/45'
-                 : today
-                   ? 'border-accent/50'
-                   : 'border-transparent',
+          today && !active ? 'border-accent/50' : 'border-transparent',
         ].join(' ')
 
+        // The selected day's wash is a separate marker that slides between
+        // tiles, so the tile itself stays clear when active.
         const tileBg = active
-          ? { background: 'rgba(47,125,91,0.12)' }
+          ? {}
           : today
             ? {}
             : (hasSess && sessColor && !isRest)
@@ -132,13 +133,22 @@ export default function TrainWeekStrip({ weekDates, plan, loggedDates, selectedD
             className={tileClass}
             style={tileBg}
           >
-            <span className={`text-[12px] tracking-[0.05em] ${dayLetterClass}`} style={dayLetterStyle}>
+            {active && (
+              <motion.span
+                layoutId="train-week-selection"
+                transition={SPRING.tab}
+                aria-hidden="true"
+                className="absolute -inset-px rounded-md border border-accent/45 pointer-events-none"
+                style={{ background: 'rgba(47,125,91,0.12)' }}
+              />
+            )}
+            <span className={`relative text-[12px] tracking-[0.05em] ${dayLetterClass}`} style={dayLetterStyle}>
               {DAY_LETTER[i]}
             </span>
-            <span className={`text-[15px] font-extrabold leading-none tabular-nums ${dayNumClass}`}>
+            <span className={`relative text-[15px] font-extrabold leading-none tabular-nums ${dayNumClass}`}>
               {iso.slice(8, 10).replace(/^0/, '')}
             </span>
-            <span className="h-3 flex items-center justify-center">
+            <span className="relative h-3 flex items-center justify-center">
               {indicator}
             </span>
           </button>

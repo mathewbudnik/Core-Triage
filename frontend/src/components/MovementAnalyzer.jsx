@@ -1714,7 +1714,7 @@ function CalibrationCameraCapture({ onDone, onCancel }) {
           )}
           {stage === 'recording' && (
             <div className="absolute top-2 left-2 flex items-center gap-1.5 px-2 py-1 rounded-md bg-red-500/90 text-cream text-[12px] font-bold">
-              <Circle size={8} fill="currentColor" className="animate-pulse" />
+              <Circle size={8} fill="currentColor" />
               Recording
             </div>
           )}

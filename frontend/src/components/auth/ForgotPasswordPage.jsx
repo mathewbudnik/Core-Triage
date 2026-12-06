@@ -49,10 +49,6 @@ export default function ForgotPasswordPage() {
           className="mx-auto mb-5 flex items-center justify-center w-16 h-16 rounded-2xl border border-accent/40 text-accent-deep relative"
         >
           <Mail size={28} strokeWidth={2.5} />
-          <span
-            aria-hidden
-            className="absolute -inset-2 rounded-3xl border border-accent/15 animate-pulse-slow"
-          />
         </motion.div>
 
         <div className="mx-auto mb-5 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-paper border border-line-strong text-sm font-semibold text-ink w-fit">

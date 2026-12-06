@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { X } from '../icons'
 import { ANATOMY_VIEWBOX, FRONT_REGIONS, BACK_REGIONS } from '../data/anatomyRegions'
-import { TIMING } from '../lib/motion'
+import { SPRING, TIMING } from '../lib/motion'
 
 // Triage areas. A tapped region (see data/anatomyRegions.js) feeds one of these.
 const ZONES = {
@@ -144,7 +144,7 @@ function BodyDiagram({ selected, onSelect }) {
                   stroke={stroke}
                   strokeWidth={1.5}
                   strokeLinejoin="round"
-                  style={{ transition: 'fill 120ms ease, stroke 120ms ease' }}
+                  style={{ transition: 'fill 160ms cubic-bezier(0.22, 1, 0.36, 1), stroke 160ms cubic-bezier(0.22, 1, 0.36, 1)' }}
                 />
               ))}
             </g>
@@ -180,7 +180,7 @@ function BodyDiagram({ selected, onSelect }) {
                 initial={{ y: '100%' }}
                 animate={{ y: 0 }}
                 exit={{ y: '100%' }}
-                transition={{ type: 'spring', damping: 30, stiffness: 320 }}
+                transition={SPRING.sheet}
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby="body-sheet-title"

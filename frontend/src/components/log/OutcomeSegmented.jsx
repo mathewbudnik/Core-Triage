@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion'
+import { SPRING } from '../../lib/motion'
 
 // Outcome ids match the reward engine ('redpoint' is the worked-but-sent
 // case); the middle is labelled "Send" in Kaya's vocabulary.
@@ -32,7 +33,7 @@ export default function OutcomeSegmented({ value, onChange }) {
               <motion.span
                 layoutId="outcome-pill"
                 className="absolute inset-0 rounded-xl bg-accent/15 border border-accent/45"
-                transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                transition={SPRING.tab}
               />
             )}
             <span className={`relative ${active ? 'text-accent-deep' : 'text-ink-muted'}`}>{o.label}</span>

@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { X } from '../../icons'
 import { useIsDesktop } from '../../hooks/useIsDesktop'
 import LogDrawerContent from './LogDrawerContent'
+import { SPRING } from '../../lib/motion'
 
 const REDUCE_MOTION = typeof window !== 'undefined'
   && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
@@ -56,7 +57,7 @@ export default function LogDrawer({ open, onOpenChange, prefill, user, onLogged 
               className="fixed top-[6vh] left-1/2 -translate-x-1/2 z-50 w-full max-w-md max-h-[88vh]
                          flex flex-col overflow-hidden ct-glass-sheet rounded-3xl pt-2"
               initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.96 }}
-              transition={REDUCE_MOTION ? { duration: 0 } : { type: 'spring', stiffness: 420, damping: 34 }}
+              transition={REDUCE_MOTION ? { duration: 0 } : SPRING.sheet}
               role="dialog" aria-modal="true" aria-label="Log a session"
             >
               <div className="flex justify-end px-3 shrink-0">

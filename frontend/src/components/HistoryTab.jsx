@@ -300,12 +300,9 @@ export default function HistoryTab({ dbReady, user, onLoginClick }) {
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
           <div className="lg:col-span-3 space-y-2">
             <AnimatePresence>
-              {sessions.map((s, i) => (
+              {sessions.map((s) => (
                 <motion.button
                   key={s.id}
-                  initial={{ opacity: 0, x: -8 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: i * 0.03 }}
                   onClick={() => handleSelectTriage(s.id)}
                   className={`w-full text-left px-4 py-3 rounded-xl border transition-all duration-quick ${
                     selectedId === s.id
@@ -441,15 +438,12 @@ export default function HistoryTab({ dbReady, user, onLoginClick }) {
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
           <div className="lg:col-span-3 space-y-2">
             <AnimatePresence>
-              {trainingLogs.map((l, i) => {
+              {trainingLogs.map((l) => {
                 const color = typeColor(l.session_type)
                 const isSel = selectedTrainingId === l.id
                 return (
                   <motion.button
                     key={l.id}
-                    initial={{ opacity: 0, x: -8 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: i * 0.03 }}
                     onClick={() => handleSelectTraining(l.id)}
                     className={`w-full text-left px-4 py-3 rounded-xl border transition-all duration-quick ${
                       isSel

@@ -55,6 +55,7 @@ export default {
         instant: '120ms',
         quick: '180ms',
         standard: '240ms',
+        fill: '500ms',
       },
       transitionTimingFunction: {
         DEFAULT: 'cubic-bezier(0.22, 1, 0.36, 1)',
@@ -79,7 +80,6 @@ export default {
         outline: 'rgba(28,26,22,0.10)',
       },
       animation: {
-        'pulse-slow':  'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
         'fade-in':     'fadeIn 0.4s ease-out',
         'slide-up':    'slideUp 0.4s ease-out',
         'ct-shimmer':  'ctShimmer 1.4s linear infinite',

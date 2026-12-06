@@ -7,6 +7,7 @@ import TriageDiagnosis from './TriageDiagnosis'
 import SavedToHistoryBanner from './SavedToHistoryBanner'
 import RecoverRecoveringStrip from './RecoverRecoveringStrip'
 import SectionHeading from './ui/SectionHeading'
+import TickNumber from './ui/TickNumber'
 
 /**
  * Recover with an active injury: the region and rehab phase up top, today's
@@ -66,7 +67,7 @@ export default function RecoverActiveView({
         </p>
         {recovering && (
           <div className="mt-6">
-            <RecoverRecoveringStrip serverPhase={serverPhase} last7={recovering.last7} />
+            <RecoverRecoveringStrip serverPhase={serverPhase} last7={recovering.last7} region={region} />
           </div>
         )}
       </section>
@@ -77,10 +78,10 @@ export default function RecoverActiveView({
             <SectionHeading
               title="Today's exercises"
               subtitle="Check them off as you go. The list resets at midnight."
-              action={<span className="text-[13px] text-ink-soft ct-tnum">{doneCount} of {exercises.length}</span>}
+              action={<span className="text-[13px] text-ink-soft ct-tnum"><TickNumber value={doneCount} /> of {exercises.length}</span>}
             />
             <div className="h-1 bg-ink/10 rounded-[1px] overflow-hidden mb-1" aria-hidden="true">
-              <div className="h-full bg-sage transition-[width] duration-quick" style={{ width: `${pctDone}%` }} />
+              <div className="h-full bg-sage transition-[width] duration-fill" style={{ width: `${pctDone}%` }} />
             </div>
             <div>
               {exercises.map((ex) => (

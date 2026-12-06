@@ -153,12 +153,12 @@ One designed moment per screen, and only these:
 
 | Screen | Moment |
 | --- | --- |
-| Landing | Headline and hero photo reveal once on load, photo through a soft clip-path wipe |
+| Landing | Headline rises in on load; the photo is uncovered top to bottom by a clip-path wipe and the sample result settles over it, once, when they come into view |
 | Tabs | The tab lens springs between icons (exists) |
 | Recover | Checking an exercise: the box fills, the row settles, the count ticks up |
 | Injury check | Tapping a body region fills it in 160ms; the diagnosis arrives in three quick steps (likely cause, when to see someone, the plan) about 80ms apart |
-| Train | The week strip slides to today |
-| Finishing a rehab phase | The one celebration: allowed a little bounce, once |
+| Train | The selected-day marker slides between days in the week strip |
+| Finishing a rehab phase | The one celebration: on the first visit after a new phase starts, its segment springs in with a little bounce and a line says so, once |
 
 ### Banned
 
@@ -179,7 +179,7 @@ Measured from the code on 2026-12-06:
 - 11 different animation durations, and spring presets used in only 6 of 40 animated files.
 - An overshooting easing curve as a shared token.
 - A 250ms stagger on the diagnosis reveal, slow enough to feel like waiting.
-- 2 pulsing animations.
+- 2 pulsing animations. (Removed with the moments, along with the History list stagger and three springs that overshot.)
 - No photos yet. The contour map and frosted cards are live. (Photos added the same day.)
 
 ## Rollout
