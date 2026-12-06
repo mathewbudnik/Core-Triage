@@ -56,7 +56,7 @@ export default function AboutTab() {
         <h2 className="text-[21px] font-bold mb-2">About me</h2>
         <div className="space-y-3 ct-body-soft max-w-2xl">
           <p>
-            I&apos;m Mathew. I climb V13 outside and have climbed for over ten years across bouldering, sport, and
+            I&apos;m Mathew. I climb V13 outside and have climbed for nearly a decade across bouldering, sport, and
             competition. I&apos;ve set routes at Momentum Houston for five years, hold USAC L1 and L2 setting
             certifications, and have coached climbers from first-timers to regional competitors. Climbing hard and setting
             at volume shows you movement from both sides of the wall: how holds load the body, where positions force a
