@@ -44,7 +44,7 @@ function eyesUpScore(landmarks, scale) {
 export const P03 = {
   id: 'P03',
   name: 'Eyes up the wall',
-  cue: 'You were scanning ahead, not staring at your feet.',
+  cue: 'You were looking ahead, not at your feet.',
   kind: 'win',
   bodyRegion: 'head-gaze',
   minDurationMs: MIN_DURATION_MS,

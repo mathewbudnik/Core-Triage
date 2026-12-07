@@ -31,6 +31,8 @@
  *     instanceCount: number,
  *     confidence: number,       // [0,1] — averaged across instances
  *     isFallProximal: boolean,
+ *     instanceDetails: { startMs, endMs, durationMs, avg }[],  // avg = mean of numeric detect() fields
+ *     detailLines: string[],    // rule.describe(detail) per instance, else []
  *   }
  */
 
@@ -76,6 +78,15 @@ function resolveProfile(rule, context) {
   return {
     minDurationMs: Math.max(...candidates.map((c) => c.minDurationMs ?? 0)),
     minConfidence: Math.max(...candidates.map((c) => c.minConfidence ?? 0)),
+  }
+}
+
+function describeSafe(rule, detail) {
+  try {
+    return rule.describe(detail)
+  } catch (err) {
+    console.warn(`[poseRuleEngine] ${rule.id} describe threw:`, err)
+    return ''
   }
 }
 
@@ -127,7 +138,31 @@ export function runRules(cache, rules, context) {
     let runLast = null
     let runConfidenceSum = 0
     let runFrameCount = 0
+    let runSums = {}
+    let runCounts = {}
     let lastMatchedKey = null
+
+    // Accumulate numeric detect() fields (other than matched/confidence) so
+    // each closed run can report their averages as instance detail.
+    const addDetail = (result) => {
+      for (const [k, v] of Object.entries(result)) {
+        if (k === 'matched' || k === 'confidence') continue
+        if (typeof v !== 'number' || !Number.isFinite(v)) continue
+        runSums[k] = (runSums[k] ?? 0) + v
+        runCounts[k] = (runCounts[k] ?? 0) + 1
+      }
+    }
+    const closedRun = () => {
+      const avg = {}
+      for (const k of Object.keys(runSums)) avg[k] = runSums[k] / runCounts[k]
+      return {
+        start: runStart,
+        end: runLast,
+        frameCount: runFrameCount,
+        avgConfidence: runConfidenceSum / runFrameCount,
+        avg,
+      }
+    }
 
     // Per-run state slot the rule's detect() can write to (e.g. prev frame).
     // Fresh per rule per call to runRules — never leaks between clips.
@@ -156,43 +191,34 @@ export function runRules(cache, rules, context) {
       if (matched && (runStart == null || gapTooLarge)) {
         // Closing a previous run (if any) due to gap
         if (runStart != null && gapTooLarge) {
-          runs.push({
-            start: runStart,
-            end: runLast,
-            frameCount: runFrameCount,
-            avgConfidence: runConfidenceSum / runFrameCount,
-          })
+          runs.push(closedRun())
         }
         runStart = key
         runLast = key
         runConfidenceSum = result.confidence ?? 1
         runFrameCount = 1
+        runSums = {}
+        runCounts = {}
+        addDetail(result)
       } else if (matched) {
         runLast = key
         runConfidenceSum += result.confidence ?? 1
         runFrameCount += 1
+        addDetail(result)
       } else if (runStart != null) {
         // Close current run on first non-match
-        runs.push({
-          start: runStart,
-          end: runLast,
-          frameCount: runFrameCount,
-          avgConfidence: runConfidenceSum / runFrameCount,
-        })
+        runs.push(closedRun())
         runStart = null
         runLast = null
         runConfidenceSum = 0
         runFrameCount = 0
+        runSums = {}
+        runCounts = {}
       }
       if (matched) lastMatchedKey = key
     }
     if (runStart != null) {
-      runs.push({
-        start: runStart,
-        end: runLast,
-        frameCount: runFrameCount,
-        avgConfidence: runConfidenceSum / runFrameCount,
-      })
+      runs.push(closedRun())
     }
 
     // Apply quality gates. A run becomes an "instance" only when it's
@@ -207,6 +233,13 @@ export function runRules(cache, rules, context) {
       r.avgConfidence >= minConfidence,
     )
     if (qualified.length === 0) continue
+
+    const instanceDetails = qualified.map((r) => ({
+      startMs: r.start,
+      endMs: r.end,
+      durationMs: r.end - r.start,
+      avg: r.avg,
+    }))
 
     findings.push({
       ruleId:        rule.id,
@@ -225,6 +258,8 @@ export function runRules(cache, rules, context) {
       instanceCount: qualified.length,
       confidence:    qualified.reduce((s, r) => s + r.avgConfidence, 0) / qualified.length,
       isFallProximal: false,
+      instanceDetails,
+      detailLines:   rule.describe ? instanceDetails.map((d) => describeSafe(rule, d)) : [],
     })
   }
 

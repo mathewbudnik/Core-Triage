@@ -83,28 +83,20 @@ export const H03 = {
   name: 'Hugging the slab',
   cue: 'Butt out. Nose over toes.',
   whyItMatters:
-    "On slab, your feet ARE your contact with the wall, the more body " +
-    "weight you press onto them, the more friction they generate. " +
-    "Hugging the slab does the opposite: pressing your hips toward the " +
-    "wall lifts weight off your feet and onto your arms (and into thin " +
-    "air, since slab holds are often friction-only). The shoe pops. The " +
-    "instinct to hug is the body trying to feel 'safe' on low-angle " +
-    "terrain, but it's actively making the climbing harder.",
+    "On slab your feet hold you on through friction, and friction comes from the " +
+    "weight you put on them. Leaning in toward the wall moves weight off your " +
+    "feet and onto your hands, so the rubber has less to grip with. Hugging the " +
+    "wall feels safer, but it makes your feet more likely to slip.",
   howToFix:
-    "Think 'butt out, nose over toes.' Push your hips BACK away from the " +
-    "wall so your weight stacks vertically over your feet. Your body " +
-    "line goes from feet (on the wall) to head (over your feet), with " +
-    "the hips behind the foot line. Counterintuitive but it's where the " +
-    "friction lives. Drill: easy slab problems with the deliberate cue " +
-    "'butt back' on every foot placement, the body learns the new " +
-    "default position over a few sessions.",
+    "Push your hips back from the wall so your weight sits over your feet, with " +
+    "your head roughly above your toes. It feels exposed at first, but that's " +
+    "where the friction is. On easy slabs, think \"butt back\" on every foot " +
+    "placement until standing that way feels normal.",
   whenYouSeeIt:
-    "Almost universal in newer slab climbers, and a regression even " +
-    "experienced climbers fall back into when they're scared (high off " +
-    "the deck, runout, etc.). If H03 fires repeatedly in a clip and " +
-    "feet pop a lot, the body position is the root cause, not the " +
-    "rubber. Knee valgus (K05) is often a downstream symptom, fixing " +
-    "the hip position fixes both at once.",
+    "It's common in newer slab climbers, and in experienced climbers when they're " +
+    "scared or high above the last bolt. If it keeps showing up and your feet " +
+    "keep slipping, look at your body position before blaming the rubber. Knees " +
+    "caving inward often comes with it, and moving the hips back can help both.",
   severity: 'important',
   bodyRegion: 'hips-core',
   minDurationMs: MIN_DURATION_MS,

@@ -35,21 +35,19 @@ export const S01 = {
   name: 'Bent arms at rest',
   cue: 'Hang from bone.',
   whyItMatters:
-    "Bent arms recruit the biceps and forearm flexors continuously. Every second " +
-    "of bent-arm holding burns endurance, that's the source of the pump. Straight " +
-    "arms transfer load through the skeleton (bone, joint capsule, connective " +
-    "tissue) instead of the muscles, so you can rest indefinitely on a jug if " +
-    "your arms hang straight.",
+    "Holding on with bent arms keeps your biceps and forearms working the whole " +
+    "time, and that's where pump comes from. With straight arms, more of the load " +
+    "goes through your skeleton and less through muscle. That's what lets you " +
+    "recover when you stop on a good hold.",
   howToFix:
-    "Between every move, consciously straighten the loaded arm until the elbow " +
-    "locks at the shoulder. On a rest stance, drop your hips, drop your shoulders, " +
-    "and let the arm fully extend, count one second before initiating the next " +
-    "pull. Drill: 'dead-hang transitions', at every jug, fully extend, breathe " +
-    "out, then move.",
+    "When you stop on a hold, let the loaded arm straighten fully. Drop your hips " +
+    "and shoulders, breathe out and give it a second before the next pull. Try " +
+    "this at every good hold on an easy route until it becomes a habit.",
   whenYouSeeIt:
-    "Most common at obvious rest jugs that the climber grips defensively instead " +
-    "of hanging from, and on long sequences where they're squeezing every hold " +
-    "uniformly. If the pump-out happens here, this is usually a major contributor.",
+    "It's most common on good holds you grip tight instead of hanging from, and " +
+    "on long sequences where you squeeze everything the same. If you pumped out " +
+    "on this climb, this is often part of it.",
+  describe: (detail) => `Held for ${(detail.durationMs / 1000).toFixed(1)} s`,
   severity: 'important',
   bodyRegion: 'shoulders-arms',
   minDurationMs: MIN_DURATION_MS,

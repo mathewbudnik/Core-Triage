@@ -68,24 +68,20 @@ function highStepStuckScore(landmarks, scale) {
 export const K01 = {
   id: 'K01',
   name: 'High step without body follow',
-  cue: 'Drive the hip over the high foot.',
+  cue: 'Get your hip over the high foot.',
   whyItMatters:
-    "A high foot only generates power once your center of mass is over it. " +
-    "If the pelvis stays back, the foot is just dead weight, you can't push " +
-    "off it, and you end up pulling with the arms to compensate. The work " +
-    "shifts off the legs (big muscles, lots of endurance) and onto the arms " +
-    "(small, pumps fast).",
+    "A high foot only helps once your weight is over it. If your hips stay back, " +
+    "you can't push off the foot, so you pull with your arms instead. That moves " +
+    "the work from your legs, which last, to your arms, which pump.",
   howToFix:
-    "Once the foot is set, deliberately drive the same-side hip toward the " +
-    "wall AND over the foot, knee turning in, hip turning out (the 'frog' " +
-    "position). Cue: 'hip on the foot.' Drill: with a partner watching, " +
-    "step high, then count one full breath in the high position before " +
-    "moving, forces you to commit weight to the foot, not just plant it.",
+    "Once the foot is set, move the same-side hip toward the wall and over the " +
+    "foot before you reach. On easy climbs, step high and stay there for one full " +
+    "breath before moving, so you have to put weight on the foot rather than just " +
+    "place it.",
   whenYouSeeIt:
-    "Common when the climber relies on flexibility to get a foot up but " +
-    "doesn't have the hip mobility or trust to transfer onto it. Often appears " +
-    "right before a hand reach that ends up feeling short, because the body " +
-    "wasn't actually over the foot, the reach starts from a low position.",
+    "It often happens when you're flexible enough to get the foot up but don't " +
+    "yet trust it, or don't have the hip mobility to move onto it. The next reach " +
+    "then tends to feel short, because you started it from low down.",
   severity: 'important',
   bodyRegion: 'knees-feet',
   minDurationMs: MIN_DURATION_MS,

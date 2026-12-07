@@ -11,6 +11,12 @@ import { drawPose } from '../lib/poseDrawing'
 import { jointsForFinding, activeFindingAt } from '../lib/bodyRegionJoints'
 import { smoothPoseCache } from '../lib/poseSmoothing'
 import { runRules } from '../lib/poseRuleEngine'
+import { segmentLimbs, assessTracking } from '../lib/moveSegmenter'
+import { computeStillness, computeStaticMeasures, makeArmOpenAt } from '../lib/clipMeasuresStatic'
+import { computeMoveMeasures } from '../lib/clipMeasuresMoves'
+import { toLocalIso } from '../lib/localDate'
+import { loadHistory, recordClip, clipKey } from '../lib/clipHistory'
+import { buildNumberRows, trackingNote, buildFallMove } from '../lib/clipNumbersRows'
 import { cameraAngleProfile } from '../lib/posePrimitives'
 import { getProfile, saveBodyMeasurements } from '../api'
 import { UnitToggle, MeasurementField, defaultUnit, canRecordVideo } from './Measurements'
@@ -174,6 +180,8 @@ export default function MovementAnalyzer() {
   const [progress, setProgress] = useState({ frame: 0, total: 0, startedAt: 0 })
   const [landmarksByMs, setLandmarksByMs] = useState(null)
   const [findings, setFindings] = useState([])
+  const [clipNumbers, setClipNumbers] = useState(null)  // { rows, fallMove, trackingNote } | null
+  const pickedFileRef = useRef({ name: '', size: 0 })     // for the clip-history key
   const [thumbnails, setThumbnails] = useState({})  // { [ruleId]: dataURL }
   // Focus mode: when a finding's "Show me" is tapped, we seek+pause and
   // highlight that finding's body part. Refs mirror the state so the
@@ -352,6 +360,7 @@ export default function MovementAnalyzer() {
 
     if (objectUrlRef.current) URL.revokeObjectURL(objectUrlRef.current)
     objectUrlRef.current = URL.createObjectURL(file)
+    pickedFileRef.current = { name: file.name, size: file.size }
     cancelRef.current = false
     setUploadContext(null)
     setContextReady(false)
@@ -462,6 +471,8 @@ export default function MovementAnalyzer() {
     const windowS = Math.max(0, endS - startS)
     const totalFrames = Math.max(1, Math.floor(windowS * fps))
     const cache = new Map()
+    // World landmarks (metres, 3D) parallel to cache; used for joint angles.
+    const worldCache = new Map()
     let framesWithDetection = 0
 
     if (DEBUG) console.log('[MovementAnalyzer] Processing', {
@@ -501,6 +512,7 @@ export default function MovementAnalyzer() {
       const videoMs = Math.round(t * 1000)
       if (result.landmarks) {
         cache.set(videoMs, result.landmarks)
+        if (result.worldLandmarks) worldCache.set(videoMs, result.worldLandmarks)
         framesWithDetection++
       }
       setProgress((p) => ({ ...p, frame: i + 1 }))
@@ -559,6 +571,7 @@ export default function MovementAnalyzer() {
         const len = torsoLength(lms)
         if (len == null || len < lo || len > hi) {
           cache.delete(key)
+          worldCache.delete(key)
           droppedSanityFrames++
         }
       }
@@ -635,6 +648,71 @@ export default function MovementAnalyzer() {
     }
     if (DEBUG) console.log('[MovementAnalyzer] Findings', computedFindings)
 
+    // ── "Your numbers": measures, kept apart from the rule engine ──
+    // Its own try so a throw here still leaves the rule cards on screen.
+    let nextClipNumbers = null
+    try {
+      const scale = computeStableScale(cache) ?? asScale(nextCalibration)
+      const aspectRatio = video.videoWidth && video.videoHeight ? video.videoWidth / video.videoHeight : 1
+      const windowStartMs = Math.round(startS * 1000)
+      const windowEndMs = Math.round(endS * 1000)
+      const seg = segmentLimbs(cache, { aspect: aspectRatio })
+      const stillness = computeStillness(cache, seg)
+      const tracking = assessTracking({
+        cache, seg, windowStartMs, windowEndMs,
+        fallTimeMs: context?.fallTimeMs ?? null,
+        stillMs: stillness.stillMs,
+      })
+      // After a fall, the clip-wide measures only look at the climbing:
+      // frames up to 500 ms past the fall. Tracking and move measures keep
+      // the full window so the gap-before-fall check still works.
+      const fellAt = context?.outcome === 'fell' ? context?.fallTimeMs ?? null : null
+      const capAt = fellAt != null ? fellAt + 500 : null
+      const capped = (m) => (capAt == null || !m ? m : new Map([...m].filter(([t]) => t <= capAt)))
+      const staticCache = capped(cache)
+      const staticSeg = capAt == null ? seg : segmentLimbs(staticCache, { aspect: aspectRatio })
+      const staticM = computeStaticMeasures({
+        cache: staticCache, worldCache: capped(worldCache), seg: staticSeg, scale, context, trackingOk: tracking.ok,
+      })
+      const moveM = computeMoveMeasures({
+        seg, tracking, context, armOpenAt: makeArmOpenAt({ cache, worldCache }),
+      })
+      const key = clipKey({
+        name: pickedFileRef.current.name, size: pickedFileRef.current.size,
+        trimStartMs: windowStartMs, trimEndMs: windowEndMs,
+      })
+      // Compare against earlier clips only: read history before recording.
+      const history = loadHistory()
+      const rows = buildNumberRows({ staticM, moveM, tracking, context, history, key })
+      nextClipNumbers = {
+        rows,
+        fallMove: buildFallMove(moveM.fallMove),
+        trackingNote: trackingNote(tracking),
+        handsTracked: tracking.ok,
+      }
+      const { reaches, feetSet } = moveM.feetSetBeforeReach ?? {}
+      const sh = moveM.supportingHand
+      // Too little pose data to trust any of the numbers for history.
+      if (tracking.reason !== 'coverage') recordClip({
+        key,
+        date: toLocalIso(new Date()),
+        context: {
+          wallAngle: context?.wallAngle, venue: context?.venue, discipline: context?.discipline,
+          grade: context?.grade, outcome: context?.outcome,
+        },
+        values: {
+          armOpenShare: staticM.armOpen?.openShare ?? null,
+          stillShare: staticM.stillness?.stillShare ?? null,
+          adjustmentsPerPlacement: staticM.feet?.adjustmentsPerPlacement ?? null,
+          hipsInsideShare: staticM.hipsOverFeet?.insideShare ?? null,
+          feetSetShare: reaches ? feetSet / reaches : null,
+          supportOverOneShare: sh?.reaches ? sh.overOneSecond / sh.reaches : null,
+        },
+      })
+    } catch (err) {
+      console.error('[MovementAnalyzer] Clip measures threw', err)
+    }
+
     // ── Capture a thumbnail per finding (first instance) ──────────
     // Seek the video to each finding's first timestamp, grab a still
     // off the painted frame, store as a data URL. Lets the report show
@@ -664,6 +742,7 @@ export default function MovementAnalyzer() {
     }
 
     setFindings(computedFindings)
+    setClipNumbers(nextClipNumbers)
     setThumbnails(thumbs)
     setStatus(STATUS.READY)
 
@@ -859,6 +938,7 @@ export default function MovementAnalyzer() {
     setContextReady(false)
     setClipDurationS(0)
     setFindings([])
+    setClipNumbers(null)
     setThumbnails({})
     setFocusedFinding(null)
     setClipQuality(null)
@@ -1037,7 +1117,7 @@ export default function MovementAnalyzer() {
             ratio, camera angle, calibration source). Helps the climber
             understand WHY a clip produced a particular report. */}
         {status === STATUS.READY && clipQuality && (
-          <ClipQualityChip quality={clipQuality} />
+          <ClipQualityChip quality={clipQuality} handsTracked={clipNumbers?.handsTracked} />
         )}
 
         {/* Always-mounted video + canvas. Visibility / size controlled by status.
@@ -1132,6 +1212,7 @@ export default function MovementAnalyzer() {
         {status === STATUS.READY && (
           <AnalysisReport
             findings={findings}
+            clipNumbers={clipNumbers}
             thumbnails={thumbnails}
             onJumpTo={(ms) => {
               const v = videoRef.current
@@ -1223,7 +1304,7 @@ function DropZone({ onPick, modelReady }) {
  * Each signal gets a colored dot: green for good, amber for borderline,
  * dim for default/unknown. Hover/tap on signals show longer copy.
  */
-function ClipQualityChip({ quality }) {
+function ClipQualityChip({ quality, handsTracked }) {
   const { detectionRatio, totalFrames, effectiveDetections, droppedSanity,
           angleCategory, calibrationSource } = quality
   const trackedPct = Math.round(detectionRatio * 100)
@@ -1259,6 +1340,11 @@ function ClipQualityChip({ quality }) {
           <span className="text-ink-muted ct-tnum"> ({droppedSanity} dropped)</span>
         )}
       </QualitySignal>
+      {handsTracked != null && (
+        <QualitySignal tone={handsTracked ? 'good' : 'borderline'}>
+          Hands <span className="text-ink-soft font-semibold">{handsTracked ? 'followed' : 'not followed well'}</span>
+        </QualitySignal>
+      )}
       <QualitySignal tone={angleTone}>
         Angle <span className="text-ink-soft font-semibold">{angleLabel}</span>
       </QualitySignal>
@@ -1818,14 +1904,14 @@ function RecordingTips() {
           <TipRow Icon={Scissors} title="Short clips read cleanest">
             Aim for 5–15 seconds of the move or sequence you want feedback on. You can upload longer and trim a window inside the app.
           </TipRow>
-          <TipRow Icon={Compass} title="Film from ~45° to the wall">
-            Best angle for the pose detector to read body line and side-to-side balance at once.
+          <TipRow Icon={Compass} title="Film from an angle or from the side">
+            Not from directly behind. An angle or side-on view shows your arms, hands and feet best.
           </TipRow>
           <TipRow Icon={User} title="Full body in frame">
             Head to feet for the whole clip. Don't crop arms or legs.
           </TipRow>
           <TipRow Icon={Smartphone} title="Landscape, chest-height">
-            Phone sideways, tripod or wedged surface, about 10 ft back.
+            Phone sideways, propped up or on a tripod, not handheld. Set the phone close enough that the climber fills most of the frame.
           </TipRow>
           <TipRow Icon={Sun} title="Even lighting, no backlight">
             Avoid windows or bright lights behind the climber. Silhouettes break tracking.

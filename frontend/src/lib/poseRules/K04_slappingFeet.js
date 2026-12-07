@@ -73,24 +73,19 @@ export const K04 = {
   name: 'Slapping feet onto holds',
   cue: 'Silent feet. Place, don\'t slap.',
   whyItMatters:
-    "When you swing your foot into a hold with momentum, the shoe " +
-    "rebounds off the rubber instead of settling onto it. On large " +
-    "feet it costs you a beat to re-establish; on small feet, smears, " +
-    "or marginal holds, it just pops. 'Silent feet' is shorthand for " +
-    "deliberate placement, you should hear nothing when the toe " +
-    "lands, and the foot should not need correction.",
+    "When your foot swings into a hold, the shoe can bounce off instead of " +
+    "settling. On big holds that costs you a moment to readjust, and on small " +
+    "holds or smears the foot can pop. Silent feet just means a placement you " +
+    "don't hear and don't need to fix.",
   howToFix:
-    "Slow your feet down BEFORE contact. Climb an easy route deliberately " +
-    "trying to make zero sound when each foot lands, most climbers find " +
-    "they can place silently if they focus on it. Then drill: target a " +
-    "tiny spot on each foothold, land precisely there, and don't move. " +
-    "Once silent-feet is the default, your footwork is dramatically " +
-    "more secure on hard climbs.",
+    "Slow your foot down just before it touches. On an easy route, try to make no " +
+    "sound as each foot lands, which most people can do once they focus on it. " +
+    "Then aim for a small spot on each foothold, land on it and keep the foot " +
+    "still.",
   whenYouSeeIt:
-    "Common in fast / dynamic climbing where the climber rushes between " +
-    "moves, and in newer climbers who haven't learned to control foot " +
-    "speed. If K04 fires repeatedly on a clip and feet pop a lot, this " +
-    "is the highest-leverage drill the climber can do.",
+    "It's common when you're moving fast between holds, and in newer climbers " +
+    "still learning to control their feet. If it keeps showing up and your feet " +
+    "keep popping, silent feet drills are a good place to start.",
   severity: 'polish',
   bodyRegion: 'knees-feet',
   minDurationMs: MIN_DURATION_MS,

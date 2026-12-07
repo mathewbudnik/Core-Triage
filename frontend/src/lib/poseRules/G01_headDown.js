@@ -47,23 +47,21 @@ export const G01 = {
   name: 'Head down, eyes locked low',
   cue: 'Eyes up the wall.',
   whyItMatters:
-    "Climbing is largely a vision-driven task. When your gaze is locked on " +
-    "your feet or the ground, you stop scanning for next holds, intermediate " +
-    "feet, and rest opportunities. It also signals fear-response posture, " +
-    "neck tight, shoulders bunched, body bracing for a fall instead of " +
-    "actively climbing. Even when the head IS down for a legit reason " +
-    "(precision foot placement), holding the posture too long has a cost.",
+    "You find the next holds, feet and rests by looking for them, and with your " +
+    "eyes on your feet you stop looking. A dropped head also tends to come with a " +
+    "tight neck and braced shoulders, which is how the body holds itself when " +
+    "it's scared. Looking down to place a foot is fine, but staying there has a " +
+    "cost.",
   howToFix:
-    "Conscious cue: 'eyes up.' Train yourself to glance down only briefly " +
-    "to confirm a foot placement, then immediately return your gaze up " +
-    "the wall. Drill: route-read the section from the ground BEFORE you " +
-    "leave, you should know roughly where your hands and feet are going " +
-    "without needing to look down once you're moving.",
+    "Glance down to place a foot, then bring your eyes straight back up the wall. " +
+    "Before you start, read the section from the ground so you already know " +
+    "roughly where your hands and feet are going. On easy climbs, say \"eyes up\" " +
+    "to yourself after every foot placement until it sticks.",
   whenYouSeeIt:
-    "Most common on slab climbs (where the gaze instinct is to watch feet) " +
-    "and when a climber is scared or pumped. Often correlates with hesitation " +
-    "or backtracking. If it fires near a fall, the climber probably wasn't " +
-    "scanning the next moves.",
+    "It shows up most on slab, where the instinct is to watch your feet, and when " +
+    "you're scared or pumped. It often comes with hesitation or backing off a " +
+    "move. If it showed up just before a fall, ask yourself whether you'd seen " +
+    "the next holds before you went.",
   severity: 'polish',
   bodyRegion: 'head-gaze',
   minDurationMs: MIN_DURATION_MS,

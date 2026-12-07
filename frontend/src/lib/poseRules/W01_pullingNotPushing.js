@@ -70,25 +70,20 @@ export const W01 = {
   name: 'Arms doing the lifting',
   cue: 'Drive through the legs. Push, don\'t pull.',
   whyItMatters:
-    "Legs have far more endurance than arms, a climber who pushes " +
-    "through the legs can climb all day; a climber who pulls with their " +
-    "arms gets pumped in three moves. When your hips move up but your " +
-    "feet stay where they are, you're using your arms as the upward " +
-    "motor. Every move feels harder than it should, and the forearm " +
-    "burn comes fast.",
+    "Your legs have far more endurance than your arms. When your hips rise while " +
+    "your feet stay put, your arms are doing the lifting. Moves feel harder and " +
+    "the pump comes sooner.",
   howToFix:
-    "Cue: 'push, don't pull.' Before every move, find a foot to push " +
-    "off, your hip should rise BECAUSE your leg extended, not because " +
-    "your arm pulled. Drill: easy climbing on big feet, where you " +
-    "deliberately straighten the standing leg through every move. The " +
-    "arms become steering, not propulsion. Counterintuitive at first " +
-    "for anyone who lifted weights or did gymnastics first.",
+    "Before each move, look for a foot you can push from, so your hips rise " +
+    "because your leg straightened rather than because your arm pulled. On easy " +
+    "climbs with big footholds, straighten the standing leg through every move " +
+    "and use your arms to steer. It can feel strange if you come from lifting or " +
+    "gymnastics.",
   whenYouSeeIt:
-    "The most common inefficiency pattern in newer climbers and people " +
-    "with strong upper bodies. Often pairs with K07 (hands move before " +
-    "feet), they're symptoms of the same underlying habit. If W01 " +
-    "fires repeatedly, the highest-leverage drill is silent low-grade " +
-    "climbing focused on leg push.",
+    "It's common in newer climbers and in people with strong upper bodies. It " +
+    "often comes with hands moving before feet, since both come from the same " +
+    "habit. If it keeps showing up, slow, easy climbing focused on pushing with " +
+    "the legs is a good drill.",
   severity: 'important',
   bodyRegion: 'hips-core',
   minDurationMs: MIN_DURATION_MS,

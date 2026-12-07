@@ -58,29 +58,21 @@ function feetCutScore(landmarks, scale) {
 export const K06 = {
   id: 'K06',
   name: 'Feet cut and swung out',
-  cue: 'Tighten the core on dynos. Squeeze the feet back in immediately.',
+  cue: 'When your feet cut, tighten your core and bring them straight back in.',
   whyItMatters:
-    "On overhang, the body's natural state is to swing out when feet " +
-    "release, gravity hangs you below the wall like a pendulum. The " +
-    "fix isn't to keep your feet on (sometimes you have to cut them); " +
-    "it's to control the swing and pull them back in fast. An " +
-    "uncontrolled cut means the climber's core fired late or not at " +
-    "all, the swing amplitude grows, and getting feet back on becomes " +
-    "near-impossible. By the time they're trying to re-pin, the " +
-    "forearms are blown.",
+    "On overhang, when your feet come off, your body swings out below your hands. " +
+    "Cutting feet is sometimes part of the move, so what matters is controlling " +
+    "the swing and getting your feet back on. If your core is late, the swing " +
+    "gets bigger and it's harder to get your feet back before your arms tire.",
   howToFix:
-    "Anticipate the cut, if you're committing to a dyno on overhang, " +
-    "know your feet are coming off. The instant the hand latches, " +
-    "tense the core and pull the feet IN toward the wall (knees toward " +
-    "chest, like a tuck). The squeeze stops the swing before it starts. " +
-    "Drill: dead hangs with knees-to-chest tucks on a campus rung, " +
-    "builds the exact 'snap-the-feet-back' muscle memory.",
+    "If you expect your feet to come off, get ready for it. As your hand catches " +
+    "the hold, tense your core and pull your knees toward your chest to stop the " +
+    "swing early. Hanging knee tucks on a bar or jug train the same pull.",
   whenYouSeeIt:
-    "Post-deadpoint or post-dyno on overhang. If K06 fires AND a fall " +
-    "is marked within 2 seconds, the swing is almost always what " +
-    "knocked the climber off, they couldn't re-establish before the " +
-    "forearm pump took them. Core conditioning (front lever progressions, " +
-    "L-sits, knees-to-chest) is the universal fix.",
+    "It shows up after a big move on steep ground when your feet come off. If a " +
+    "fall came soon after, the swing may have made it hard to get your feet back " +
+    "on in time. Core work like front lever progressions, L-sits and knee tucks " +
+    "builds the strength for it.",
   severity: 'important',
   bodyRegion: 'knees-feet',
   minDurationMs: MIN_DURATION_MS,

@@ -31,6 +31,7 @@ export const LM = {
   LEFT_HIP: 23,       RIGHT_HIP: 24,
   LEFT_KNEE: 25,      RIGHT_KNEE: 26,
   LEFT_ANKLE: 27,     RIGHT_ANKLE: 28,
+  LEFT_FOOT_INDEX: 31, RIGHT_FOOT_INDEX: 32,
 }
 
 // ── Visibility helpers ───────────────────────────────────────────────
@@ -112,6 +113,40 @@ export function kneeAngle(landmarks, side) {
     : [LM.RIGHT_HIP, LM.RIGHT_KNEE, LM.RIGHT_ANKLE]
   if (!allVisible(landmarks, [h, k, a])) return null
   return angleAt(landmarks[h], landmarks[k], landmarks[a])
+}
+
+// ── 3D angles (MediaPipe world landmarks: metres, no visibility) ─────
+
+/**
+ * Included angle (degrees) at b between a and c, over {x,y,z}.
+ * 180 = straight. Returns null if any input is missing or collapses.
+ */
+export function angle3(a, b, c) {
+  if (!a || !b || !c) return null
+  const ab = [a.x - b.x, a.y - b.y, (a.z ?? 0) - (b.z ?? 0)]
+  const cb = [c.x - b.x, c.y - b.y, (c.z ?? 0) - (b.z ?? 0)]
+  const denom = Math.hypot(...ab) * Math.hypot(...cb)
+  if (denom < 1e-9) return null
+  const cos = (ab[0] * cb[0] + ab[1] * cb[1] + ab[2] * cb[2]) / denom
+  return Math.acos(Math.max(-1, Math.min(1, cos))) * 180 / Math.PI
+}
+
+/** 3D elbow angle (shoulder-elbow-wrist) from world landmarks, or null. */
+export function elbowAngle3(world, side) {
+  if (!world) return null
+  const [s, e, w] = side === 'left'
+    ? [LM.LEFT_SHOULDER, LM.LEFT_ELBOW, LM.LEFT_WRIST]
+    : [LM.RIGHT_SHOULDER, LM.RIGHT_ELBOW, LM.RIGHT_WRIST]
+  return angle3(world[s], world[e], world[w])
+}
+
+/** 3D shoulder angle (elbow-shoulder-hip) from world landmarks, or null. */
+export function shoulderAngle3(world, side) {
+  if (!world) return null
+  const [e, s, h] = side === 'left'
+    ? [LM.LEFT_ELBOW, LM.LEFT_SHOULDER, LM.LEFT_HIP]
+    : [LM.RIGHT_ELBOW, LM.RIGHT_SHOULDER, LM.RIGHT_HIP]
+  return angle3(world[e], world[s], world[h])
 }
 
 // ── Body scale primitive ─────────────────────────────────────────────
@@ -279,4 +314,23 @@ export function comSpeed(prevLandmarks, nowLandmarks, dtMs) {
   const b = hipMidpoint(nowLandmarks)
   if (!a || !b) return null
   return Math.hypot(b.x - a.x, b.y - a.y) / (dtMs / 1000)
+}
+
+/**
+ * Is the hip midpoint inside the lateral range of the ankles by at least
+ * marginRatio x shoulderWidth on each side? Same geometry as rule P04.
+ * Returns null when an ankle or hip isn't visible, or the ankles span
+ * under 17% of shoulderWidth (no real base of support).
+ */
+export function hipInsideFeet(landmarks, scale, marginRatio = 0.13) {
+  if (!scale || !allVisible(landmarks, [LM.LEFT_ANKLE, LM.RIGHT_ANKLE])) return null
+  const hip = hipMidpoint(landmarks)
+  if (!hip) return null
+  const lx = landmarks[LM.LEFT_ANKLE].x
+  const rx = landmarks[LM.RIGHT_ANKLE].x
+  const minX = Math.min(lx, rx)
+  const maxX = Math.max(lx, rx)
+  if ((maxX - minX) / scale.shoulderWidth < 0.17) return null
+  const margin = marginRatio * scale.shoulderWidth
+  return hip.x >= minX + margin && hip.x <= maxX - margin
 }

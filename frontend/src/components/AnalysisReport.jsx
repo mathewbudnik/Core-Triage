@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { ChevronRight, Activity, AlertTriangle, Circle, ChevronDown, CheckCircle2, Layers, ThumbsDown } from '../icons'
 import TopTakeaway, { rankFindings } from './TopTakeaway'
 import MovementScoreCard from './MovementScoreCard'
+import ClipNumbers from './ClipNumbers'
 import { findCompoundMoments, bodyRegionLabel } from '../lib/compoundFindings'
 import {
   loadFeedback, markFindingWrong, unmarkFindingWrong, isFindingWrong,
@@ -62,10 +63,11 @@ const SEVERITY_VISUALS = {
 /**
  * @param {Object} props
  * @param {Array} props.findings — output from runRules() (flags + wins)
+ * @param {Object|null} props.clipNumbers — { rows, fallMove, trackingNote } for the "Your numbers" card
  * @param {Object<string, string>} props.thumbnails — { [ruleId]: dataURL }
  * @param {(timestampMs: number) => void} props.onJumpTo
  */
-export default function AnalysisReport({ findings, thumbnails, onJumpTo, onFocusFinding }) {
+export default function AnalysisReport({ findings, clipNumbers, thumbnails, onJumpTo, onFocusFinding }) {
   const flags = (findings ?? []).filter((f) => f.kind !== 'win')
   const wins  = (findings ?? []).filter((f) => f.kind === 'win')
   // Per-finding feedback state — loaded from localStorage so it
@@ -82,6 +84,15 @@ export default function AnalysisReport({ findings, thumbnails, onJumpTo, onFocus
   // Empty: no flags AND no wins. Surface the existing neutral state.
   if (flags.length === 0 && wins.length === 0) {
     return (
+      <div className="flex flex-col gap-4">
+      {clipNumbers && (
+        <ClipNumbers
+          rows={clipNumbers.rows}
+          fallMove={clipNumbers.fallMove}
+          trackingNote={clipNumbers.trackingNote}
+          onJumpTo={onJumpTo}
+        />
+      )}
       <div className="ct-surface rounded-2xl p-5 flex items-start gap-3">
         <Activity size={16} className="text-accent-deep flex-shrink-0 mt-0.5" />
         <div>
@@ -92,6 +103,7 @@ export default function AnalysisReport({ findings, thumbnails, onJumpTo, onFocus
             only catch a few specific patterns.
           </p>
         </div>
+      </div>
       </div>
     )
   }
@@ -108,6 +120,14 @@ export default function AnalysisReport({ findings, thumbnails, onJumpTo, onFocus
 
   return (
     <div className="flex flex-col gap-4">
+      {clipNumbers && (
+        <ClipNumbers
+          rows={clipNumbers.rows}
+          fallMove={clipNumbers.fallMove}
+          trackingNote={clipNumbers.trackingNote}
+          onJumpTo={onJumpTo}
+        />
+      )}
       <MovementScoreCard findings={findings} />
       {showTakeaway && (
         <TopTakeaway
@@ -357,6 +377,19 @@ function WinRow({ win, onJumpTo }) {
   )
 }
 
+// Detail line for the longest instance. detailLines is index-aligned with
+// instanceDetails (see poseRuleEngine).
+function longestDetailLine(finding) {
+  const lines = finding.detailLines ?? []
+  const details = finding.instanceDetails ?? []
+  let best = 0
+  details.forEach((d, i) => {
+    if ((d?.durationMs ?? 0) > (details[best]?.durationMs ?? 0)) best = i
+  })
+  const line = lines[best]
+  return typeof line === 'string' && line ? line : null
+}
+
 function FindingCard({ finding, thumbnail, onJumpTo, onFocusFinding, feedback, onMarkWrong, onUnmarkWrong }) {
   const [expanded, setExpanded] = useState(false)
   const visuals = SEVERITY_VISUALS[finding.severity] || SEVERITY_VISUALS.polish
@@ -373,6 +406,7 @@ function FindingCard({ finding, thumbnail, onJumpTo, onFocusFinding, feedback, o
   // so the climber treats this rule's verdict with extra skepticism.
   const totalWrong = feedback?.[finding.ruleId]?.totalWrong ?? 0
   const showMisfireHint = totalWrong >= MISFIRE_HINT_THRESHOLD && !markedWrong
+  const detailLine = longestDetailLine(finding)
 
   return (
     <li className={`rounded-xl border ${visuals.border} ${visuals.bg} overflow-hidden`}>
@@ -406,6 +440,9 @@ function FindingCard({ finding, thumbnail, onJumpTo, onFocusFinding, feedback, o
           <div>
             <h4 className="text-sm font-bold text-ink leading-tight">{finding.name}</h4>
             <p className="text-sm text-ink-soft mt-0.5 leading-snug">{finding.cue}</p>
+            {detailLine && (
+              <p className="text-[13px] text-ink-muted mt-1 leading-snug">{detailLine}</p>
+            )}
             {showMisfireHint && (
               <p className="text-[12px] text-ink-muted mt-1.5 leading-snug italic">
                 You&rsquo;ve flagged this rule as wrong {totalWrong} times before. Does it fit this clip?

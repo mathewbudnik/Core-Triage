@@ -85,25 +85,22 @@ function bananaSagScore(landmarks) {
 export const H01 = {
   id: 'H01',
   name: 'Banana sag, hips off the wall',
-  cue: 'Drive your hips in toward the wall.',
+  cue: 'Bring your hips in toward the wall.',
   whyItMatters:
-    "On overhang, the closer your hips are to the wall the more body " +
-    "weight loads onto your feet instead of dangling off your fingers. " +
-    "Bananaing the body opens a long lever from your hands to your feet, " +
-    "forearms cook, feet skate, and you fall before you've made the " +
-    "move you came to make.",
+    "On overhang, the closer your hips are to the wall, the more of your weight " +
+    "your feet can hold. When your hips sag out, your body becomes a long lever " +
+    "hanging off your fingers. Your forearms take the load, your feet start to " +
+    "skate, and you tire before the hard move.",
   howToFix:
-    "Engage your core and push your hips toward the wall so your body " +
-    "shape is closer to a straight line (or even slightly convex INTO " +
-    "the wall). Active toes, flex your feet, don't let them dangle. " +
-    "Drill: foot-on, foot-on, foot-on with a deliberate 'hips in' pulse " +
-    "between each. If your core can't hold it, that's the limiter, " +
-    "front lever progressions and tucks build the strength to.",
+    "Keep your core tight and press your hips toward the wall, with your toes " +
+    "pulling on the footholds. On an easy steep problem, pause after each foot " +
+    "placement and bring your hips in before you move a hand. If you can't hold " +
+    "it for long, core strength is the likely limiter, and front lever tucks are " +
+    "a good place to start.",
   whenYouSeeIt:
-    "Almost universal on overhang as climbers fatigue: the core gives " +
-    "out, hips drop, body forms a banana. Often the last thing that " +
-    "happens before a fall on steep terrain. If H01 fires near a marked " +
-    "fall, that's almost always the proximate cause.",
+    "It's very common on steep ground as you tire and your core lets go. It often " +
+    "happens in the last few moves before a fall. If it showed up just before you " +
+    "came off, the sag is a good place to start looking.",
   severity: 'important',
   bodyRegion: 'hips-core',
   minDurationMs: MIN_DURATION_MS,

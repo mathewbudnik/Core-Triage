@@ -81,28 +81,22 @@ function handsBeforeFeetScore(frame, state, scale) {
 export const K07 = {
   id: 'K07',
   name: 'Hands moved before feet',
-  cue: 'Bring your feet up first. Then reach.',
+  cue: 'Feet up first, then reach.',
   whyItMatters:
-    "Climbing efficiently means letting your legs do most of the work, " +
-    "your legs have far more endurance than your arms. When you over-reach " +
-    "with your arms first and drag your feet up afterward, you're using " +
-    "the wrong muscles for what should be a leg-powered move. The forearm " +
-    "pump comes fast, and the climbing feels much harder than it needs to. " +
-    "It's the single most common pattern in newer climbers, and the most " +
-    "fixable.",
+    "Your legs have far more endurance than your arms, so moves go better when " +
+    "the legs do most of the work. Reaching first and dragging your feet up " +
+    "afterwards puts your arms in charge. You pump sooner and the climbing feels " +
+    "harder than it needs to.",
   howToFix:
-    "Cue: 'feet first, then hands.' Before reaching a hand to a new hold, " +
-    "step a foot up onto a higher foothold. Stand UP through that foot, " +
-    "your hand reaches the next hold from a stood-up position, not by " +
-    "pulling. Drill: silent climbing on an easy route, deliberately moving " +
-    "ONE limb at a time and prioritizing feet. It feels slow at first; " +
-    "it's how every efficient climber learned.",
+    "Before reaching for a new hold, look for a foothold to step up to and stand " +
+    "up through it, so you reach from standing instead of pulling. On an easy " +
+    "route, move one limb at a time and move your feet first. It feels slow at " +
+    "first.",
   whenYouSeeIt:
-    "Almost universal in climbers who came from a pull-up-strong background " +
-    "(gymnasts, rope climbers) or who learned in a gym focused on jugs. " +
-    "Also reappears under fatigue or fear, the body defaults to arm-pulling " +
-    "when scared. If K07 fires often in a clip, footwork drills are the " +
-    "biggest leverage point you have.",
+    "It's common in climbers with a strong pulling background and in people who " +
+    "learned on big holds. It also comes back when you're tired or scared, since " +
+    "pulling is the default. If it shows up often in a clip, footwork drills are " +
+    "a good next step.",
   severity: 'important',
   bodyRegion: 'knees-feet',
   minDurationMs: MIN_DURATION_MS,

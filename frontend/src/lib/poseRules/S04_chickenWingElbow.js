@@ -52,24 +52,21 @@ function chickenWingScore(landmarks, side) {
 export const S04 = {
   id: 'S04',
   name: 'Chicken-wing elbow',
-  cue: 'Elbows to ribs.',
+  cue: 'Elbows down toward your ribs.',
   whyItMatters:
-    "When the elbow lifts above the wrist on a pull, the load shifts off the " +
-    "lats and into the rotator cuff at a bad angle. This is one of the most " +
-    "common shoulder-injury patterns in climbing, and even when it doesn't " +
-    "cause injury, it wastes pulling power because the bigger lat muscles " +
-    "stop contributing.",
+    "When your elbow lifts above your wrist on a pull, your lats do less and the " +
+    "load moves onto your rotator cuff at a poor angle. That's a common route to " +
+    "shoulder injury in climbing. Even without an injury, it wastes pulling " +
+    "strength.",
   howToFix:
-    "Drill 'elbow path', when you pull on a hold, visualize the elbow drawing " +
-    "a straight line down past your ribs. Cue: 'tennis balls in the armpits', " +
-    "keep elbows tucked. If the elbow wants to lift, that usually means the " +
-    "reach is too long for a static pull, switch to a deadpoint instead of " +
-    "grinding it.",
+    "As you pull, picture your elbow moving down past your ribs. Some climbers " +
+    "imagine holding a tennis ball in each armpit to keep the elbows in. If the " +
+    "elbow keeps lifting, notice when it happens and keep it down, or try getting " +
+    "your feet higher or turning a hip in so the pull starts closer.",
   whenYouSeeIt:
-    "Most common on slow static reaches that are at the limit of the climber's " +
-    "reach, and on lock-offs when fatigued. Often appears together with " +
-    "shrugged shoulders. If this fires repeatedly, it's a high-priority fix " +
-    "from an injury-prevention standpoint.",
+    "It's most common on slow reaches near the limit of your span, and on " +
+    "lock-offs when you're tired. It often comes with shrugged shoulders. Because " +
+    "of the injury risk, it's worth working on if it keeps showing up.",
   severity: 'critical',
   bodyRegion: 'shoulders-arms',
   minDurationMs: MIN_DURATION_MS,

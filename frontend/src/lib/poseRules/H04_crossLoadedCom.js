@@ -76,24 +76,20 @@ export const H04 = {
   name: 'Body weight off-balance (barn door risk)',
   cue: 'Stack your hips over your feet.',
   whyItMatters:
-    "When your hips are sideways of your feet, instead of stacked over " +
-    "them, your body becomes a barn door on a hinge. The instant you lift " +
-    "one hand or one foot, you swing out from the wall. Even if you don't " +
-    "actually barn-door off, your arms are doing constant work to fight " +
-    "that pull, which burns through your endurance and makes every reach " +
-    "feel harder than it needs to.",
+    "When your hips sit off to the side of your feet, your body wants to swing " +
+    "open like a door as soon as you let go with a hand or foot. Even if you " +
+    "don't swing off, your arms are working the whole time to hold you in. That " +
+    "extra work adds up over a climb.",
   howToFix:
-    "Before you commit to a reach, scan where your hips are versus your " +
-    "feet. If your hips are off to one side, find a foot to bring closer " +
-    "to your line of pull, or twist a hip in (drop knee) to bring your " +
-    "shoulders over a foot. The goal: your center of mass sits OVER your " +
-    "base of support, not outside of it. Slow practice on a beginner wall " +
-    "is the cleanest way to build this awareness.",
+    "Before you reach, check where your hips are compared with your feet. If " +
+    "they're off to one side, see whether you can move a foot under your hips or " +
+    "turn a hip in to get your weight back over a foot. Slow climbing on easy " +
+    "walls is a good way to start noticing this.",
   whenYouSeeIt:
-    "Most common when reaching far sideways for a hold, or when a climber " +
-    "auto-pilots into a sequence without setting the lower body first. " +
-    "If this fires right before a fall, the barn-door swing is almost " +
-    "certainly what knocked you off.",
+    "It tends to happen on long side reaches, or when you rush into a sequence " +
+    "before setting your feet. If it showed up just before a fall, a swing may " +
+    "have been part of what pulled you off.",
+  describe: (detail) => `Held for ${(detail.durationMs / 1000).toFixed(1)} s`,
   severity: 'important',
   bodyRegion: 'hips-core',
   minDurationMs: MIN_DURATION_MS,

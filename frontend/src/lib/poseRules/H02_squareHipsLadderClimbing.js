@@ -81,28 +81,23 @@ function squareHipsScore(landmarks, scale) {
 export const H02 = {
   id: 'H02',
   name: 'Square hips on reach (ladder climbing)',
-  cue: 'Turn a hip in toward the wall before you reach.',
+  cue: 'Your hips stayed square on the reach. Try turning one in toward the wall.',
   whyItMatters:
-    "When your hips stay parallel to the wall through a reach, your " +
-    "arm has to do all the extra work. A hip turn, where you rotate " +
-    "the same-side hip into the wall, adds inches of reach for free " +
-    "AND lets you lock off statically instead of dynamically. People " +
-    "who climb 'like a ladder' burn through arm endurance fast, plateau " +
-    "early, and find every move feeling longer than it needs to.",
+    "With your hips square to the wall, your arm does most of the work on a " +
+    "reach. Turning a hip in brings your shoulder closer to the wall, which often " +
+    "gives you more reach and makes the position easier to hold. Climbing square " +
+    "on every move tires your arms quickly.",
   howToFix:
-    "Before a side reach, deliberately twist your hip so the same-side " +
-    "hip points at the wall. Your opposite knee drops slightly (back " +
-    "step or drop knee). Your reaching arm is now coming from a closer, " +
-    "stronger lockoff position. Drill: silent feet + slow climbing on " +
-    "an easy route, focusing on rotating into every reach instead of " +
-    "facing the wall. It feels weird at first because square hips are " +
-    "the body's default, but it's the single biggest movement upgrade " +
-    "most new climbers can make.",
+    "Before a side reach, try turning the same-side hip toward the wall and " +
+    "letting the opposite knee drop a little, as in a drop knee or back step. " +
+    "Then notice whether the reach felt shorter or easier to hold. On easy " +
+    "climbs, go slowly and try turning into each reach until it stops feeling " +
+    "strange.",
   whenYouSeeIt:
-    "Almost universal in newer climbers and people transitioning from " +
-    "vertical gym walls to anything overhung. The instinct under load " +
-    "is to face the wall, but climbing rewards rotation. If H02 fires " +
-    "on most reaches in a clip, hip turn drills are the priority.",
+    "It's common in newer climbers and in people moving from vertical walls to " +
+    "steeper ones, because facing the wall feels natural under load. Some moves " +
+    "do suit square hips, so look at how often it shows up across the clip. If " +
+    "it's most of your reaches, hip turn drills are a good next step.",
   severity: 'important',
   bodyRegion: 'hips-core',
   minDurationMs: MIN_DURATION_MS,

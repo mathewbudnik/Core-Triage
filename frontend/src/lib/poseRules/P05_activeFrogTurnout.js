@@ -57,7 +57,7 @@ function frogScore(landmarks, scale) {
 export const P05 = {
   id: 'P05',
   name: 'Active frog turnout',
-  cue: 'Knees splayed, hips to the wall. That\'s a rest position.',
+  cue: 'Knees out and hips close to the wall, which lets the wall take more of your weight.',
   kind: 'win',
   bodyRegion: 'hips-core',
   minDurationMs: MIN_DURATION_MS,

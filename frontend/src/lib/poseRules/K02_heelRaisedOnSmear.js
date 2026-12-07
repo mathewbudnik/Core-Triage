@@ -47,24 +47,21 @@ function tipToeScore(landmarks, side) {
 
 export const K02 = {
   id: 'K02',
-  name: 'Heels up on a smear',
+  name: 'Heels up on slab',
   cue: 'Drop the heel.',
   whyItMatters:
-    "On a slab, your foot grip IS your friction grip, the more shoe rubber " +
-    "you press against the wall, the more friction you generate. A raised " +
-    "heel turns your foot into a single contact point at the toe, which is " +
-    "great on a positive edge but a disaster on a smear. The shoe rolls off " +
-    "the moment you commit weight.",
+    "On slab, grip comes from how much rubber is pressing on the wall. With your " +
+    "heel raised you're on the tip of the shoe, which can suit a small edge but " +
+    "gives you little to stand on when there's no edge. The foot tends to roll " +
+    "off as you weight it.",
   howToFix:
-    "Conscious cue: 'drop the heel.' On every smear placement, deliberately " +
-    "press the heel DOWN until you feel the whole sole engage the wall. Drill: " +
-    "'silent slab', climb an easy slab problem while listening for any sound " +
-    "of the foot popping. Foot pops are almost always a heel-up moment.",
+    "When you're standing on friction, press your heel down until you feel the " +
+    "whole front of the shoe on the wall. Then climb an easy slab quietly and " +
+    "listen for slips, since a foot that pops has often had its heel up.",
   whenYouSeeIt:
-    "Most common when the climber is tentative or scared on slab, instinct " +
-    "is to grip with the toes, which means the heel rides up. Also appears " +
-    "when transitioning a foot from an edge to a smear; the climber stays in " +
-    "edge-foot mode instead of relaxing onto the smear.",
+    "It's most common when you feel unsure on slab and grip with your toes, which " +
+    "lifts the heel. It also shows up when a foot moves from an edge onto " +
+    "friction and stays in edging mode.",
   severity: 'polish',
   bodyRegion: 'knees-feet',
   minDurationMs: MIN_DURATION_MS,

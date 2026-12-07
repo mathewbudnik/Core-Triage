@@ -3,7 +3,7 @@
  * runs off the main thread.
  *
  * Two-stage init:
- *   1. Main thread fetches /models/pose_landmarker_lite.task itself (so it
+ *   1. Main thread fetches /models/pose_landmarker_full.task itself (so it
  *      can stream byte-progress to the UI) and posts the ArrayBuffer here.
  *   2. We hand the buffer to PoseLandmarker.createFromOptions via
  *      `modelAssetBuffer` (avoids a second fetch inside the Worker).

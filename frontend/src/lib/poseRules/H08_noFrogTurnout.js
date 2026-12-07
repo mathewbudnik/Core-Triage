@@ -68,26 +68,23 @@ function noFrogScore(landmarks, scale) {
 export const H08 = {
   id: 'H08',
   name: 'Knees forward, missing the frog',
-  cue: 'Knees out, hips in. Splay the legs to drop the pelvis to the wall.',
+  cue: 'Knees out, hips in. Let your hips drop toward the wall.',
   whyItMatters:
-    "On steep terrain, the cheapest rest position is the frog: both feet " +
-    "on, knees out wide to the sides, hips dropped flush against the wall. " +
-    "In that position the wall takes most of your body weight and the arms " +
-    "can finally relax. If your knees stay pointed forward, even when both " +
-    "feet are placed, the pelvis floats off the wall and the arms keep " +
-    "carrying you, so you never actually get a rest.",
+    "On steep ground the frog is often the easiest rest: both feet on, knees out " +
+    "to the sides and hips close to the wall. In that shape the wall takes a lot " +
+    "of your weight and your arms get a break. With your knees pointing forward, " +
+    "your hips stay off the wall and your arms keep working.",
   howToFix:
-    "When both feet are on and you want to recover, deliberately push your " +
-    "knees out to the sides (external hip rotation), your hips will sink " +
-    "toward the wall. Some climbers describe it as 'sit in your hips.' " +
-    "Hip mobility matters: if the position feels impossible, drills like " +
-    "deep squats with elbows pushing knees out, and 90/90 hip rotations, " +
-    "build the range over a few weeks.",
+    "When both feet are on and you want to recover, push your knees out to the " +
+    "sides and let your hips sink toward the wall. If the position feels out of " +
+    "reach, hip mobility may be what's missing. Deep squats with your elbows " +
+    "pushing your knees out, and 90/90 hip switches, build that range over a few " +
+    "weeks.",
   whenYouSeeIt:
-    "Climbers who skip mobility work, or who learned on vertical gym walls " +
-    "where frog rarely matters, default to knees-forward even on overhang. " +
-    "If H08 fires repeatedly, every 'rest' position the climber tries is " +
-    "actually still loading the arms, frog drills are the priority.",
+    "It's common in climbers who learned on vertical walls, where the frog rarely " +
+    "comes up, and in climbers who skip mobility work. If it keeps showing up " +
+    "when you stop to rest, your arms may be working more than you think, and " +
+    "frog practice is a good next step.",
   severity: 'important',
   bodyRegion: 'hips-core',
   minDurationMs: MIN_DURATION_MS,

@@ -100,29 +100,22 @@ function legValgusScore(landmarks, side) {
 export const K05 = {
   id: 'K05',
   name: 'Knees caving inward',
-  cue: 'Drive each knee out over your toes.',
+  cue: 'Push each knee out over your toes.',
   whyItMatters:
-    "When your knee caves in toward your other leg under load, two bad " +
-    "things happen at once. First, the foot rotates off whatever you've " +
-    "got it on, the rubber loses contact and you skate off. Second, " +
-    "loading the knee in that position is what physios call valgus stress, " +
-    "repeated over enough sessions it shows up as front-of-knee pain. " +
-    "Climbing-specifically: it's a friction killer on slab smears and " +
-    "small footholds.",
+    "When your knee caves in under load, the foot tends to twist off the hold and " +
+    "the rubber loses contact. Loading the knee in that position again and again " +
+    "can also lead to pain at the front of the knee. On smears and small " +
+    "footholds it costs you friction.",
   howToFix:
-    "The mental cue is 'knee over toe', when you bend the knee to stand " +
-    "up on a foot, deliberately push the kneecap to track over the second " +
-    "or third toe, not toward your other leg. Off-the-wall, single-leg " +
-    "step-downs in front of a mirror build the awareness fast, you can " +
-    "literally see the knee cave and learn to correct it. Strong glutes " +
-    "(side-lying clamshells, banded crab walks) help hold the knee in line " +
-    "under load.",
+    "As you bend the knee to stand up on a foot, aim the kneecap over your second " +
+    "or third toe, not toward the other leg. Single-leg step-downs in front of a " +
+    "mirror let you see the knee cave and correct it. Glute work such as " +
+    "clamshells and banded side walks helps hold the knee in line.",
   whenYouSeeIt:
-    "Stand-up moves on slab and vertical, especially when the climber is " +
-    "weighting a high foot and pushing through it. Also common when the " +
-    "climber is tired and core/glute control fades. If a foot pop precedes " +
-    "a fall and K05 fired right before, the inward knee is almost certainly " +
-    "what cost you the foot.",
+    "It shows up on stand-up moves on slab and vertical walls, especially when " +
+    "pushing through a high foot, and it creeps in as you tire. If a foot slipped " +
+    "just before a fall and this showed up too, the knee may have rolled the foot " +
+    "off.",
   severity: 'important',
   bodyRegion: 'knees-feet',
   minDurationMs: MIN_DURATION_MS,

@@ -88,26 +88,20 @@ function tapDanceScore(frame, state, scale) {
 export const K03 = {
   id: 'K03',
   name: 'Tap-dancing on a foothold',
-  cue: 'First placement is final. Commit to the foot, don\'t shuffle.',
+  cue: 'Place the foot once and trust it.',
   whyItMatters:
-    "Every time you lift and replace a foot, your arms carry the full " +
-    "load instead of sharing it with the leg. Three shuffles on the " +
-    "same foothold is roughly the same energy cost as climbing two " +
-    "extra moves. Beyond the energy cost, tap-dancing trains tentative " +
-    "footwork, the climber learns to second-guess every placement, " +
-    "which compounds over time into general lack of trust in their feet.",
+    "Each time you lift and replace a foot, your arms carry more of the load " +
+    "until it settles. Shuffling a lot also builds a habit of second-guessing " +
+    "your feet, and that habit tends to grow. Fewer, more deliberate placements " +
+    "save energy and build trust in your feet.",
   howToFix:
-    "Cue: 'first placement is final.' Before you commit a foot, look " +
-    "at where you want it, then place it once and leave it. Drill: " +
-    "tape a small chalk dot on a foothold, then climb the route and " +
-    "land your toe on the dot each time. Forces deliberate placement. " +
-    "Slow climbing on easy terrain with a 'no foot shuffle' rule is " +
-    "the cheapest way to build the habit.",
+    "Look at where you want the foot, place it once and leave it there. On easy " +
+    "climbs, put a small chalk dot on a foothold and try to land your toe on it " +
+    "the first time. Slow climbing with a no-shuffle rule builds the habit.",
   whenYouSeeIt:
-    "Most common in newer climbers and in scared moments (high above " +
-    "the deck, on tiny holds, on smears). If K03 fires alongside W04 " +
-    "(stalling), the climber is generally hesitant on this clip and " +
-    "may need confidence drills more than technique drills.",
+    "It's common in newer climbers and in scary spots: high up, on small holds or " +
+    "on smears. If it shows up alongside stalling on the wall, the clip may be " +
+    "more about confidence than technique.",
   severity: 'polish',
   bodyRegion: 'knees-feet',
   minDurationMs: MIN_DURATION_MS,
