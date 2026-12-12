@@ -30,10 +30,11 @@ vi.mock('../api', () => ({
   triageIntake: vi.fn(),
   saveSession: vi.fn(),
   createRehabPlan: vi.fn(),
+  closeRehabPlan: vi.fn(),
 }))
 
 import TriageTab from './TriageTab'
-import { triageIntake } from '../api'
+import { triageIntake, saveSession, createRehabPlan, closeRehabPlan } from '../api'
 
 // matchMedia mock driven by a viewport width. Each query is evaluated against
 // the current width; setWidth fires the change listeners like a real resize.
@@ -64,11 +65,11 @@ function Where() {
   return <p data-testid="path">{useLocation().pathname}</p>
 }
 
-function renderTab(path = '/triage') {
+function renderTab(path = '/triage', user = null) {
   return render(
     <MemoryRouter initialEntries={[path]}>
       <Routes>
-        <Route path="/triage/*" element={<><TriageTab k={3} user={null} /><Where /></>} />
+        <Route path="/triage/*" element={<><TriageTab k={3} user={user} /><Where /></>} />
       </Routes>
     </MemoryRouter>,
   )
@@ -199,8 +200,8 @@ describe('TriageTab result flow', () => {
     buckets: [{ title: 'Biceps tendinopathy', why: 'Overuse.' }],
   }
 
-  async function reachResult() {
-    triageIntake.mockResolvedValue(RESULT)
+  async function reachResult({ keepMock = false } = {}) {
+    if (!keepMock) triageIntake.mockResolvedValue(RESULT)
     pickBiceps()
     fireEvent.click(screen.getByRole('button', { name: 'Next' }))
     fireEvent.click(await screen.findByRole('button', { name: 'Gradual' }))
@@ -215,6 +216,29 @@ describe('TriageTab result flow', () => {
   beforeEach(() => {
     sessionStorage.clear()
     triageIntake.mockReset()
+  })
+
+  it('signed in: a severe result closes the same-region plan and creates none', async () => {
+    mockMatchMedia(1440)
+    saveSession.mockResolvedValue({ id: 7 })
+    createRehabPlan.mockReset()
+    closeRehabPlan.mockReset().mockResolvedValue({ closed: 1 })
+    renderTab('/triage', { id: 1 })
+    triageIntake.mockResolvedValue({ ...RESULT, severity: { level: 'severe' } })
+    await reachResult({ keepMock: true })
+    expect(closeRehabPlan).toHaveBeenCalledWith({ region: 'Elbow' })
+    expect(createRehabPlan).not.toHaveBeenCalled()
+  })
+
+  it('signed in: a non-severe result creates a plan and closes none', async () => {
+    mockMatchMedia(1440)
+    saveSession.mockResolvedValue({ id: 7 })
+    createRehabPlan.mockReset().mockResolvedValue({})
+    closeRehabPlan.mockReset()
+    renderTab('/triage', { id: 1 })
+    await reachResult()
+    expect(createRehabPlan).toHaveBeenCalledWith({ region: 'Elbow', session_id: 7 })
+    expect(closeRehabPlan).not.toHaveBeenCalled()
   })
 
   it('Edit answers returns to "When did it start?" with answers kept', async () => {

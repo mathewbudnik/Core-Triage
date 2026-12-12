@@ -57,6 +57,7 @@ from database import (
     complete_prescription,
     consume_openai_tokens,
     consume_password_reset_token,
+    close_rehab_plan_for_region,
     create_or_reuse_rehab_plan,
     upsert_checkin,
     create_prescription,
@@ -661,6 +662,10 @@ class RehabUncheckRequest(BaseModel):
 class CreateRehabPlanRequest(BaseModel):
     region: str
     session_id: int | None = None
+
+
+class CloseRehabPlanRequest(BaseModel):
+    region: str
 
 
 class PrescriptionCheckRequest(BaseModel):
@@ -2105,6 +2110,21 @@ def post_rehab_plan(
         raise HTTPException(status_code=400, detail="region invalid")
     plan = create_or_reuse_rehab_plan(user["id"], req.session_id, req.region)
     return {"plan": plan}
+
+
+@app.post("/api/rehab/plan/close")
+@limiter.limit("30/minute")
+def post_close_rehab_plan(
+    request: Request,
+    req: CloseRehabPlanRequest,
+    user: dict = Depends(get_current_user),
+):
+    """A severe check for a region closes the active plan for that region, so
+    Recover stops showing its exercises. The frontend calls this for severe
+    diagnoses only."""
+    if not req.region or len(req.region) > 50:
+        raise HTTPException(status_code=400, detail="region invalid")
+    return {"closed": close_rehab_plan_for_region(user["id"], req.region)}
 
 
 class CheckinRequest(BaseModel):

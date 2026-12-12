@@ -27,6 +27,7 @@ vi.mock('../api', () => ({
   triageIntake: vi.fn(),
   saveSession: vi.fn(),
   createRehabPlan: vi.fn(),
+  closeRehabPlan: vi.fn(),
 }))
 
 import { triageIntake } from '../api'

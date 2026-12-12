@@ -2521,6 +2521,20 @@ def create_or_reuse_rehab_plan(
     return get_active_rehab_plan(user_id)
 
 
+def close_rehab_plan_for_region(user_id: int, region: str) -> int:
+    """End the user's active plan for this region because a severe check sent
+    them to a professional. Returns how many plans were closed (0 or 1)."""
+    with _connect() as conn, conn.cursor() as cur:
+        cur.execute(
+            "UPDATE rehab_plans SET status = 'referred', last_activity_at = NOW() "
+            "WHERE user_id = %s AND status = 'active' AND region = %s;",
+            (int(user_id), region),
+        )
+        closed = cur.rowcount
+        conn.commit()
+    return closed
+
+
 def get_rehab_checkoff_dates(user_id: int) -> list[str]:
     """Distinct local dates (newest first) on which the user checked off >=1 exercise."""
     with _connect() as conn, conn.cursor() as cur:

@@ -118,6 +118,8 @@ export const postCheckin = ({ date, feel, pain }) =>
   request('POST', '/api/checkin', { date, feel, pain })
 export const createRehabPlan = ({ region, session_id }) =>
   request('POST', '/api/rehab/plan', { region, session_id })
+export const closeRehabPlan = ({ region }) =>
+  request('POST', '/api/rehab/plan/close', { region })
 
 // Skill prescriptions (the diagnose->prescribe loop)
 export const getPrescription = (date) =>

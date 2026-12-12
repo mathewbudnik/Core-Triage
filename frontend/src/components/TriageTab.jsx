@@ -1,7 +1,7 @@
 import { useState, useCallback } from 'react'
 import { Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { AnimatePresence } from 'framer-motion'
-import { triageIntake, saveSession, createRehabPlan } from '../api'
+import { triageIntake, saveSession, createRehabPlan, closeRehabPlan } from '../api'
 import { saveLastTriage } from '../lib/lastTriage'
 import { pruneForZone } from '../lib/checkSteps'
 import { useMediaQuery } from '../hooks/useIsDesktop'
@@ -142,6 +142,13 @@ export default function TriageTab({ k, user }) {
         try {
           await createRehabPlan({ region: form.region, session_id: savedSessionId })
         } catch (_) { /* swallowed — sessionStorage fallback still works */ }
+      }
+      // A severe result for a region with a plan ends that plan, so Recover
+      // stops showing its exercises once this tab's cache is gone.
+      if (user && isSevere) {
+        try {
+          await closeRehabPlan({ region: form.region })
+        } catch (_) { /* swallowed */ }
       }
 
       // sessionStorage cache so refreshing /recover keeps the diagnosis.

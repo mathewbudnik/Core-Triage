@@ -133,5 +133,60 @@ class RehabPlanEndpointTests(unittest.TestCase):
         self.assertIn(r.status_code, (401, 403))
 
 
+class SevereClosesPlanTests(unittest.TestCase):
+    """A severe check is a clinical referral, so it closes a same-region plan."""
+
+    @classmethod
+    def setUpClass(cls):
+        init_db()
+
+    def setUp(self):
+        self.email = "rehab_plan_close@coretriage.local"
+        self.other = "rehab_plan_close_other@coretriage.local"
+        for e in (self.email, self.other):
+            _cleanup_user(e)
+        self.token = _register_and_login(self.email)
+        self.other_token = _register_and_login(self.other)
+        self.client = TestClient(app)
+
+    def tearDown(self):
+        for e in (self.email, self.other):
+            _cleanup_user(e)
+
+    def _auth(self, token=None):
+        return {"Authorization": f"Bearer {token or self.token}"}
+
+    def test_close_same_region_ends_the_plan(self):
+        create_or_reuse_rehab_plan(_uid(self.email), None, "Finger")
+        r = self.client.post("/api/rehab/plan/close", json={"region": "Finger"}, headers=self._auth())
+        self.assertEqual(r.status_code, 200, r.text)
+        self.assertEqual(r.json(), {"closed": 1})
+        self.assertIsNone(get_active_rehab_plan(_uid(self.email)))
+        with _connect() as conn, conn.cursor() as cur:
+            cur.execute("SELECT status FROM rehab_plans WHERE user_id = %s;", (_uid(self.email),))
+            self.assertEqual(cur.fetchone()[0], "referred")
+
+    def test_close_other_region_keeps_the_plan(self):
+        plan = create_or_reuse_rehab_plan(_uid(self.email), None, "Finger")
+        r = self.client.post("/api/rehab/plan/close", json={"region": "Elbow"}, headers=self._auth())
+        self.assertEqual(r.json(), {"closed": 0})
+        self.assertEqual(get_active_rehab_plan(_uid(self.email))["id"], plan["id"])
+
+    def test_close_does_not_touch_another_user(self):
+        plan = create_or_reuse_rehab_plan(_uid(self.other), None, "Finger")
+        r = self.client.post("/api/rehab/plan/close", json={"region": "Finger"}, headers=self._auth())
+        self.assertEqual(r.json(), {"closed": 0})
+        self.assertEqual(get_active_rehab_plan(_uid(self.other))["id"], plan["id"])
+
+    def test_close_rejects_bad_region(self):
+        for region in ("", "x" * 51):
+            r = self.client.post("/api/rehab/plan/close", json={"region": region}, headers=self._auth())
+            self.assertEqual(r.status_code, 400)
+
+    def test_close_requires_auth(self):
+        r = self.client.post("/api/rehab/plan/close", json={"region": "Finger"})
+        self.assertIn(r.status_code, (401, 403))
+
+
 if __name__ == "__main__":
     unittest.main()
