@@ -37,7 +37,7 @@ export default function ProfileHero({ user, onUserChange, onToast }) {
 
   const tier = tierFor(user)
   const avatarName = user?.display_name || user?.email || 'You'
-  const sessionsCount = stats?.all?.sessions ?? 0
+  const sessionsCount = stats?.all_time?.sessions ?? 0
   const currentGrade =
     profile?.primary_discipline === 'route'
       ? (profile?.max_grade_route || 'Not set')

@@ -1,7 +1,9 @@
 import { useNavigate } from 'react-router-dom'
-import SectionHeading from './ui/SectionHeading'
-import Photo from './ui/Photo'
+import { motion, useReducedMotion } from 'framer-motion'
+import { stagger } from '../lib/motion'
+import { useMediaQuery } from '../hooks/useIsDesktop'
 import CardLabel from './ui/CardLabel'
+import RecoverHeader from './recover/RecoverHeader'
 
 const STEPS = [
   ['Point to it', 'Tap the spot on a body map: fingers, elbow, shoulder, and 14 more areas.'],
@@ -10,62 +12,64 @@ const STEPS = [
 ]
 
 /**
- * Recover with no active injury: what the injury check does, a button to
- * start it, and any past checks.
+ * Recover with no active injury: start card, how the check works and any
+ * past checks.
  *
  * Props:
  *   pastTriage: Array<{ id, injury_area, created_at }>  (most recent first, max 5)
  */
 export default function RecoverEmptyView({ pastTriage = [] }) {
   const navigate = useNavigate()
+  const reduce = useReducedMotion()
+  const isDesktop = useMediaQuery('(min-width: 1024px)')
+  const enter = (i) => (reduce ? {} : stagger(i))
 
   return (
     <div className="px-4 md:px-8 py-6 md:py-10 max-w-5xl mx-auto text-ink">
-      <Photo name="recover" className="mb-6" />
-      <section className="ct-surface p-5 max-w-2xl">
-        <CardLabel>No active injury</CardLabel>
-        <p className="ct-body mt-2">
-          When something flares up, the injury check takes about two minutes. It tells you when to stop and see
-          someone, and when you can rehab it yourself.
-        </p>
-        <button type="button" onClick={() => navigate('/triage')} className="btn-primary mt-5">
-          Start an injury check
-        </button>
-      </section>
+      <RecoverHeader title="No active injury" showNewCheck={false} />
+      <div className={`grid gap-4 items-start ${isDesktop ? 'grid-cols-2' : 'grid-cols-1'}`}>
+        <motion.div {...enter(0)} className={`card p-5 ${isDesktop ? 'col-span-2' : ''}`}>
+          <p className="ct-body max-w-2xl">
+            When something flares up, the injury check takes about two minutes. It tells you when to stop and see
+            someone, and when you can rehab it yourself.
+          </p>
+          <button type="button" onClick={() => navigate('/triage')} className="btn-primary mt-5">
+            Start an injury check
+          </button>
+        </motion.div>
 
-      <div className="mt-12 grid md:grid-cols-2 gap-x-12 gap-y-12">
-        <section className="ct-section">
-          <SectionHeading title="How the check works" />
-          <ol>
+        <motion.div {...enter(1)} className="card p-5">
+          <CardLabel>HOW THE CHECK WORKS</CardLabel>
+          <ol className="mt-3 space-y-4">
             {STEPS.map(([title, body], i) => (
-              <li key={title} className="grid grid-cols-[28px,1fr] gap-3 py-3 border-b border-line last:border-b-0">
-                <span className="text-[17px] font-bold text-accent ct-tnum">{i + 1}</span>
+              <li key={title} className="flex items-start gap-3">
+                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full [corner-shape:round] bg-tile text-xs font-semibold text-ink-muted">{i + 1}</span>
                 <span>
-                  <span className="block text-[15px] font-semibold text-ink">{title}</span>
+                  <span className="block text-sm font-semibold text-ink">{title}</span>
                   <span className="block ct-body-soft mt-0.5">{body}</span>
                 </span>
               </li>
             ))}
           </ol>
-        </section>
+        </motion.div>
 
-        <section className="ct-section">
-          <SectionHeading title="Past checks" />
+        <motion.div {...enter(2)} className="card p-5">
+          <CardLabel>PAST CHECKS</CardLabel>
           {pastTriage.length === 0 ? (
-            <p className="ct-body-soft">Checks you run show up here so you can see how an injury changed.</p>
+            <p className="ct-body-soft mt-2">Checks you run show up here so you can see how an injury changed.</p>
           ) : (
-            <ul>
+            <ul className="mt-2">
               {pastTriage.map((t) => (
-                <li key={t.id} className="flex items-baseline justify-between gap-3 py-2.5 border-b border-line last:border-b-0">
-                  <span className="text-[15px] font-medium text-ink">{t.injury_area}</span>
-                  <span className="text-[13px] text-ink-muted ct-tnum">
+                <li key={t.id} className="flex items-baseline justify-between gap-3 py-2.5 border-t border-line first:border-t-0">
+                  <span className="text-sm font-semibold text-ink">{t.injury_area}</span>
+                  <span className="text-xs text-ink-muted ct-tnum">
                     {new Date(t.created_at).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' })}
                   </span>
                 </li>
               ))}
             </ul>
           )}
-        </section>
+        </motion.div>
       </div>
     </div>
   )

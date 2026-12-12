@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { ChevronDown, CheckCircle2, XCircle, Hand, AlertTriangle, Activity } from '../icons'
 import BucketSources from './triage/BucketSources'
 import QualifierChip from './triage/QualifierChip'
-import { splitBucketTitle } from '../lib/qualifierGlossary'
+import { splitBucketTitle, plainTitle } from '../lib/qualifierGlossary'
 import { TIMING } from '../lib/motion'
 
 // Section-name → icon + tone. Lets us treat the API's plan dict generically
@@ -15,6 +15,7 @@ const PLAN_SECTION_THEMES = {
   'What to avoid for now':    { icon: XCircle,       color: 'text-danger' },
   'Avoid':                    { icon: XCircle,       color: 'text-danger' },
   'When to escalate':         { icon: AlertTriangle, color: 'text-danger' },
+  'When to get checked':      { icon: AlertTriangle, color: 'text-danger' },
   default:                    { icon: CheckCircle2,  color: 'text-ink' },
 }
 
@@ -164,7 +165,7 @@ export function ResultsHero({ result, form }) {
         const { baseTitle, qualifier } = splitBucketTitle(title)
         return (
           <h3 className="text-[28px] font-bold text-ink leading-tight mt-1 flex items-baseline flex-wrap gap-x-2 gap-y-1">
-            <span>{baseTitle}</span>
+            <span>{plainTitle(baseTitle)}</span>
             {qualifier && <QualifierChip qualifier={qualifier} />}
           </h3>
         )
@@ -259,7 +260,7 @@ export function OtherPossibilities({ buckets }) {
                     const { baseTitle, qualifier } = splitBucketTitle(b.title)
                     return (
                       <p className="text-[15px] font-semibold text-ink leading-snug flex items-baseline flex-wrap gap-x-2 gap-y-1 group-hover:text-accent-deep">
-                        <span>{baseTitle}</span>
+                        <span>{plainTitle(baseTitle)}</span>
                         {qualifier && <QualifierChip qualifier={qualifier} size="sm" />}
                       </p>
                     )

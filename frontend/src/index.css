@@ -241,7 +241,7 @@
 @supports (corner-shape: squircle) {
   .btn-primary, .btn-secondary, .btn-danger, .input-base,
   .ct-surface, .ct-surface-hero, .ct-surface-flat, .ct-glass, .ct-glass-sheet,
-  [class*="rounded-"] {
+  [class*="rounded-"]:not([class*="corner-shape:round"]) {
     corner-shape: squircle;
   }
 }

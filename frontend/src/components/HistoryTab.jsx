@@ -501,7 +501,7 @@ export default function HistoryTab({ dbReady, user, onLoginClick }) {
                       ['Date',        selectedTraining.date],
                       ['Duration',    `${selectedTraining.duration_min} min`],
                       ['Intensity',   `${selectedTraining.intensity}/10`],
-                      ['Grades sent', selectedTraining.grades_sent || '—'],
+                      ['Grades sent', selectedTraining.grades_sent || 'None'],
                       ['Logged',      selectedTraining.formattedDate],
                     ].map(([label, value]) => (
                       <div key={label} className="flex justify-between text-sm gap-3">

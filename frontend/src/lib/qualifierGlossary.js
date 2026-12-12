@@ -58,3 +58,10 @@ export function splitBucketTitle(title) {
   if (!QUALIFIER_GLOSSARY[tail]) return { baseTitle: title, qualifier: null }
   return { baseTitle: title.slice(0, idx).trim(), qualifier: tail }
 }
+
+// Display helper: bucket titles from the API can carry a spaced em dash.
+// UI text avoids em dashes, so turn it into a sentence break.
+export function plainTitle(title) {
+  if (typeof title !== 'string') return title
+  return title.replace(/ — (\S)/g, (_, c) => `. ${c.toUpperCase()}`)
+}
