@@ -6,6 +6,7 @@ import { sendCoachingInquiry } from '../api'
 vi.mock('../api', () => ({ sendCoachingInquiry: vi.fn() }))
 vi.mock('framer-motion', () => ({
   motion: { div: ({ children, ...props }) => <div {...props}>{children}</div> },
+  useIsPresent: () => true,
 }))
 
 const fill = () => {

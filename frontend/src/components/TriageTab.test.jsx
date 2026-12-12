@@ -20,6 +20,7 @@ vi.mock('framer-motion', async () => {
   })
   return {
     AnimatePresence: ({ children }) => children,
+    useIsPresent: () => true,
     motion,
     useReducedMotion: () => true,
   }

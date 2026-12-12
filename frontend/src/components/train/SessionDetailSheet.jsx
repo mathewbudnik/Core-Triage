@@ -175,113 +175,117 @@ export default function SessionDetailSheet({ open, session, onClose, onLog }) {
 
   const hasAnyDetail = main.length > 0 || warmUp.length > 0 || coolDown.length > 0 || !!coachNote
 
+  // Exiting layers stay mounted until their animation ends (long on a busy or
+  // throttled page); pointer-events here follows `open` so they never eat clicks.
   return (
-    <AnimatePresence>
-      {open && (
-        <>
-          <motion.div
-            key="backdrop"
-            className="fixed inset-0 z-40 ct-scrim"
-            initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-            transition={{ duration: REDUCE_MOTION ? 0 : 0.16 }}
-            onClick={onClose}
-          />
-          <motion.div
-            key="sheet"
-            className={sheetClass}
-            initial={init}
-            animate={enter}
-            exit={exit}
-            transition={REDUCE_MOTION ? { duration: 0 } : SPRING.sheet}
-            drag={enableDrag ? 'y' : false}
-            dragConstraints={{ top: 0, bottom: 0 }}
-            dragElastic={{ top: 0, bottom: 0.4 }}
-            onDragEnd={(_, info) => { if (info.offset.y > 80) onClose() }}
-            role="dialog" aria-modal="true" aria-label="Session detail"
-          >
-            {!isDesktop && (
-              <div className="flex justify-center pb-2">
-                <div className="w-10 h-1 rounded-full bg-ink/20" />
-              </div>
-            )}
-            <div className="flex items-start justify-between gap-3 mb-3 px-1">
-              <div>
-                <p className="ct-eyebrow" style={{ color: COLORS.primary }}>
-                  {typeLabel}
-                </p>
-                <h3 className="text-[21px] font-bold -tracking-[0.02em] mt-0.5 text-ink">
-                  {typeLabel} session
-                </h3>
-                {dur && (
-                  <p className="text-[13px] font-bold text-ink-soft mt-1 tabular-nums">
-                    {dur} min
+    <div style={{ display: 'contents', pointerEvents: open ? undefined : 'none' }}>
+      <AnimatePresence>
+        {open && (
+          <>
+            <motion.div
+              key="backdrop"
+              className="fixed inset-0 z-40 ct-scrim"
+              initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+              transition={{ duration: REDUCE_MOTION ? 0 : 0.16 }}
+              onClick={onClose}
+            />
+            <motion.div
+              key="sheet"
+              className={sheetClass}
+              initial={init}
+              animate={enter}
+              exit={exit}
+              transition={REDUCE_MOTION ? { duration: 0 } : SPRING.sheet}
+              drag={enableDrag ? 'y' : false}
+              dragConstraints={{ top: 0, bottom: 0 }}
+              dragElastic={{ top: 0, bottom: 0.4 }}
+              onDragEnd={(_, info) => { if (info.offset.y > 80) onClose() }}
+              role="dialog" aria-modal="true" aria-label="Session detail"
+            >
+              {!isDesktop && (
+                <div className="flex justify-center pb-2">
+                  <div className="w-10 h-1 rounded-full bg-ink/20" />
+                </div>
+              )}
+              <div className="flex items-start justify-between gap-3 mb-3 px-1">
+                <div>
+                  <p className="ct-eyebrow" style={{ color: COLORS.primary }}>
+                    {typeLabel}
                   </p>
-                )}
-              </div>
-              <button onClick={onClose} aria-label="Close"
-                      className="p-1.5 -mr-1 rounded-full hover:bg-ink/[0.06]">
-                <X size={16} className="text-ink-soft" />
-              </button>
-            </div>
-
-            <div className="flex-1 overflow-auto pb-[calc(5.5rem+env(safe-area-inset-bottom))]">
-              <div className="space-y-5">
-                {coachNote && (
-                    <Surface tier="default" padding="sm" rounded="rounded-2xl" className="px-3.5 py-3">
-                      <div className="mb-1">
-                        <Eyebrow>Coach note</Eyebrow>
-                      </div>
-                      <p className="text-[12px] font-semibold text-ink-soft leading-snug">
-                        {coachNote}
-                      </p>
-                    </Surface>
+                  <h3 className="text-[21px] font-bold -tracking-[0.02em] mt-0.5 text-ink">
+                    {typeLabel} session
+                  </h3>
+                  {dur && (
+                    <p className="text-[13px] font-bold text-ink-soft mt-1 tabular-nums">
+                      {dur} min
+                    </p>
                   )}
-
-                  <PhaseList title="Warm-up" items={warmUp} icon={Flame} />
-
-                  {main.length > 0 && (
-                    <div>
-                      <div className="mb-2 px-1">
-                        <Eyebrow>Main work</Eyebrow>
-                      </div>
-                      <ul className="space-y-1.5">
-                        {main.map((block, i) => (
-                          <MainExerciseCard key={i} block={block} index={i} />
-                        ))}
-                      </ul>
-                    </div>
-                  )}
-
-                  <PhaseList title="Cool-down" items={coolDown} icon={Snowflake} />
-
-                {!hasAnyDetail && (
-                  <p className="px-1 py-6 text-center text-[12px] font-semibold text-ink-soft">
-                    No exercise detail captured for this session.
-                  </p>
-                )}
+                </div>
+                <button onClick={onClose} aria-label="Close"
+                        className="p-1.5 -mr-1 rounded-full hover:bg-ink/[0.06]">
+                  <X size={16} className="text-ink-soft" />
+                </button>
               </div>
-            </div>
 
-            <div className="sticky bottom-0 inset-x-0 -mx-4 px-4 pt-3
-                            pb-3
-                            bg-card/90
-                            border-t border-line-strong">
-              <motion.button
-                type="button"
-                whileTap={{ scale: 0.97 }}
-                onClick={() => onLog?.({ sessionType: rawType, duration_min: dur })}
-                className="w-full inline-flex items-center justify-center gap-2
-                           px-5 py-3.5 rounded-2xl
-                           font-extrabold text-[13px] -tracking-[0.01em]
-                           bg-primary text-on-primary"
-              >
-                Log this session
-                <ArrowRight size={14} strokeWidth={2.4} />
-              </motion.button>
-            </div>
-          </motion.div>
-        </>
-      )}
-    </AnimatePresence>
+              <div className="flex-1 overflow-auto pb-[calc(5.5rem+env(safe-area-inset-bottom))]">
+                <div className="space-y-5">
+                  {coachNote && (
+                      <Surface tier="default" padding="sm" rounded="rounded-2xl" className="px-3.5 py-3">
+                        <div className="mb-1">
+                          <Eyebrow>Coach note</Eyebrow>
+                        </div>
+                        <p className="text-[12px] font-semibold text-ink-soft leading-snug">
+                          {coachNote}
+                        </p>
+                      </Surface>
+                    )}
+
+                    <PhaseList title="Warm-up" items={warmUp} icon={Flame} />
+
+                    {main.length > 0 && (
+                      <div>
+                        <div className="mb-2 px-1">
+                          <Eyebrow>Main work</Eyebrow>
+                        </div>
+                        <ul className="space-y-1.5">
+                          {main.map((block, i) => (
+                            <MainExerciseCard key={i} block={block} index={i} />
+                          ))}
+                        </ul>
+                      </div>
+                    )}
+
+                    <PhaseList title="Cool-down" items={coolDown} icon={Snowflake} />
+
+                  {!hasAnyDetail && (
+                    <p className="px-1 py-6 text-center text-[12px] font-semibold text-ink-soft">
+                      No exercise detail captured for this session.
+                    </p>
+                  )}
+                </div>
+              </div>
+
+              <div className="sticky bottom-0 inset-x-0 -mx-4 px-4 pt-3
+                              pb-3
+                              bg-card/90
+                              border-t border-line-strong">
+                <motion.button
+                  type="button"
+                  whileTap={{ scale: 0.97 }}
+                  onClick={() => onLog?.({ sessionType: rawType, duration_min: dur })}
+                  className="w-full inline-flex items-center justify-center gap-2
+                             px-5 py-3.5 rounded-2xl
+                             font-extrabold text-[13px] -tracking-[0.01em]
+                             bg-primary text-on-primary"
+                >
+                  Log this session
+                  <ArrowRight size={14} strokeWidth={2.4} />
+                </motion.button>
+              </div>
+            </motion.div>
+          </>
+        )}
+      </AnimatePresence>
+    </div>
   )
 }
