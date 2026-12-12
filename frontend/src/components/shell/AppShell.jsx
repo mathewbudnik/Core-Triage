@@ -21,7 +21,6 @@ import Ambient from './Ambient'
  *   children:        page content rendered inside <main>
  *   sidebarOpen:     controls the mobile drawer's open/closed state
  *   onSidebarToggle: (open: boolean) => void — open/close the mobile drawer
- *   onCoachingClick: forwarded to the sidebar coaching CTA
  *   onFooterClick:   forwarded to the sidebar footer links
  */
 export default function AppShell({
@@ -33,7 +32,6 @@ export default function AppShell({
   children,
   sidebarOpen = false,
   onSidebarToggle,
-  onCoachingClick,
   onFooterClick,
 }) {
   const closeDrawer = () => onSidebarToggle?.(false)
@@ -63,7 +61,6 @@ export default function AppShell({
         <Sidebar
           user={user}
           onNavClick={closeDrawer}
-          onCoachingClick={onCoachingClick}
           onFooterClick={onFooterClick}
         />
       </aside>

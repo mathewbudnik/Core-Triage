@@ -124,10 +124,10 @@ describe('CoachTab phone', () => {
 })
 
 describe('CoachTab roles', () => {
-  it('logged-out Get in touch opens the coaching modal', () => {
+  it('shows no coaching offer to anyone outside the coaching program', () => {
     renderTab({ user: null })
-    fireEvent.click(screen.getByRole('button', { name: 'Get in touch' }))
-    expect(screen.getByText('Send to Mathew')).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Get in touch' })).not.toBeInTheDocument()
+    expect(screen.queryByText('Work with me 1:1')).not.toBeInTheDocument()
   })
 
   it('a subscriber starts on the coach chat; back reaches the main view with Open chat', async () => {

@@ -2,7 +2,6 @@ import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } fro
 import { AnimatePresence, motion } from 'framer-motion'
 import CoachChatView from './CoachChatView'
 import CoachInboxView from './CoachInboxView'
-import CoachingModal from './CoachingModal'
 import AssistantPanel from './coach/AssistantPanel'
 import CoachingCard from './coach/CoachingCard'
 import CoachOptionRow from './coach/CoachOptionRow'
@@ -32,7 +31,6 @@ export default function CoachTab({ k, user, onLoginClick }) {
   const tier = user?.tier ?? 'free'
   const isCoachingSub = tier === 'coaching'
   const isDesktop = useMediaQuery('(min-width: 1024px)')
-  const [showUpgrade, setShowUpgrade] = useState(false)
   const [view, setView] = useState(() => initialView({ isCoach, isCoachingSub }))
   const chat = useAssistantChat({ user, k, onLoginClick })
   const inputRef = useRef(null)
@@ -55,7 +53,6 @@ export default function CoachTab({ k, user, onLoginClick }) {
   const handleCard = useCallback(() => {
     if (isCoach) setView('inbox')
     else if (isCoachingSub) setView('coach')
-    else setShowUpgrade(true)
   }, [isCoach, isCoachingSub])
 
   const handleAsk = useCallback(() => {
@@ -93,7 +90,7 @@ export default function CoachTab({ k, user, onLoginClick }) {
     setView('analyzer')
   }, [user, onLoginClick])
 
-  const role = isCoach ? 'coach' : isCoachingSub ? 'subscriber' : 'other'
+  const role = isCoach ? 'coach' : isCoachingSub ? 'subscriber' : null
   const onMainOrAssistant = view === 'main' || view === 'assistant'
 
   return (
@@ -136,7 +133,7 @@ export default function CoachTab({ k, user, onLoginClick }) {
                 className="grid grid-cols-1 gap-4 lg:grid-cols-[1fr_1fr]"
               >
                 <div className="space-y-3">
-                  <CoachingCard role={role} onClick={handleCard} />
+                  {role && <CoachingCard role={role} onClick={handleCard} />}
                   <CoachOptionRow
                     ref={askRowRef}
                     icon={MessageCircle}
@@ -188,12 +185,6 @@ export default function CoachTab({ k, user, onLoginClick }) {
           <MovementAnalyzerView onBack={handleBack} />
         </Suspense>
       )}
-
-      <AnimatePresence>
-        {showUpgrade && (
-          <CoachingModal user={user} onClose={() => setShowUpgrade(false)} />
-        )}
-      </AnimatePresence>
     </>
   )
 }

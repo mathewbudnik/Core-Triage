@@ -1,16 +1,15 @@
-import { Clock, Mail, MessageCircle } from '../../icons'
+import { Clock, MessageCircle } from '../../icons'
 import Photo from '../ui/Photo'
 import CardLabel from '../ui/CardLabel'
 
 const BUTTON = {
   coach: { label: 'Open inbox', Icon: MessageCircle },
   subscriber: { label: 'Open chat', Icon: MessageCircle },
-  other: { label: 'Get in touch', Icon: Mail },
 }
 
 /** The 1:1 coaching offer: coach photo under a dark scrim, with the offer on top. */
-export default function CoachingCard({ role = 'other', onClick }) {
-  const { label, Icon } = BUTTON[role] || BUTTON.other
+export default function CoachingCard({ role = 'subscriber', onClick }) {
+  const { label, Icon } = BUTTON[role] || BUTTON.subscriber
   return (
     <div className="relative isolate flex min-h-[320px] flex-col justify-between overflow-hidden rounded-xl border border-line">
       <Photo name="coach" className="!absolute inset-0 -z-20 !aspect-auto h-full w-full rounded-none" />

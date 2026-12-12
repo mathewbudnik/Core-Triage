@@ -19,7 +19,6 @@ import AppShell from './components/shell/AppShell'
 import RouteTransition from './components/shell/RouteTransition'
 import LogDrawer from './components/log/LogDrawer'
 import { PRIVACY_POLICY, TERMS_OF_SERVICE } from './data/legal'
-import CoachingModal from './components/CoachingModal'
 import TextureDefs from './components/ui/TextureDefs'
 
 // Load each workflow on demand so landing and triage visitors do not pay for
@@ -84,7 +83,6 @@ export default function App() {
   const [showTerms, setShowTerms] = useState(false) // read-only re-open
   const [legalDoc, setLegalDoc] = useState(null)    // PRIVACY_POLICY | TERMS_OF_SERVICE | null
   const [bannerDismissed, setBannerDismissed] = useState(false)
-  const [showCoaching, setShowCoaching] = useState(false)
   const [logOpen, setLogOpen] = useState(false)
   const [toast, setToast] = useState(null) // { kind: 'error'|'info', message: string, link?: string }
   // Derive "is on landing?" and "is on a special standalone page?" from URL
@@ -324,13 +322,6 @@ export default function App() {
         <LegalModal document={legalDoc} onClose={() => setLegalDoc(null)} />
       )}
 
-      {/* Coaching application modal */}
-      <AnimatePresence>
-        {showCoaching && (
-          <CoachingModal user={user} onClose={() => setShowCoaching(false)} />
-        )}
-      </AnimatePresence>
-
       {/* Toast (errors, session-expired notices, new hardest send) */}
       <AnimatePresence>
         {toast && (
@@ -422,7 +413,6 @@ export default function App() {
         }
         sidebarOpen={sidebarOpen}
         onSidebarToggle={setSidebarOpen}
-        onCoachingClick={() => setShowCoaching(true)}
         onFooterClick={(key) => {
           if (key === 'about') navigate('/about')
           else if (key === 'privacy') setLegalDoc(PRIVACY_POLICY)

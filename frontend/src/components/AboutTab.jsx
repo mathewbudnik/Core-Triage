@@ -6,7 +6,6 @@ const TOOLS = [
   ['Rehab plans', 'Exercises for every area the check covers, in three phases. All three phases are free.'],
   ['Training plans', 'Four weeks built from your goals, grades, the days you can climb, and any injury you are rehabbing.'],
   ['The assistant', 'Ask about training, injuries, load, or rehab. Answers draw on a climbing-specific knowledge base and stay cautious.'],
-  ['Coaching with me', 'Direct messages with a person, not an AI. Send video of your project and I reply within two days.'],
 ]
 
 const AREAS = 'Fingers, wrist, elbow, triceps, shoulder, chest, abs, upper back, lats, lower back, hip, glutes, hamstrings, knee, calves, ankle, and neck.'
@@ -31,7 +30,7 @@ export default function AboutTab() {
         <h1 className="ct-display">CoreTriage</h1>
       </div>
       <p className="ct-body mt-4 max-w-2xl">
-        An injury check, rehab plans, training plans, and coaching, all built around the way climbing loads the body.
+        An injury check, rehab plans, training plans, and an assistant, all built around the way climbing loads the body.
         I built it because I wanted something like it during my own rehabs.
       </p>
 

@@ -1,7 +1,5 @@
-import { useState } from 'react'
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { motion, useReducedMotion } from 'framer-motion'
 import Logo from './Logo'
-import CoachingModal from './CoachingModal'
 import Photo from './ui/Photo'
 import { EASE, TIMING } from '../lib/motion'
 
@@ -24,12 +22,6 @@ const TOOLS = [
     tab: 'progress',
     cta: 'Log a session',
   },
-]
-
-const COACHING = [
-  'Send video of your project. I reply with beta and the technique fixes I see.',
-  'Your training plan rewritten around that project and your weak spots.',
-  'Direct messages for load, rest, and getting back on the wall after an injury.',
 ]
 
 /**
@@ -64,7 +56,6 @@ function SampleResult() {
 }
 
 export default function Landing({ onEnter }) {
-  const [showCoaching, setShowCoaching] = useState(false)
   // The landing's one moment: the headline rises in, then the photo is
   // uncovered top to bottom and the sample result settles over it.
   const reduce = useReducedMotion()
@@ -143,27 +134,6 @@ export default function Landing({ onEnter }) {
           </ul>
         </section>
 
-        <section className="max-w-6xl mx-auto border-t border-line-strong py-12 md:py-16 grid md:grid-cols-[1fr,1.2fr] gap-10">
-          <div>
-            <h2 className="text-[28px] font-bold">Coaching with me</h2>
-            <p className="text-[15px] text-ink-muted mt-1">One on one, by email</p>
-          </div>
-          <div>
-            <p className="ct-body max-w-xl">
-              I&apos;m Mathew. I&apos;ve been climbing for nearly a decade, I&apos;ve climbed up to V13 outside, and I set
-              routes at Momentum Houston. Helping people work out their projects is my favourite part of climbing, so if
-              you want a second pair of eyes on yours, send it my way.
-            </p>
-            <ul className="mt-5 max-w-xl">
-              {COACHING.map((line) => (
-                <li key={line} className="py-2.5 border-t border-line text-[15px] text-ink-soft">{line}</li>
-              ))}
-            </ul>
-            <button type="button" onClick={() => setShowCoaching(true)} className="btn-primary mt-6">
-              Get in touch
-            </button>
-          </div>
-        </section>
       </main>
 
       <footer className="px-5 md:px-12 py-6 border-t border-line-strong">
@@ -171,10 +141,6 @@ export default function Landing({ onEnter }) {
           CoreTriage gives general guidance. It is not a medical diagnosis or treatment.
         </p>
       </footer>
-
-      <AnimatePresence>
-        {showCoaching && <CoachingModal onClose={() => setShowCoaching(false)} />}
-      </AnimatePresence>
     </div>
   )
 }

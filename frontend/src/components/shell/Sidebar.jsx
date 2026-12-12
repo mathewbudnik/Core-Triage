@@ -19,7 +19,6 @@ const FOOTER = ['About', 'Privacy', 'Terms', 'Disclaimer']
 export default function Sidebar({
   user,
   onNavClick,
-  onCoachingClick,
   onFooterClick,
 }) {
   return (
@@ -39,17 +38,6 @@ export default function Sidebar({
 
       <div className="flex-1 min-h-[24px]" />
 
-      <button
-        type="button"
-        onClick={onCoachingClick}
-        className="text-left px-1.5 pt-3 border-t border-line group"
-      >
-        <span className="block text-[13px] font-semibold text-text">1:1 coaching</span>
-        <span className="block text-[12px] text-muted mt-0.5 leading-snug">
-          Send me your project. I set routes and climb V13, and I&apos;m happy to help.
-        </span>
-        <span className="block text-[12px] font-semibold text-primary mt-1 group-hover:underline underline-offset-4">Get in touch</span>
-      </button>
 
       <div className="flex items-start gap-1.5 px-1.5 mt-4">
         <AlertTriangle size={12} className="text-danger shrink-0 mt-0.5" />
