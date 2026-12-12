@@ -18,7 +18,7 @@ export function useMediaQuery(query) {
   })
 
   useEffect(() => {
-    if (typeof window === 'undefined') return
+    if (typeof window === 'undefined' || !window.matchMedia) return
     const mq = window.matchMedia(query)
     const onChange = (e) => setMatches(e.matches)
     mq.addEventListener?.('change', onChange)

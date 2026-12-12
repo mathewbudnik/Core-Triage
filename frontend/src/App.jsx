@@ -398,8 +398,9 @@ export default function App() {
       <AppShell
         user={user}
         activeTabId={activeTabId}
-        // Logged-in Home's greeting is its h1, so the header shows no title there.
-        pageTitle={activeTabId === 'home' && user ? '' : tabMeta.title}
+        // Logged-in Home's greeting and the injury check's "Where does it
+        // hurt?" are their pages' h1s, so the header shows no title there.
+        pageTitle={(activeTabId === 'home' && user) || activeTabId === 'triage' ? '' : tabMeta.title}
         onLogClick={() => (user ? setLogOpen(true) : setShowAuth(true))}
         accountSlot={
           user ? (
@@ -441,16 +442,15 @@ export default function App() {
         )}
 
         {/* Tab content — driven by URL routes. Each tab handles its own
-            internal navigation (e.g. /triage/onset). The Suspense wrapper
+            internal state or sub-routes. The Suspense wrapper
             covers the lazy-load gap as a route's chunk downloads on first
             navigation to it.
 
             RouteTransition slides each route change in from the side of the
             tab you came from. Keyed on the URL's first segment so it fires on
             tab switches AND cross-tab navigations (e.g. Body's Screen CTA →
-            /triage) but NOT on in-tab navigation between sub-routes (e.g.
-            /triage → /triage/card) where the route component owns its own
-            internal motion. It skips the first paint so app load doesn't
+            /triage) but NOT on in-tab navigation between a tab's own
+            sub-routes, where the route component owns its own internal motion. It skips the first paint so app load doesn't
             feel artificially slow. */}
         <div className="flex-1">
           <Suspense fallback={<RouteLoading />}>

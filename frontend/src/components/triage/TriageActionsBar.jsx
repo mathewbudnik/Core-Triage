@@ -1,4 +1,4 @@
-import { Loader2, Download } from '../../icons'
+import { Download } from '../../icons'
 
 // Haptic helper — silent no-op if vibration API unavailable.
 function submitHaptic() {
@@ -6,78 +6,35 @@ function submitHaptic() {
 }
 
 /**
- * Sticky bottom action bar. Two presentations:
- *   - Form state:      single primary CTA (Get my guidance / Tell us a bit more)
- *   - Diagnosis state: primary + ghost overflow button (save/PDF)
- *
- * Severe diagnosis: primaryTone === 'coral' tints the primary button red.
+ * Bottom action row of the diagnosis: the primary button (omitted when
+ * primaryLabel is empty, as on severe where the red flag card owns it) and a
+ * save/download button.
  *
  * Props:
- *   primaryLabel:  string
- *   primaryTone:   'teal' | 'coral'        — drives bg color
- *   enabled:       boolean                  — disabled state for form pre-submit
- *   loading:       boolean                  — spinner inside the button
- *   onPrimary:     () => void
- *   showOverflow:  boolean                  — true on diagnosis state
- *   onOverflow:    () => void
- *   error:         string | null            — inline error above the bar
+ *   primaryLabel: string | undefined
+ *   onPrimary:    () => void
+ *   onOverflow:   () => void
  */
-const PRIMARY_BG = {
-  teal:  'bg-accent text-cream hover:bg-accent-deep',
-  coral: 'bg-danger text-cream',
-}
-
-export default function TriageActionsBar({
-  primaryLabel,
-  primaryTone = 'teal',
-  enabled = true,
-  loading = false,
-  onPrimary,
-  showOverflow = false,
-  onOverflow,
-  error,
-}) {
+export default function TriageActionsBar({ primaryLabel, onPrimary, onOverflow }) {
   return (
-    <>
-      {error && (
-        <div className="px-1 mb-2 text-danger text-[14px]">
-          <span>{error}</span>
-        </div>
-      )}
-      {/* Sits above the fixed mobile BottomNav; flush to the bottom on desktop. */}
-      <div className="sticky bottom-[calc(5.25rem+env(safe-area-inset-bottom))] md:bottom-3 left-0 right-0 px-3
-                      pt-3 pb-3
-                      ct-glass-sheet rounded-2xl
-                      flex gap-2 z-20">
+    <div className="flex gap-2 items-center">
+      {primaryLabel && (
         <button
           type="button"
-          onClick={() => { if (enabled && !loading) { submitHaptic(); onPrimary?.() } }}
-          disabled={!enabled || loading}
-          className={`flex-1 flex items-center justify-center gap-2
-                      h-12 px-5 rounded-md text-[15px] font-semibold transition-colors
-                      ${enabled && !loading
-                        ? PRIMARY_BG[primaryTone] || PRIMARY_BG.teal
-                        : 'bg-ink/[0.06] text-ink-muted cursor-not-allowed'}`}
+          onClick={() => { submitHaptic(); onPrimary?.() }}
+          className="btn-primary flex-1 h-12"
         >
-          {loading ? (
-            <><Loader2 size={16} className="animate-spin" /> Checking your answers</>
-          ) : (
-            primaryLabel
-          )}
+          {primaryLabel}
         </button>
-
-        {showOverflow && (
-          <button
-            type="button"
-            onClick={onOverflow}
-            className="w-12 h-12 rounded-md flex items-center justify-center
-                       border border-line-strong text-ink hover:border-ink transition-colors"
-            aria-label="Save or download"
-          >
-            <Download size={16} strokeWidth={2.2} />
-          </button>
-        )}
-      </div>
-    </>
+      )}
+      <button
+        type="button"
+        onClick={onOverflow}
+        className="btn-secondary w-12 h-12 !px-0"
+        aria-label="Save or download"
+      >
+        <Download size={16} strokeWidth={2.2} />
+      </button>
+    </div>
   )
 }

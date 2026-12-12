@@ -7,7 +7,7 @@ import { splitBucketTitle } from '../../lib/qualifierGlossary'
 import { TIMING } from '../../lib/motion'
 
 /**
- * Ranked list of differential diagnoses below the primary hero.
+ * Ranked list of differential diagnoses inside the Other possibilities card.
  * Each row expands inline on tap to surface why-it-might-match,
  * why-it-might-not, and a quick self-test.
  *
@@ -19,16 +19,13 @@ import { TIMING } from '../../lib/motion'
  *     not_likely_if?: string[],
  *     quick_test?: string,
  *   }>
- *   severity: 'mild' | 'moderate' | 'severe'   — drives the rank pill color
  */
-export default function TriageDifferentials({ items = [], severity = 'moderate' }) {
+export default function TriageDifferentials({ items = [] }) {
   const [openIdx, setOpenIdx] = useState(null)
   if (items.length === 0) return null
 
   return (
-    <section className="mb-8">
-      <h3 className="text-[21px] font-bold mb-2">Other possibilities</h3>
-      <ul className="border-t border-line-strong">
+    <ul className="mt-2">
         {items.map((item, i) => {
           const isOpen = openIdx === i
           const hasSources = (item.reasoning_basis && item.reasoning_basis.trim().length > 0)
@@ -54,7 +51,7 @@ export default function TriageDifferentials({ items = [], severity = 'moderate' 
                       {(() => {
                         const { baseTitle, qualifier } = splitBucketTitle(item.title)
                         return (
-                          <p className="text-[15px] font-semibold leading-tight flex items-baseline flex-wrap gap-x-2 gap-y-1 group-hover:text-accent-deep">
+                          <p className="text-[15px] font-semibold leading-tight flex items-baseline flex-wrap gap-x-2 gap-y-1 group-hover:text-accent">
                             <span>{baseTitle}</span>
                             {qualifier && <QualifierChip qualifier={qualifier} size="sm" />}
                           </p>
@@ -95,7 +92,7 @@ export default function TriageDifferentials({ items = [], severity = 'moderate' 
 
                         {item.matches_if?.length > 0 && (
                           <Block
-                            icon={<Check size={12} strokeWidth={2.6} className="text-sage-deep" />}
+                            icon={<Check size={12} strokeWidth={2.6} className="text-primary" />}
                             label="Looks like this if"
                           >
                             <ul className="space-y-1">
@@ -129,7 +126,7 @@ export default function TriageDifferentials({ items = [], severity = 'moderate' 
 
                         {item.quick_test && (
                           <Block
-                            icon={<Stethoscope size={12} strokeWidth={2.4} className="text-accent-deep" />}
+                            icon={<Stethoscope size={12} strokeWidth={2.4} className="text-accent" />}
                             label="Quick self-check"
                           >
                             <p className="text-[14px] text-ink-soft leading-snug">
@@ -154,8 +151,7 @@ export default function TriageDifferentials({ items = [], severity = 'moderate' 
             </li>
           )
         })}
-      </ul>
-    </section>
+    </ul>
   )
 }
 

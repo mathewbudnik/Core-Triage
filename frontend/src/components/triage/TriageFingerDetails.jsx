@@ -16,7 +16,7 @@ import ChipGroup from './ChipGroup'
  *   whichFinger:           string
  *   fingerLocation:        string
  *   gripMode:              string
- *   onChange:              (key, value) => void   — same shape as TriageWizard.set
+ *   onChange:              (key, value) => void   — same shape as CheckPanel's onChange
  *   onSkip:                () => void              — advances to Pain without scoring this section
  */
 export default function TriageFingerDetails({

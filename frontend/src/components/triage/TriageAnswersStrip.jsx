@@ -1,16 +1,20 @@
+import CardLabel from '../ui/CardLabel'
+
 /**
- * The answers the result is based on, as one ruled line with an Edit link.
+ * The answers the result is based on, with Edit answers and New check.
  *
  * Props:
  *   answers: Array<{ label: string, value: string, tone?: string }>
- *   onEdit:  () => void
+ *   onEdit:     () => void
+ *   onNewCheck: () => void
  */
-export default function TriageAnswersStrip({ answers = [], onEdit }) {
+export default function TriageAnswersStrip({ answers = [], onEdit, onNewCheck }) {
   if (answers.length === 0) return null
 
   return (
-    <section className="mb-8 py-3 border-y border-line-strong flex items-start justify-between gap-4">
-      <dl className="flex flex-wrap gap-x-6 gap-y-1">
+    <>
+      <CardLabel as="h2">Your answers</CardLabel>
+      <dl className="mt-3 flex flex-wrap gap-x-6 gap-y-1.5">
         {answers.map((a) => (
           <div key={a.label} className="flex items-baseline gap-1.5">
             <dt className="text-[13px] text-ink-muted">{a.label}</dt>
@@ -18,13 +22,12 @@ export default function TriageAnswersStrip({ answers = [], onEdit }) {
           </div>
         ))}
       </dl>
-      <button
-        type="button"
-        onClick={onEdit}
-        className="text-[14px] font-medium text-accent underline underline-offset-4 shrink-0"
-      >
-        Edit answers
-      </button>
-    </section>
+      <div className="mt-4 flex items-center gap-2">
+        <button type="button" onClick={onEdit} className="btn-secondary">Edit answers</button>
+        {onNewCheck && (
+          <button type="button" onClick={onNewCheck} className="px-4 py-2 rounded-full text-sm font-medium text-ink-soft hover:text-ink transition-colors">New check</button>
+        )}
+      </div>
+    </>
   )
 }
