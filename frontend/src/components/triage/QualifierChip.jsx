@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect } from 'react'
 import { Info } from '../../icons'
+import { COLORS } from '../../styles/tokens'
 import { QUALIFIER_GLOSSARY } from '../../lib/qualifierGlossary'
 
 /**
@@ -15,10 +16,10 @@ import { QUALIFIER_GLOSSARY } from '../../lib/qualifierGlossary'
  * future qualifiers we haven't added definitions for yet.
  */
 const TONE_STYLES = {
-  teal:  { bg: 'rgba(60,122,78,0.18)', border: 'rgba(60,122,78,0.40)', text: '#2c5e3b' },
-  muted: { bg: 'rgba(141,132,114,0.15)', border: 'rgba(141,132,114,0.30)', text: '#48433a' },
-  amber: { bg: 'rgba(201,138,18,0.18)',  border: 'rgba(201,138,18,0.40)',  text: '#9a7820' },
-  coral: { bg: 'rgba(31,90,64,0.15)',  border: 'rgba(31,90,64,0.40)',  text: '#1f5a40' },
+  teal:  { bg: 'rgb(var(--ct-primary) / 0.14)', border: 'rgb(var(--ct-primary) / 0.40)', text: COLORS.primary },
+  muted: { bg: 'rgb(var(--ct-muted) / 0.14)',   border: 'rgb(var(--ct-muted) / 0.35)',   text: COLORS.muted },
+  amber: { bg: 'rgb(var(--ct-accent) / 0.14)',  border: 'rgb(var(--ct-accent) / 0.40)',  text: COLORS.accent },
+  coral: { bg: 'rgb(var(--ct-danger) / 0.14)',  border: 'rgb(var(--ct-danger) / 0.40)',  text: COLORS.danger },
 }
 
 export default function QualifierChip({ qualifier, size = 'md' }) {
@@ -66,7 +67,7 @@ export default function QualifierChip({ qualifier, size = 'md' }) {
       {open && (
         <span
           role="tooltip"
-          className="absolute left-1/2 -translate-x-1/2 top-full mt-1.5 z-30 w-52 p-2.5 rounded-md shadow-[0_4px_16px_rgba(28,26,22,0.12)] border border-line-strong bg-card text-[13px] text-ink leading-snug normal-case font-normal tracking-normal"
+          className="absolute left-1/2 -translate-x-1/2 top-full mt-1.5 z-30 w-52 p-2.5 rounded-md border border-line-strong bg-card text-[13px] text-ink leading-snug normal-case font-normal tracking-normal"
         >
           <span className="block font-bold mb-1" style={{ color: tone.text }}>
             {meta.label}

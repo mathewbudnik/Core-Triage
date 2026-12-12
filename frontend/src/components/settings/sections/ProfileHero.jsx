@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Pencil, Mail, CheckCircle2, Loader2 } from '../../../icons'
 import AvatarChip from '../../AvatarChip'
 import AvatarPickerModal from '../../AvatarPickerModal'
+import { COLORS } from '../../../styles/tokens'
 import {
   setDisplayName as apiSetDisplayName,
   saveBodyMeasurements,
@@ -12,7 +13,7 @@ import {
 
 const NAME_RE = /^[A-Za-z0-9_-]{3,20}$/
 
-const COACH_BADGE = { text: '#9a6a0c', label: 'Coach' }
+const COACH_BADGE = { text: COLORS.accent, label: 'Coach' }
 
 function tierFor(user) {
   return user?.is_coach ? COACH_BADGE : null

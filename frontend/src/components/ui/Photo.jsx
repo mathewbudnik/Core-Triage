@@ -9,13 +9,13 @@ const ASPECT = {
 /**
  * A photo from public/photos, already printed in the warm mono duotone
  * (scripts/duotone_photos.py). The shape is fixed before the image loads,
- * so the page doesn't jump: a paper block shows first and the photo fades
+ * so the page doesn't jump: a dark block shows first and the photo fades
  * in over it. Decorative by default; pass alt when it carries meaning.
  */
 export default function Photo({ name, shape = 'banner', alt = '', className = '' }) {
   const [loaded, setLoaded] = useState(false)
   return (
-    <div className={`relative overflow-hidden rounded-xl bg-side shadow-frost ${ASPECT[shape]} ${className}`}>
+    <div className={`relative overflow-hidden rounded-xl bg-tile ${ASPECT[shape]} ${className}`}>
       <img
         src={`/photos/${name}.webp`}
         alt={alt}

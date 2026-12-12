@@ -8,6 +8,7 @@ import { UnitToggle, MeasurementField, defaultUnit } from './Measurements'
 import { tokenForGrade } from '../lib/tier'
 import { EXPERIENCE_LEVELS, DISCIPLINES, EQUIPMENT, WEAKNESSES, GOALS, WEEKDAYS } from '../data/profileOptions'
 import { TIMING } from '../lib/motion'
+import { COLORS } from '../styles/tokens'
 
 // ── Static option data ─────────────────────────────────────────────────────
 const BOULDER_GRADES = ['V0','V1','V2','V3','V4','V5','V6','V7','V8','V9','V10','V11','V12','V13','V14','V15','V16','V17']
@@ -114,7 +115,7 @@ function GradeSlider({ value, options, onChange }) {
         value={idx}
         onChange={(e) => onChange(options[+e.target.value])}
         className="w-full"
-        style={{ accentColor: '#1c1a16' }}
+        style={{ accentColor: COLORS.primary }}
       />
       <div className="flex justify-between mt-2 ct-meta ct-tnum">
         <span>{options[0]}</span>
@@ -167,7 +168,7 @@ function NumberSlider({ value, min, max, step = 5, unit, onChange, hint }) {
         value={value}
         onChange={(e) => onChange(+e.target.value)}
         className="w-full"
-        style={{ accentColor: '#1c1a16' }}
+        style={{ accentColor: COLORS.primary }}
       />
       <div className="flex justify-between mt-2 ct-meta ct-tnum">
         <span>{min} {unit}</span>

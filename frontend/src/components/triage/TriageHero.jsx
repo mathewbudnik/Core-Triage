@@ -1,11 +1,12 @@
 import { AlertTriangle, Check, X } from '../../icons'
 import { splitBucketTitle } from '../../lib/qualifierGlossary'
 import QualifierChip from './QualifierChip'
+import { COLORS } from '../../styles/tokens'
 
 const SEVERITY = {
-  mild:     { color: '#2c5e3b', label: 'Mild' },
-  moderate: { color: '#9a6a0c', label: 'Moderate' },
-  severe:   { color: '#b8321f', label: 'Severe' },
+  mild:     { color: COLORS.primary, label: 'Mild' },
+  moderate: { color: COLORS.accent, label: 'Moderate' },
+  severe:   { color: COLORS.danger, label: 'Severe' },
 }
 
 /**
@@ -50,7 +51,7 @@ export default function TriageHero({ severity, title, why, actions = [], redFlag
 
       {actions.length > 0 && (
         <div className="mt-5 grid sm:grid-cols-2 gap-x-8 gap-y-4 pt-4 border-t border-line-strong">
-          {[['Do', dos, Check, '#2c5e3b'], ['Avoid', donts, X, '#b8321f']].map(([label, list, Icon, color]) =>
+          {[['Do', dos, Check, COLORS.primary], ['Avoid', donts, X, COLORS.danger]].map(([label, list, Icon, color]) =>
             list.length > 0 && (
               <div key={label}>
                 <p className="text-[13px] font-semibold text-ink-muted">{label}</p>

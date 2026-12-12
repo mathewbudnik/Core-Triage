@@ -1,5 +1,6 @@
 import { scoreClip } from '../lib/movementScore'
 import { bodyRegionLabel } from '../lib/compoundFindings'
+import { COLORS } from '../styles/tokens'
 
 /**
  * Directional movement read for the analyzer report. Rolls the findings up into
@@ -10,9 +11,9 @@ import { bodyRegionLabel } from '../lib/compoundFindings'
 const REGION_ORDER = ['shoulders-arms', 'hips-core', 'knees-feet', 'head-gaze']
 
 function barColor(v) {
-  if (v >= 80) return 'var(--ct-sage-deep, #2c5e3b)'
-  if (v >= 60) return 'var(--ct-ochre, #c98a12)'
-  return '#c0442b' // power — low region
+  if (v >= 80) return COLORS.primary
+  if (v >= 60) return COLORS.accent
+  return COLORS.danger // low region
 }
 
 export default function MovementScoreCard({ findings }) {
@@ -32,8 +33,8 @@ export default function MovementScoreCard({ findings }) {
           {overall}<span className="text-[15px] font-sans font-semibold text-ink-muted"> / 100</span>
         </div>
         <svg width="62" height="62" viewBox="0 0 62 62" aria-hidden="true">
-          <circle cx="31" cy="31" r="26" fill="none" stroke="rgba(28,26,22,0.12)" strokeWidth="6" />
-          <circle cx="31" cy="31" r="26" fill="none" stroke="var(--ct-ochre, #c98a12)" strokeWidth="6"
+          <circle cx="31" cy="31" r="26" fill="none" stroke={COLORS.line} strokeWidth="6" />
+          <circle cx="31" cy="31" r="26" fill="none" stroke={COLORS.accent} strokeWidth="6"
             strokeLinecap="round" strokeDasharray={ringCirc} strokeDashoffset={ringOffset}
             transform="rotate(-90 31 31)" />
         </svg>

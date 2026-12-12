@@ -46,7 +46,7 @@ export default function PentagonMorphTimeline({ snapshots = [], onCellClick }) {
   const caption = generateCaption(cells)
 
   return (
-    <div className="rounded-xl p-5" style={{ background: 'var(--ct-paper-mid)', border: '1px solid var(--ct-ink-quiet)' }}>
+    <div className="rounded-xl p-5" style={{ background: 'rgb(var(--ct-tile))', border: '1px solid rgb(var(--ct-line))' }}>
       <div className="grid grid-cols-3 md:grid-cols-6 gap-3">
         {cells.map((snap, i) => (
           <button
@@ -58,17 +58,17 @@ export default function PentagonMorphTimeline({ snapshots = [], onCellClick }) {
             className="flex flex-col items-center text-center bg-transparent border-0 cursor-pointer"
           >
             <Pentagon axes={snap.axes} size={84} animate={i === cells.length - 1} />
-            <span className="font-mono text-[12px] tracking-widest mt-1" style={{ color: 'var(--ct-ink-quiet)' }}>
+            <span className="font-mono text-[12px] tracking-widest mt-1" style={{ color: 'rgb(var(--ct-faint))' }}>
               {formatMonth(snap.capturedAt)}
             </span>
-            <span className="italic text-xs mt-1" style={{ color: 'var(--ct-ink-soft)' }}>
+            <span className="italic text-xs mt-1" style={{ color: 'rgb(var(--ct-muted))' }}>
               {snapTitle(snap)}
             </span>
           </button>
         ))}
       </div>
       {caption && (
-        <p role="caption" className="italic text-center mt-4 pt-3" style={{ color: 'var(--ct-ink-soft)', borderTop: '1px dashed var(--ct-ink-quiet)' }}>
+        <p role="caption" className="italic text-center mt-4 pt-3" style={{ color: 'rgb(var(--ct-muted))', borderTop: '1px dashed rgb(var(--ct-line))' }}>
           {caption}
         </p>
       )}

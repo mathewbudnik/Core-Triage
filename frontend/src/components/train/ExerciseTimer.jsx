@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import { Play, Pause, SkipBack, SkipForward, RotateCcw, X, Check } from '../../icons'
+import { COLORS } from '../../styles/tokens'
 
 // Schedule-driven interval timer. The exercise's `reps` field is parsed for
 // timed work patterns ("6 × (7s on / 3s off)", "10s on / 50s off", etc.) and
@@ -237,20 +238,20 @@ export default function ExerciseTimer({ block, onClose }) {
     step.kind === 'innerRest' ? 'REST' :
                                 'READY'
 
-  // Color the countdown by phase — Almanac palette accents
+  // Color the countdown by phase: green for work and done, orange for rest
   const digitsColor =
-    isDone                 ? '#2c5e3b' :           // sage-deep (done / positive)
-    isWork && running      ? '#2f7d5b' :           // clay (work)
-    isResting && running   ? '#c98a12' :           // ochre during rest
-    isPrep && running      ? '#1f5a40' :           // clay-deep during prep
-                              '#1c1a16'             // ink
+    isDone                 ? COLORS.primary :
+    isWork && running      ? COLORS.primary :
+    isResting && running   ? COLORS.accent :
+    isPrep && running      ? COLORS.muted :
+                              COLORS.text
 
   const phaseColor =
-    isDone                 ? '#2c5e3b' :           // sage-deep
-    isWork                 ? '#2f7d5b' :           // clay
-    isResting              ? '#c98a12' :           // ochre
-    isPrep                 ? '#1f5a40' :           // clay-deep
-                              '#48433a'             // ink-soft
+    isDone                 ? COLORS.primary :
+    isWork                 ? COLORS.primary :
+    isResting              ? COLORS.accent :
+    isPrep                 ? COLORS.muted :
+                              COLORS.muted
 
   // Subtitle line: "Set 2 / 4" plus optional "Rep 3 / 6" if mid-set
   const repMeta = step.repsPerSet && step.repsPerSet > 1 && (isWork || step.kind === 'innerRest')
@@ -303,9 +304,9 @@ export default function ExerciseTimer({ block, onClose }) {
       <div className="flex items-center justify-center py-2 mb-3 min-h-[72px]">
         {isDone ? (
           <div className="flex items-center gap-2">
-            <Check size={28} strokeWidth={2.8} style={{ color: '#2c5e3b' }} />
+            <Check size={28} strokeWidth={2.8} style={{ color: COLORS.primary }} />
             <p className="text-[28px] font-extrabold -tracking-[0.025em]"
-               style={{ color: '#2c5e3b' }}>
+               style={{ color: COLORS.primary }}>
               All sets done
             </p>
           </div>
@@ -343,7 +344,6 @@ export default function ExerciseTimer({ block, onClose }) {
           whileTap={!isDone ? { scale: 0.94 } : undefined}
           aria-label={playAriaLabel}
           className={`w-[72px] h-[72px] rounded-full flex items-center justify-center
-                     shadow-[0_4px_16px_rgba(47,125,91,0.30)]
                      disabled:opacity-60 ${isDone ? 'bg-ink/10 text-ink-soft' : 'bg-accent text-cream'}`}
         >
           {playIcon}

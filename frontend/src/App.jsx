@@ -16,6 +16,7 @@ import LegalModal from './components/LegalModal'
 import EmailVerificationBanner from './components/EmailVerificationBanner'
 import AccountMenu from './components/AccountMenu'
 import AppShell from './components/shell/AppShell'
+import RouteTransition from './components/shell/RouteTransition'
 import LogDrawer from './components/log/LogDrawer'
 import { PRIVACY_POLICY, TERMS_OF_SERVICE } from './data/legal'
 import CoachingModal from './components/CoachingModal'
@@ -443,24 +444,16 @@ export default function App() {
             covers the lazy-load gap as a route's chunk downloads on first
             navigation to it.
 
-            AnimatePresence (mode="wait") gives every route change a soft
-            fade-rise — the global "Apple-flow" transition. Keyed on the
-            URL's first segment so it fires on tab switches AND cross-tab
-            navigations (e.g. Body's Screen CTA → /triage) but NOT on
-            in-tab navigation between sub-routes (e.g. /triage → /triage/card)
-            where the route component owns its own internal motion.
-
-            initial={false} suppresses the animation on first paint so app
-            load doesn't feel artificially slow. */}
+            RouteTransition slides each route change in from the side of the
+            tab you came from. Keyed on the URL's first segment so it fires on
+            tab switches AND cross-tab navigations (e.g. Body's Screen CTA →
+            /triage) but NOT on in-tab navigation between sub-routes (e.g.
+            /triage → /triage/card) where the route component owns its own
+            internal motion. It skips the first paint so app load doesn't
+            feel artificially slow. */}
         <div className="flex-1">
           <Suspense fallback={<RouteLoading />}>
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.div
-                key={location.pathname.split('/')[1] || 'root'}
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0, transition: TIMING.standard }}
-                exit={{ opacity: 0, transition: TIMING.exit }}
-              >
+            <RouteTransition routeKey={location.pathname.split('/')[1] || 'root'}>
                 <Routes location={location}>
                   <Route path="/home/*"        element={<HubTab user={user} onLoginClick={() => setShowAuth(true)} />} />
                   {/* Back-compat: old /hub links redirect to /home. */}
@@ -489,8 +482,7 @@ export default function App() {
                   {/* Any unknown path lands the user on Home. */}
                   <Route path="*"              element={<Navigate to="/home" replace />} />
                 </Routes>
-              </motion.div>
-            </AnimatePresence>
+            </RouteTransition>
           </Suspense>
         </div>
       </AppShell>

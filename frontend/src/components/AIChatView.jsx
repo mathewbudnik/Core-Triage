@@ -2,6 +2,7 @@ import { useState, useEffect, useRef, useCallback, useMemo, memo } from 'react'
 import { Loader2, ArrowLeft } from '../icons'
 import ReactMarkdown from 'react-markdown'
 import { sendChat, getChatContext } from '../api'
+import CardLabel from './ui/CardLabel'
 
 // Format the structured context dict from /api/chat/context into a single
 // short summary line shown under the chat heading. Returns '' when the user
@@ -164,8 +165,8 @@ export default function AIChatView({ k, user, onBack, onLoginClick }) {
         <div className="max-w-2xl mx-auto space-y-6">
           {messages.length === 0 && (
             <div>
-              <h2 className="text-[28px] font-bold leading-tight text-ink">Ask about your climbing.</h2>
-              <p className="ct-body-soft mt-3 max-w-xl">
+              <CardLabel>Assistant</CardLabel>
+              <p className="ct-body mt-2 max-w-xl">
                 Answers come from the CoreTriage guide to climbing injuries and training, and say which
                 articles they used.
               </p>

@@ -4,6 +4,7 @@ import { SPRING } from '../../lib/motion'
 import { sessionForDay } from '../../lib/trainSessions'
 import { getSessionTypeLabel, getSessionTypeColor } from '../../lib/sessionType'
 import { localTodayIso } from '../../lib/localDate'
+import { COLORS } from '../../styles/tokens'
 
 // hex → rgba with the given alpha, for subtle per-session tile tinting.
 function tint(hex, a) {
@@ -84,8 +85,8 @@ export default function TrainWeekStrip({ weekDates, plan, loggedDates, selectedD
         const dayLetterClass = (today || active)
           ? 'font-bold' : 'font-semibold'
         const dayLetterStyle = (today || active)
-          ? { color: '#1f5a40' }
-          : { color: 'rgba(141,132,114,0.85)' }
+          ? { color: COLORS.primary }
+          : { color: COLORS.muted }
 
         const typeLabel = getSessionTypeLabel(session?.type || session?.session_type)
         const ariaLabel = [
@@ -106,7 +107,7 @@ export default function TrainWeekStrip({ weekDates, plan, loggedDates, selectedD
           }
           if (active) {
             return (
-              <span className="w-2 h-2 rounded-full" style={{ background: '#1f5a40' }} />
+              <span className="w-2 h-2 rounded-full" style={{ background: COLORS.primary }} />
             )
           }
           if (!isRest) {
@@ -114,11 +115,11 @@ export default function TrainWeekStrip({ weekDates, plan, loggedDates, selectedD
             // ring carries the session-type color.
             return (
               <span className="w-2 h-2 rounded-full border-[1.5px]"
-                    style={{ borderColor: sessColor || '#1f5a40' }} />
+                    style={{ borderColor: sessColor || COLORS.primary }} />
             )
           }
           if (past && isRest) {
-            return <span className="w-1 h-1 rounded-full" style={{ background: 'rgba(28,26,22,0.25)' }} />
+            return <span className="w-1 h-1 rounded-full" style={{ background: COLORS.faint }} />
           }
           // Future rest: no indicator
           return <span className="w-2 h-2" />
@@ -139,7 +140,7 @@ export default function TrainWeekStrip({ weekDates, plan, loggedDates, selectedD
                 transition={SPRING.tab}
                 aria-hidden="true"
                 className="absolute -inset-px rounded-md border border-accent/45 pointer-events-none"
-                style={{ background: 'rgba(47,125,91,0.12)' }}
+                style={{ background: 'rgb(var(--ct-primary) / 0.12)' }}
               />
             )}
             <span className={`relative text-[12px] tracking-[0.05em] ${dayLetterClass}`} style={dayLetterStyle}>

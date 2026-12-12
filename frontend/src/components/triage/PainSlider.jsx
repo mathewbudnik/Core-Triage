@@ -1,14 +1,15 @@
 import { useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import { TIMING } from '../../lib/motion'
+import { COLORS } from '../../styles/tokens'
 
 // Severity → hex for the inline color of the big pain value AND the right
 // edge of the gradient track. Keeping these in lock-step is the whole point —
 // the bar should always reach the same color the value label shows.
 function painHex(v) {
-  if (v <= 3) return '#3c7a4e'  // sage — low
-  if (v <= 6) return '#c98a12'  // ochre — mid
-  return '#c0442b'              // brick — high
+  if (v <= 3) return COLORS.primary  // green: low
+  if (v <= 6) return COLORS.accent   // orange: mid
+  return COLORS.danger               // red: high
 }
 
 function painLabel(v) {
@@ -23,9 +24,10 @@ function painLabel(v) {
 // Gradient that always ENDS at the color the current value owns, so the
 // rightmost pixel of the filled bar matches the value-label color.
 function painGradient(v) {
-  if (v <= 3) return 'linear-gradient(90deg, #3c7a4e 0%, #3c7a4e 100%)'
-  if (v <= 6) return 'linear-gradient(90deg, #3c7a4e 0%, #c98a12 100%)'
-  return 'linear-gradient(90deg, #3c7a4e 0%, #c98a12 50%, #c0442b 100%)'
+  const { primary, accent, danger } = COLORS
+  if (v <= 3) return `linear-gradient(90deg, ${primary} 0%, ${primary} 100%)`
+  if (v <= 6) return `linear-gradient(90deg, ${primary} 0%, ${accent} 100%)`
+  return `linear-gradient(90deg, ${primary} 0%, ${accent} 50%, ${danger} 100%)`
 }
 
 /**

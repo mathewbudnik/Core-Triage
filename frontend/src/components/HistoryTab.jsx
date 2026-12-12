@@ -6,6 +6,7 @@ import {
   Dumbbell, Activity,
 } from '../icons'
 import { getSessions, fetchSession, deleteSession, getTrainingLogs } from '../api'
+import { COLORS } from '../styles/tokens'
 
 const PAIN_COLOR = (level) => {
   if (level <= 3) return 'text-accent bg-accent/10 border-accent/25'
@@ -372,9 +373,9 @@ export default function HistoryTab({ dbReady, user, onLoginClick }) {
                       {selected.diagnosis.severity?.label && (
                         <p className="text-[13px] font-bold"
                            style={{
-                             color: selected.diagnosis.severity?.level === 'severe'   ? '#b0492f'
-                                  : selected.diagnosis.severity?.level === 'moderate' ? '#a07d28'
-                                  :                                                     '#2c5e3b',
+                             color: selected.diagnosis.severity?.level === 'severe'   ? COLORS.danger
+                                  : selected.diagnosis.severity?.level === 'moderate' ? COLORS.accent
+                                  :                                                     COLORS.primary,
                            }}>
                           {selected.diagnosis.severity.label}
                         </p>

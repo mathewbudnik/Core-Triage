@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Check, Loader2, RotateCcw, XCircle } from '../icons'
 import { deleteSession } from '../api'
 import { forgetLastTriageSessionId } from '../lib/lastTriage'
+import { COLORS } from '../styles/tokens'
 
 /**
  * Slim confirmation banner shown on the Recover diagnosis screen letting the
@@ -46,9 +47,9 @@ export default function SavedToHistoryBanner({ sessionId }) {
     state === 'undone' ? 'muted' :
                          'teal'
   const styles = {
-    teal:  { border: 'rgba(31,90,64,0.35)', bg: 'rgba(47,125,91,0.12)', icon: '#1f5a40' },
-    muted: { border: 'rgba(141,132,114,0.30)', bg: 'rgba(141,132,114,0.10)', icon: '#6b6455' },
-    rose:  { border: 'rgba(176,74,58,0.40)', bg: 'rgba(176,74,58,0.10)', icon: '#b0492f' },
+    teal:  { border: 'rgb(var(--ct-primary) / 0.35)', bg: 'rgb(var(--ct-primary) / 0.12)', icon: COLORS.primary },
+    muted: { border: 'rgb(var(--ct-muted) / 0.30)',   bg: 'rgb(var(--ct-muted) / 0.10)',   icon: COLORS.muted },
+    rose:  { border: 'rgb(var(--ct-danger) / 0.40)',  bg: 'rgb(var(--ct-danger) / 0.10)',  icon: COLORS.danger },
   }[tone]
 
   return (

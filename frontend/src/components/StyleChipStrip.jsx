@@ -1,6 +1,7 @@
 import { Zap, Grip, Wind, Compass, StretchHorizontal } from '../icons'
 import { STYLE_ORDER, getStyleLabel } from '../lib/styleColors'
 import { skillColor } from '../lib/skills'
+import { COLORS } from '../styles/tokens'
 
 const STYLE_ICON = {
   powerful:  Zap,
@@ -60,8 +61,8 @@ export default function StyleChipStrip({ value, onChange }) {
                   }
                 : {
                     background: 'transparent',
-                    borderColor: 'rgba(28,26,22,0.14)',
-                    color: '#6b6455',
+                    borderColor: COLORS.line,
+                    color: COLORS.muted,
                   }
               }
             >

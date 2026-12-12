@@ -43,7 +43,7 @@ function Message({ msg }) {
       animate={{ opacity: 1, y: 0 }}
       className={`flex gap-3 ${isCoach ? 'justify-end' : 'justify-start'}`}
     >
-      <div className={`max-w-[75%] rounded-2xl px-4 py-3 text-sm leading-relaxed shadow-[0_2px_8px_rgba(28,26,22,0.08)] ${
+      <div className={`max-w-[75%] rounded-2xl px-4 py-3 text-sm leading-relaxed ${
         isCoach
           ? 'bg-accent/15 border border-accent/25 text-ink rounded-tr-sm'
           : 'ct-surface text-ink-soft rounded-tl-sm'
@@ -150,7 +150,7 @@ export default function CoachInbox() {
         w-full md:w-72 shrink-0 border-r border-line flex flex-col bg-side
         ${mobileShowThread ? 'hidden md:flex' : 'flex'}
       `}>
-        <div className="px-4 py-3 border-b border-line flex items-center gap-2 bg-[linear-gradient(180deg,rgba(253,246,234,0.85),rgba(244,236,219,0.4))]">
+        <div className="px-4 py-3 border-b border-line flex items-center gap-2 bg-tile">
           <Inbox size={15} className="text-accent-deep" />
           <p className="text-sm font-semibold text-ink">Inbox</p>
           {threads.some(t => t.unread_count > 0) && (
@@ -193,7 +193,7 @@ export default function CoachInbox() {
         ) : (
           <>
             {/* Thread header */}
-            <div className="border-b border-line px-4 py-3 flex items-center gap-3 bg-[linear-gradient(180deg,rgba(253,246,234,0.85),rgba(244,236,219,0.4))]">
+            <div className="border-b border-line px-4 py-3 flex items-center gap-3 bg-tile">
               <button
                 onClick={() => setMobileShowThread(false)}
                 className="md:hidden text-ink-soft hover:text-ink transition-colors"
@@ -244,7 +244,7 @@ export default function CoachInbox() {
             </div>
 
             {/* Reply input */}
-            <div className="border-t border-line p-4 bg-[linear-gradient(0deg,rgba(253,246,234,0.85),rgba(244,236,219,0.4))]">
+            <div className="border-t border-line p-4 bg-tile">
               {error && (
                 <p className="text-xs text-accent-deep mb-2 text-center">{error}</p>
               )}

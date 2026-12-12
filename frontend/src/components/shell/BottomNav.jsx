@@ -6,8 +6,8 @@ import { SPRING } from '../../lib/motion'
 /**
  * BottomNav — the mobile-only tab bar (md:hidden).
  *
- * A frosted glass capsule floating above the home indicator. The active tab
- * sits in a tinted lens that springs between tabs (shared layoutId).
+ * A glass capsule floating above the home indicator. The active tab sits in
+ * a lens that springs between tabs (shared layoutId); its icon pops once.
  */
 const NAV = [
   { to: '/home', icon: Home, label: 'Home' },
@@ -21,16 +21,16 @@ export default function BottomNav() {
   return (
     <nav
       className="fixed left-3 right-3 z-20 md:hidden bottom-[calc(0.5rem+env(safe-area-inset-bottom))]
-                 ct-glass shadow-float rounded-[28px] border border-white/70"
+                 ct-glass rounded-[33px] h-[66px]"
     >
-      <div className="flex p-1.5">
+      <div className="flex p-1.5 h-full">
         {NAV.map(({ to, icon: Icon, label }) => (
           <NavLink
             key={to}
             to={to}
             className={({ isActive }) =>
-              `relative flex-1 min-w-0 flex flex-col items-center gap-0.5 pt-1.5 pb-1.5 rounded-[20px] text-[12px] font-medium leading-tight transition-colors duration-quick ${
-                isActive ? 'text-accent-deep font-semibold' : 'text-ink-soft'
+              `relative flex-1 min-w-0 flex flex-col items-center gap-0.5 pt-1.5 pb-1.5 rounded-[27px] text-[11px] font-medium leading-tight justify-center transition-colors duration-quick ${
+                isActive ? 'text-text font-semibold' : 'text-faint'
               }`
             }
           >
@@ -40,11 +40,19 @@ export default function BottomNav() {
                   <motion.span
                     layoutId="bottom-nav-lens"
                     transition={SPRING.tab}
-                    className="absolute inset-0 rounded-[20px] bg-accent-tint"
+                    className="absolute inset-0 rounded-[27px] bg-text/[0.09]"
                     aria-hidden="true"
                   />
                 )}
-                <Icon size={22} weight={isActive ? 'fill' : 'regular'} className="relative" />
+                <motion.span
+                  key={isActive ? 'on' : 'off'}
+                  initial={isActive ? { scale: 0.8 } : false}
+                  animate={{ scale: 1 }}
+                  transition={SPRING.settle}
+                  className={`relative flex ${isActive ? 'text-primary' : ''}`}
+                >
+                  <Icon size={22} weight={isActive ? 'fill' : 'regular'} data-active={isActive ? 'true' : 'false'} />
+                </motion.span>
                 <span className="relative truncate max-w-full px-0.5">{label}</span>
               </>
             )}

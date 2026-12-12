@@ -5,6 +5,7 @@ import { X, ArrowRight, Flame, Timer, Snowflake, PlayCircle, ExternalLink } from
 import ExerciseTimer from './ExerciseTimer'
 import Surface from '../ui/Surface'
 import Eyebrow from '../ui/Eyebrow'
+import { COLORS } from '../../styles/tokens'
 import { useIsDesktop } from '../../hooks/useIsDesktop'
 import { getSessionTypeLabel } from '../../lib/sessionType'
 import { buildExerciseVideoUrl } from '../../data/exercises'
@@ -205,7 +206,7 @@ export default function SessionDetailSheet({ open, session, onClose, onLog }) {
             )}
             <div className="flex items-start justify-between gap-3 mb-3 px-1">
               <div>
-                <p className="ct-eyebrow" style={{ color: '#1f5a40' }}>
+                <p className="ct-eyebrow" style={{ color: COLORS.primary }}>
                   {typeLabel}
                 </p>
                 <h3 className="text-[21px] font-bold -tracking-[0.02em] mt-0.5 text-ink">

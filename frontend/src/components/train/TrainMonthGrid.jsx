@@ -1,4 +1,5 @@
 import { Check } from '../../icons'
+import { COLORS } from '../../styles/tokens'
 import { sessionForDay } from '../../lib/trainSessions'
 import { getSessionTypeColor } from '../../lib/sessionType'
 import { localTodayIso } from '../../lib/localDate'
@@ -121,7 +122,7 @@ export default function TrainMonthGrid({ year, monthIndex, plan, loggedDates, se
           ].join(' ')
 
           const tileBg = isSelected
-            ? { background: 'rgba(47,125,91,0.12)' }
+            ? { background: 'rgb(var(--ct-primary) / 0.12)' }
             : (isToday && !cell.outside)
               ? undefined
               : (hasSession && sessColor && !isRest && !cell.outside)
@@ -129,7 +130,7 @@ export default function TrainMonthGrid({ year, monthIndex, plan, loggedDates, se
                 : undefined
 
           const todayStyle = (isToday && !isSelected && !cell.outside)
-            ? { color: '#1f5a40' }
+            ? { color: COLORS.primary }
             : undefined
 
           const indicator = (() => {
@@ -140,16 +141,16 @@ export default function TrainMonthGrid({ year, monthIndex, plan, loggedDates, se
               return <Check size={11} strokeWidth={3} className="text-sage-deep" />
             }
             if (isSelected) {
-              return <span className="w-2 h-2 rounded-full" style={{ background: '#1f5a40' }} />
+              return <span className="w-2 h-2 rounded-full" style={{ background: COLORS.primary }} />
             }
             if (!isRest) {
               return (
                 <span className="w-2 h-2 rounded-full border-[1.5px]"
-                      style={{ borderColor: sessColor || '#1f5a40' }} />
+                      style={{ borderColor: sessColor || COLORS.primary }} />
               )
             }
             if (past && isRest) {
-              return <span className="w-1 h-1 rounded-full" style={{ background: 'rgba(28,26,22,0.25)' }} />
+              return <span className="w-1 h-1 rounded-full" style={{ background: COLORS.faint }} />
             }
             return <span className="w-2 h-2" />
           })()

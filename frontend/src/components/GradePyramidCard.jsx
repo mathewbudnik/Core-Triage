@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback } from 'react'
 import { Loader2 } from '../icons'
 import { getPyramid } from '../api'
 import { tokenForGrade } from '../lib/tier'
+import { COLORS } from '../styles/tokens'
 import SectionHeading from './ui/SectionHeading'
 
 /**
@@ -20,7 +21,7 @@ function PyramidRow({ grade, s, f, p, maxRowTotal }) {
       <div className="h-4 bg-ink/[0.06] rounded-[2px] overflow-hidden">
         {total > 0 && (
           <div className="h-full flex transition-[width] duration-standard" style={{ width: `${barPct}%` }}>
-            {f > 0 && <span className="h-full" style={{ width: `${flashPct}%`, background: '#c98a12' }} />}
+            {f > 0 && <span className="h-full" style={{ width: `${flashPct}%`, background: COLORS.accent }} />}
             <span className="h-full flex-1" style={{ background: token.c }} />
           </div>
         )}

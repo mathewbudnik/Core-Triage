@@ -30,10 +30,10 @@ export default function SpecimenCard({ user }) {
       </div>
       <div className="min-w-0 flex-1">
         <div className="flex items-baseline gap-2">
-          <span className="text-[14px] font-semibold text-ink truncate">{user ? name : 'Not logged in'}</span>
-          {me?.apex_grade && <span className="text-[15px] font-bold text-accent ct-tnum">{me.apex_grade}</span>}
+          <span className="text-[14px] font-semibold text-text truncate">{user ? name : 'Not logged in'}</span>
+          {me?.apex_grade && <span className="text-[15px] font-bold text-primary ct-tnum">{me.apex_grade}</span>}
         </div>
-        <div className="text-[12px] text-ink-muted truncate">{user ? title : 'Log in to track your climbing'}</div>
+        <div className="text-[12px] text-muted truncate">{user ? title : 'Log in to track your climbing'}</div>
       </div>
     </div>
   )

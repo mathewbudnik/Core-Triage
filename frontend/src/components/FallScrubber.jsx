@@ -109,7 +109,7 @@ export default function FallScrubber({ videoRef, durationS, minS = 0, maxS = nul
           <button
             type="button"
             onClick={handleMark}
-            className="flex items-center gap-1 text-[13px] font-bold bg-accent-tint border border-accent/40 text-accent-deep hover:bg-[rgba(47,125,91,0.16)] px-2.5 py-1 rounded-md transition-colors"
+            className="flex items-center gap-1 text-[13px] font-bold bg-accent-tint border border-accent/40 text-accent-deep hover:bg-accent/20 px-2.5 py-1 rounded-md transition-colors"
           >
             <Pin size={11} />
             Mark this frame

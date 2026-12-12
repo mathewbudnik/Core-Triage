@@ -22,7 +22,7 @@ function Message({ msg }) {
           className="w-7 h-7 rounded-lg shrink-0 mt-1"
         />
       )}
-      <div className={`max-w-[75%] rounded-2xl px-4 py-3 text-sm leading-relaxed shadow-[0_2px_8px_rgba(28,26,22,0.08)] ${
+      <div className={`max-w-[75%] rounded-2xl px-4 py-3 text-sm leading-relaxed ${
         isCoach
           ? 'ct-surface text-ink-soft rounded-tl-sm'
           : 'bg-accent/15 border border-accent/25 text-ink rounded-tr-sm'
@@ -110,7 +110,7 @@ export default function CoachChat({ user, onLoginClick }) {
   return (
     <div className="h-full flex flex-col">
       {/* Thread header */}
-      <div className="border-b border-line px-6 py-3 flex items-center gap-3 bg-[linear-gradient(180deg,rgba(253,246,234,0.85),rgba(244,236,219,0.4))]">
+      <div className="border-b border-line px-6 py-3 flex items-center gap-3 bg-tile">
         <img src="/logo.png" alt="Coach" className="w-8 h-8 rounded-xl" />
         <div>
           <p className="text-sm font-semibold text-ink">Your coach</p>
@@ -168,7 +168,7 @@ export default function CoachChat({ user, onLoginClick }) {
       )}
 
       {/* Input */}
-      <div className="border-t border-line p-4 bg-[linear-gradient(0deg,rgba(253,246,234,0.85),rgba(244,236,219,0.4))]">
+      <div className="border-t border-line p-4 bg-tile">
         <form onSubmit={handleSend} className="flex gap-3">
           <input
             type="text"

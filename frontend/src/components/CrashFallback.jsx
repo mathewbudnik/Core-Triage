@@ -51,7 +51,7 @@ export default function CrashFallback({ error, resetError, eventId }) {
         <div className="flex flex-col sm:flex-row gap-2">
           <button
             onClick={resetError}
-            className="bg-accent text-ink flex-1 flex items-center justify-center gap-2 text-sm px-4 py-2.5 rounded-lg font-semibold hover:bg-accent/90 transition-colors"
+            className="bg-accent text-on-primary flex-1 flex items-center justify-center gap-2 text-sm px-4 py-2.5 rounded-lg font-semibold hover:bg-accent/90 transition-colors"
           >
             <RefreshCw size={14} />
             Try again

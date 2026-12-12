@@ -1,6 +1,7 @@
 import GradientSlider from '../ui/GradientSlider'
 import DatePicker from '../DatePicker'
 import { SESSION_TYPES } from '../../hooks/useSessionLog'
+import { COLORS } from '../../styles/tokens'
 
 const INTENSITY_LABELS = {
   1: 'Very easy', 2: 'Easy', 3: 'Easy-moderate',
@@ -8,14 +9,14 @@ const INTENSITY_LABELS = {
   7: 'Hard', 8: 'Very hard', 9: 'Maximal', 10: 'Absolute max',
 }
 
-// Severity ramp on the Almanac palette: sage (≤3) → ochre (4-6) → burnt orange (≥7).
+// Severity ramp: green (≤3) → orange (4-6) → red (≥7).
 const INTENSITY_HEX = (val) => {
-  if (val <= 3) return '#3c7a4e'
-  if (val <= 6) return '#c98a12'
-  return '#b0562f'
+  if (val <= 3) return COLORS.primary
+  if (val <= 6) return COLORS.accent
+  return COLORS.danger
 }
-const INTENSITY_GRADIENT = 'linear-gradient(90deg, #3c7a4e 0%, #c98a12 50%, #b0562f 100%)'
-const SAGE_GRADIENT      = 'linear-gradient(90deg, #2c5e3b 0%, #3c7a4e 100%)'
+const INTENSITY_GRADIENT = `linear-gradient(90deg, ${COLORS.primary} 0%, ${COLORS.accent} 50%, ${COLORS.danger} 100%)`
+const SAGE_GRADIENT      = COLORS.primary
 
 const cap = (s) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : s)
 
@@ -55,7 +56,7 @@ export default function SessionDetailsPanel({ form, set }) {
       <div>
         <div className="flex items-baseline justify-between mb-2">
           <p className="ct-eyebrow">Duration</p>
-          <p className="text-lg font-extrabold text-accent-deep">
+          <p className="text-lg font-extrabold text-primary">
             {form.duration_min}<span className="text-xs font-bold text-ink-muted"> min</span>
           </p>
         </div>
@@ -66,7 +67,7 @@ export default function SessionDetailsPanel({ form, set }) {
           step={15}
           onChange={(v) => set('duration_min', v)}
           gradient={SAGE_GRADIENT}
-          thumbRingColor="rgba(60,122,78,0.5)"
+          thumbRingColor="rgb(var(--ct-primary) / 0.6)"
           ariaLabel="Duration in minutes"
         />
         <div className="flex justify-between mt-1.5">

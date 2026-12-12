@@ -1,27 +1,29 @@
+import { COLORS } from '../../styles/tokens'
+
 export default function TextureDefs() {
   return (
     <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true">
       <defs>
         {/* Parallel ink lines at 45° */}
         <pattern id="ct-hatch-diag" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)">
-          <line x1="0" y1="0" x2="0" y2="6" stroke="currentColor" strokeWidth="0.6" opacity="0.7" />
+          <line x1="0" y1="0" x2="0" y2="6" stroke={COLORS.line} strokeWidth="0.6" opacity="0.7" />
         </pattern>
 
         {/* Cross-hatching */}
         <pattern id="ct-hatch-cross" patternUnits="userSpaceOnUse" width="6" height="6">
-          <path d="M-1 1l4-4M0 6l6-6M5 7l4-4" stroke="currentColor" strokeWidth="0.4" opacity="0.6" />
+          <path d="M-1 1l4-4M0 6l6-6M5 7l4-4" stroke={COLORS.line} strokeWidth="0.4" opacity="0.6" />
         </pattern>
 
         {/* Stippling (ink dots) */}
         <pattern id="ct-stipple" patternUnits="userSpaceOnUse" width="5" height="5">
-          <circle cx="1" cy="1" r="0.5" fill="currentColor" opacity="0.7" />
-          <circle cx="3.5" cy="2.5" r="0.3" fill="currentColor" opacity="0.5" />
-          <circle cx="2" cy="4" r="0.4" fill="currentColor" opacity="0.6" />
+          <circle cx="1" cy="1" r="0.5" fill={COLORS.muted} opacity="0.7" />
+          <circle cx="3.5" cy="2.5" r="0.3" fill={COLORS.muted} opacity="0.5" />
+          <circle cx="2" cy="4" r="0.4" fill={COLORS.muted} opacity="0.6" />
         </pattern>
 
         {/* Topographic striations */}
         <pattern id="ct-striate" patternUnits="userSpaceOnUse" width="14" height="14">
-          <path d="M0 7 Q 3 4, 7 7 T 14 7" stroke="currentColor" strokeWidth="0.4" fill="none" opacity="0.6" />
+          <path d="M0 7 Q 3 4, 7 7 T 14 7" stroke={COLORS.line} strokeWidth="0.4" fill="none" opacity="0.6" />
         </pattern>
 
         {/* Hand-drawn ink-blot (used for severity dots, vertex markers) */}

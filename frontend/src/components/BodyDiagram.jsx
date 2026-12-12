@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { X } from '../icons'
 import { ANATOMY_VIEWBOX, FRONT_REGIONS, BACK_REGIONS } from '../data/anatomyRegions'
 import { SPRING, TIMING } from '../lib/motion'
+import { COLORS as TOKENS } from '../styles/tokens'
 
 // Triage areas. A tapped region (see data/anatomyRegions.js) feeds one of these.
 const ZONES = {
@@ -29,12 +30,12 @@ const ZONES = {
 const VIEWS = { front: FRONT_REGIONS, back: BACK_REGIONS }
 
 const COLORS = {
-  rest:        '#d5cfc7',
-  restStroke:  '#7c7771',
-  hover:       'rgba(47,125,91,0.38)',
-  hoverStroke: '#1f5a40',
-  on:          '#2f7d5b',
-  onStroke:    '#1f5a40',
+  rest:        TOKENS.line,
+  restStroke:  TOKENS.faint,
+  hover:       'rgb(var(--ct-primary) / 0.38)',
+  hoverStroke: TOKENS.primary,
+  on:          TOKENS.primary,
+  onStroke:    TOKENS.primary,
 }
 
 function BodyDiagram({ selected, onSelect }) {
@@ -99,7 +100,7 @@ function BodyDiagram({ selected, onSelect }) {
             onClick={() => { setView(v); setHoveredId(null) }}
             aria-pressed={view === v}
             className={`px-5 py-1.5 text-[14px] font-medium rounded-full transition-[background-color,color,box-shadow] duration-quick ${
-              view === v ? 'bg-card text-ink font-semibold shadow-[0_1px_4px_rgba(28,26,22,0.12)]' : 'text-ink-soft hover:text-ink'
+              view === v ? 'bg-tile text-ink font-semibold' : 'text-ink-soft hover:text-ink'
             }`}
           >
             {v === 'front' ? 'Front' : 'Back'}

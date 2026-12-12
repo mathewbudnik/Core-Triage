@@ -7,6 +7,7 @@ import { useHubData } from '../hooks/useHubData'
 import { tokenForGrade } from '../lib/tier'
 import Pentagon from './identity/Pentagon'
 import Photo from './ui/Photo'
+import CardLabel from './ui/CardLabel'
 import IdentityLabel from './identity/IdentityLabel'
 import PentagonMorphTimeline from './identity/PentagonMorphTimeline'
 import HubStyleStrip from './hub/HubStyleStrip'
@@ -108,16 +109,18 @@ export default function HubTab({ user, onLoginClick }) {
   if (!user) {
     return (
       <div className="px-4 md:px-8 py-10 max-w-2xl mx-auto">
-        <Photo name="home" className="mb-8" />
-        <h1 className="ct-display">Something hurt on the wall?</h1>
-        <p className="ct-body mt-4 max-w-lg">
-          Run a five-question injury screen and get a likely cause, warning signs, and a phased rehab plan.
-          You don&apos;t need an account for that.
-        </p>
-        <div className="flex flex-wrap gap-3 mt-6">
-          <Link to="/triage" className="btn-primary">Check an injury</Link>
-          <button type="button" onClick={onLoginClick} className="btn-secondary">Log in</button>
-        </div>
+        <Photo name="home" className="mb-6" />
+        <section className="ct-surface p-5">
+          <CardLabel>Injury check</CardLabel>
+          <p className="ct-body mt-2 max-w-lg">
+            Five questions about where it hurts and how it happened. You get the likely cause, warning signs,
+            and a rehab plan in three phases. No account needed.
+          </p>
+          <div className="flex flex-wrap gap-3 mt-5">
+            <Link to="/triage" className="btn-primary">Check an injury</Link>
+            <button type="button" onClick={onLoginClick} className="btn-secondary">Log in</button>
+          </div>
+        </section>
         <p className="ct-body-soft mt-10 pt-4 border-t border-line-strong max-w-lg">
           Log in to track sessions, see your grade pyramid, and get a weekly focus block for your weakest skill.
         </p>

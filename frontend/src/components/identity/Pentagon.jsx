@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion'
 import { TRANSITIONS, useReducedTransition } from '../../lib/motion'
 import { SKILL_KEYS } from '../../lib/skills'
+import { COLORS } from '../../styles/tokens'
 
 /**
  * Pentagon: the climber's 5-axis skill radar, drawn like a figure in the
@@ -33,10 +34,10 @@ const ALIASES = { crimpy: 'crimp', technical: 'technique' }
 const AXIS_ANGLES = [-90, -18, 54, 126, 198].map((d) => (d * Math.PI) / 180)
 const LABEL_ANCHORS = ['middle', 'start', 'middle', 'middle', 'end']
 
-const INK = '#1c1a16'
-const CARD = '#fffcf6'
-const ACCENT = '#2f7d5b'
-const MUTED = '#6b6455'
+const INK = COLORS.text
+const CARD = COLORS.card
+const ACCENT = COLORS.primary
+const MUTED = COLORS.muted
 
 function pointAt(value, angle, cx, cy, radius) {
   const r = radius * (value / 10)

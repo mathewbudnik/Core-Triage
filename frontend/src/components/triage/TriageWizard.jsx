@@ -8,6 +8,7 @@ import TriageRegionPill from './TriageRegionPill'
 import TriageSummaryPill from './TriageSummaryPill'
 import TriageSectionCard from './TriageSectionCard'
 import TriageFingerDetails from './TriageFingerDetails'
+import { COLORS } from '../../styles/tokens'
 import TriageHero from './TriageHero'
 import TriageDifferentials from './TriageDifferentials'
 import TriageAnswersStrip from './TriageAnswersStrip'
@@ -27,9 +28,9 @@ const ONSET_OPTIONS = [
 ]
 
 function painTone(v) {
-  if (v <= 3) return '#3c7a4e'
-  if (v <= 6) return '#c98a12'
-  return '#c0442b'
+  if (v <= 3) return COLORS.primary
+  if (v <= 6) return COLORS.accent
+  return COLORS.danger
 }
 
 // Build the initial state map for a given section order — first section

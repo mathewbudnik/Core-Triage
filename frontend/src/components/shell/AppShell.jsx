@@ -1,6 +1,7 @@
 import Sidebar from './Sidebar'
 import Header from './Header'
 import BottomNav from './BottomNav'
+import Ambient from './Ambient'
 
 /**
  * AppShell — the responsive frame.
@@ -13,7 +14,7 @@ import BottomNav from './BottomNav'
  *
  * Props:
  *   user:            optional signed-in user (forwarded to Sidebar/SpecimenCard)
- *   activeTabId:     current tab id (forwarded; reserved for future highlight use)
+ *   activeTabId:     current tab id (picks the Ambient photo)
  *   pageTitle:       Header title
  *   onLogClick:      Header "+ Log a climb" handler
  *   accountSlot:     react node rendered at the far right of the Header
@@ -25,7 +26,7 @@ import BottomNav from './BottomNav'
  */
 export default function AppShell({
   user,
-  activeTabId, // eslint-disable-line no-unused-vars -- reserved for nav highlight wiring
+  activeTabId,
   pageTitle,
   onLogClick,
   accountSlot,
@@ -39,6 +40,8 @@ export default function AppShell({
 
   return (
     <div className="min-h-screen flex">
+      <Ambient tab={activeTabId} />
+
       {/* Mobile drawer scrim */}
       {sidebarOpen && (
         <div

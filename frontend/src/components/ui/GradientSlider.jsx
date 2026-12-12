@@ -17,11 +17,11 @@ import { TIMING } from '../../lib/motion'
  */
 export default function GradientSlider({
   value, min, max, step = 1, onChange,
-  gradient, thumbRingColor = 'rgba(28,26,22,0.30)', ariaLabel,
+  gradient, thumbRingColor = 'rgb(var(--ct-muted) / 0.6)', ariaLabel,
 }) {
   const pct = ((value - min) / (max - min)) * 100
   return (
-    <div className="relative h-2.5 rounded-full bg-panel/70 overflow-visible">
+    <div className="relative h-2.5 rounded-full bg-tile overflow-visible">
       {/* Track fill */}
       <motion.div
         className="absolute inset-y-0 left-0 rounded-full"
@@ -31,7 +31,7 @@ export default function GradientSlider({
       />
       {/* Visible draggable pill — non-interactive; the input below catches drags */}
       <motion.div
-        className="absolute top-1/2 w-5 h-5 rounded-full bg-cream shadow-[0_2px_8px_rgba(28,26,22,0.30)]
+        className="absolute top-1/2 w-5 h-5 rounded-full bg-text
                    ring-2 -translate-y-1/2 -translate-x-1/2 pointer-events-none"
         style={{ left: `${pct}%`, '--tw-ring-color': thumbRingColor }}
         animate={{ left: `${pct}%` }}

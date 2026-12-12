@@ -1,6 +1,7 @@
 import { useNavigate } from 'react-router-dom'
 import SectionHeading from './ui/SectionHeading'
 import Photo from './ui/Photo'
+import CardLabel from './ui/CardLabel'
 
 const STEPS = [
   ['Point to it', 'Tap the spot on a body map: fingers, elbow, shoulder, and 14 more areas.'],
@@ -20,14 +21,14 @@ export default function RecoverEmptyView({ pastTriage = [] }) {
 
   return (
     <div className="px-4 md:px-8 py-6 md:py-10 max-w-5xl mx-auto text-ink">
-      <Photo name="recover" className="mb-8" />
-      <section className="max-w-2xl">
-        <h1 className="ct-display">Nothing hurting right now.</h1>
-        <p className="ct-body mt-4">
+      <Photo name="recover" className="mb-6" />
+      <section className="ct-surface p-5 max-w-2xl">
+        <CardLabel>No active injury</CardLabel>
+        <p className="ct-body mt-2">
           When something flares up, the injury check takes about two minutes. It tells you when to stop and see
           someone, and when you can rehab it yourself.
         </p>
-        <button type="button" onClick={() => navigate('/triage')} className="btn-primary mt-6">
+        <button type="button" onClick={() => navigate('/triage')} className="btn-primary mt-5">
           Start an injury check
         </button>
       </section>

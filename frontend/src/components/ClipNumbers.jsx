@@ -59,7 +59,7 @@ function Row({ row, onJumpTo }) {
   return (
     <li className="py-3 first:pt-0 last:pb-0 border-b border-line last:border-b-0">
       <p className="text-sm font-bold text-ink">{row.title}</p>
-      <p className="text-xl font-bold text-[#b0562f] ct-tnum mt-0.5">{row.value}</p>
+      <p className="text-xl font-bold text-orange ct-tnum mt-0.5">{row.value}</p>
       {row.comparison && <p className="text-sm text-ink-soft mt-1 leading-snug">{row.comparison}</p>}
       <Source text={row.source} refEntry={row.sourceRef} />
       {row.notes?.map((n, i) => (

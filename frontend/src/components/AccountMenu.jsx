@@ -8,9 +8,10 @@ import { getMe } from '../api'
 import AvatarChip from './AvatarChip'
 import AvatarPickerModal from './AvatarPickerModal'
 import { TIMING } from '../lib/motion'
+import { COLORS } from '../styles/tokens'
 
 // Only the coach account gets a badge; everyone else is on the same free plan.
-const COACH_BADGE = { bg: 'rgba(201,138,18,0.18)', border: 'rgba(154,123,58,0.35)', text: '#9a7b3a', label: 'Coach' }
+const COACH_BADGE = { bg: 'rgb(var(--ct-accent) / 0.18)', border: 'rgb(var(--ct-accent) / 0.40)', text: COLORS.accent, label: 'Coach' }
 
 export default function AccountMenu({ user, onUserChange, onLogout, onToast }) {
   const navigate = useNavigate()

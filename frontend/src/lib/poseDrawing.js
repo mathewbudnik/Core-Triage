@@ -47,15 +47,15 @@ const LEGS = [
 // visually). Bumped from the original 4/3/3 — the smaller values were
 // hard to see against textured wall backgrounds.
 const STYLES = {
-  torso:    { color: '#1f5a40', lineWidth: 7 },  // clay-deep — central "spine"
-  arms:     { color: '#2f7d5b', lineWidth: 5 },  // clay
-  legs:     { color: '#48433a', lineWidth: 5 },  // ink-soft
-  landmark: { color: '#1c1a16', radius: 5 },     // ink
+  torso:    { color: '#3ddc84', lineWidth: 7 },  // primary green, central "spine"
+  arms:     { color: '#3ddc84', lineWidth: 5 },
+  legs:     { color: '#f4f4f2', lineWidth: 5 },  // off-white, reads on dark video
+  landmark: { color: '#f4f4f2', radius: 5 },
 }
 
 // Clear red for joints the analyzer flags as off-axis / at risk. Stands out
-// against the warm clay/ink skeleton without colliding with the palette.
-export const FLAGGED_JOINT_COLOR = '#c2362b'
+// against the green/off-white skeleton without colliding with the palette.
+export const FLAGGED_JOINT_COLOR = '#f04438'
 
 function visibilityAlpha(v) {
   if (v == null) return 1.0

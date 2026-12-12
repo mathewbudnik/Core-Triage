@@ -12,11 +12,11 @@
 export const STYLE_ORDER = ['powerful', 'crimpy', 'dynamic', 'technical', 'mobility']
 
 export const STYLE_COLOR = {
-  powerful:  { c: '#c0442b', light: '#d08a72', deep: '#7e3a28' },   // skill power. Clay-red
-  crimpy:    { c: '#c58a14', light: '#dcbb6f', deep: '#8a6921' },   // skill crimp. Ochre-gold
-  dynamic:   { c: '#2f6f9e', light: '#8fb0c4', deep: '#3a566a' },   // skill dynamic. Slate-blue
-  technical: { c: '#4f7f3a', light: '#a5b890', deep: '#566440' },   // skill technique. Sage
-  mobility:  { c: '#8e4f86', light: '#c19bb0', deep: '#6c4a5e' },   // skill mobility. Plum
+  powerful:  { c: '#ff6952', light: '#f0b2a8', deep: '#39211d' },   // skill power. Coral
+  crimpy:    { c: '#f2ba36', light: '#f0daa8', deep: '#39311d' },   // skill crimp. Gold
+  dynamic:   { c: '#53a3ea', light: '#a8cef0', deep: '#1d2c39' },   // skill dynamic. Sky blue
+  technical: { c: '#84c757', light: '#c7e6b3', deep: '#29391d' },   // skill technique. Leaf
+  mobility:  { c: '#bd80db', light: '#d6afe9', deep: '#301d39' },   // skill mobility. Orchid
 }
 
 const STYLE_LABEL = {

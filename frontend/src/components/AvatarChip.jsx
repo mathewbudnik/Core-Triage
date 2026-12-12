@@ -1,4 +1,5 @@
 import { resolveAvatar } from '../data/avatars'
+import { COLORS } from '../styles/tokens'
 
 /**
  * Universal avatar chip. Renders the user's chosen icon+color combo, or
@@ -25,12 +26,12 @@ export default function AvatarChip({ icon, color, name, size = 28, anonymous = f
         className={`flex items-center justify-center flex-shrink-0 ${className}`}
         style={{
           width: size, height: size, borderRadius: radius,
-          background: 'rgba(141,132,114,0.18)',
-          border: '1px solid rgba(141,132,114,0.40)',
+          background: COLORS.tile,
+          border: `1px solid ${COLORS.line}`,
         }}
         aria-hidden
       >
-        <span style={{ fontSize, lineHeight: 1, color: '#6b6455' }}>?</span>
+        <span style={{ fontSize, lineHeight: 1, color: COLORS.muted }}>?</span>
       </div>
     )
   }
@@ -59,12 +60,12 @@ export default function AvatarChip({ icon, color, name, size = 28, anonymous = f
       className={`flex items-center justify-center flex-shrink-0 ${className}`}
       style={{
         width: size, height: size, borderRadius: radius,
-        background: 'rgba(60,122,78,0.20)',
-        border: '1px solid rgba(60,122,78,0.45)',
+        background: COLORS.tile,
+        border: `1px solid ${COLORS.primary}`,
       }}
       aria-hidden
     >
-      <span style={{ fontSize, lineHeight: 1, color: '#2c5e3b', fontWeight: 800 }}>
+      <span style={{ fontSize, lineHeight: 1, color: COLORS.primary, fontWeight: 800 }}>
         {initial}
       </span>
     </div>

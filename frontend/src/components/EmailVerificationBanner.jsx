@@ -43,7 +43,7 @@ export default function EmailVerificationBanner({ user, onDismiss }) {
       ) : (
         <button
           onClick={handleResend}
-          className="bg-accent text-ink font-semibold hover:brightness-110 transition-colors px-3 py-1 rounded-md"
+          className="bg-accent text-on-primary font-semibold hover:brightness-110 transition-colors px-3 py-1 rounded-md"
         >
           Resend
         </button>

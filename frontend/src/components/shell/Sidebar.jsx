@@ -23,9 +23,10 @@ export default function Sidebar({
   onFooterClick,
 }) {
   return (
-    <div className="h-full flex flex-col ct-glass border-r border-white/60 md:border-line px-3 py-5 overflow-y-auto">
-      <div className="font-bold text-[21px] tracking-[-0.03em] text-ink px-1.5 mb-4">
-        CoreTriage
+    <div className="h-[calc(100%-1.75rem)] m-3.5 flex flex-col ct-glass rounded-[26px] px-3 py-5 overflow-y-auto">
+      <div className="flex items-center gap-2.5 px-1.5 mb-4">
+        <img src="/logo.png" alt="" width={28} height={28} className="rounded-[22%] shrink-0" />
+        <span className="font-extrabold text-[20px] tracking-[-0.03em] text-text">CoreTriage</span>
       </div>
 
       <SpecimenCard user={user} />
@@ -43,27 +44,27 @@ export default function Sidebar({
         onClick={onCoachingClick}
         className="text-left px-1.5 pt-3 border-t border-line group"
       >
-        <span className="block text-[13px] font-semibold text-ink">1:1 coaching</span>
-        <span className="block text-[12px] text-ink-soft mt-0.5 leading-snug">
+        <span className="block text-[13px] font-semibold text-text">1:1 coaching</span>
+        <span className="block text-[12px] text-muted mt-0.5 leading-snug">
           Send me your project. I set routes and climb V13, and I&apos;m happy to help.
         </span>
-        <span className="block text-[12px] font-semibold text-accent mt-1 group-hover:underline underline-offset-4">Get in touch</span>
+        <span className="block text-[12px] font-semibold text-primary mt-1 group-hover:underline underline-offset-4">Get in touch</span>
       </button>
 
       <div className="flex items-start gap-1.5 px-1.5 mt-4">
         <AlertTriangle size={12} className="text-danger shrink-0 mt-0.5" />
-        <p className="text-[13px] leading-snug text-ink-muted">
+        <p className="text-[13px] leading-snug text-muted">
           Severe pain, numbness, or a pop you heard: see a professional.
         </p>
       </div>
 
-      <div className="flex flex-wrap gap-x-3 gap-y-1 px-1.5 mt-3 text-[12px] text-ink-muted">
+      <div className="flex flex-wrap gap-x-3 gap-y-1 px-1.5 mt-3 text-[12px] text-muted">
         {FOOTER.map((label) => (
           <button
             key={label}
             type="button"
             onClick={() => onFooterClick?.(label.toLowerCase())}
-            className="hover:text-ink transition-colors"
+            className="hover:text-text transition-colors"
           >
             {label}
           </button>
@@ -71,7 +72,7 @@ export default function Sidebar({
         <button
           type="button"
           onClick={() => onFooterClick?.('bug')}
-          className="flex items-center gap-1 hover:text-ink transition-colors"
+          className="flex items-center gap-1 hover:text-text transition-colors"
         >
           <Bug size={11} /> Report a bug
         </button>

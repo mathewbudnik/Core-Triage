@@ -39,14 +39,14 @@ export default function PrivacySection({ user, onUserChange, onToast }) {
             onClick={toggle}
             disabled={saving}
             className={
-              'relative w-11 h-6 rounded-full transition-colors disabled:opacity-50 ' +
-              (visible ? 'bg-ink' : 'bg-line-strong')
+              'relative w-11 h-6 rounded-full border transition-colors disabled:opacity-50 ' +
+              (visible ? 'bg-primary border-transparent' : 'bg-line-strong border-muted/60')
             }
           >
             <span
               className={
-                'absolute top-0.5 w-5 h-5 rounded-full bg-cream transition-[left] ' +
-                (visible ? 'left-[22px]' : 'left-0.5')
+                'absolute top-0.5 w-5 h-5 rounded-full bg-text transition-[left] ' +
+                (visible ? 'left-[20px]' : 'left-0.5')
               }
             />
           </button>

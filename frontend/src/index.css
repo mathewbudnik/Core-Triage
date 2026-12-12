@@ -4,17 +4,20 @@
 
 @layer base {
   :root {
-    --color-accent: #2f7d5b;
-    --color-accent2: #3c7a4e;
-    --color-accent3: #c98a12;
-    /* Legacy tier vars, now static: one accent everywhere. */
-    --tier-c: #2f7d5b;
-    --tier-light: #2f7d5b;
-    --tier-deep: #1f5a40;
-    --tier-glow: rgba(47,125,91,0.18);
-    /* Accent channels for Tailwind's accent colours (logo green). */
-    --ct-accent-rgb: 47 125 91;
-    --ct-accent-deep-rgb: 31 90 64;
+    color-scheme: dark;
+    /* Dark palette as RGB channels, so Tailwind can add opacity. Mirrors
+       src/styles/tokens.js. */
+    --ct-bg: 8 9 10;
+    --ct-card: 18 20 20;
+    --ct-tile: 26 29 29;
+    --ct-line: 38 42 42;
+    --ct-text: 244 244 242;
+    --ct-muted: 154 159 156;
+    --ct-faint: 128 134 131;
+    --ct-primary: 61 220 132;
+    --ct-on-primary: 4 19 11;
+    --ct-accent: 255 122 61;
+    --ct-danger: 240 68 56;
   }
 
   * {
@@ -31,23 +34,11 @@
   }
 
   body {
-    background-color: #f2ede2;
-    color: #1c1a16;
+    background-color: rgb(var(--ct-bg));
+    color: rgb(var(--ct-text));
     font-family: 'Inter Variable', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     font-feature-settings: 'cv11', 'ss01';
     -webkit-font-smoothing: antialiased;
-  }
-
-  /* Contour map behind the whole app, so the frosted glass has something to
-     blur. A fixed layer rather than background-attachment: fixed, which iOS
-     Safari ignores. The square map is sized to cover any viewport. */
-  body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    background: url('/topo.svg') center top / max(1400px, 100vmax) auto no-repeat;
   }
 
   #root {
@@ -56,12 +47,12 @@
   }
 
   :focus-visible {
-    outline: 2px solid #2f7d5b;
+    outline: 2px solid rgb(var(--ct-primary));
     outline-offset: 2px;
   }
 
   ::selection {
-    background: rgba(47,125,91,0.22);
+    background: rgb(var(--ct-primary) / 0.28);
   }
 
   ::-webkit-scrollbar {
@@ -73,7 +64,7 @@
   }
 
   ::-webkit-scrollbar-thumb {
-    background: rgba(28, 26, 22, 0.2);
+    background: rgba(255, 255, 255, 0.16);
     border-radius: 3px;
   }
 }
@@ -82,38 +73,45 @@
   .input-base {
     /* text-base (16px) on mobile prevents iOS Safari from auto-zooming
        focused inputs. Desktop uses text-sm. */
-    @apply w-full bg-card border border-line-strong rounded-md px-3 py-2 text-ink text-base sm:text-sm
+    @apply w-full rounded-md px-3 py-2 text-base sm:text-sm
            focus:outline-none focus:ring-2 focus:ring-accent/30 focus:border-accent
            transition-colors duration-quick;
+    background-color: rgb(var(--ct-tile));
+    border: 1px solid rgb(var(--ct-line));
+    color: rgb(var(--ct-text));
+  }
+  .input-base:focus {
+    border-color: rgb(var(--ct-primary));
+    --tw-ring-color: rgb(var(--ct-primary) / 0.3);
   }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full font-semibold text-sm text-cream
-           bg-accent hover:bg-accent-deep active:scale-[0.97]
-           transition-[background-color,transform] duration-quick
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full text-sm
+           active:scale-[0.97]
+           transition-[filter,transform] duration-quick
            disabled:opacity-50 disabled:cursor-not-allowed;
-    /* Solid accent, lit top edge, slightly shaded bottom edge. */
-    box-shadow: inset 0 1px 0 rgba(255,255,255,0.3), inset 0 -1px 0 rgba(0,0,0,0.16),
-                0 1px 0 rgba(31,90,64,0.35), 0 6px 16px rgba(47,125,91,0.26);
+    font-weight: 800;
+    background-color: rgb(var(--ct-primary));
+    color: rgb(var(--ct-on-primary));
   }
+  .btn-primary:hover { filter: brightness(1.08); }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full font-medium text-sm text-ink
-           border hover:bg-card active:scale-[0.97]
-           transition-[background-color,border-color,transform] duration-quick;
-    /* Frosted, like the cards. */
-    background-color: rgba(255,252,246,0.6);
-    border-color: rgba(255,255,255,0.8);
-    box-shadow: inset 0 1px 0 rgba(255,255,255,0.9), 0 2px 8px rgba(28,26,22,0.08);
-    -webkit-backdrop-filter: blur(10px) saturate(160%);
-    backdrop-filter: blur(10px) saturate(160%);
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full font-medium text-sm
+           active:scale-[0.97]
+           transition-[filter,transform] duration-quick;
+    background-color: rgb(var(--ct-tile));
+    color: rgb(var(--ct-text));
+    border: 1px solid rgb(var(--ct-line));
   }
+  .btn-secondary:hover { filter: brightness(1.2); }
 
   .btn-danger {
-    @apply px-4 py-2 rounded-full font-medium text-sm text-danger
+    @apply px-4 py-2 rounded-full font-medium text-sm
            bg-transparent border border-danger/40
            hover:bg-danger/10
            transition-colors duration-quick;
+    color: rgb(var(--ct-danger));
   }
 
   .card {
@@ -124,74 +122,72 @@
     @apply block text-[13px] font-medium text-ink-soft mb-1.5;
   }
 
-  /* Type roles. Section labels are plain sentence-case text, not tracked caps. */
-  .ct-eyebrow   { font-size: 13px; font-weight: 600; line-height: 1.3; color: #48433a; }
-  .ct-title     { font-size: 17px; font-weight: 650; line-height: 1.3; letter-spacing: -0.015em; color: #1c1a16; }
-  .ct-display   { font-size: 34px; font-weight: 750; letter-spacing: -0.035em; line-height: 1.05; color: #1c1a16; }
+  /* Type roles. Capitals are reserved for ct-label (card and stat-tile titles). */
+  .ct-label     { font-size: 11px; font-weight: 700; line-height: 1.3; text-transform: uppercase; letter-spacing: 0.12em; color: rgb(var(--ct-muted)); }
+  .ct-eyebrow   { font-size: 13px; font-weight: 600; line-height: 1.3; color: rgb(var(--ct-muted)); }
+  .ct-title     { font-size: 17px; font-weight: 650; line-height: 1.3; letter-spacing: -0.015em; color: rgb(var(--ct-text)); }
+  .ct-display   { font-size: 34px; font-weight: 750; letter-spacing: -0.035em; line-height: 1.05; color: rgb(var(--ct-text)); }
   @media (min-width: 768px) { .ct-display { font-size: 40px; } }
-  .ct-stat-num  { font-size: 34px; font-weight: 750; letter-spacing: -0.035em; line-height: 1; color: #1c1a16; font-variant-numeric: tabular-nums lining-nums; }
-  .ct-body      { font-size: 15px; color: #1c1a16; line-height: 1.55; }
-  .ct-body-soft { font-size: 14px; color: #48433a; line-height: 1.5; }
-  .ct-meta      { font-size: 13px; color: #6b6455; }
+  .ct-stat-num  { font-size: 34px; font-weight: 750; letter-spacing: -0.035em; line-height: 1; color: rgb(var(--ct-text)); font-variant-numeric: tabular-nums lining-nums; }
+  .ct-body      { font-size: 15px; color: rgb(var(--ct-text)); line-height: 1.55; }
+  .ct-body-soft { font-size: 14px; color: rgb(var(--ct-muted)); line-height: 1.5; }
+  .ct-meta      { font-size: 13px; color: rgb(var(--ct-faint)); }
 
   /* Assistant answers (markdown). No typography plugin, so the basics live here. */
   .ct-answer > * + * { margin-top: 0.75em; }
   .ct-answer ul { list-style: disc; padding-left: 1.25em; }
   .ct-answer ol { list-style: decimal; padding-left: 1.25em; }
   .ct-answer li + li { margin-top: 0.3em; }
-  .ct-answer strong { color: #1c1a16; font-weight: 600; }
-  .ct-answer em { color: #6b6455; }
-  .ct-answer h3, .ct-answer h4 { font-weight: 650; color: #1c1a16; font-size: 17px; margin-top: 1.1em; }
-  .ct-answer a { color: #2f7d5b; text-decoration: underline; text-underline-offset: 3px; }
+  .ct-answer strong { color: rgb(var(--ct-text)); font-weight: 600; }
+  .ct-answer em { color: rgb(var(--ct-muted)); }
+  .ct-answer h3, .ct-answer h4 { font-weight: 650; color: rgb(var(--ct-text)); font-size: 17px; margin-top: 1.1em; }
+  .ct-answer a { color: rgb(var(--ct-primary)); text-decoration: underline; text-underline-offset: 3px; }
   .ct-tnum      { font-variant-numeric: tabular-nums; }
 
-  /* Surfaces: milky frosted cards that blur the contour map behind them,
-     with a bright top edge and a soft lift. */
+  /* Surfaces: solid dark cards. Glass is for chrome that sits over content. */
   .ct-surface {
-    @apply rounded-xl shadow-frost;
-    background-color: rgba(255,252,246,0.66);
-    border: 1px solid rgba(255,255,255,0.75);
-    -webkit-backdrop-filter: blur(12px) saturate(160%);
-    backdrop-filter: blur(12px) saturate(160%);
+    border-radius: 20px;
+    background-color: rgb(var(--ct-card));
+    border: 1px solid rgb(var(--ct-line));
   }
 
   .ct-surface-hero {
-    @apply rounded-xl shadow-frost;
-    background-color: rgba(255,252,246,0.8);
-    border: 1px solid rgba(255,255,255,0.8);
-    -webkit-backdrop-filter: blur(12px) saturate(160%);
-    backdrop-filter: blur(12px) saturate(160%);
+    border-radius: 20px;
+    background-color: rgb(var(--ct-card));
+    border: 1px solid rgb(var(--ct-line));
   }
 
   .ct-surface-flat {
-    @apply rounded-lg;
-    background-color: rgba(28,26,22,0.04);
+    border-radius: 14px;
+    background-color: rgb(var(--ct-tile));
   }
 
   /* Real glass, only where content scrolls or sits underneath: the header,
      tab bar, sidebar, sheets, modals and popovers. */
   .ct-glass {
-    background-color: rgba(250,247,240,0.78);
-    -webkit-backdrop-filter: blur(22px) saturate(170%);
-    backdrop-filter: blur(22px) saturate(170%);
+    background-color: rgba(30,34,34,0.52);
+    border: 1px solid rgba(255,255,255,0.08);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.12);
+    -webkit-backdrop-filter: blur(28px) saturate(180%);
+    backdrop-filter: blur(28px) saturate(180%);
   }
 
   .ct-glass-sheet {
-    @apply shadow-float;
-    background-color: rgba(255,252,246,0.86);
-    border: 1px solid rgba(255,255,255,0.7);
+    background-color: rgba(30,34,34,0.52);
+    border: 1px solid rgba(255,255,255,0.08);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.12);
     -webkit-backdrop-filter: blur(28px) saturate(180%);
     backdrop-filter: blur(28px) saturate(180%);
   }
 
   /* Dim-and-blur layer behind sheets and modals. */
   .ct-scrim {
-    background-color: rgba(28,26,22,0.22);
+    background-color: rgba(0,0,0,0.55);
     -webkit-backdrop-filter: blur(6px);
     backdrop-filter: blur(6px);
   }
 
-  /* A page section: a frosted card holding a heading and its content. */
+  /* A page section: a card holding a heading and its content. */
   .ct-section {
     @apply ct-surface p-4 sm:p-5;
   }
@@ -201,28 +197,26 @@
    radius and with the area under it, and low-end Android GPUs drop frames
    when blur sits over scrolling content. The full-screen scrim only dims. */
 @media (hover: none) {
-  .ct-glass       { -webkit-backdrop-filter: blur(14px) saturate(160%); backdrop-filter: blur(14px) saturate(160%); }
-  .ct-glass-sheet { -webkit-backdrop-filter: blur(16px) saturate(170%); backdrop-filter: blur(16px) saturate(170%); }
-  .ct-surface, .ct-surface-hero, .btn-secondary { -webkit-backdrop-filter: blur(8px) saturate(150%); backdrop-filter: blur(8px) saturate(150%); }
-  .ct-scrim       { background-color: rgba(28,26,22,0.32); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .ct-glass, .ct-glass-sheet { -webkit-backdrop-filter: blur(16px) saturate(180%); backdrop-filter: blur(16px) saturate(180%); }
+  .ct-scrim { -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
 
-/* Reduced transparency: glass becomes solid paper, no blur. Text contrast
+/* Reduced transparency: glass becomes a solid card, no blur. Text contrast
    then matches a plain card. */
 @media (prefers-reduced-transparency: reduce) {
-  .ct-glass       { background-color: #f7f3ea; -webkit-backdrop-filter: none; backdrop-filter: none; }
-  .ct-glass-sheet { background-color: #fffcf6; -webkit-backdrop-filter: none; backdrop-filter: none; }
-  .ct-scrim       { background-color: rgba(28,26,22,0.45); -webkit-backdrop-filter: none; backdrop-filter: none; }
-  .ct-surface, .ct-surface-hero { background-color: #fffcf6; -webkit-backdrop-filter: none; backdrop-filter: none; }
-  .btn-secondary { background-color: #fffcf6; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .ct-glass { background-color: rgb(var(--ct-card)); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .ct-glass-sheet { background-color: rgb(var(--ct-card)); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .ct-surface { background-color: rgb(var(--ct-card)); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .ct-scrim { background-color: rgba(0,0,0,0.7); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .ct-ambient { display: none; }
 }
 
 /* Browsers without backdrop-filter get the same solid fallback. */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .ct-glass       { background-color: #f7f3ea; }
-  .ct-glass-sheet { background-color: #fffcf6; }
-  .ct-scrim       { background-color: rgba(28,26,22,0.45); }
-  .ct-surface, .ct-surface-hero { background-color: rgba(255,252,246,0.9); }
+  .ct-glass { background-color: rgb(var(--ct-card)); backdrop-filter: none; }
+  .ct-glass-sheet { background-color: rgb(var(--ct-card)); backdrop-filter: none; }
+  .ct-surface { background-color: rgb(var(--ct-card)); backdrop-filter: none; }
+  .ct-scrim { background-color: rgba(0,0,0,0.7); }
 }
 
 /* Global reduced-motion guard. Pairs with <MotionConfig reducedMotion="user">
@@ -238,5 +232,16 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* Squircle corners (superellipse) on buttons, inputs, cards, glass and any
+   Tailwind-rounded element. Only Chromium supports corner-shape today; other
+   browsers ignore this block and keep plain rounded corners. */
+@supports (corner-shape: squircle) {
+  .btn-primary, .btn-secondary, .btn-danger, .input-base,
+  .ct-surface, .ct-surface-hero, .ct-surface-flat, .ct-glass, .ct-glass-sheet,
+  [class*="rounded-"] {
+    corner-shape: squircle;
   }
 }

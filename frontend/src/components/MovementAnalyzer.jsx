@@ -1153,7 +1153,7 @@ export default function MovementAnalyzer() {
             />
           )}
           {status === STATUS.READY && focusedFinding && (
-            <div className="absolute left-2 right-2 bottom-2 rounded-xl bg-ink/75 border border-[rgba(194,54,43,0.5)] backdrop-blur-sm px-3 py-2.5 pointer-events-auto">
+            <div className="absolute left-2 right-2 bottom-2 rounded-xl bg-card/90 border border-[rgba(194,54,43,0.5)] backdrop-blur-sm px-3 py-2.5 pointer-events-auto">
               <div className="flex items-start justify-between gap-2">
                 <p className="text-[12px] font-bold" style={{ color: '#e08c7f' }}>
                   What we saw
@@ -1161,13 +1161,13 @@ export default function MovementAnalyzer() {
                 <button
                   type="button"
                   onClick={() => setFocusedFinding(null)}
-                  className="text-cream/70 hover:text-cream"
+                  className="text-muted hover:text-text"
                   aria-label="Close annotation"
                 >
                   <X size={13} />
                 </button>
               </div>
-              <p className="text-[12px] text-cream mt-1 leading-snug">
+              <p className="text-[12px] text-text mt-1 leading-snug">
                 <span className="font-semibold">{focusedFinding.name}.</span> {focusedFinding.cue}
               </p>
             </div>
@@ -1357,7 +1357,7 @@ function ClipQualityChip({ quality, handsTracked }) {
 
 const SIGNAL_DOT = {
   good:       'bg-sage',
-  borderline: 'bg-accent',
+  borderline: 'bg-orange',
   bad:        'bg-red-500',
 }
 
@@ -1788,12 +1788,12 @@ function CalibrationCameraCapture({ onDone, onCancel }) {
           {/* Stage overlays */}
           {stage === 'requesting' && (
             <div className="absolute inset-0 flex items-center justify-center">
-              <Loader2 size={20} className="text-cream animate-spin" />
+              <span className="rounded-full bg-bg/60 p-2 flex"><Loader2 size={20} className="text-text animate-spin" /></span>
             </div>
           )}
           {stage === 'countdown' && (
             <div className="absolute inset-0 flex items-center justify-center">
-              <div className="text-8xl font-bold text-cream ct-tnum drop-shadow-lg">
+              <div className="text-8xl font-bold text-text ct-tnum bg-bg/60 rounded-2xl px-6 py-2">
                 {countdown}
               </div>
             </div>

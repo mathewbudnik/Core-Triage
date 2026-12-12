@@ -9,12 +9,12 @@
  * respectively so the splash stays inside the established palette.
  */
 export const SESSION_TYPE_COLOR = {
-  Power:     { c: '#c0442b', light: '#d08a72', deep: '#7e3a28' },   // skill power. Clay-red
-  Limit:     { c: '#b0562f', light: '#d29a7c', deep: '#8a4021' },   // logo burnt orange
-  Endurance: { c: '#3c7a4e', light: '#bcc9ad', deep: '#2c5e3b' },   // Almanac sage (fallback)
-  Hangboard: { c: '#c58a14', light: '#dcbb6f', deep: '#8a6921' },   // skill crimp. Ochre-gold
-  Strength:  { c: '#c98a12', light: '#e6c886', deep: '#9a7a32' },   // Almanac ochre halo
-  Mobility:  { c: '#8e4f86', light: '#c19bb0', deep: '#6c4a5e' },   // skill mobility. Plum veil
+  Power:     { c: '#ff6952', light: '#f0b2a8', deep: '#39211d' },   // skill power. Coral
+  Limit:     { c: '#f5813d', light: '#f0c2a8', deep: '#39281d' },   // orange
+  Endurance: { c: '#4abf85', light: '#b4e4cc', deep: '#1d392b' },   // sea green (fallback)
+  Hangboard: { c: '#f2ba36', light: '#f0daa8', deep: '#39311d' },   // skill crimp. Gold
+  Strength:  { c: '#f4a32a', light: '#f0d3a8', deep: '#392e1d' },   // amber
+  Mobility:  { c: '#bd80db', light: '#d6afe9', deep: '#301d39' },   // skill mobility. Orchid
   Rest:      { c: 'transparent', light: 'transparent', deep: 'transparent' },
 }
 

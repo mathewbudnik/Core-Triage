@@ -21,7 +21,7 @@ const PLAN_SECTION_THEMES = {
 // Severity label colour: red for severe, ochre for moderate, sage for mild.
 const SEVERITY_HERO_THEME = {
   severe:   { pillTx: 'text-danger' },
-  moderate: { pillTx: 'text-[#9a6a0c]' },
+  moderate: { pillTx: 'text-orange' },
   mild:     { pillTx: 'text-sage-deep' },
 }
 

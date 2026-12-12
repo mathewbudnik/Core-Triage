@@ -42,11 +42,9 @@ export default function ChatPicker({ user, onSelectCoach, onSelectAI, onSelectAn
 
   return (
     <div className="px-4 md:px-8 py-6 md:py-10 max-w-5xl mx-auto text-ink">
-      <Photo name="coach" className="mb-8" />
-      <h1 className="ct-display">Get help with your climbing.</h1>
-      <p className="ct-body mt-3 max-w-xl">Pick one. You can come back and switch any time.</p>
+      <Photo name="coach" className="mb-6" />
 
-      <ul className="mt-8 grid gap-3 max-w-3xl">
+      <ul className="grid gap-3 max-w-3xl">
         {options.map((o) => (
           <li key={o.key} className="ct-surface p-5 grid sm:grid-cols-[1fr,auto] gap-4 sm:gap-8 items-start">
             <div>

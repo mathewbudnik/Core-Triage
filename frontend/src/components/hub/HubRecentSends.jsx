@@ -31,7 +31,7 @@ export default function HubRecentSends() {
           <li key={s.ts ?? i}
               className="flex items-center justify-between text-[12px]">
             <span className="flex items-center gap-2 min-w-0 flex-1">
-              <span className="bg-accent text-paper px-2 py-0.5 rounded text-[13px] font-extrabold tracking-[0.04em]">
+              <span className="bg-accent text-on-primary px-2 py-0.5 rounded text-[13px] font-extrabold tracking-[0.04em]">
                 {formatGrade(s.gradeNum)}
               </span>
               <span className="text-ink truncate">

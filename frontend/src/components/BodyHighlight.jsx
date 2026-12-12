@@ -1,11 +1,12 @@
 import { memo } from 'react'
 import { ANATOMY_VIEWBOX, FRONT_REGIONS, BACK_REGIONS } from '../data/anatomyRegions'
 import { partOf } from '../data/exerciseRegions'
+import { COLORS } from '../styles/tokens'
 
-const REST = '#d5cfc7'
-const REST_STROKE = '#9b958d'
-const ON = '#2f7d5b'
-const ON_STROKE = '#1f5a40'
+const REST = COLORS.line
+const REST_STROKE = COLORS.faint
+const ON = COLORS.primary
+const ON_STROKE = COLORS.primary
 
 function Figure({ regions, parts, label }) {
   return (

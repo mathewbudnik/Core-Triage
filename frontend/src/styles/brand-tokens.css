@@ -1,28 +1,28 @@
-/* Frosted paper design tokens in CSS-var form. Keep in sync with tailwind.config.js.
-   Warm off-white page, frosted cards, near-black ink, one logo-green accent, burnt orange second. */
+/* Dark design tokens in CSS-var form. Keep in sync with src/styles/tokens.js and index.css.
+   Near-black page, dark cards, off-white text, logo-green primary, orange accent. */
 :root {
-  /* Paper world palette */
-  --ct-paper-base: #f2ede2;
-  --ct-paper-mid:  #ebe5d8;
-  --ct-paper-deep: #d3c7aa;
+  /* Dark palette; legacy names kept so older var() readers stay readable. */
+  --ct-paper-base: #08090a;
+  --ct-paper-mid:  #1a1d1d;
+  --ct-paper-deep: #262a2a;
 
-  /* Ink (warm charcoal) */
-  --ct-ink:        #1c1a16;
-  --ct-ink-soft:   #48433a;
-  --ct-ink-quiet:  rgba(28, 26, 22, 0.55);
-  --ct-ink-faint:  rgba(28, 26, 22, 0.30);
+  /* Text (legacy "ink" names) */
+  --ct-ink:        #f4f4f2;
+  --ct-ink-soft:   #9a9f9c;
+  --ct-ink-quiet:  #808683;
+  --ct-ink-faint:  rgba(244, 244, 242, 0.30);
 
-  /* Cream (inverse text — used ON colored fills) */
-  --ct-cream:       #fffdf8;
-  --ct-cream-mute:  rgba(251, 248, 241, 0.65);
-  --ct-cream-quiet: rgba(251, 248, 241, 0.40);
+  /* Inverse text, used ON primary fills */
+  --ct-cream:       #04130b;
+  --ct-cream-mute:  rgba(4, 19, 11, 0.65);
+  --ct-cream-quiet: rgba(4, 19, 11, 0.40);
 
-  /* Accent (logo green). Legacy names kept. */
-  --ct-terracotta: #2f7d5b;
-  --ct-terra-deep: #1f5a40;
-  --ct-terra-tint: rgba(47,125,91, 0.12);
-  --ct-terra-vertex: #3f9a72;
-  --ct-mint:       #3c7a4e;
+  /* Primary green (legacy names) */
+  --ct-terracotta: #3ddc84;
+  --ct-terra-deep: #3ddc84;
+  --ct-terra-tint: rgba(61,220,132, 0.12);
+  --ct-terra-vertex: #3ddc84;
+  --ct-mint:       #3ddc84;
 
   /* Typography */
   --ct-font-serif:  "Inter Variable", "Inter", -apple-system, sans-serif;

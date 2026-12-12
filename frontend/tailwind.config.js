@@ -10,32 +10,28 @@ export default {
         sans:  ['"Inter Variable"', 'Inter', '-apple-system', 'sans-serif'],
         mono:  ['"JetBrains Mono Variable"', '"JetBrains Mono"', 'ui-monospace', 'monospace'],
       },
-      // Frosted paper palette: a warm off-white page, milky frosted cards,
-      // near-black ink, a logo-green accent and burnt orange. Keep in sync with
-      // styles/brand-tokens.css.
+      // Dark palette. Source: src/styles/tokens.js and the --ct-* channel
+      // variables in src/index.css. Legacy names are aliases. In Tailwind,
+      // `accent` stays green (an alias of primary); the orange is `orange`.
       colors: {
-        paper:  '#f2ede2',  bg: '#f2ede2',
-        side:   '#ebe5d8',          // recessed fill (chips, wells)
-        card:   '#fffcf6',  panel: '#fffcf6',
-        panel2: '#f6f1e6',
-        ink:    '#1c1a16',  text: '#1c1a16',
-        'ink-soft':  '#48433a',
-        'ink-muted': '#6b6455',  muted: '#6b6455',
-        cream:  '#fffdf8',          // text on coloured fills
-        line:   'rgba(28,26,22,0.10)',
-        'line-strong': 'rgba(28,26,22,0.18)',
-        // Accent channels live in index.css (:root --ct-accent-rgb) so the
-        // whole app re-themes from one place.
-        accent: 'rgb(var(--ct-accent-rgb) / <alpha-value>)',
-        'accent-deep': 'rgb(var(--ct-accent-deep-rgb) / <alpha-value>)',
-        'accent-tint': 'rgb(var(--ct-accent-rgb) / 0.10)',
-        sage:   '#3c7a4e',  'sage-deep': '#2c5e3b',  accent2: '#3c7a4e',
-        ochre:  '#c98a12',  accent3: '#c98a12',
-        danger: '#b8321f',
+        bg: 'rgb(var(--ct-bg) / <alpha-value>)',     paper: 'rgb(var(--ct-bg) / <alpha-value>)',   panel: 'rgb(var(--ct-bg) / <alpha-value>)',
+        card: 'rgb(var(--ct-card) / <alpha-value>)',
+        tile: 'rgb(var(--ct-tile) / <alpha-value>)',  side: 'rgb(var(--ct-tile) / <alpha-value>)',  panel2: 'rgb(var(--ct-tile) / <alpha-value>)',
+        line: 'rgb(var(--ct-line) / <alpha-value>)',  'line-strong': '#34393a',
+        text: 'rgb(var(--ct-text) / <alpha-value>)',  ink: 'rgb(var(--ct-text) / <alpha-value>)',
+        muted: 'rgb(var(--ct-muted) / <alpha-value>)',  'ink-soft': 'rgb(var(--ct-muted) / <alpha-value>)',
+        faint: 'rgb(var(--ct-faint) / <alpha-value>)',  'ink-muted': 'rgb(var(--ct-faint) / <alpha-value>)',
+        primary: 'rgb(var(--ct-primary) / <alpha-value>)',
+        'on-primary': 'rgb(var(--ct-on-primary) / <alpha-value>)',  cream: 'rgb(var(--ct-on-primary) / <alpha-value>)',
+        accent: 'rgb(var(--ct-primary) / <alpha-value>)',  'accent-deep': 'rgb(var(--ct-primary) / <alpha-value>)',
+        sage: 'rgb(var(--ct-primary) / <alpha-value>)',  'sage-deep': 'rgb(var(--ct-primary) / <alpha-value>)',  accent2: 'rgb(var(--ct-primary) / <alpha-value>)',
+        'accent-tint': 'rgb(var(--ct-primary) / 0.12)',
+        orange: 'rgb(var(--ct-accent) / <alpha-value>)',  ochre: 'rgb(var(--ct-accent) / <alpha-value>)',  accent3: 'rgb(var(--ct-accent) / <alpha-value>)',
+        danger: 'rgb(var(--ct-danger) / <alpha-value>)',
         // semantic skill colors
         skill: {
-          power: '#c0442b', crimp: '#c58a14', dynamic: '#2f6f9e',
-          technique: '#4f7f3a', mobility: '#8e4f86',
+          power: '#ff6952', crimp: '#f2ba36', dynamic: '#53a3ea',
+          technique: '#84c757', mobility: '#bd80db',
         },
       },
       // The type steps from docs/superpowers/specs/2026-12-06-design-language.md.
@@ -71,13 +67,12 @@ export default {
         '3xl': '28px',
       },
       boxShadow: {
-        // Frosted card: bright top edge, a hairline, a soft warm lift.
-        frost: 'inset 0 1px 0 rgba(255,255,255,0.9), 0 1px 2px rgba(60,45,20,0.06), 0 10px 28px rgba(60,45,20,0.07)',
-        // Floating chrome and sheets.
-        float: 'inset 0 1px 0 rgba(255,255,255,0.9), 0 12px 36px rgba(60,45,20,0.16)',
+        frost: '0 1px 0 rgba(255,255,255,0.04) inset, 0 10px 30px rgba(0,0,0,0.35)',
+        // Floating chrome and sheets (glass).
+        float: 'inset 0 1px 0 rgba(255,255,255,0.12), 0 10px 40px rgba(0,0,0,0.45)',
       },
       borderColor: {
-        outline: 'rgba(28,26,22,0.10)',
+        outline: 'rgb(var(--ct-line) / <alpha-value>)',
       },
       animation: {
         'fade-in':     'fadeIn 0.4s ease-out',

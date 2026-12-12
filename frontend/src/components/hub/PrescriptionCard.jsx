@@ -1,5 +1,6 @@
 import { Check, Loader2 } from '../../icons'
 import { skillColor, skillLabel } from '../../lib/skills'
+import { COLORS } from '../../styles/tokens'
 
 /**
  * This week's focus block on Home: your weakest skill and three drills to
@@ -64,7 +65,7 @@ export default function PrescriptionCard({ prescription, hasSends, onCheck, chec
               >
                 <span
                   className="flex-none w-5 h-5 rounded-[4px] border-[1.5px] flex items-center justify-center"
-                  style={{ borderColor: complete ? color : 'rgba(28,26,22,0.35)', background: complete ? color : 'transparent' }}
+                  style={{ borderColor: complete ? color : COLORS.faint, background: complete ? color : 'transparent' }}
                 >
                   {busy ? <Loader2 size={12} className="animate-spin text-ink-muted" />
                         : complete ? <Check size={13} strokeWidth={3} className="text-cream" /> : null}

@@ -3,6 +3,7 @@ import SettingsSection from '../SettingsSection'
 import EditClimbingProfileModal from './EditClimbingProfileModal'
 import { getProfile } from '../../../api'
 import { tokenForGrade } from '../../../lib/tier'
+import { COLORS } from '../../../styles/tokens'
 import {
   EXPERIENCE_LEVELS, DISCIPLINES, EQUIPMENT, WEAKNESSES, GOALS, WEEKDAYS, optionLabel,
 } from '../../../data/profileOptions'
@@ -121,7 +122,7 @@ function Grade({ label, value }) {
   return (
     <div>
       <p className="text-[13px] text-ink-muted">{label}</p>
-      <p className="text-[34px] font-bold leading-none mt-1 ct-tnum" style={{ color: color || '#1c1a16' }}>
+      <p className="text-[34px] font-bold leading-none mt-1 ct-tnum" style={{ color: color || COLORS.text }}>
         {value || <span className="text-ink-muted text-[21px]">Not set</span>}
       </p>
     </div>

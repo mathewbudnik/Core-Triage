@@ -2,7 +2,7 @@
  * Tier system constants + helpers. Mirrors src/climb_grades.py's
  * tier mapping, but with hex tokens for theming.
  *
- * Each tier exposes three colours: light (tint), c (main), deep (outline).
+ * Each tier exposes three colours: light (text on a chip), c (mark), deep (chip fill).
  */
 
 export const V_TIERS = ['v0','v1','v2','v3','v4','v5','v6','v7','v8','v9','v10']
@@ -11,22 +11,22 @@ export const V_TIERS = ['v0','v1','v2','v3','v4','v5','v6','v7','v8','v9','v10']
 // V_TIERS; once a user logs a V0 the working tier moves to v0.
 //
 // Grade colours run as one difficulty ramp, cool to hot: green at V0 through
-// blue and purple to deep red at V10+. Saturated enough to read as data on
-// the parchment background, and ordered so a pyramid or chart shows
-// difficulty at a glance. light/deep are tints for fills and outlines.
+// blue and purple to deep red at V10+. Lifted to read as data on the
+// dark card, and ordered so a pyramid or chart shows
+// difficulty at a glance. light is text on a chip, deep is the chip fill.
 export const TIER_TOKENS = {
-  rookie: { light: '#d6d0c4', c: '#9a9284', deep: '#5c564b' },
-  v0:  { light: '#b5d6b9', c: '#4f9a5b', deep: '#2e5f37' },
-  v1:  { light: '#a9d3c9', c: '#33917c', deep: '#1d5a4c' },
-  v2:  { light: '#a4cbd6', c: '#2a8199', deep: '#17505f' },
-  v3:  { light: '#a8c1e0', c: '#2f6fb0', deep: '#1a426b' },
-  v4:  { light: '#b1b9e3', c: '#3f55b8', deep: '#253270' },
-  v5:  { light: '#bfb4e0', c: '#5c47b0', deep: '#382a6c' },
-  v6:  { light: '#d2b2dd', c: '#7d3ea6', deep: '#4b2465' },
-  v7:  { light: '#e0b0d3', c: '#a0388d', deep: '#612055' },
-  v8:  { light: '#ebb2c4', c: '#bb3566', deep: '#701e3c' },
-  v9:  { light: '#efb6ad', c: '#c63a2c', deep: '#76221a' },
-  v10: { light: '#dca8a2', c: '#8e1f1f', deep: '#541010' },
+  rookie: { light: '#c9cdca', c: '#8d938f', deep: '#262a2a' },
+  v0:  { light: '#adebc2', c: '#4bd278', deep: '#1d3927' },
+  v1:  { light: '#aeeadb', c: '#3ecca8', deep: '#1d3932' },
+  v2:  { light: '#ace3ec', c: '#39bcd0', deep: '#1d3639' },
+  v3:  { light: '#a8caf0', c: '#5294e0', deep: '#1d2a39' },
+  v4:  { light: '#a8aff0', c: '#6c79ef', deep: '#1d2039' },
+  v5:  { light: '#bea8f0', c: '#9b77ee', deep: '#261d39' },
+  v6:  { light: '#d9acec', c: '#be73de', deep: '#311d39' },
+  v7:  { light: '#ebade2', c: '#da6ccc', deep: '#391d36' },
+  v8:  { light: '#f0a8ca', c: '#e45899', deep: '#391d2a' },
+  v9:  { light: '#f0b4a8', c: '#ef6043', deep: '#39221d' },
+  v10: { light: '#f0a8ad', c: '#e31c29', deep: '#391d1f' },
 }
 
 /** Map a V-grade string ('V0'..'V17') to a tier id. V10+ collapses to 'v10'. */
