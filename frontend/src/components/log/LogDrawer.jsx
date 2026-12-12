@@ -41,35 +41,39 @@ export default function LogDrawer({ open, onOpenChange, prefill, user, onLogged 
   }, [isDesktop, open])
 
   if (isDesktop) {
+    // Exiting layers stay mounted until their animation ends (long on a busy or
+    // throttled page); pointer-events here follows `open` so they never eat clicks.
     return (
-      <AnimatePresence>
-        {open && (
-          <>
-            <motion.div
-              key="backdrop"
-              className="fixed inset-0 z-40 ct-scrim"
-              initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-              transition={{ duration: REDUCE_MOTION ? 0 : 0.16 }}
-              onClick={close}
-            />
-            <motion.div
-              key="modal"
-              className="fixed top-[6vh] left-1/2 -translate-x-1/2 z-50 w-full max-w-md max-h-[88vh]
-                         flex flex-col overflow-hidden ct-glass-sheet rounded-3xl pt-2"
-              initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.96 }}
-              transition={REDUCE_MOTION ? { duration: 0 } : SPRING.sheet}
-              role="dialog" aria-modal="true" aria-label="Log a session"
-            >
-              <div className="flex justify-end px-3 shrink-0">
-                <button onClick={close} aria-label="Close" className="p-1.5 rounded-full hover:bg-ink/[0.06]">
-                  <X size={16} className="text-ink-soft" />
-                </button>
-              </div>
-              <LogDrawerContent user={user} prefill={prefill} onClose={handleClose} />
-            </motion.div>
-          </>
-        )}
-      </AnimatePresence>
+      <div style={{ display: 'contents', pointerEvents: open ? undefined : 'none' }}>
+        <AnimatePresence>
+          {open && (
+            <>
+              <motion.div
+                key="backdrop"
+                className="fixed inset-0 z-40 ct-scrim"
+                initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+                transition={{ duration: REDUCE_MOTION ? 0 : 0.16 }}
+                onClick={close}
+              />
+              <motion.div
+                key="modal"
+                className="fixed top-[6vh] left-1/2 -translate-x-1/2 z-50 w-full max-w-md max-h-[88vh]
+                           flex flex-col overflow-hidden ct-glass-sheet rounded-3xl pt-2"
+                initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.96 }}
+                transition={REDUCE_MOTION ? { duration: 0 } : SPRING.sheet}
+                role="dialog" aria-modal="true" aria-label="Log a session"
+              >
+                <div className="flex justify-end px-3 shrink-0">
+                  <button onClick={close} aria-label="Close" className="p-1.5 rounded-full hover:bg-ink/[0.06]">
+                    <X size={16} className="text-ink-soft" />
+                  </button>
+                </div>
+                <LogDrawerContent user={user} prefill={prefill} onClose={handleClose} />
+              </motion.div>
+            </>
+          )}
+        </AnimatePresence>
+      </div>
     )
   }
 

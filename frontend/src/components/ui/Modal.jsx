@@ -1,6 +1,6 @@
 import { useEffect, useId } from 'react'
 import { createPortal } from 'react-dom'
-import { motion } from 'framer-motion'
+import { motion, useIsPresent } from 'framer-motion'
 import { X } from '../../icons'
 import { TRANSITIONS, TIMING } from '../../lib/motion'
 
@@ -23,6 +23,9 @@ const WIDTHS = { sm: 'max-w-sm', md: 'max-w-lg', lg: 'max-w-2xl' }
  */
 export default function Modal({ title, subtitle, onClose, footer, size = 'md', z = 'z-[100]', children }) {
   const titleId = useId()
+  // Kept mounted while its exit animation runs (long on a busy or throttled page);
+  // stop taking clicks the moment the parent removes it.
+  const isPresent = useIsPresent()
 
   useEffect(() => {
     const prev = document.body.style.overflow
@@ -45,6 +48,7 @@ export default function Modal({ title, subtitle, onClose, footer, size = 'md', z
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={TIMING.instant}
+      style={isPresent ? undefined : { pointerEvents: 'none' }}
       className={`fixed inset-0 ${z} flex items-start sm:items-center justify-center ct-scrim px-3 sm:px-4
                   pt-[max(env(safe-area-inset-top),1rem)] pb-[max(env(safe-area-inset-bottom),1rem)]`}
       onMouseDown={(e) => { if (onClose && e.target === e.currentTarget) onClose() }}

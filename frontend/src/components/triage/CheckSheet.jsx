@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { createPortal } from 'react-dom'
-import { motion } from 'framer-motion'
+import { motion, useIsPresent } from 'framer-motion'
 import CheckPanel from './CheckPanel'
 import { SPRING, TIMING, useReducedTransition } from '../../lib/motion'
 
@@ -18,6 +18,9 @@ export default function CheckSheet({ onClose, ...panelProps }) {
   const fade = useReducedTransition(TIMING.quick)
   const slide = useReducedTransition(SPRING.sheet)
   const dialogRef = useRef(null)
+  // Kept mounted while its exit animation runs (long on a busy or throttled page);
+  // stop taking clicks the moment the parent removes it.
+  const isPresent = useIsPresent()
 
   useEffect(() => {
     const opener = document.activeElement
@@ -45,6 +48,7 @@ export default function CheckSheet({ onClose, ...panelProps }) {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={fade}
+      style={isPresent ? undefined : { pointerEvents: 'none' }}
       onClick={(e) => { if (e.target === e.currentTarget) onClose() }}
       className="fixed inset-0 z-[150] flex items-end justify-center ct-scrim"
     >
