@@ -398,7 +398,8 @@ export default function App() {
       <AppShell
         user={user}
         activeTabId={activeTabId}
-        pageTitle={tabMeta.title}
+        // Logged-in Home's greeting is its h1, so the header shows no title there.
+        pageTitle={activeTabId === 'home' && user ? '' : tabMeta.title}
         onLogClick={() => (user ? setLogOpen(true) : setShowAuth(true))}
         accountSlot={
           user ? (

@@ -80,4 +80,44 @@ describe('ReadinessSection', () => {
     const tab = await screen.findByRole('tab', { name: 'Good', selected: true })
     await waitFor(() => expect(tab.closest('section')).toHaveFocus())
   })
+
+  describe('hero variant', () => {
+    beforeEach(() => {
+      window.matchMedia = vi.fn().mockReturnValue({ matches: true, addEventListener: vi.fn(), removeEventListener: vi.fn() })
+    })
+    const extra = <p>Mini rings here</p>
+
+    it('shows a large ring, the band label, advice and extra after check-in', async () => {
+      getReadiness.mockResolvedValue(done)
+      render(<MemoryRouter><ReadinessSection today="2026-12-11" variant="hero" extra={extra} /></MemoryRouter>)
+      const ring = await screen.findByRole('img', { name: 'Readiness 72 of 100' })
+      expect(ring).toHaveStyle({ width: '220px' })
+      expect(screen.getByText('Train normally')).toBeInTheDocument()
+      expect(screen.getByText('Climb as planned.')).toBeInTheDocument()
+      expect(screen.getByText('Mini rings here')).toBeInTheDocument()
+    })
+
+    it('uses the smaller ring on phone', async () => {
+      window.matchMedia = vi.fn().mockReturnValue({ matches: false, addEventListener: vi.fn(), removeEventListener: vi.fn() })
+      getReadiness.mockResolvedValue(done)
+      render(<MemoryRouter><ReadinessSection today="2026-12-11" variant="hero" extra={extra} /></MemoryRouter>)
+      expect(await screen.findByRole('img', { name: 'Readiness 72 of 100' })).toHaveStyle({ width: '160px' })
+    })
+
+    it('keeps extra outside the button that opens the detail view', async () => {
+      getReadiness.mockResolvedValue(done)
+      render(<MemoryRouter><ReadinessSection today="2026-12-11" variant="hero" extra={extra} /></MemoryRouter>)
+      const button = await screen.findByRole('button', { name: /Readiness/ })
+      expect(button).not.toContainElement(screen.getByText('Mini rings here'))
+      fireEvent.click(button)
+      expect(await screen.findByRole('dialog')).toBeInTheDocument()
+    })
+
+    it('renders extra under the check-in form before check-in', async () => {
+      getReadiness.mockResolvedValue(pending)
+      render(<MemoryRouter><ReadinessSection today="2026-12-11" variant="hero" extra={extra} /></MemoryRouter>)
+      expect(await screen.findByText('How does your body feel?')).toBeInTheDocument()
+      expect(screen.getByText('Mini rings here')).toBeInTheDocument()
+    })
+  })
 })

@@ -7,7 +7,12 @@ import CheckInCard from './CheckInCard'
 import ReadinessCard from './ReadinessCard'
 import ReadinessDetail from './ReadinessDetail'
 
-export default function ReadinessSection({ today }) {
+/**
+ * Today's readiness: the check-in until it's done, then the score.
+ * `variant="strip"` is the compact card; `"hero"` is Home's large ring, with
+ * `extra` (the small rings) under the advice in both states.
+ */
+export default function ReadinessSection({ today, variant = 'strip', extra = null }) {
   const [state, setState] = useState({ status: 'loading', data: null })
   const [open, setOpen] = useState(false)
   const [editing, setEditing] = useState(false)
@@ -34,20 +39,21 @@ export default function ReadinessSection({ today }) {
   const { status, data } = state
   const showCard = status === 'ready' && data.checked_in && !editing
   const key = status === 'ready' ? (showCard ? 'card' : 'checkin') : status
+  const hero = variant === 'hero'
 
   let body = null
   if (status === 'loading') {
-    body = <div className="ct-surface p-5 min-h-[140px]" aria-busy="true" />
+    body = <div className={`ct-surface p-5 ${hero ? 'min-h-[260px] h-full' : 'min-h-[140px]'}`} aria-busy="true" />
   } else if (status === 'error') {
     body = (
-      <section className="ct-surface p-5">
+      <section className={`ct-surface p-5 ${hero ? 'h-full' : ''}`}>
         <CardLabel>Readiness</CardLabel>
         <p className="ct-body mt-2">Couldn't load readiness</p>
         <button type="button" className="btn-secondary mt-3" onClick={load}>Retry</button>
       </section>
     )
   } else if (showCard) {
-    body = <ReadinessCard data={data} onOpen={() => setOpen(true)} />
+    body = <ReadinessCard data={data} onOpen={() => setOpen(true)} variant={variant} extra={hero ? extra : null} />
   } else {
     body = (
       <CheckInCard
@@ -57,15 +63,18 @@ export default function ReadinessSection({ today }) {
         focusOnMount={editing}
         onCancel={data.checked_in ? () => setEditing(false) : undefined}
         onSaved={() => { setEditing(false); load() }}
+        footer={hero ? extra : null}
+        className={hero ? 'h-full' : ''}
       />
     )
   }
 
   return (
-    <div className="mb-6">
+    <div className={hero ? 'h-full' : 'mb-6'}>
       <AnimatePresence mode="wait" initial={false}>
         <motion.div
           key={key}
+          className={hero ? 'h-full' : undefined}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1, transition: enter }}
           exit={{ opacity: 0, transition: exit }}

@@ -5,6 +5,7 @@ import { getProfile, getMe, getPyramid } from '../api'
 import GradePyramidCard from './GradePyramidCard'
 import Photo from './ui/Photo'
 import ProgressTrendGraph from './ProgressTrendGraph'
+import ClimberShape from './progress/ClimberShape'
 import DisplayNamePromptModal from './DisplayNamePromptModal'
 
 function EmptyState({ icon: Icon, photo, title, body, action }) {
@@ -55,6 +56,13 @@ export default function ProgressTab({ user, onUserChange, onLoginClick }) {
 
   useEffect(() => { load() }, [load, refreshKey])
 
+  const withShape = (content) => (
+    <>
+      <div className="px-4 md:px-8 pt-6 md:pt-10 max-w-5xl mx-auto text-ink"><ClimberShape user={user} /></div>
+      {content}
+    </>
+  )
+
   if (state === 'no-auth') {
     return (
       <EmptyState icon={TrendingUp} photo="empty-tape" title="Log in to see your progress"
@@ -66,18 +74,18 @@ export default function ProgressTab({ user, onUserChange, onLoginClick }) {
     return <div className="flex items-center justify-center h-full py-24"><Loader2 size={24} className="text-accent animate-spin"/></div>
   }
   if (state === 'no-profile') {
-    return (
+    return withShape(
       <EmptyState icon={Dumbbell} photo="empty-shoes" title="Set up your climbing profile first"
         body="Add your experience level in Train. Your progress shows up here after that."
         action={<button onClick={() => navigate('/train')} className="btn-primary flex items-center gap-2"><Dumbbell size={15}/>Go to Train</button>} />
     )
   }
   if (state === 'error') {
-    return <EmptyState icon={TrendingUp} title="Progress didn't load" body={error||'Check your connection and try again.'}
-      action={<button onClick={load} className="btn-secondary">Retry</button>} />
+    return withShape(<EmptyState icon={TrendingUp} title="Progress didn't load" body={error||'Check your connection and try again.'}
+      action={<button onClick={load} className="btn-secondary">Retry</button>} />)
   }
   if (state === 'needs-name') {
-    return (
+    return withShape(
       <div className="max-w-2xl mx-auto px-4 py-8">
         <DisplayNamePromptModal onDone={async (name) => {
           // Update local state immediately so this render advances past the
@@ -107,7 +115,8 @@ export default function ProgressTab({ user, onUserChange, onLoginClick }) {
 
   return (
     <div className="px-4 md:px-8 py-6 md:py-10 max-w-5xl mx-auto text-ink">
-      <section className="flex flex-wrap items-end justify-between gap-6">
+      <ClimberShape user={user} />
+      <section className="mt-12 flex flex-wrap items-end justify-between gap-6">
         <div>
           <p className="text-[13px] text-ink-muted">Hardest boulder, last 30 days</p>
           <p className="font-bold text-[72px] md:text-[96px] leading-[0.9] tracking-[-0.04em] ct-tnum"

@@ -7,8 +7,7 @@ const ASPECT = {
 }
 
 /**
- * A photo from public/photos, already printed in the warm mono duotone
- * (scripts/duotone_photos.py). The shape is fixed before the image loads,
+ * A full-colour photo from public/photos. The shape is fixed before the image loads,
  * so the page doesn't jump: a dark block shows first and the photo fades
  * in over it. Decorative by default; pass alt when it carries meaning.
  */

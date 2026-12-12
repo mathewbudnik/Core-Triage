@@ -16,9 +16,11 @@ export default function Header({ title, onLogClick, accountSlot, onMenuClick }) 
         >
           <Menu size={20} />
         </button>
-        <h1 className="font-extrabold text-[21px] sm:text-[28px] tracking-[-0.03em] leading-[1.25] text-text truncate">
-          {title}
-        </h1>
+        {title && (
+          <h1 className="font-extrabold text-[21px] sm:text-[28px] tracking-[-0.03em] leading-[1.25] text-text truncate">
+            {title}
+          </h1>
+        )}
       </div>
       <div className="flex items-center gap-3 shrink-0">
         <button type="button" onClick={onLogClick} className="btn-primary px-3 sm:px-4" aria-label="Log a session">

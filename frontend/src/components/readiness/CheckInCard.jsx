@@ -9,7 +9,7 @@ function regionName(region) {
   return String(region || 'injury').replace(/_/g, ' ').toLowerCase()
 }
 
-export default function CheckInCard({ today, injury, initial, onSaved, onCancel, focusOnMount = false }) {
+export default function CheckInCard({ today, injury, initial, onSaved, onCancel, focusOnMount = false, footer = null, className = '' }) {
   const rootRef = useRef(null)
   const [feel, setFeel] = useState(initial?.feel ?? null)
   const [pain, setPain] = useState(initial?.pain ?? 0)
@@ -42,7 +42,7 @@ export default function CheckInCard({ today, injury, initial, onSaved, onCancel,
   }
 
   return (
-    <section ref={rootRef} tabIndex={-1} className="ct-surface p-5 outline-none">
+    <section ref={rootRef} tabIndex={-1} className={`ct-surface p-5 outline-none ${className}`}>
       <CardLabel>Check in</CardLabel>
       <p className="ct-body mt-2">How does your body feel?</p>
       <div className="mt-3">
@@ -65,6 +65,7 @@ export default function CheckInCard({ today, injury, initial, onSaved, onCancel,
         )}
         {failed && <p className="text-sm text-danger" role="alert">Couldn't save. Try again.</p>}
       </div>
+      {footer && <div className="mt-5">{footer}</div>}
     </section>
   )
 }
