@@ -36,7 +36,7 @@ function MainExerciseCard({ block, index }) {
           {block.exercise || 'Exercise'}
         </p>
         {(sets || reps) && (
-          <p className="text-[13px] font-bold text-accent-deep tabular-nums shrink-0">
+          <p className="text-[13px] font-bold text-primary tabular-nums shrink-0">
             {[sets ? `${sets}×` : null, reps].filter(Boolean).join(' ')}
           </p>
         )}
@@ -73,7 +73,7 @@ function MainExerciseCard({ block, index }) {
             onClick={() => setTimerOpen(true)}
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full
                        text-[13px] font-semibold
-                       bg-accent text-cream"
+                       bg-primary text-on-primary"
           >
             <Timer size={11} strokeWidth={2.6} />
             Timer
@@ -87,7 +87,7 @@ function MainExerciseCard({ block, index }) {
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full
                        text-[13px] font-semibold
                        bg-card border border-line-strong
-                       text-ink-soft hover:text-ink hover:border-accent/50 transition-colors"
+                       text-ink-soft hover:text-ink hover:border-primary/50 transition-colors"
           >
             <PlayCircle size={11} strokeWidth={2.6} />
             Watch demo
@@ -273,7 +273,7 @@ export default function SessionDetailSheet({ open, session, onClose, onLog }) {
                 className="w-full inline-flex items-center justify-center gap-2
                            px-5 py-3.5 rounded-2xl
                            font-extrabold text-[13px] -tracking-[0.01em]
-                           bg-accent text-cream"
+                           bg-primary text-on-primary"
               >
                 Log this session
                 <ArrowRight size={14} strokeWidth={2.4} />

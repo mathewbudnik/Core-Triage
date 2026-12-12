@@ -400,7 +400,7 @@ export default function App() {
         activeTabId={activeTabId}
         // Logged-in Home's greeting and the injury check's "Where does it
         // hurt?" are their pages' h1s, so the header shows no title there.
-        pageTitle={(activeTabId === 'home' && user) || activeTabId === 'triage' ? '' : tabMeta.title}
+        pageTitle={(activeTabId === 'home' && user) || activeTabId === 'triage' || activeTabId === 'train' ? '' : tabMeta.title}
         onLogClick={() => (user ? setLogOpen(true) : setShowAuth(true))}
         accountSlot={
           user ? (

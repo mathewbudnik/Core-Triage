@@ -19,7 +19,7 @@ function ProgressBar({ pct }) {
   return (
     <div className="h-1 bg-ink/[0.10] rounded-full overflow-hidden">
       <motion.div
-        className="h-full bg-accent"
+        className="h-full bg-primary"
         initial={false}
         animate={{ width: `${Math.max(0, Math.min(100, pct))}%` }}
         transition={TIMING.quick}
@@ -69,7 +69,7 @@ function SelectRow({ label, sub, selected, onClick }) {
       <span
         aria-hidden="true"
         className={`w-5 h-5 rounded-[3px] inline-flex items-center justify-center shrink-0 border-[1.5px] ${
-          selected ? 'bg-ink border-ink text-paper' : 'border-line-strong'
+          selected ? 'bg-primary border-primary text-on-primary' : 'border-line-strong'
         }`}
       >
         {selected && <Check size={13} strokeWidth={3} />}
@@ -86,7 +86,7 @@ function MultiPill({ label, selected, onClick }) {
       onClick={onClick}
       aria-pressed={selected}
       className={`px-3.5 py-2 rounded-[3px] border text-[14px] transition-colors ${
-        selected ? 'bg-ink border-ink text-paper font-medium' : 'border-line-strong text-ink hover:border-ink'
+        selected ? 'bg-primary border-primary text-on-primary font-medium' : 'border-line-strong text-ink hover:border-primary'
       }`}
     >
       {label}
@@ -140,7 +140,7 @@ function WeekdayPicker({ value, onToggle }) {
             aria-pressed={selected}
             aria-label={d.value.charAt(0).toUpperCase() + d.value.slice(1)}
             className={`flex items-center justify-center py-3 rounded-[3px] border min-h-[52px] text-[14px] transition-colors ${
-              selected ? 'bg-ink border-ink text-paper font-semibold' : 'border-line-strong text-ink-soft hover:border-ink'
+              selected ? 'bg-primary border-primary text-on-primary font-semibold' : 'border-line-strong text-ink-soft hover:border-primary'
             }`}
           >
             {d.label}
@@ -416,7 +416,7 @@ export default function ProfileSetup({ onComplete }) {
                         subtitle="Optional. Sessions lean into these." />
 
             {conf === 'medium' && weakLabel && (
-              <div className="mb-5 pl-3 border-l-4 border-accent">
+              <div className="mb-5 pl-3 border-l-4 border-primary">
                 <p className="ct-body-soft">
                   From <b className="ct-tnum font-semibold text-ink">{styleProfile.total}</b> tagged climbs, your
                   weakest style looks like <b className="font-semibold text-ink">{weakLabel}</b>.
@@ -426,7 +426,7 @@ export default function ProfileSetup({ onComplete }) {
             )}
 
             {conf === 'high' && weakLabel && domLabel && (
-              <div className="mb-5 pl-3 border-l-4 border-accent">
+              <div className="mb-5 pl-3 border-l-4 border-primary">
                 <p className="ct-body-soft">
                   From <b className="ct-tnum font-semibold text-ink">{styleProfile.total}</b> tagged climbs, you
                   lean <b className="font-semibold text-ink">{domLabel}</b> and{' '}

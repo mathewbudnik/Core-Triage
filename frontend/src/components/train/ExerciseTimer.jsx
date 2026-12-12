@@ -277,7 +277,7 @@ export default function ExerciseTimer({ block, onClose }) {
 
   return (
     <div className="mt-3 px-4 py-4 rounded-2xl
-                    bg-accent-tint border-[0.5px] border-accent/30
+                    bg-primary/10 border-[0.5px] border-primary/30
                     relative">
       <button
         type="button"
@@ -344,7 +344,7 @@ export default function ExerciseTimer({ block, onClose }) {
           whileTap={!isDone ? { scale: 0.94 } : undefined}
           aria-label={playAriaLabel}
           className={`w-[72px] h-[72px] rounded-full flex items-center justify-center
-                     disabled:opacity-60 ${isDone ? 'bg-ink/10 text-ink-soft' : 'bg-accent text-cream'}`}
+                     disabled:opacity-60 ${isDone ? 'bg-ink/10 text-ink-soft' : 'bg-primary text-on-primary'}`}
         >
           {playIcon}
         </motion.button>

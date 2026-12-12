@@ -13,6 +13,7 @@ vi.mock('../api', () => ({
 
 import { logTraining } from '../api'
 import { useSessionLog } from './useSessionLog'
+import { localTodayIso } from '../lib/localDate'
 
 // Stable reference — useTrainingBaseline keys an effect on `user`, so a fresh
 // object each render would loop (in the app, user is a stable state value).
@@ -82,5 +83,12 @@ describe('useSessionLog (preserved /api/training contract)', () => {
       useSessionLog({ user: USER, prefill: { sessionType: 'power' }, onClose: vi.fn() }),
     )
     expect(result.current.form.session_type).toBe('bouldering')
+  })
+
+  it('seeds the date from prefill, else today', () => {
+    const a = renderHook(() => useSessionLog({ user: USER, prefill: { date: '2026-12-08' } }))
+    expect(a.result.current.form.date).toBe('2026-12-08')
+    const b = renderHook(() => useSessionLog({ user: USER }))
+    expect(b.result.current.form.date).toBe(localTodayIso())
   })
 })

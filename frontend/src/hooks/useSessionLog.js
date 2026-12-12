@@ -133,14 +133,14 @@ function hasAnyBulkClimb(climbs) {
  *
  * Params:
  *   user        — current user (for the plausibility baseline; null = anon)
- *   prefill     — { sessionType?, duration_min? } seeded from a planned session
+ *   prefill     — { sessionType?, duration_min?, date? } seeded from a planned session
  *   onClose     — called to dismiss the host drawer/sheet after a log resolves
  */
 export function useSessionLog({ user, prefill = {}, onClose } = {}) {
   const today = localTodayIso()
 
   const [form, setForm] = useState(() => ({
-    date: today,
+    date: prefill.date || today,
     session_type: normalizeSessionType(prefill.sessionType),
     duration_min: Number.isFinite(prefill.duration_min) ? prefill.duration_min : 90,
     intensity: 7,

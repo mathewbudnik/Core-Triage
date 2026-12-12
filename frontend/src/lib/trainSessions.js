@@ -63,7 +63,7 @@ export function sessionForDay(plan, isoDate) {
   const start = new Date(plan.start_date + 'T00:00:00')
   const date  = new Date(isoDate + 'T00:00:00')
   if (Number.isNaN(date.getTime())) return null
-  const dayOffset = Math.floor((date - start) / 86400000)
+  const dayOffset = Math.round((date - start) / 86400000)
   if (dayOffset < 0) return null
 
   const trainingIdxs = sortedTrainingDayIndices(plan.plan_data.training_days)
