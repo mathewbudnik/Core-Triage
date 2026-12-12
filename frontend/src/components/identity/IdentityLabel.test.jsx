@@ -21,6 +21,12 @@ describe('IdentityLabel', () => {
     expect(screen.getByText(/cave phase/)).toBeTruthy()
   })
 
+  it('renders the compact variant at a small size', () => {
+    render(<IdentityLabel axes={axes} recentSends={[]} variant="compact" />)
+    expect(document.querySelector('[data-variant="compact"]')).toBeTruthy()
+    expect(screen.getByText(/Powerful & crimp-strong/).className).toContain('text-[17px]')
+  })
+
   it('renders with the inline variant (default)', () => {
     render(<IdentityLabel axes={axes} recentSends={[]} />)
     const root = document.querySelector('[data-variant="inline"]')

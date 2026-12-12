@@ -1,4 +1,5 @@
 import { toLocalIso } from './localDate'
+import { gradeRank } from './progressStats'
 
 // Parse YYYY-MM-DD as a local date (new Date('YYYY-MM-DD') is UTC).
 function parseIso(iso) {
@@ -141,15 +142,6 @@ export function rehabSummary(rehabPayload, exercisesTable) {
     segments,
     exercises: exercisesTable?.[plan.region]?.[phase.phase]?.length || null,
   }
-}
-
-// Sortable difficulty rank: V grades by number, YDS routes (5.6 .. 5.15d) after them.
-function gradeRank(grade) {
-  const v = /^V(\d+)$/.exec(grade)
-  if (v) return Number(v[1])
-  const y = /^5\.(\d+)([a-d])?$/.exec(grade)
-  if (y) return 1000 + Number(y[1]) * 4 + (y[2] ? y[2].charCodeAt(0) - 97 : 0)
-  return -1
 }
 
 const DISCIPLINES = [['boulder', 'Boulder'], ['route', 'Route']]

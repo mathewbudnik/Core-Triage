@@ -23,6 +23,7 @@ import { COLORS } from '../../styles/tokens'
  *   animate:    bool — animate the polygon on mount / value change
  *   showLabels: bool — render the 5 axis labels (full variant)
  *   showValues: bool — render the numeric stat on each axis (full variant)
+ *   highlight:  axis key drawn in the orange accent (full variant only)
  *   className:  extra classes
  */
 
@@ -77,6 +78,7 @@ export default function Pentagon({
   animate = true,
   showLabels = false,
   showValues = false,
+  highlight = null,
   className = '',
 }) {
   const values = normalizeAxes(axes ?? stats)
@@ -169,7 +171,7 @@ export default function Pentagon({
                 cx={x}
                 cy={y}
                 r={dotR}
-                fill={ACCENT}
+                fill={!mini && axis === highlight ? COLORS.accent : ACCENT}
                 stroke={CARD}
                 strokeWidth={1.2 * k}
               />
@@ -194,7 +196,7 @@ export default function Pentagon({
                 fontFamily="'Inter Variable', Inter, sans-serif"
                 fontSize={(9.5 * k).toFixed(1)}
                 fontWeight="500"
-                fill={MUTED}
+                fill={axis === highlight ? COLORS.accent : MUTED}
               >
                 {AXIS_LABELS[i]}
               </text>

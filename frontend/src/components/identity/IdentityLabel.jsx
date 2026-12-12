@@ -35,6 +35,7 @@ export default function IdentityLabel({
 
   const sizes = {
     inline: { mainSize: 'text-2xl md:text-3xl', subSize: 'text-base' },
+    compact: { mainSize: 'text-[17px]', subSize: 'text-sm' },
     card:   { mainSize: 'text-3xl md:text-4xl', subSize: 'text-lg' },
     shareable: { mainSize: 'text-4xl', subSize: 'text-xl' },
   }

@@ -84,6 +84,7 @@ import {
   TimerIcon,
   TrashIcon,
   TrayIcon,
+  TrendDownIcon,
   TrendUpIcon,
   TriangleIcon,
   UploadSimpleIcon,
@@ -197,6 +198,7 @@ export const Tent = make(TentIcon, 'Tent')
 export const ThumbsDown = make(ThumbsDownIcon, 'ThumbsDown')
 export const Timer = make(TimerIcon, 'Timer')
 export const Trash2 = make(TrashIcon, 'Trash2')
+export const TrendingDown = make(TrendDownIcon, 'TrendingDown')
 export const TrendingUp = make(TrendUpIcon, 'TrendingUp')
 export const Triangle = make(TriangleIcon, 'Triangle')
 export const Upload = make(UploadSimpleIcon, 'Upload')
