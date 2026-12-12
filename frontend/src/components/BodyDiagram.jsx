@@ -80,7 +80,7 @@ function BodyDiagram({ pickedZone, onPick, svgClassName = '' }) {
                 {...(region.zone ? { 'aria-pressed': region.zone === pickedZone } : {})}
                 data-region={region.id}
                 style={{ cursor: 'pointer', touchAction: 'manipulation', outline: 'none' }}
-                className="focus-visible:[&>polygon]:stroke-ink focus-visible:[&>polygon]:[stroke-width:2.5]"
+                className="[&:focus-visible>polygon]:stroke-ink [&:focus-visible>polygon]:[stroke-width:2.5]"
                 {...(isHoverDevice ? { onMouseEnter: () => setHoveredId(region.id) } : {})}
                 onClick={() => pick(region)}
                 onKeyDown={(e) => {
