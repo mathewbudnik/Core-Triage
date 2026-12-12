@@ -143,7 +143,11 @@ class ActivityGeneratorTests(unittest.TestCase):
     def test_generated_intensity_is_on_the_1_to_10_scale(self):
         from datetime import date
 
-        from src.seed_climbers import SEED_PERSONAS, generate_initial_history, generate_today_session
+        from src.seed_climbers import (
+            SEED_PERSONAS,
+            generate_initial_history,
+            generate_today_session,
+        )
         seen = set()
         for persona in SEED_PERSONAS:
             for seed in range(5):

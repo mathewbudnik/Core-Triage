@@ -54,12 +54,11 @@ from database import (
     bump_token_version,
     check_prescription_drill,
     check_rehab_exercise,
+    close_rehab_plan_for_region,
     complete_prescription,
     consume_openai_tokens,
     consume_password_reset_token,
-    close_rehab_plan_for_region,
     create_or_reuse_rehab_plan,
-    upsert_checkin,
     create_prescription,
     create_user,
     delete_session,
@@ -67,11 +66,10 @@ from database import (
     get_active_plan,
     get_active_prescription,
     get_active_rehab_plan,
-    get_checkins,
-    get_first_trained_day,
-    get_trained_days,
     get_avatar,
+    get_checkins,
     get_display_name,
+    get_first_trained_day,
     get_leaderboard,
     get_leaderboard_private,
     get_or_create_thread,
@@ -85,6 +83,7 @@ from database import (
     get_thread_by_user,
     get_thread_messages,
     get_token_version,
+    get_trained_days,
     get_training_logs,
     get_training_stats,
     get_user_by_email,
@@ -115,13 +114,14 @@ from database import (
     set_user_role_by_email,
     uncheck_rehab_exercise,
     update_last_login,
+    upsert_checkin,
     verify_email_with_token,
 )
 from src import demo, llm
 from src.auth_email import send_password_reset_email
 from src.email import mask_email, send_email, send_verification_email
-from src.readiness import readiness_payload
 from src.prescriptions import AXIS_TO_DRILLS, compute_gap_axis, drills_for_keys, select_block
+from src.readiness import readiness_payload
 from src.rehab import rehab_last7, rehab_phase, rehab_streak
 from src.render import build_query, format_citations, passages_answer
 from src.retriever import TfidfRetriever, load_kb

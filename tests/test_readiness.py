@@ -3,8 +3,7 @@ from datetime import date, timedelta
 
 import pytest
 
-from src.readiness import (ADVICE, BASE, FEEL_DELTAS, _band,
-                           readiness_payload, score_day)
+from src.readiness import ADVICE, BASE, FEEL_DELTAS, _band, readiness_payload, score_day
 
 D = date(2026, 12, 11)
 
