@@ -47,7 +47,7 @@ export default function ReadinessSection({ today, variant = 'strip', extra = nul
   } else if (status === 'error') {
     body = (
       <section className={`ct-surface p-5 ${hero ? 'h-full' : ''}`}>
-        <CardLabel>Readiness</CardLabel>
+        <CardLabel as="h2">Readiness</CardLabel>
         <p className="ct-body mt-2">Couldn't load readiness</p>
         <button type="button" className="btn-secondary mt-3" onClick={load}>Retry</button>
       </section>

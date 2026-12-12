@@ -1,5 +1,5 @@
 import { bandColor } from '../../lib/readiness'
-import { useIsDesktop } from '../../hooks/useIsDesktop'
+import { useMediaQuery } from '../../hooks/useIsDesktop'
 import { ChevronRight } from '../../icons'
 import CardLabel from '../ui/CardLabel'
 import CountUp from '../ui/CountUp'
@@ -11,27 +11,29 @@ import Ring from '../ui/Ring'
  * sits outside the button so each keeps its own accessible name.
  */
 function HeroCard({ data, onOpen, extra }) {
-  const desktop = useIsDesktop()
-  const size = desktop ? 220 : 160
+  // The side-by-side layout starts at lg, so the big ring waits for it too.
+  const wide = useMediaQuery('(min-width: 1024px)')
+  const size = wide ? 220 : 160
   return (
     <section className="ct-surface p-5 md:p-7 h-full">
+      <h2 className="sr-only">Readiness</h2>
       <button
         type="button"
         onClick={onOpen}
         className="w-full flex flex-col lg:flex-row items-center gap-5 lg:gap-8 text-center lg:text-left rounded-xl"
       >
-        <Ring size={size} stroke={desktop ? 14 : 11} pct={data.score} color={bandColor(data.band)} aria-label={`Readiness ${data.score} of 100`}>
-          <span className={`${desktop ? 'text-[64px]' : 'text-[48px]'} font-bold leading-none tracking-[-0.03em]`}>
+        <Ring size={size} stroke={wide ? 14 : 11} pct={data.score} color={bandColor(data.band)} aria-label={`Readiness ${data.score} of 100`}>
+          <span className={`${wide ? 'text-[64px]' : 'text-[48px]'} font-bold leading-none tracking-[-0.03em]`}>
             <CountUp to={data.score} />
           </span>
           <span className="text-[13px] text-ink-soft mt-2">{data.label}</span>
         </Ring>
         <div className="min-w-0 flex-1">
-          <div className="flex items-center justify-center lg:justify-start gap-1">
-            <CardLabel>Readiness</CardLabel>
+          <span className="flex items-center justify-center lg:justify-start gap-1">
+            <span className="ct-label" aria-hidden="true">Readiness</span>
             <ChevronRight size={14} className="text-muted" aria-hidden="true" />
-          </div>
-          <p className="ct-body mt-2 max-w-md">{data.advice}</p>
+          </span>
+          <span className="ct-body mt-2 max-w-md block">{data.advice}</span>
         </div>
       </button>
       {extra && <div className="mt-5 lg:mt-4 lg:ml-[252px]">{extra}</div>}

@@ -7,18 +7,23 @@ import { useEffect, useState } from 'react'
  * resize re-renders dependents.
  */
 export function useIsDesktop() {
-  const [isDesktop, setIsDesktop] = useState(() => {
+  return useMediaQuery('(min-width: 768px)')
+}
+
+/** Live-updating result of a media query. */
+export function useMediaQuery(query) {
+  const [matches, setMatches] = useState(() => {
     if (typeof window === 'undefined') return false
-    return window.matchMedia?.('(min-width: 768px)').matches || false
+    return window.matchMedia?.(query).matches || false
   })
 
   useEffect(() => {
     if (typeof window === 'undefined') return
-    const mq = window.matchMedia('(min-width: 768px)')
-    const onChange = (e) => setIsDesktop(e.matches)
+    const mq = window.matchMedia(query)
+    const onChange = (e) => setMatches(e.matches)
     mq.addEventListener?.('change', onChange)
     return () => mq.removeEventListener?.('change', onChange)
-  }, [])
+  }, [query])
 
-  return isDesktop
+  return matches
 }

@@ -2,9 +2,8 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, useReducedMotion } from 'framer-motion'
 import {
-  getMeState, getPrescription, checkPrescriptionDrill, getTrainingLogs, getRehabPlan,
+  getMeState, getPrescription, checkPrescriptionDrill, getTrainingLogs, getRehabPlan, getActivePlan,
 } from '../api'
-import { useHubData } from '../hooks/useHubData'
 import { localTodayIso, toLocalIso } from '../lib/localDate'
 import { stagger } from '../lib/motion'
 import { rehabSummary, sendRowsFromLogs } from '../lib/homeStats'
@@ -44,7 +43,6 @@ export default function HubTab({ user, onLoginClick }) {
   const [rx, setRx] = useState(null)
   const [checkingKey, setCheckingKey] = useState(null)
   const [reloadKey, setReloadKey] = useState(0)
-  const hub = useHubData(user)
   const reduce = useReducedMotion()
   const today = localTodayIso()
 
@@ -62,7 +60,8 @@ export default function HubTab({ user, onLoginClick }) {
       getPrescription(today),
       getTrainingLogs(200),
       getRehabPlan(today),
-    ]).then(([meR, rxR, logsR, rehabR]) => {
+      getActivePlan(), // 404s when there is no plan: any failure means no plan
+    ]).then(([meR, rxR, logsR, rehabR, planR]) => {
       if (cancelled) return
       const value = (r, fallback) => (r.status === 'fulfilled' && r.value ? r.value : fallback)
       if (meR.status === 'rejected') console.error('[HubTab] state fetch failed', meR.reason)
@@ -71,6 +70,7 @@ export default function HubTab({ user, onLoginClick }) {
         me: value(meR, {}),
         logs: value(logsR, []),
         rehab: rehabSummary(value(rehabR, null), EXERCISES),
+        plan: value(planR, null),
       })
     })
     return () => { cancelled = true }
@@ -113,7 +113,7 @@ export default function HubTab({ user, onLoginClick }) {
   }
 
   const rise = (i) => (reduce ? {} : stagger(i))
-  const plan = hub.activePlan
+  const plan = home?.plan || null
   const session = plan ? sessionForDay(plan, today) : null
   const logs = home?.logs || []
   const rehab = home?.rehab
@@ -127,7 +127,7 @@ export default function HubTab({ user, onLoginClick }) {
         </motion.div>
         <motion.div {...rise(1)}>
           <SessionCard
-            loading={!home || hub.loading}
+            loading={!home}
             hasPlan={!!plan}
             session={session}
             next={plan && !session ? nextSession(plan, today) : null}

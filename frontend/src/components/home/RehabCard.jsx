@@ -13,7 +13,7 @@ export default function RehabCard({ rehab }) {
     <motion.div whileHover={reduce ? undefined : { y: -2 }} transition={SPRING.tab} className="h-full">
       <Link to="/recover" className="ct-surface p-5 h-full block">
         <div className="flex items-center justify-between">
-          <CardLabel color={COLORS.accent}>Rehab</CardLabel>
+          <CardLabel as="h2" color={COLORS.accent}>Rehab</CardLabel>
           <span className="text-[13px] text-ink-soft ct-tnum">{`Day ${rehab.day}`}</span>
         </div>
         <p className="text-[17px] font-bold text-ink mt-2">{rehab.title}</p>

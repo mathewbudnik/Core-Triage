@@ -47,7 +47,7 @@ function PlanCard({ session, next }) {
         </span>
       </div>
       <div className="relative mt-16">
-        <CardLabel color={COLORS.primary}>Today&apos;s session</CardLabel>
+        <CardLabel as="h2" color={COLORS.primary}>Today&apos;s session</CardLabel>
         <div className="flex items-end justify-between gap-3 mt-1">
           <div className="min-w-0">
             <p className="text-[24px] font-bold tracking-[-0.02em] leading-tight text-ink">
@@ -82,7 +82,7 @@ function FocusCard({ rx, hasSends, onCheck, checkingKey }) {
         <div className="absolute inset-0 bg-gradient-to-t from-card to-transparent" />
       </div>
       <div className="p-5 pt-3 flex-1 flex flex-col">
-        <CardLabel>This week&apos;s focus</CardLabel>
+        <CardLabel as="h2">This week&apos;s focus</CardLabel>
         <div className="mt-2 flex-1">
           <PrescriptionCard
             prescription={rx?.prescription}

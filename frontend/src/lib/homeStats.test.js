@@ -251,6 +251,14 @@ describe('loadRingGap', () => {
     const logs = [{ date: '2026-10-01', duration_min: 60 }, { date: '2026-12-08', duration_min: 60 }]
     expect(loadRingGap(logs, today)).toBe('break')
   })
+  it('is no-duration when prior logs exist but none have a length', () => {
+    const logs = [{ date: '2026-11-09' }, { date: '2026-11-16', duration_min: null }, { date: '2026-12-08', duration_min: 60 }]
+    expect(loadRingGap(logs, today)).toBe('no-duration')
+  })
+  it('ignores minutes in the partial first week the ring also ignores', () => {
+    const logs = [{ date: '2026-11-11', duration_min: 60 }, { date: '2026-12-08', duration_min: 60 }]
+    expect(loadRingGap(logs, today)).not.toBe('no-duration')
+  })
   it('is null when the ring can be drawn', () => {
     const logs = [{ date: '2026-11-09', duration_min: 480 }, { date: '2026-12-08', duration_min: 60 }]
     expect(loadRingGap(logs, today)).toBeNull()

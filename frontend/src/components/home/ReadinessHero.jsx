@@ -3,6 +3,12 @@ import { COLORS } from '../../styles/tokens'
 import ReadinessSection from '../readiness/ReadinessSection'
 import MiniRing from './MiniRing'
 
+const LOAD_GAP_TEXT = {
+  new: 'Load: log 2 weeks to compare',
+  break: 'Load: back after a break, keep logging',
+  'no-duration': 'Load: add session lengths to compare',
+}
+
 /** Load and To-next-grade rings. A ring with no data isn't drawn. */
 function MiniRings({ logs, apexGrade, today }) {
   const load = loadRing(logs, today)
@@ -20,7 +26,7 @@ function MiniRings({ logs, apexGrade, today }) {
         />
       ) : (
         <p className="ct-surface-flat p-3 text-[13px] text-ink-soft flex items-center">
-          {loadRingGap(logs, today) === 'break' ? 'Load: back after a break, keep logging' : 'Load: log 2 weeks to compare'}
+          {LOAD_GAP_TEXT[loadRingGap(logs, today)] || LOAD_GAP_TEXT.new}
         </p>
       )}
       {next && (

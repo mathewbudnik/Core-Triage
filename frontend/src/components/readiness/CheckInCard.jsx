@@ -43,7 +43,7 @@ export default function CheckInCard({ today, injury, initial, onSaved, onCancel,
 
   return (
     <section ref={rootRef} tabIndex={-1} className={`ct-surface p-5 outline-none ${className}`}>
-      <CardLabel>Check in</CardLabel>
+      <CardLabel as="h2">Check in</CardLabel>
       <p className="ct-body mt-2">How does your body feel?</p>
       <div className="mt-3">
         <Segmented id="checkin-feel" value={feel} options={FEEL_OPTIONS} onChange={setFeel} compact />

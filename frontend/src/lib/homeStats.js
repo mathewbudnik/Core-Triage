@@ -65,16 +65,20 @@ export function weekBars(logs, todayIso) {
   return { days, sessions }
 }
 
+// Prior window: full Monday-Sunday weeks only, at most 4, none before the first log.
+function priorWindow(earliest, todayIso) {
+  const weekStart = mondayOf(todayIso)
+  const firstMonday = mondayOf(earliest) === earliest ? earliest : addDays(mondayOf(earliest), 7)
+  const priorStart = firstMonday > addDays(weekStart, -28) ? firstMonday : addDays(weekStart, -28)
+  return { weekStart, priorStart, weeks: daysBetween(priorStart, weekStart) / 7 }
+}
+
 export function loadRing(logs, todayIso) {
   if (!logs || logs.length === 0) return null
   const earliest = logs.reduce((min, l) => (l.date < min ? l.date : min), logs[0].date)
   if (daysBetween(earliest, todayIso) < 14) return null
 
-  const weekStart = mondayOf(todayIso)
-  // Prior window: full Monday-Sunday weeks only, at most 4, none before the first log.
-  const firstMonday = mondayOf(earliest) === earliest ? earliest : addDays(mondayOf(earliest), 7)
-  const priorStart = firstMonday > addDays(weekStart, -28) ? firstMonday : addDays(weekStart, -28)
-  const weeks = daysBetween(priorStart, weekStart) / 7
+  const { weekStart, priorStart, weeks } = priorWindow(earliest, todayIso)
   if (weeks < 1) return null
   let thisWeek = 0
   let prior = 0
@@ -90,13 +94,17 @@ export function loadRing(logs, todayIso) {
   return { hours: round1(hours), avgHours: round1(avgHours), pct, over: hours > 1.3 * avgHours }
 }
 
-// Why there's no load ring: 'new' (under 2 weeks of history), 'break' (history, but
-// nothing in the 4 weeks before this one), or null when the ring can be drawn.
+// Why there's no load ring: 'new' (under 2 weeks of history), 'break' (no logs in the
+// 4 weeks before this one), 'no-duration' (logs there, but none with a duration), or
+// null when the ring can be drawn.
 export function loadRingGap(logs, todayIso) {
   if (!logs || logs.length === 0) return 'new'
   const earliest = logs.reduce((min, l) => (l.date < min ? l.date : min), logs[0].date)
   if (daysBetween(earliest, todayIso) < 14) return 'new'
-  return loadRing(logs, todayIso) ? null : 'break'
+  if (loadRing(logs, todayIso)) return null
+  const { weekStart, priorStart } = priorWindow(earliest, todayIso)
+  const priorLogs = logs.filter((l) => l.date >= priorStart && l.date < weekStart)
+  return priorLogs.length === 0 ? 'break' : 'no-duration'
 }
 
 export function nextGradeRing(logs, apexGrade, todayIso) {

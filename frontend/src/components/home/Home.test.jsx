@@ -41,11 +41,11 @@ afterAll(() => { MotionGlobalConfig.skipAnimations = prevSkip })
 beforeEach(() => {
   vi.useFakeTimers({ toFake: ['Date'] })
   vi.setSystemTime(new Date(2026, 11, 10, 9, 0))
+  clearAll()
+  vi.resetAllMocks()
   window.matchMedia = vi.fn().mockReturnValue({
     matches: true, addEventListener: vi.fn(), removeEventListener: vi.fn(),
   })
-  clearAll()
-  vi.resetAllMocks()
   // A brand-new user: nothing logged, no plan, no rehab.
   api.getReadiness.mockResolvedValue(pendingReadiness)
   api.getMeState.mockResolvedValue({ apex_grade: null, recent_sends: [], pentagon: null })
@@ -93,6 +93,60 @@ describe('Home', () => {
     expect(weekCell).toHaveClass('lg:col-span-2')
     expect(weekCell.parentElement).toHaveClass('lg:grid-cols-3')
     expect(weekCell.parentElement.className).not.toMatch(/\bmd:/)
+  })
+
+  it('treats a missing plan (404) as no plan and fetches nothing it does not show', async () => {
+    api.getActivePlan.mockRejectedValue(new Error('404'))
+    renderHome()
+    expect(await screen.findByText(/^This week's focus$/i)).toBeInTheDocument()
+    expect(api.getActivePlan).toHaveBeenCalledTimes(1)
+    expect(api.getSessions).not.toHaveBeenCalled()
+    expect(api.getTrainingStats).not.toHaveBeenCalled()
+    expect(api.getPyramid).not.toHaveBeenCalled()
+    expect(api.getTrainingLogs).toHaveBeenCalledTimes(1)
+  })
+
+  it('gives each card a level-2 heading under the single h1', async () => {
+    api.getRehabPlan.mockResolvedValue({
+      plan: { region: 'Finger', plan_started_at: '2026-11-13' },
+      phase: { phase: 2, day_in_phase: 14, phase_length: 28, days: 27 },
+    })
+    renderHome()
+    await screen.findByText('No sends logged yet.')
+    const names = screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent)
+    for (const n of ['This week', 'Rehab', 'Recent sends', "This week's focus"]) expect(names).toContain(n)
+    expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1)
+  })
+
+  it('names the readiness card with an h2 when checked in, outside the button', async () => {
+    api.getReadiness.mockResolvedValue({
+      ...pendingReadiness, checked_in: true, score: 72, band: 'good', label: 'Good to go', advice: 'Push a little.',
+      checkin: {},
+    })
+    renderHome()
+    const button = await screen.findByRole('button', { name: /Readiness/ })
+    expect(button.querySelector('p, h1, h2, h3')).toBeNull()
+    expect(screen.queryByRole('button', { name: /Readiness[\s\S]*Readiness/ })).toBeNull()
+    expect(screen.getByRole('heading', { level: 2, name: 'Readiness' })).toBeInTheDocument()
+    expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1)
+  })
+
+  it('sizes the hero ring 160px below lg and 220px from lg', async () => {
+    api.getReadiness.mockResolvedValue({
+      ...pendingReadiness, checked_in: true, score: 72, band: 'good', label: 'Good to go', advice: 'Push a little.',
+      checkin: {},
+    })
+    window.matchMedia = vi.fn().mockImplementation((q) => ({
+      matches: q.includes('768px'), addEventListener: vi.fn(), removeEventListener: vi.fn(),
+    }))
+    const { unmount } = renderHome()
+    let ring = await screen.findByRole('img', { name: 'Readiness 72 of 100' })
+    expect(ring.getAttribute('width') || ring.querySelector('svg')?.getAttribute('width')).toBe('160')
+    unmount()
+    window.matchMedia = vi.fn().mockReturnValue({ matches: true, addEventListener: vi.fn(), removeEventListener: vi.fn() })
+    renderHome()
+    ring = await screen.findByRole('img', { name: 'Readiness 72 of 100' })
+    expect(ring.getAttribute('width') || ring.querySelector('svg')?.getAttribute('width')).toBe('220')
   })
 
   it("shows today's plan session with Start to Train", async () => {
@@ -174,6 +228,17 @@ describe('Home', () => {
     renderHome()
     expect(await screen.findByText('Load: back after a break, keep logging')).toBeInTheDocument()
     expect(screen.queryByText('Load: log 2 weeks to compare')).toBeNull()
+  })
+
+  it('asks for session lengths when prior logs have no duration', async () => {
+    api.getTrainingLogs.mockResolvedValue([
+      boulderLog('2026-12-08', 'V3', 1, { duration_min: 90 }),
+      boulderLog('2026-11-20', 'V3', 1, { duration_min: null }),
+      boulderLog('2026-11-05', 'V3', 1, { duration_min: null }),
+    ])
+    renderHome()
+    expect(await screen.findByText('Load: add session lengths to compare')).toBeInTheDocument()
+    expect(screen.queryByText('Load: back after a break, keep logging')).toBeNull()
   })
 
   it('draws the load ring once there are two weeks of logs', async () => {

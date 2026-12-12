@@ -18,7 +18,7 @@ export default function WeekCard({ logs, today }) {
   return (
     <section className="ct-surface p-5 h-full">
       <div className="flex items-center justify-between">
-        <CardLabel>This week</CardLabel>
+        <CardLabel as="h2">This week</CardLabel>
         <span className="text-[13px] text-ink-soft ct-tnum">{sessions === 1 ? '1 session' : `${sessions} sessions`}</span>
       </div>
       <div role="img" aria-label={`Training minutes this week: ${summary}`} className="mt-4">

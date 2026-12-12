@@ -6,7 +6,7 @@ export default function SendsCard({ rows }) {
   return (
     <section className="ct-surface p-5 h-full">
       <div className="flex items-center justify-between">
-        <CardLabel>Recent sends</CardLabel>
+        <CardLabel as="h2">Recent sends</CardLabel>
         <Link to="/progress" className="text-[13px] font-medium text-accent hover:underline underline-offset-4">All progress</Link>
       </div>
       {rows.length === 0 ? (
