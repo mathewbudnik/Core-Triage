@@ -18,7 +18,7 @@ function ThreadRow({ thread, selected, onClick }) {
           {thread.email}
         </p>
         {hasUnread > 0 && (
-          <span className="shrink-0 text-[12px] font-bold bg-accent text-cream rounded-full w-4 h-4 flex items-center justify-center">
+          <span className="shrink-0 text-[12px] font-bold bg-primary text-on-primary rounded-full w-4 h-4 flex items-center justify-center">
             {thread.unread_count}
           </span>
         )}
@@ -45,7 +45,7 @@ function Message({ msg }) {
     >
       <div className={`max-w-[75%] rounded-2xl px-4 py-3 text-sm leading-relaxed ${
         isCoach
-          ? 'bg-accent/15 border border-accent/25 text-ink rounded-tr-sm'
+          ? 'bg-primary/15 border border-primary/25 text-ink rounded-tr-sm'
           : 'ct-surface text-ink-soft rounded-tl-sm'
       }`}>
         <p className="whitespace-pre-wrap">{msg.content}</p>
@@ -151,10 +151,10 @@ export default function CoachInbox() {
         ${mobileShowThread ? 'hidden md:flex' : 'flex'}
       `}>
         <div className="px-4 py-3 border-b border-line flex items-center gap-2 bg-tile">
-          <Inbox size={15} className="text-accent-deep" />
+          <Inbox size={15} className="text-primary" />
           <p className="text-sm font-semibold text-ink">Inbox</p>
           {threads.some(t => t.unread_count > 0) && (
-            <span className="ml-auto text-[12px] font-bold bg-accent text-cream rounded-full px-1.5 py-0.5">
+            <span className="ml-auto text-[12px] font-bold bg-primary text-on-primary rounded-full px-1.5 py-0.5">
               {threads.reduce((s, t) => s + t.unread_count, 0)} new
             </span>
           )}
@@ -246,7 +246,7 @@ export default function CoachInbox() {
             {/* Reply input */}
             <div className="border-t border-line p-4 bg-tile">
               {error && (
-                <p className="text-xs text-accent-deep mb-2 text-center">{error}</p>
+                <p className="text-xs text-danger mb-2 text-center">{error}</p>
               )}
               <form onSubmit={handleReply} className="flex gap-3">
                 <input
@@ -260,7 +260,7 @@ export default function CoachInbox() {
                 <button
                   type="submit"
                   disabled={sending || !input.trim()}
-                  className="flex items-center gap-2 shrink-0 px-5 py-2.5 rounded-lg font-semibold text-sm bg-accent text-cream hover:brightness-105 active:brightness-95 transition-all duration-quick disabled:opacity-40 disabled:cursor-not-allowed"
+                  className="btn-primary shrink-0 disabled:opacity-40 disabled:cursor-not-allowed"
                 >
                   {sending ? <Loader2 size={15} className="animate-spin" /> : <Send size={15} />}
                   Send

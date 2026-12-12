@@ -25,7 +25,7 @@ function Message({ msg }) {
       <div className={`max-w-[75%] rounded-2xl px-4 py-3 text-sm leading-relaxed ${
         isCoach
           ? 'ct-surface text-ink-soft rounded-tl-sm'
-          : 'bg-accent/15 border border-accent/25 text-ink rounded-tr-sm'
+          : 'bg-primary/15 border border-primary/25 text-ink rounded-tr-sm'
       }`}>
         <p className="whitespace-pre-wrap">{msg.content}</p>
         <p className="text-[12px] text-ink-muted mt-1.5">
@@ -114,7 +114,7 @@ export default function CoachChat({ user, onLoginClick }) {
         <img src="/logo.png" alt="Coach" className="w-8 h-8 rounded-xl" />
         <div>
           <p className="text-sm font-semibold text-ink">Your coach</p>
-          <p className="text-xs text-ink-soft">Replies within 24–48 hours</p>
+          <p className="text-xs text-ink-soft">Replies within two days</p>
         </div>
       </div>
 
@@ -145,7 +145,7 @@ export default function CoachChat({ user, onLoginClick }) {
                 <button
                   key={q}
                   onClick={() => setInput(q)}
-                  className="text-xs ct-surface rounded-xl px-4 py-2.5 text-ink-soft hover:text-accent-deep hover:border-accent/40 transition-colors text-left"
+                  className="text-xs ct-surface rounded-xl px-4 py-2.5 text-ink-soft hover:text-primary hover:border-primary/40 transition-colors text-left"
                 >
                   {q}
                 </button>
@@ -164,7 +164,7 @@ export default function CoachChat({ user, onLoginClick }) {
       </div>
 
       {error && (
-        <p className="text-xs text-accent-deep text-center pb-2">{error}</p>
+        <p className="text-xs text-danger text-center pb-2">{error}</p>
       )}
 
       {/* Input */}
@@ -181,7 +181,7 @@ export default function CoachChat({ user, onLoginClick }) {
           <button
             type="submit"
             disabled={sending || !input.trim()}
-            className="flex items-center gap-2 shrink-0 px-5 py-2.5 rounded-lg font-semibold text-sm bg-accent text-cream hover:brightness-105 active:brightness-95 transition-all duration-quick disabled:opacity-40 disabled:cursor-not-allowed"
+            className="btn-primary shrink-0 disabled:opacity-40 disabled:cursor-not-allowed"
           >
             {sending ? <Loader2 size={15} className="animate-spin" /> : <Send size={15} />}
             Send
