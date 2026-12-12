@@ -33,7 +33,7 @@ class Persona:
     avatar_color: str                      # one of the existing palette swatches
     sessions_per_week: float               # avg, used for daily-tick probability
     session_min_range: tuple[int, int]     # min/max duration_min per session
-    intensity_weights: dict[int, float]    # 1..5 → relative probability
+    intensity_weights: dict[int, float]    # keys 1..5 → relative probability; written intensity is key * 2 (1-10 scale)
     grade_pool: list[str]                  # grades_sent draws from this list
     session_types: list[tuple[str, float]] # (type, weight)
     rest_week_probability: float           # 0..1 chance a whole week is off
@@ -253,7 +253,7 @@ def generate_initial_history(
         if rng.random() > per_day_p:
             continue
         duration = rng.randint(persona.session_min_range[0], persona.session_min_range[1])
-        intensity = _weighted_choice(persona.intensity_weights, rng)
+        intensity = _weighted_choice(persona.intensity_weights, rng) * 2
         stype = _weighted_type(persona.session_types, rng)
         grades = _pick_grades(persona.grade_pool, rng)
         climbs = _pick_climbs(persona.grade_pool, rng)
@@ -291,7 +291,7 @@ def generate_today_session(
         "date": today,
         "session_type": _weighted_type(persona.session_types, rng),
         "duration_min": rng.randint(persona.session_min_range[0], persona.session_min_range[1]),
-        "intensity": _weighted_choice(persona.intensity_weights, rng),
+        "intensity": _weighted_choice(persona.intensity_weights, rng) * 2,
         "grades_sent": _pick_grades(persona.grade_pool, rng),
         "climbs": _pick_climbs(persona.grade_pool, rng),
         "notes": "",

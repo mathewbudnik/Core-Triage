@@ -58,6 +58,7 @@ from database import (
     consume_openai_tokens,
     consume_password_reset_token,
     create_or_reuse_rehab_plan,
+    upsert_checkin,
     create_prescription,
     create_user,
     delete_session,
@@ -65,6 +66,9 @@ from database import (
     get_active_plan,
     get_active_prescription,
     get_active_rehab_plan,
+    get_checkins,
+    get_first_trained_day,
+    get_trained_days,
     get_avatar,
     get_display_name,
     get_leaderboard,
@@ -115,6 +119,7 @@ from database import (
 from src import demo, llm
 from src.auth_email import send_password_reset_email
 from src.email import mask_email, send_email, send_verification_email
+from src.readiness import readiness_payload
 from src.prescriptions import AXIS_TO_DRILLS, compute_gap_axis, drills_for_keys, select_block
 from src.rehab import rehab_last7, rehab_phase, rehab_streak
 from src.render import build_query, format_citations, passages_answer
@@ -1932,7 +1937,8 @@ def log_session(request: Request, req: TrainingLogRequest, user: dict = Depends(
     if req.date:
         try:
             session_date = datetime.fromisoformat(req.date).date() if "T" in req.date else datetime.strptime(req.date, "%Y-%m-%d").date()
-            if session_date > datetime.now(UTC).date():
+            # +1 day of slack: the client's local date can be a day ahead of UTC.
+            if session_date > datetime.now(UTC).date() + timedelta(days=1):
                 raise HTTPException(status_code=400, detail="Session date cannot be in the future.")
         except ValueError:
             raise HTTPException(status_code=400, detail="Invalid date format. Use YYYY-MM-DD.")
@@ -2099,6 +2105,51 @@ def post_rehab_plan(
         raise HTTPException(status_code=400, detail="region invalid")
     plan = create_or_reuse_rehab_plan(user["id"], req.session_id, req.region)
     return {"plan": plan}
+
+
+class CheckinRequest(BaseModel):
+    date: str
+    feel: int = Field(ge=1, le=5)
+    pain: int | None = Field(default=None, ge=0, le=10)
+
+
+def _checkin_day(date: str):
+    """Parse an ISO date; it must be within +-1 day of the server's UTC date."""
+    if not _DATE_RE.match(date or ""):
+        raise HTTPException(status_code=422, detail="date must be YYYY-MM-DD")
+    try:
+        day = datetime.strptime(date, "%Y-%m-%d").date()
+    except ValueError:
+        raise HTTPException(status_code=422, detail="date must be YYYY-MM-DD")
+    if abs((day - datetime.now(UTC).date()).days) > 1:
+        raise HTTPException(status_code=422, detail="date out of range")
+    return day
+
+
+def _readiness_body(uid: int, day):
+    plan = get_active_rehab_plan(uid)
+    return readiness_payload(
+        day,
+        get_checkins(uid, str(day - timedelta(days=13)), str(day)),
+        get_trained_days(uid, str(day - timedelta(days=35)), str(day)),
+        plan,
+        get_first_trained_day(uid),
+    )
+
+
+@app.get("/api/readiness")
+@limiter.limit("60/minute")
+def get_readiness(request: Request, date: str, user: dict = Depends(get_current_user)):
+    return _readiness_body(user["id"], _checkin_day(date))
+
+
+@app.post("/api/checkin")
+@limiter.limit("30/minute")
+def post_checkin(request: Request, req: CheckinRequest, user: dict = Depends(get_current_user)):
+    day = _checkin_day(req.date)
+    pain = req.pain if get_active_rehab_plan(user["id"]) else None
+    upsert_checkin(user["id"], str(day), req.feel, pain)
+    return _readiness_body(user["id"], day)
 
 
 # ---------------------------------------------------------------------------

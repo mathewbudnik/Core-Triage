@@ -39,8 +39,10 @@ function painGradient(v) {
  *   value:     number (0..10)
  *   onChange:  (n) => void
  *   onCommit:  () => void
+ *   unset:     boolean (optional) — show "Tap to set" instead of the value
+ *              until the user has picked one. Defaults to false.
  */
-export default function PainSlider({ value, onChange, onCommit }) {
+export default function PainSlider({ value, onChange, onCommit, unset = false }) {
   const trackRef = useRef(null)
   const [dragging, setDragging] = useState(false)
   const color = painHex(value)
@@ -92,10 +94,14 @@ export default function PainSlider({ value, onChange, onCommit }) {
     <div>
       <div className="flex items-baseline justify-between mb-2">
         <p className="text-sm font-bold text-ink">Pain right now</p>
-        <p className="text-[21px] font-extrabold tabular-nums -tracking-[0.02em]"
-           style={{ color }}>
-          {value}<span className="text-xs font-bold text-ink-soft">/10</span>
-        </p>
+        {unset ? (
+          <p className="text-sm font-bold text-ink-soft">Tap to set</p>
+        ) : (
+          <p className="text-[21px] font-extrabold tabular-nums -tracking-[0.02em]"
+             style={{ color }}>
+            {value}<span className="text-xs font-bold text-ink-soft">/10</span>
+          </p>
+        )}
       </div>
 
       <div
@@ -106,6 +112,7 @@ export default function PainSlider({ value, onChange, onCommit }) {
         aria-valuemin={0}
         aria-valuemax={10}
         aria-valuenow={value}
+        aria-valuetext={unset ? 'Not set' : undefined}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
@@ -133,7 +140,7 @@ export default function PainSlider({ value, onChange, onCommit }) {
 
       <div className="flex justify-between mt-2">
         <span className="text-[12px] text-ink-muted">No pain</span>
-        <span className="text-[12px] font-bold" style={{ color }}>{painLabel(value)}</span>
+        <span className="text-[12px] font-bold" style={{ color }}>{unset ? '' : painLabel(value)}</span>
         <span className="text-[12px] text-ink-muted">Worst</span>
       </div>
     </div>

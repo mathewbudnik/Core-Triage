@@ -75,5 +75,30 @@ class DemoStyleTagTests(unittest.TestCase):
         self.assertTrue(set(out["boulder"]["V5"]["styles"]) <= set(DEMO_STYLE_WEIGHTS))
 
 
+class DemoCheckinSeedTests(unittest.TestCase):
+    def test_creates_ten_checkins_for_the_ten_days_before_today(self):
+        from datetime import date, timedelta
+
+        from src import demo
+        conn = mock.MagicMock()
+        cur = conn.__enter__.return_value.cursor.return_value.__enter__.return_value
+        cur.fetchone.side_effect = [(0,), (7,)]
+        with mock.patch("src.demo._connect", return_value=conn.__enter__.return_value), \
+                mock.patch("src.demo.cleanup_expired"), \
+                mock.patch("src.demo.upsert_checkin") as upsert:
+            conn.__enter__.return_value.__enter__.return_value = conn.__enter__.return_value
+            user_id, _ = demo.create_demo_user()
+        today = date.today()
+        calls = [c.args for c in upsert.call_args_list]
+        self.assertEqual(len(calls), 10)
+        self.assertEqual(
+            [c[1] for c in calls],
+            [(today - timedelta(days=n)).isoformat() for n in range(10, 0, -1)],
+        )
+        self.assertEqual([c[2] for c in calls], [3, 4, 4, 5, 3, 4, 2, 4, 5, 4])
+        self.assertTrue(all(c[3] is None and c[0] == user_id for c in calls))
+        self.assertNotIn(today.isoformat(), [c[1] for c in calls])
+
+
 if __name__ == "__main__":
     unittest.main()

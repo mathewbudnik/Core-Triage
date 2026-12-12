@@ -140,6 +140,21 @@ class ActivityGeneratorTests(unittest.TestCase):
             self.assertLessEqual(row["date"], date(2026, 5, 13))
             self.assertGreaterEqual(row["date"], date(2026, 5, 13) - timedelta(days=30))
 
+    def test_generated_intensity_is_on_the_1_to_10_scale(self):
+        from datetime import date
+
+        from src.seed_climbers import SEED_PERSONAS, generate_initial_history, generate_today_session
+        seen = set()
+        for persona in SEED_PERSONAS:
+            for seed in range(5):
+                for row in generate_initial_history(persona, days=30, today=date(2026, 5, 13), rng_seed=seed):
+                    seen.add(row["intensity"])
+                session = generate_today_session(persona, today=date(2026, 5, 13), rng_seed=seed)
+                if session:
+                    seen.add(session["intensity"])
+        self.assertTrue(seen)
+        self.assertLessEqual(seen, {2, 4, 6, 8, 10})
+
     def test_generate_initial_history_respects_session_min_range(self):
         from datetime import date
 

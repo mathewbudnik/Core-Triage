@@ -13,6 +13,7 @@ import PentagonMorphTimeline from './identity/PentagonMorphTimeline'
 import HubStyleStrip from './hub/HubStyleStrip'
 import PrescriptionCard from './hub/PrescriptionCard'
 import SectionHeading from './ui/SectionHeading'
+import ReadinessSection from './readiness/ReadinessSection'
 
 /**
  * Home: who you are as a climber right now, and what to do this week.
@@ -149,6 +150,7 @@ export default function HubTab({ user, onLoginClick }) {
   return (
     <div className="px-4 md:px-8 py-6 md:py-10 max-w-5xl mx-auto text-ink">
       <Photo name="home" className="mb-8" />
+      <ReadinessSection today={today} />
       <section className="grid md:grid-cols-[auto,1fr] gap-6 md:gap-12 items-center">
         <div className="mx-auto md:mx-0">
           <Pentagon axes={state?.pentagon} size={220} tier={state?.tier} showLabels showValues animate />

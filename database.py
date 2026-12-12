@@ -450,6 +450,22 @@ def init_db() -> None:
                 """
             )
 
+            # ── Daily readiness check-ins ──────────────────────────────────
+            cur.execute(
+                """
+                CREATE TABLE IF NOT EXISTS daily_checkins (
+                    id         SERIAL PRIMARY KEY,
+                    user_id    INT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+                    date       DATE NOT NULL,
+                    feel       SMALLINT NOT NULL,
+                    pain       SMALLINT NULL,
+                    created_at TIMESTAMPTZ DEFAULT NOW(),
+                    updated_at TIMESTAMPTZ DEFAULT NOW(),
+                    UNIQUE (user_id, date)
+                );
+                """
+            )
+
             # ── Rehab plans (the active injury / recovery loop) ────────────
             cur.execute(
                 """
@@ -672,7 +688,7 @@ def delete_user(user_id: int) -> bool:
 
     All tables that reference users(id) use ON DELETE CASCADE (see init_db),
     so a single DELETE here is sufficient: sessions, athlete_profiles,
-    training_plans, training_logs, awards, rehab_progress, coach_threads
+    training_plans, training_logs, awards, rehab_progress, daily_checkins, coach_threads
     (and their messages) all get removed.
 
     Returns True if a row was deleted, False if user_id didn't exist."""
@@ -2426,6 +2442,48 @@ def get_active_rehab_plan(user_id: int) -> dict[str, Any] | None:
         )
         row = cur.fetchone()
     return _rehab_plan_row(row) if row else None
+
+
+def upsert_checkin(user_id: int, day: str, feel: int, pain: int | None) -> None:
+    with _connect() as conn, conn.cursor() as cur:
+        cur.execute(
+            "INSERT INTO daily_checkins (user_id, date, feel, pain) VALUES (%s, %s, %s, %s) "
+            "ON CONFLICT (user_id, date) DO UPDATE "
+            "SET feel = EXCLUDED.feel, pain = EXCLUDED.pain, updated_at = NOW();",
+            (int(user_id), day, feel, pain),
+        )
+        conn.commit()
+
+
+def get_checkins(user_id: int, start: str, end: str) -> dict:
+    """Check-ins keyed by date, inclusive range."""
+    with _connect() as conn, conn.cursor() as cur:
+        cur.execute(
+            "SELECT date, feel, pain FROM daily_checkins "
+            "WHERE user_id = %s AND date BETWEEN %s AND %s;",
+            (int(user_id), start, end),
+        )
+        return {r[0]: {"feel": r[1], "pain": r[2]} for r in cur.fetchall()}
+
+
+def get_trained_days(user_id: int, start: str, end: str) -> dict:
+    """Trained days (duration_min > 0) keyed by date, inclusive range."""
+    with _connect() as conn, conn.cursor() as cur:
+        cur.execute(
+            "SELECT date, duration_min, intensity FROM training_logs "
+            "WHERE user_id = %s AND date BETWEEN %s AND %s AND duration_min > 0;",
+            (int(user_id), start, end),
+        )
+        return {r[0]: {"duration_min": r[1], "intensity": r[2]} for r in cur.fetchall()}
+
+
+def get_first_trained_day(user_id: int):
+    with _connect() as conn, conn.cursor() as cur:
+        cur.execute(
+            "SELECT MIN(date) FROM training_logs WHERE user_id = %s AND duration_min > 0;",
+            (int(user_id),),
+        )
+        return cur.fetchone()[0]
 
 
 def create_or_reuse_rehab_plan(

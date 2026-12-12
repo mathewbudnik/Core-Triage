@@ -12,10 +12,11 @@ import json
 import os
 import random
 import secrets
+from datetime import date, timedelta
 
 import bcrypt
 
-from database import _connect
+from database import _connect, upsert_checkin
 from src.seed_climbers import SEED_PERSONAS, generate_initial_history
 
 DEMO_EMAIL_DOMAIN = "demo.coretriage.local"
@@ -24,6 +25,10 @@ DEMO_TTL_HOURS = 24
 DEMO_MAX_LIVE = int(os.getenv("DEMO_MAX_LIVE", "200"))
 # Security-log retention promised by the privacy policy.
 SECURITY_LOG_RETENTION_DAYS = 90
+
+
+# Feel (1-5) for the 10 days before today, oldest first. Today is left for the visitor.
+DEMO_CHECKIN_FEELS = [3, 4, 4, 5, 3, 4, 2, 4, 5, 4]
 
 
 class DemoCapacityError(RuntimeError):
@@ -133,4 +138,8 @@ def create_demo_user() -> tuple[int, str]:
                      json.dumps(_tag_styles(row.get("climbs") or {}, style_rng)), row["date"]),
                 )
         conn.commit()
+    # Same "today" as the history above (date.today()).
+    today = date.today()
+    for offset, feel in zip(range(len(DEMO_CHECKIN_FEELS), 0, -1), DEMO_CHECKIN_FEELS):
+        upsert_checkin(user_id, (today - timedelta(days=offset)).isoformat(), feel, None)
     return user_id, email

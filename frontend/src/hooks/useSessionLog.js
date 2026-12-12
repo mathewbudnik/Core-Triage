@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { logTraining } from '../api'
 import { useTrainingBaseline } from './useTrainingBaseline'
+import { localTodayIso } from '../lib/localDate'
 import { vGradeToTier, ydsToTier, V_TIERS } from '../lib/tier'
 
 // Plausibility-check thresholds. Tier diffs are computed using V_TIERS
@@ -136,7 +137,7 @@ function hasAnyBulkClimb(climbs) {
  *   onClose     — called to dismiss the host drawer/sheet after a log resolves
  */
 export function useSessionLog({ user, prefill = {}, onClose } = {}) {
-  const today = new Date().toISOString().split('T')[0]
+  const today = localTodayIso()
 
   const [form, setForm] = useState(() => ({
     date: today,

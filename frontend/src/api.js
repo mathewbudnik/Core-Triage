@@ -111,6 +111,11 @@ export const uncheckRehabExercise = ({ exercise_key, date }) =>
 // Rehab plan (the recover loop: persisted active injury + recovering signal)
 export const getRehabPlan = (date) =>
   request('GET', `/api/rehab/plan?date=${encodeURIComponent(date)}`)
+// Readiness (daily check-in + score)
+export const getReadiness = (date) =>
+  request('GET', `/api/readiness?date=${encodeURIComponent(date)}`)
+export const postCheckin = ({ date, feel, pain }) =>
+  request('POST', '/api/checkin', { date, feel, pain })
 export const createRehabPlan = ({ region, session_id }) =>
   request('POST', '/api/rehab/plan', { region, session_id })
 
